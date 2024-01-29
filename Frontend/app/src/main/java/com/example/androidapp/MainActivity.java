@@ -1,4 +1,4 @@
 package com.example.androidapp;
 
-public class MainActivity {
+public class MainActivity  {
 }
