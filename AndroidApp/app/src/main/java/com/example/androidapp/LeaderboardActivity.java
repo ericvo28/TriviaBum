@@ -1,4 +1,4 @@
-package com.example.triviaandroidapp;
+package com.example.androidapp;
 
 public class LeaderboardActivity {
 }
