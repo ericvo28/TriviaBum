@@ -1,0 +1,9 @@
+Experiment alterations for each tutorial modules are as follows:
+
+Unit 1:
+    Exp1: Added a question with four answers to the android screen
+    Exp2: Pulled and displayed the date and time for when the value was last updated
+    Exp3: Added a special admin page when logged in as "admin" "admin"
+    Exp4: Added a /backdoor message
+    Exp5: Added a way to double a user /double/{name}
+    Exp6: Added a POST method to create a random user /random
