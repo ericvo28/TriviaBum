@@ -1,17 +1,13 @@
 package coms309.people;
 
 
-/**
- * Provides the Definition/Structure for the people row
- *
- * @author Vivek Bengre
- */
+
 
 public class Person {
 
-    private String firstName;
+    private String userName;
 
-    private String lastName;
+    private String memberType;
 
     private String address;
 
@@ -21,27 +17,27 @@ public class Person {
         
     }
 
-    public Person(String firstName, String lastName, String address, String telephone){
-        this.firstName = firstName;
-        this.lastName = lastName;
+    public Person(String userName, String memberType, String address, String telephone){
+        this.userName = userName;
+        this.memberType = memberType;
         this.address = address;
         this.telephone = telephone;
     }
 
-    public String getFirstName() {
-        return this.firstName;
+    public String getuserName() {
+        return this.userName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setuserName(String userName) {
+        this.userName = userName;
     }
 
-    public String getLastName() {
-        return this.lastName;
+    public String getmemberType() {
+        return this.memberType;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setmemberType(String memberType) {
+        this.memberType = memberType;
     }
 
     public String getAddress() {
@@ -62,8 +58,8 @@ public class Person {
 
     @Override
     public String toString() {
-        return firstName + " " 
-               + lastName + " "
+        return userName + " "
+               + memberType + " "
                + address + " "
                + telephone;
     }
