@@ -1,9 +1,8 @@
-## HelloWorld Spring Boot application
+## HelloWorld Spring Boot application (altered for EXP 3)
 
 ### Functionalities
-1. The main class does not contain a lot of logic, it only acts as the program starter.
-3. The annotations (Eg @RestController) are already defined in springboot, they make your life easy.
-4. The application.properties contains information about the different configurations for your applications (Eg server port)
+1. This is a basic counter with the CRUD functions implemented 
+2. Use http://localhost:8080/counter while running the code
 
 
 ### Pre requisites
@@ -12,9 +11,5 @@
 2. Java version 1.8 - 1.10 (Some versions of springboot are really unhappy with java 11)
 
 ### To Run the project 
-1. Command Line (Make sure that you are in the folder containing pom.xml)</br>
-<code> mvn clean install</code></br>
-<code>cd target</code></br>
-<code>java -jar helloworld-1.0.0.jar</code>
-2. IDE : Right click on Application.java and run as Java Application
+1. IDE : Right click on Application.java and run as Java Application
 
