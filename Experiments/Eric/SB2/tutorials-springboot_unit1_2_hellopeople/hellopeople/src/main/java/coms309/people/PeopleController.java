@@ -48,8 +48,8 @@ public class PeopleController {
     @PostMapping("/people")
     public  String createPerson(Person person) {
         System.out.println(person);
-        peopleList.put(person.getFirstName(), person);
-        return "New person "+ person.getFirstName() + " Saved";
+        peopleList.put(person.getuserName(), person);
+        return "New person "+ person.getuserName() + " Saved";
     }
 
     // THIS IS THE READ OPERATION
@@ -58,10 +58,9 @@ public class PeopleController {
     // springboot automatically converts Person to JSON format when we return it
     // in this case because of @ResponseBody
     // Note: To READ we use GET method
-    @GetMapping("/people/{firstName}")
-    public Person getPerson(@PathVariable String firstName) {
-        Person p = peopleList.get(firstName);
-        return p;
+    @GetMapping("/people/{userName}")
+    public Person getPerson(@PathVariable String userName) {
+        return peopleList.get(userName);
     }
 
     // THIS IS THE UPDATE OPERATION
@@ -71,10 +70,10 @@ public class PeopleController {
     // Here we are returning what we sent to the method
     // in this case because of @ResponseBody
     // Note: To UPDATE we use PUT method
-    @PutMapping("/people/{firstName}")
-    public Person updatePerson(@PathVariable String firstName, Person p) {
-        peopleList.replace(firstName, p);
-        return peopleList.get(firstName);
+    @PutMapping("/people/{userName}")
+    public Person updatePerson(@PathVariable String userName, Person p) {
+        peopleList.replace(userName, p);
+        return peopleList.get(userName);
     }
 
     // THIS IS THE DELETE OPERATION
@@ -83,9 +82,9 @@ public class PeopleController {
     // in this case because of @ResponseBody
     // Note: To DELETE we use delete method
     
-    @DeleteMapping("/people/{firstName}")
-    public HashMap<String, Person> deletePerson(@PathVariable String firstName) {
-        peopleList.remove(firstName);
+    @DeleteMapping("/people/{userName}")
+    public HashMap<String, Person> deletePerson(@PathVariable String userName) {
+        peopleList.remove(userName);
         return peopleList;
     }
 }
