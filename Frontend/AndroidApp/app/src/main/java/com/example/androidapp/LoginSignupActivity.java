@@ -51,5 +51,16 @@ public class LoginSignupActivity extends AppCompatActivity {
                 }
             }
         });
+        signupButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String usernameText = usernameEntry.getText().toString();
+                String passwordText = passwordEntry.getText().toString();
+
+                //Do the functionality to create a new account
+                //Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                //startActivity(intent);
+            }
+        });
     }
 }
