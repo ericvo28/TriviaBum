@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.LinearLayoutCompat
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_height="match_parent"
+    tools:context=".CreditsActivity">
+
+
+    <Button
+        android:id="@+id/credits_back_button"
+        android:layout_width="100sp"
+        android:layout_height="50sp"
+        android:textSize="20sp"
+        android:layout_gravity="start"
+        android:text="Back" />
+
+    <TextView
+        android:id="@+id/credits_member1"
+        android:layout_width="400sp"
+        android:layout_height="40sp"
+        android:layout_marginTop="10sp"
+        android:textSize="30sp"
+        android:text="Carter Bebee" />
+
+    <TextView
+        android:id="@+id/credits_member1_info"
+        android:layout_width="400sp"
+        android:layout_height="wrap_content"
+        android:text="Insert Carter information here."
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/credits_member2"
+        android:layout_width="400sp"
+        android:layout_height="40sp"
+        android:textSize="30sp"
+        android:layout_marginTop="10sp"
+        android:text="Ethan Gruening" />
+
+    <TextView
+        android:id="@+id/credits_member2_info"
+        android:layout_width="400sp"
+        android:layout_height="wrap_content"
+        android:text="Insert Ethan information here."
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/credits_member3"
+        android:layout_width="400sp"
+        android:layout_height="40sp"
+        android:textSize="30sp"
+        android:layout_marginTop="10sp"
+        android:text="Yonas Tesfa" />
+
+    <TextView
+        android:id="@+id/credits_member3_info"
+        android:layout_width="400sp"
+        android:layout_height="wrap_content"
+        android:text="Insert Yonas information here."
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/credits_member4"
+        android:layout_width="400sp"
+        android:layout_height="40sp"
+        android:textSize="30sp"
+        android:layout_marginTop="10sp"
+        android:text="Eric Vo" />
+
+    <TextView
+        android:id="@+id/credits_member4_info"
+        android:layout_width="400sp"
+        android:layout_height="wrap_content"
+        android:text="Insert Eric information here."
+        android:textSize="20sp" />
+
+
+</androidx.appcompat.widget.LinearLayoutCompat>
