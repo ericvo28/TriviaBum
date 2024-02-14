@@ -55,7 +55,9 @@ public class LoginSignupActivity extends AppCompatActivity {
                 Boolean usernameExists = false;
                 Boolean isAdmin = false;
                 //Do the functionality for checking the username and password
+
                 loginUser();
+
                 if (!successfulLogin && usernameExists) {
                     errorText.setText("Incorrect password");
                 } else if (!successfulLogin && !usernameExists) {
@@ -78,6 +80,8 @@ public class LoginSignupActivity extends AppCompatActivity {
                 //Do the functionality to create a new account
                 //Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                 //startActivity(intent);
+
+                signupUser();
             }
         });
     }
@@ -87,22 +91,22 @@ public class LoginSignupActivity extends AppCompatActivity {
         String url = "http://your_mysql_server_url/login.php";
 
         // Make a request using Volley
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
-                new Response.Listener<String>() {
+        StringRequest stringRequest = new StringRequest(Request.Method.GET, url, new Response.Listener<String>() {
                     @Override
                     public void onResponse(String response) {
                         // Handle the server response
-                        Log.d(TAG, "Response: " + response);
+                        handleLoginResponse(response);
 
                         // Add your logic for handling the response here
-                        errorText.setText(response);
+                       // errorText.setText(response);
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        Log.e(TAG, "Error: " + error.getMessage());
+                        handleErrorResponse(error);
+                        //Log.e(TAG, "Error: " + error.getMessage());
                     }
                 }) {
             @Override
@@ -118,4 +122,94 @@ public class LoginSignupActivity extends AppCompatActivity {
         // Add the request to the RequestQueue
         Volley.newRequestQueue(this).add(stringRequest);
     }
+
+    private void handleLoginResponse(String response) {
+        // Parse the response and update UI accordingly
+        Log.d(TAG, "Response: " + response);
+
+        // Example: Assume response is a JSON object with a "success" field
+        try {
+            JSONObject jsonResponse = new JSONObject(response);
+            boolean success = jsonResponse.getBoolean("success");
+
+            if (success) {
+                // Successful login, navigate to the next activity
+                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                startActivity(intent);
+            } else {
+                // Handle unsuccessful login
+                String errorMessage = jsonResponse.getString("message");
+                errorText.setText(errorMessage);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            errorText.setText("Error parsing response");
+        }
+    }
+
+    private void handleErrorResponse(VolleyError error) {
+        // Handle errors, update UI or show a toast
+        Log.e(TAG, "Error: " + error.getMessage());
+        errorText.setText("Network error");
+    }
+
+    private void signupUser() {
+
+        // server URL for signup
+        String url = "http://your_mysql_server_url/signup.php";
+
+        // Make a request using Volley
+        StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        // Handle the server response for signup
+                        handleSignupResponse(response);
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors for signup
+                        handleErrorResponse(error);
+                    }
+                }) {
+            @Override
+            protected Map<String, String> getParams() {
+                // Add parameters to the request for signup
+                Map<String, String> params = new HashMap<>();
+                params.put("username", usernameText);
+                params.put("password", passwordText);
+                return params;
+            }
+        };
+
+        // Add the request to the RequestQueue
+        Volley.newRequestQueue(this).add(stringRequest);
+    }
+
+    private void handleSignupResponse(String response) {
+        // Parse the response and update UI accordingly for signup
+        Log.d(TAG, "Signup Response: " + response);
+
+        // Example: Assume response is a JSON object with a "success" field
+        try {
+            JSONObject jsonResponse = new JSONObject(response);
+            boolean success = jsonResponse.getBoolean("success");
+
+            if (success) {
+                // Successful signup, navigate to the next activity
+                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                startActivity(intent);
+            } else {
+                // Handle unsuccessful signup
+                String errorMessage = jsonResponse.getString("message");
+                errorText.setText(errorMessage);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            errorText.setText("Error parsing signup response");
+        }
+    }
+
 }
