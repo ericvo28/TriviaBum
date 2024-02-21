@@ -1,4 +1,5 @@
 package coms309.TriviaBum;
+import coms309.TriviaBum.Users.*;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

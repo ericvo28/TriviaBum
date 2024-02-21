@@ -18,18 +18,18 @@ public class UserController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/users")
+    @GetMapping(path = "users")
     List<User> getAllUsers(){
         return userRepository.findAll();
     }
 
-    @PostMapping(path = "/users/post/{username}/{password}")
+    @PostMapping(path = "users/post/{username}/{password}")
     User PostUserByPath( @PathVariable String username, @PathVariable String password){
         User newUser = new User(1, username, password);
         return userRepository.save(newUser);
     }
 
-    @GetMapping(path = "/users/{username}")
+    @GetMapping(path = "users/{username}")
     User GetUserByPath(@PathVariable String username){
         List<User> userList = userRepository.findAll();
         for(int i = 0; i < userList.size(); i++){
@@ -40,7 +40,7 @@ public class UserController {
         return null;
     }
 
-    @PutMapping("/users/{id}")
+    @PutMapping("users/{id}")
     Optional<User> updateUser(@PathVariable Long id, @RequestBody User request){
         if(userRepository.findById(id) == null){
             return null;
@@ -63,7 +63,7 @@ public class UserController {
     }
     */
 
-    @DeleteMapping(path = "/users/{id}")
+    @DeleteMapping(path = "users/{id}")
     String deleteUser(@PathVariable Long id){
         userRepository.deleteById(id);
         return success;

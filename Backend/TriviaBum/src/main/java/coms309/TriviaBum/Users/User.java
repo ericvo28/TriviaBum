@@ -1,6 +1,10 @@
 package coms309.TriviaBum.Users;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
 
 
 /**
@@ -10,7 +14,7 @@ import jakarta.persistence.*;
  */ 
 
 @Entity
-@Table(name = "user")
+//@Table(name = "user")
 public class User {
 
      /* 
