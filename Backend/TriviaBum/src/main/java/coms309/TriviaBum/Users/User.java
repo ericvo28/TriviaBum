@@ -1,10 +1,11 @@
 package coms309.TriviaBum.Users;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
+
 
 /**
  *
- * @author Eric Vo
+ * @author Eric Vo, Ethan Gruening
  * 
  */ 
 
@@ -18,16 +19,28 @@ public class User {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
-    private String name;
-    private String emailId;
-    private boolean ifActive;
+    private int playerId;
+    private String playerUsername;
+    private String playerHashedPassword;
+
+    private int totalQuestions;
+
+    private int totalCorrect;
+
+    private int currentStreak;
+    private int longestStreak;
+    private double correctRatio;
 
 
-    public User(String name, String emailId) {
-        this.name = name;
-        this.emailId = emailId;
-        this.ifActive = true;
+    public User(int id, String username, String password) {
+        this.playerId = id;
+        this.playerUsername = username;
+        this.playerHashedPassword = password;
+        this.totalCorrect = 0;
+        this.totalQuestions = 0;
+        this.currentStreak = 0;
+        this.longestStreak = 0;
+        this.correctRatio = 0;
     }
 
     public User() {
@@ -35,36 +48,39 @@ public class User {
 
     // =============================== Getters and Setters for each field ================================== //
 
-    public int getId(){
-        return id;
+    public int getPlayerId(){
+        return playerId;
     }
 
-    public void setId(int id){
-        this.id = id;
+    public void setPlayerId(int id){
+        this.playerId = id;
     }
 
-    public String getName(){
-        return name;
+    public String getPlayerUsername(){
+        return this.playerUsername;
+    }
+    public void setPlayerUsername(String name){
+        this.playerUsername = name;
     }
 
-    public void setName(String name){
-        this.name = name;
+    public String getPlayerHashedPassword(){
+        return this.playerHashedPassword;
     }
+    public void setPlayerHashedPassword(String password){this.playerHashedPassword = password;}
 
-    public String getEmailId(){
-        return emailId;
-    }
+    public int getTotalQuestions(){return this.totalQuestions;}
+    public void setTotalQuestions(int total){this.totalQuestions=total;}
 
-    public void setEmailId(String emailId){
-        this.emailId = emailId;
-    }
+    public int getCurrentStreak(){return this.currentStreak;}
+    public void setCurrentStreak(int streak){this.currentStreak=streak;}
 
-    public boolean getIsActive(){
-        return ifActive;
-    }
+    public int getLongestStreak(){return this.longestStreak;}
+    public void setLongestStreak(int streak){this.longestStreak=streak;}
 
-    public void setIfActive(boolean ifActive){
-        this.ifActive = ifActive;
-    }
+    public int getTotalCorrect(){return this.totalCorrect;}
+    public void setTotalCorrect(int total){this.totalCorrect=total;}
+
+    public double getCorrectRatio(){return this.correctRatio;}
+    public void setCorrectRatio(double ratio){this.correctRatio=ratio;}
     
 }
