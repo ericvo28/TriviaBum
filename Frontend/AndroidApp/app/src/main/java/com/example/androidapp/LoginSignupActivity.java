@@ -27,189 +27,152 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.HashMap;
 import java.util.Map;
 
-public class LoginSignupActivity extends AppCompatActivity {
-    EditText usernameEntry, passwordEntry;
-    TextView errorText;
-    Button loginButton, signupButton;
-    String usernameText, passwordText;
-    private static final String TAG = LoginSignupActivity.class.getSimpleName();
+    public class LoginSignupActivity extends AppCompatActivity {
 
+        // UI elements
+        EditText usernameEntry, passwordEntry;
+        TextView errorText;
+        Button loginButton, signupButton;
 
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_loginsignup);
+        // User input
+        String usernameText, passwordText;
 
-        loginButton = (Button) findViewById(R.id.Login_Button);
-        signupButton = (Button) findViewById(R.id.Signup_Button);
-        usernameEntry = (EditText) findViewById(R.id.Username_Entry);
-        passwordEntry = (EditText) findViewById(R.id.Password_Entry);
-        errorText = (TextView) findViewById(R.id.Error_Text);
+        // Tag for logging
+        private static final String TAG = LoginSignupActivity.class.getSimpleName();
 
-        loginButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                usernameText = usernameEntry.getText().toString();
-                passwordText = passwordEntry.getText().toString();
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_loginsignup);
 
-                Boolean successfulLogin = false;
-                Boolean usernameExists = false;
-                Boolean isAdmin = false;
-                //Do the functionality for checking the username and password
+            // Initialize UI elements
+            loginButton = findViewById(R.id.Login_Button);
+            signupButton = findViewById(R.id.Signup_Button);
+            usernameEntry = findViewById(R.id.Username_Entry);
+            passwordEntry = findViewById(R.id.Password_Entry);
+            errorText = findViewById(R.id.Error_Text);
 
-                loginUser();
+            // Set click listeners for login and signup buttons
+            loginButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    usernameText = usernameEntry.getText().toString();
+                    passwordText = passwordEntry.getText().toString();
+                    loginUser();
+                }
+            });
 
-                if (!successfulLogin && usernameExists) {
-                    errorText.setText("Incorrect password");
-                } else if (!successfulLogin && !usernameExists) {
-                    errorText.setText("Username not found");
-                } else if (isAdmin) {
-                    //Intent intent = new Intent(LoginSignupActivity.this, AdminActivity.class);
-                    //startActivity(intent);
-                } else if (successfulLogin) {
-                    //Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
-                    //startActivity(intent);
+            signupButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    usernameText = usernameEntry.getText().toString();
+                    passwordText = passwordEntry.getText().toString();
+                    signupUser();
+                }
+            });
+        }
+
+        // Initiates login process
+        private void loginUser() {
+            // Replace with your actual URL
+            String url = "https://your-postman-mock-server-url/login";
+
+            // Prepare parameters for the request
+            Map<String, String> params = new HashMap<>();
+            params.put("username", usernameText);
+            params.put("password", passwordText);
+
+            // Create a request using Volley library
+            JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, url, new JSONObject(params),
+                    response -> handleLoginResponse(response.toString()),
+                    error -> handleErrorResponse(error));
+
+            // Add the request to the Volley request queue
+            Volley.newRequestQueue(this).add(jsonObjectRequest);
+        }
+
+        // Initiates signup process
+        // Initiates signup process
+        private void signupUser() {
+            // Replace with your actual URL
+            String url = "https://your-postman-mock-server-url/signup";
+
+            // Prepare parameters for the request
+            Map<String, String> params = new HashMap<>();
+            params.put("username", usernameText);
+            params.put("password", passwordText);
+
+            // Create a request using Volley library
+            JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, url, new JSONObject(params),
+                    response -> handleSignupResponse(response.toString()),
+                    error -> handleErrorResponse(error));
+
+            // Add the request to the Volley request queue
+            Volley.newRequestQueue(this).add(jsonObjectRequest);
+        }
+
+        // Handles the response after a successful login
+        private void handleLoginResponse(String response) {
+            Log.d(TAG, "Login Response: " + response);
+            try {
+                // Parse the JSON response
+                JSONObject jsonResponse = new JSONObject(response);
+                String status = jsonResponse.getString("status");
+
+                // Check if the login was successful
+                if ("success".equals(status)) {
+                    // Start the GameMenuActivity
+                    Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                    startActivity(intent);
+                } else {
+                    // Display an error message
+                    String message = jsonResponse.optString("message", "Login failed");
+                    errorText.setText(String.format("Login error: %s", message));
+                }
+            } catch (Exception e) {
+                Log.e(TAG, "Error parsing login response", e);
+                errorText.setText("Error parsing response");
+            }
+        }
+
+            // Handles the response after a successful signup
+            private void handleSignupResponse(String response) {
+                Log.d(TAG, "Signup Response: " + response);
+                try {
+                    // Parse the JSON response
+                    JSONObject jsonResponse = new JSONObject(response);
+                    String status = jsonResponse.getString("status");
+
+                    // Check if the signup was successful
+                    if ("success".equals(status)) {
+                        // Start the GameMenuActivity
+                        Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                        startActivity(intent);
+                    } else {
+                        // Display an error message
+                        String message = jsonResponse.optString("message", "Signup failed");
+                        errorText.setText(String.format("Signup error: %s", message));
+                    }
+                } catch (Exception e) {
+                    Log.e(TAG, "Error parsing signup response", e);
+                    errorText.setText("Error parsing response");
                 }
             }
-        });
-        signupButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String usernameText = usernameEntry.getText().toString();
-                String passwordText = passwordEntry.getText().toString();
 
-                //Do the functionality to create a new account
-                //Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
-                //startActivity(intent);
+        // Handles errors in the network request
+        private void handleErrorResponse(VolleyError error) {
+            Log.e(TAG, "Network Error: ", error);
 
-                signupUser();
-            }
-        });
-    }
-    private void loginUser() {
+            // Check if error.getMessage() is not null before using it
+            String errorMessage = (error.getMessage() != null) ? error.getMessage() : "Unknown error";
 
-        // Specify your server URL
-        String url = "http://your_mysql_server_url/login.php";
+            // Use String.format to concatenate strings
+            errorText.setText(String.format("Network error: %s", errorMessage));
+        }
 
-        // Make a request using Volley
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, url, new Response.Listener<String>() {
-                    @Override
-                    public void onResponse(String response) {
-                        // Handle the server response
-                        handleLoginResponse(response);
-
-                        // Add your logic for handling the response here
-                       // errorText.setText(response);
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // Handle errors
-                        handleErrorResponse(error);
-                        //Log.e(TAG, "Error: " + error.getMessage());
-                    }
-                }) {
-            @Override
-            protected Map<String, String> getParams() {
-                // Add parameters to the request
-                Map<String, String> params = new HashMap<>();
-                params.put("username", usernameText);
-                params.put("password", passwordText);
-                return params;
-            }
-        };
-
-        // Add the request to the RequestQueue
-        Volley.newRequestQueue(this).add(stringRequest);
-    }
-
-    private void handleLoginResponse(String response) {
-        // Parse the response and update UI accordingly
-        Log.d(TAG, "Response: " + response);
-
-        // Example: Assume response is a JSON object with a "success" field
-        try {
-            JSONObject jsonResponse = new JSONObject(response);
-            boolean success = jsonResponse.getBoolean("success");
-
-            if (success) {
-                // Successful login, navigate to the next activity
-                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
-                startActivity(intent);
-            } else {
-                // Handle unsuccessful login
-                String errorMessage = jsonResponse.getString("message");
-                errorText.setText(errorMessage);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            errorText.setText("Error parsing response");
+        //starts the game menu activity after a successfull login
+        private void startGameMenuActivity() {
+            Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+            startActivity(intent);
         }
     }
-
-    private void handleErrorResponse(VolleyError error) {
-        // Handle errors, update UI or show a toast
-        Log.e(TAG, "Error: " + error.getMessage());
-        errorText.setText("Network error");
-    }
-
-    private void signupUser() {
-
-        // server URL for signup
-        String url = "http://your_mysql_server_url/signup.php";
-
-        // Make a request using Volley
-        StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
-                new Response.Listener<String>() {
-                    @Override
-                    public void onResponse(String response) {
-                        // Handle the server response for signup
-                        handleSignupResponse(response);
-                    }
-                },
-                new Response.ErrorListener() {
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // Handle errors for signup
-                        handleErrorResponse(error);
-                    }
-                }) {
-            @Override
-            protected Map<String, String> getParams() {
-                // Add parameters to the request for signup
-                Map<String, String> params = new HashMap<>();
-                params.put("username", usernameText);
-                params.put("password", passwordText);
-                return params;
-            }
-        };
-
-        // Add the request to the RequestQueue
-        Volley.newRequestQueue(this).add(stringRequest);
-    }
-
-    private void handleSignupResponse(String response) {
-        // Parse the response and update UI accordingly for signup
-        Log.d(TAG, "Signup Response: " + response);
-
-        // Example: Assume response is a JSON object with a "success" field
-        try {
-            JSONObject jsonResponse = new JSONObject(response);
-            boolean success = jsonResponse.getBoolean("success");
-
-            if (success) {
-                // Successful signup, navigate to the next activity
-                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
-                startActivity(intent);
-            } else {
-                // Handle unsuccessful signup
-                String errorMessage = jsonResponse.getString("message");
-                errorText.setText(errorMessage);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            errorText.setText("Error parsing signup response");
-        }
-    }
-
-}
