@@ -105,7 +105,7 @@ public class LoginSignupActivity extends AppCompatActivity {
     }
     // Make a GET request to retrieve user data
     public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/3";
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/" + username;
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.GET,
@@ -138,7 +138,7 @@ public class LoginSignupActivity extends AppCompatActivity {
 
     // Make a POST request to create a new user
     public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback) throws JSONException {
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/3";
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
         JSONObject newAccount = null;
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.PUT,
