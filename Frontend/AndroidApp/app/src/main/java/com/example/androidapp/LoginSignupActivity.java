@@ -54,8 +54,9 @@ public class LoginSignupActivity extends AppCompatActivity {
                             errorText.setText("Username not found");
                         }
                         else{
-                            if(result.getString("playerHashedPassword").equals(passwordText)){
-                                errorText.setText("Successfully logged in");
+                            if(result.getString("username").equals(usernameText) &&
+                                    result.getString("password").equals(passwordText)) {
+                                errorText.setText("Login Success");
                             }
                             else{
                                 errorText.setText("Incorrect Password");
@@ -94,13 +95,17 @@ public class LoginSignupActivity extends AppCompatActivity {
                 };
 
                 //Add a new user with volley
-                signupUser(requestQueue, usernameText, passwordText, callback);
+                try {
+                    signupUser(requestQueue, usernameText, passwordText, callback);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
             }
         });
     }
     // Make a GET request to retrieve user data
     public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
-        String url = "http://localhost:8080/users/" + username;
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/3";
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.GET,
@@ -111,6 +116,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
                         try {
+                            System.out.println(response.toString());
                             callback.onSuccess(response);
                         } catch (JSONException e) {
                             errorText.setText(e.toString());
@@ -131,13 +137,13 @@ public class LoginSignupActivity extends AppCompatActivity {
     }
 
     // Make a POST request to create a new user
-    public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback) {
-        String url = "http://localhost:8080/users/post/" + username + "/" + password;
-
+    public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/3";
+        JSONObject newAccount = null;
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
-                Request.Method.POST,
+                Request.Method.PUT,
                 url,
-                null,
+                newAccount,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
