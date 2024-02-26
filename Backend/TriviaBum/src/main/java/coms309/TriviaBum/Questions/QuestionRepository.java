@@ -1,4 +1,9 @@
 package coms309.TriviaBum.Questions;
 
-public class QuestionRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface QuestionRepository extends JpaRepository<Question, Long> {
+
+    Question findById(int id);
+
 }

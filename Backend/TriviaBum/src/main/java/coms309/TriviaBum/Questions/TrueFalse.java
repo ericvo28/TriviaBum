@@ -3,12 +3,14 @@ package coms309.TriviaBum.Questions;
 public class TrueFalse extends Question{
 
     QuestionType questionType;
-    String trueAnswer;
-    String falseAnswer;
+    String answer1;
+    String answer2;
+    String answer3;
+    String answer4;
 
-    TrueFalse(String trueAnswer, String falseAnswer){
-        this.questionType = QuestionType.TRUEFALSE;
-        this.trueAnswer = trueAnswer;
-        this.falseAnswer = falseAnswer;
+
+    TrueFalse(String answer1, String answer2, String answer3, String answer4){
+        super(answer1, answer2, answer3, answer4, QuestionType.TRUEFALSE);
+
     }
 }

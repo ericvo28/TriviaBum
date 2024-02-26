@@ -11,6 +11,6 @@ public class FillBlank extends Question {
     String answer4;
 
     FillBlank(String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3){
-        super(correctAnswer, incorrectAnswer1, incorrectAnswer2, incorrectAnswer3, QuestionType.MULTIPLECHOICE);
+        super(correctAnswer, incorrectAnswer1, incorrectAnswer2, incorrectAnswer3, QuestionType.FILLBLANK);
     }
 }
