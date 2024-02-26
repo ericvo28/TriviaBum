@@ -6,7 +6,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 
-//For JSON Importing to check username/passwords
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -21,9 +20,27 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class GameMenuActivity extends AppCompatActivity{
 
+    private Button backButton, startButton;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, LoginSignupActivity.class);
+                startActivity(intent);
+            }
+        });
+        startButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
+                startActivity(intent);
+            }
+        });
+
     };
 }
