@@ -6,8 +6,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 for now using this repository with only multiplechoice questions
 in the process of figuring out how to use it with the generic (but abstract) questions
  */
-public interface QuestionRepository extends JpaRepository<MultipleChoice, Long> {
 
-    Question findById(int id);
+public interface MultipleChoiceQuestionRepository extends JpaRepository<MultipleChoice, Long> {
+
+    //Question findById(int id);
 
 }

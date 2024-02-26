@@ -10,7 +10,7 @@ public class FillBlank extends Question {
     String answer3;
     String answer4;
 
-    FillBlank(String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3){
-        super(correctAnswer, incorrectAnswer1, incorrectAnswer2, incorrectAnswer3, QuestionType.FILLBLANK);
+    public FillBlank(String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3, String question){
+        super(correctAnswer, incorrectAnswer1, incorrectAnswer2, incorrectAnswer3, question, QuestionType.FILLBLANK);
     }
 }

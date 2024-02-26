@@ -7,10 +7,10 @@ public class TrueFalse extends Question{
     String answer2;
     String answer3;
     String answer4;
+    String question;
 
-
-    TrueFalse(String answer1, String answer2, String answer3, String answer4){
-        super(answer1, answer2, answer3, answer4, QuestionType.TRUEFALSE);
+    public TrueFalse(String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3, String question){
+        super(correctAnswer, incorrectAnswer1, incorrectAnswer2, incorrectAnswer3, question, QuestionType.TRUEFALSE);
 
     }
 }
