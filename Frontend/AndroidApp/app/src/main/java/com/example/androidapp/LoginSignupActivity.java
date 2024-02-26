@@ -37,7 +37,7 @@ public class LoginSignupActivity extends AppCompatActivity {
         signupButton = (Button) findViewById(R.id.Signup_Button);
         usernameEntry = (EditText) findViewById(R.id.Username_Entry);
         passwordEntry = (EditText) findViewById(R.id.Password_Entry);
-        errorText = (TextView) findViewById(R.id.Error_Text);
+//        errorText = (TextView) findViewById(R.id.Error_Text);
         requestQueue = Volley.newRequestQueue(this);
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -49,15 +49,13 @@ public class LoginSignupActivity extends AppCompatActivity {
                 VolleyCallback callback1 = new VolleyCallback() {
                     @Override
                     public void onSuccess(JSONObject result) throws JSONException {
-                        if(result == null){
+                        if (result == null) {
                             errorText.setText("Username not found");
-                        }
-                        else{
-                            if(result.getString("username").equals(usernameText) &&
+                        } else {
+                            if (result.getString("username").equals(usernameText) &&
                                     result.getString("password").equals(passwordText)) {
                                 errorText.setText("Login Success");
-                            }
-                            else{
+                            } else {
                                 errorText.setText("Incorrect Password");
                             }
                         }
@@ -65,12 +63,13 @@ public class LoginSignupActivity extends AppCompatActivity {
 
                     @Override
                     public void onError(String error) {
-                        errorText.setText(error);;
+                        errorText.setText(error);
+                        ;
                     }
                 };
 
                 //grab the json object of the user with volley
-                loginUser(requestQueue, usernameText,  callback1);
+                loginUser(requestQueue, usernameText, callback1);
 
             }
         });
@@ -83,12 +82,13 @@ public class LoginSignupActivity extends AppCompatActivity {
                 VolleyCallback callback = new VolleyCallback() {
                     @Override
                     public void onSuccess(JSONObject result) {
-                        errorText.setText("Success: New user "+ usernameText + "added");
+                        errorText.setText("Success: New user " + usernameText + "added");
                     }
 
                     @Override
                     public void onError(String error) {
-                        errorText.setText(error);;
+                        errorText.setText(error);
+                        ;
                     }
                 };
 
@@ -101,6 +101,7 @@ public class LoginSignupActivity extends AppCompatActivity {
             }
         });
     }
+
     // Make a GET request to retrieve user data
     public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/ + username";
@@ -171,6 +172,7 @@ public class LoginSignupActivity extends AppCompatActivity {
     // Define a callback interface for handling the response
     public interface VolleyCallback {
         void onSuccess(JSONObject result) throws JSONException;
+
         void onError(String error);
     }
 }
