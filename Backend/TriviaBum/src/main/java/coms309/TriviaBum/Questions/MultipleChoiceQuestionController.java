@@ -14,7 +14,7 @@ public class MultipleChoiceQuestionController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/questions")
+    @GetMapping(path = "/MultipleChoiceQuestions")
     List<MultipleChoice> getAllQuestions(){
         return MCquestionRepository.findAll();
     }
