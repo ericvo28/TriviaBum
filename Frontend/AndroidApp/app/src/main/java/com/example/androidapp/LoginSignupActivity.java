@@ -1,5 +1,7 @@
 package com.example.androidapp;//Types of widgets
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -22,7 +24,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class LoginSignupActivity extends AppCompatActivity {
     EditText usernameEntry, passwordEntry;
     static TextView errorText;
-    Button loginButton, signupButton;
+    Button loginButton, signupButton, backButton;
     String usernameText, passwordText;
 
     // Create a RequestQueue using Volley
@@ -38,6 +40,7 @@ public class LoginSignupActivity extends AppCompatActivity {
         signupButton = (Button) findViewById(R.id.Signup_Button);
         usernameEntry = (EditText) findViewById(R.id.Username_Entry);
         passwordEntry = (EditText) findViewById(R.id.Password_Entry);
+        backButton = (Button) findViewById(R.id.Back_Button1);
         errorText = (TextView) findViewById(R.id.Error_Text);
         requestQueue = Volley.newRequestQueue(this);
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -54,9 +57,11 @@ public class LoginSignupActivity extends AppCompatActivity {
                             errorText.setText("Username not found");
                         }
                         else{
-                            if(result.getString("username").equals(usernameText) &&
-                                    result.getString("password").equals(passwordText)) {
-                                errorText.setText("Login Success");
+                            if(result.getString("playerUsername").equals(usernameText) &&
+                                    result.getString("playerHashedPassword").equals(passwordText)) {
+                                errorText.setText("Success");
+                                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                                startActivity(intent);
                             }
                             else{
                                 errorText.setText("Incorrect Password");
@@ -66,7 +71,7 @@ public class LoginSignupActivity extends AppCompatActivity {
 
                     @Override
                     public void onError(String error) {
-                        errorText.setText(error);;
+                        errorText.setText(error);
                     }
                 };
 
@@ -85,7 +90,9 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                 public void onSuccess(JSONObject result) {
 
-                    errorText.setText("Success: New user "+ usernameText + "added");
+                        errorText.setText("Success: New user "+ usernameText + "added");
+                        Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                        startActivity(intent);
                 }
 
                     @Override
@@ -102,10 +109,18 @@ public class LoginSignupActivity extends AppCompatActivity {
                 }
             }
         });
+        backButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v){
+                Intent intent = new Intent(LoginSignupActivity.this, MainActivity.class);
+                startActivity(intent);
+            }
+
+        });
     }
     // Make a GET request to retrieve user data
     public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/ + username";
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/" + username;
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.GET,
@@ -116,7 +131,6 @@ public class LoginSignupActivity extends AppCompatActivity {
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
                         try {
-                            System.out.println(response.toString());
                             callback.onSuccess(response);
                         } catch (JSONException e) {
                             errorText.setText(e.toString());
@@ -139,7 +153,7 @@ public class LoginSignupActivity extends AppCompatActivity {
     // Make a POST request to create a new user
     public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback) throws JSONException {
         //url bad
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/3";
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + password;
         JSONObject newAccount = null;
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.POST,

@@ -25,7 +25,9 @@ public class GameMenuActivity extends AppCompatActivity{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_gamemenu);
+        backButton = (Button)findViewById(R.id.backButton);
+        startButton = (Button)findViewById(R.id.startButton);
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override

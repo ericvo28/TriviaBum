@@ -88,4 +88,13 @@
         tools:ignore="HardcodedText"
         />
 
+    <TextView
+        android:id="@+id/Error_Text"
+        android:layout_width="400dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        android:textAlignment="center"
+        android:textSize="20sp"
+        android:text="" />
+
 </androidx.appcompat.widget.LinearLayoutCompat>
