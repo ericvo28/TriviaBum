@@ -32,8 +32,8 @@ public class MultipleChoiceQuestionController {
                 return mult.getId();
             }
         }
-        return "ID not found";
-    } 
+        return "Question not found, unable to return ID";
+    }
 
     @DeleteMapping(path = "/multiplechoicequestion/{id}")
     String deleteMultipleChoice(@PathVariable int id){
@@ -41,23 +41,36 @@ public class MultipleChoiceQuestionController {
         return success;
     }
 
+    //method to create from path variables
     @PostMapping(path = "/multiplechoicequestion/create/{question}/{correct}/{inc1}/{inc2}/{inc3}")
     String createMultipleChoice(@PathVariable String correct, @PathVariable String inc1,@PathVariable String inc2,
                                 @PathVariable String inc3,@PathVariable String question){
+        if (correct == null | inc1 == null | inc2 == null | inc3 == null | question == null){
+            return failure;
+        }
+        MultipleChoice multipleChoice = new MultipleChoice(correct, inc1, inc2, inc3, question);
+        MCquestionRepository.save(multipleChoice);
+        return success;
+    }
+
+    //method to create using Requestbodies
+    @PostMapping(path = "/multiplechoicequestion/create")
+    String createMultipleChoiceRB(@RequestBody String correct, @RequestBody String inc1,@RequestBody String inc2,
+                                @RequestBody String inc3,@RequestBody String question){
         MultipleChoice multipleChoice = new MultipleChoice(correct, inc1, inc2, inc3, question);
         MCquestionRepository.save(multipleChoice);
         return success;
     }
 
     @PutMapping(path = "multiplechoicequestion/{id}")
-    String editMultipleChoice(@RequestBody String correct, @RequestBody String inc1, @RequestBody String inc2,
-                              @RequestBody String inc3, @RequestBody String question, @PathVariable int id){
+    String editMultipleChoice(@RequestBody String answer1, @RequestBody String answer2, @RequestBody String answer3,
+                              @RequestBody String answer4, @RequestBody String question, @PathVariable int id){
         try {
             MultipleChoice old = MCquestionRepository.findById(id);
-            old.setAnswer1(correct);
-            old.setAnswer2(inc1);
-            old.setAnswer3(inc2);
-            old.setAnswer4(inc3);
+            old.setAnswer1(answer1);
+            old.setAnswer2(answer2);
+            old.setAnswer3(answer3);
+            old.setAnswer4(answer4);
             old.setQuestion(question);
             MCquestionRepository.save(old);
         }catch(Exception e){
