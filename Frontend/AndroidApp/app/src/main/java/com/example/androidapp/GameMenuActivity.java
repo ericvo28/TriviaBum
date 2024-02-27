@@ -20,7 +20,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class GameMenuActivity extends AppCompatActivity{
 
-    private Button backButton, startButton;
+    private Button backButton;
+    private Button startButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
