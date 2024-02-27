@@ -37,7 +37,7 @@ public class TrueFalseQuestionController {
     }
 
     @PutMapping("users/{id}")
-    Optional<TrueFalse> updateTrueFalse(@PathVariable Long id, @RequestBody TrueFalse request){
+    TrueFalse updateTrueFalse(@PathVariable int id, @RequestBody TrueFalse request){
         if(TrueFalseRepository.findById(id) == null){
             return null;
         }
