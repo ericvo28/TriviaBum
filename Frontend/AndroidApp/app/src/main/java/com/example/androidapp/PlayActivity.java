@@ -30,7 +30,7 @@ public class PlayActivity extends AppCompatActivity {
     private TextView questionTextbox;
     private ProgressBar timerProgressBar;
     private int currentQuestionIndex = 0;  // To keep track of the current question
-    private static final long COUNTDOWN_TIME = 15000; // 15 seconds
+    private static final long COUNTDOWN_TIME = 30000; // 30 seconds
     private CountDownTimer countDownTimer;
 
     @Override
