@@ -24,16 +24,16 @@ public class TriviaBumApplication {
 	@Bean
 	CommandLineRunner initQuestion(MultipleChoiceQuestionRepository MCquestionRepository) {
 		return args -> {
-			MultipleChoice question1 = new MultipleChoice("2","60","68","I don't know",
-					"What is 1 + 1?");
-			MultipleChoice question2 = new MultipleChoice("4","60","68","I don't know",
-					"What is 2 * 2?");
-			MultipleChoice question3 = new MultipleChoice("19","109","21","I don't know",
-					"What is 9 + 10?");
-			//String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3, String question
-			MCquestionRepository.save(question1);
-			MCquestionRepository.save(question2);
-			MCquestionRepository.save(question3);
+//			MultipleChoice question1 = new MultipleChoice("2","60","68","I don't know",
+//					"What is 1 + 1?");
+//			MultipleChoice question2 = new MultipleChoice("4","60","68","I don't know",
+//					"What is 2 * 2?");
+//			MultipleChoice question3 = new MultipleChoice("19","109","21","I don't know",
+//					"What is 9 + 10?");
+//			//String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3, String question
+//			MCquestionRepository.save(question1);
+//			MCquestionRepository.save(question2);
+//			MCquestionRepository.save(question3);
 
 
 		};
