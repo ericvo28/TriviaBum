@@ -71,6 +71,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/usernameChangeResponseText"
+        android:inputType = "text"
         android:layout_marginTop="20dp"
         android:text="Password"
         android:textSize="20sp" />
@@ -81,7 +82,7 @@
         android:layout_width="wrap_content"
         android:layout_height="40dp"
         android:hint="Enter new password"
-        android:inputType="text"
+        android:inputType="textPassword"
         android:autofillHints="false" />
     <EditText
         android:id="@+id/passwordChangeTextEntry2"
@@ -90,7 +91,7 @@
         android:layout_width="wrap_content"
         android:layout_height="40dp"
         android:hint="Re-enter password"
-        android:inputType="text"
+        android:inputType="textPassword"
         android:autofillHints="false" />
     <Button
         android:id="@+id/passwordChangeButton"
