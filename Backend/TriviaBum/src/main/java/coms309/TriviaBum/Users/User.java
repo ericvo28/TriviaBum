@@ -22,7 +22,7 @@ public class User {
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private int playerId;
     private String playerUsername;
     private String playerHashedPassword;

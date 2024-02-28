@@ -36,13 +36,13 @@ public class TrueFalseQuestionController {
         return null;
     }
 
-    @PutMapping("users/{id}")
-    TrueFalse updateTrueFalse(@PathVariable int id, @RequestBody TrueFalse request){
-        if(TrueFalseRepository.findById(id) == null){
-            return null;
-        }
-        TrueFalseRepository.save(request);
-        return TrueFalseRepository.findById(id);
-    }
+//    @PutMapping("users/{id}")
+//    TrueFalse updateTrueFalse(@PathVariable int id, @RequestBody TrueFalse request){
+//        if(TrueFalseRepository.findById(id) == null){
+//            return null;
+//        }
+//        TrueFalseRepository.save(request);
+//        return TrueFalseRepository.findById(id);
+//    }
 
 }
