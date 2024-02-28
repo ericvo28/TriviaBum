@@ -47,25 +47,24 @@ public class UserController {
         }
         userRepository.save(request);
         return userRepository.findById(id);
-    }   
-
-    /*
-    @PutMapping("/users/{userId}/laptops/{laptopId}")
-    String assignLaptopToUser(@PathVariable int userId,@PathVariable int laptopId){
-        User user = userRepository.findById(userId);
-        Laptop laptop = laptopRepository.findById(laptopId);
-        if(user == null || laptop == null)
-            return failure;
-        laptop.setUser(user);
-        user.setLaptop(laptop);
-        userRepository.save(user);
-        return success;
     }
-    */
 
     @DeleteMapping(path = "users/{id}")
     String deleteUser(@PathVariable Long id){
         userRepository.deleteById(id);
         return success;
+    }
+
+    @GetMapping(path = "users/{username}/totalquestions")
+    int GetTotalQuestions(@PathVariable String username){
+    User usrtmp = new User();
+        List<User> userList = userRepository.findAll();
+        for(int i = 0; i < userList.size(); i++){
+            if(userList.get(i).getPlayerUsername().equals(username)){
+                usrtmp = userList.get(i);
+            }
+        }
+
+        return usrtmp.getTotalQuestions();
     }
 }
