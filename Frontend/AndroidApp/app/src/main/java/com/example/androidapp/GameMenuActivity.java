@@ -18,6 +18,11 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.w3c.dom.Text;
 
+//dropdown imports
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class GameMenuActivity extends AppCompatActivity{
@@ -62,8 +67,9 @@ public class GameMenuActivity extends AppCompatActivity{
         startButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
-                //startActivity(intent);
+                Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                startActivity(intent);
             }
         });
         accountButton.setOnClickListener(new View.OnClickListener(){
@@ -72,6 +78,53 @@ public class GameMenuActivity extends AppCompatActivity{
                 Intent intent = new Intent(GameMenuActivity.this, AccountSettingsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
+            }
+        });
+
+        //Dropdown related code
+
+        Spinner difficultySpinner = findViewById(R.id.difficultySpinner);
+        ArrayAdapter<CharSequence> difficultyAdapter = ArrayAdapter.createFromResource(
+                this, R.array.difficulty_array, android.R.layout.simple_spinner_item
+        );
+        difficultyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        difficultySpinner.setAdapter(difficultyAdapter);
+
+        // Set up a listener for difficulty Spinner
+        difficultySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+                // Handle the selected difficulty
+                String selectedDifficulty = parentView.getItemAtPosition(position).toString();
+                // You can use selectedDifficulty as needed
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parentView) {
+                // Do nothing here if nothing is selected
+            }
+        });
+
+        // Initialize genre Spinner
+        Spinner genreSpinner = findViewById(R.id.genreSpinner);
+        ArrayAdapter<CharSequence> genreAdapter = ArrayAdapter.createFromResource(
+                this, R.array.genre_array, android.R.layout.simple_spinner_item
+        );
+        genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        genreSpinner.setAdapter(genreAdapter);
+
+        // Set up a listener for genre Spinner
+        genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+                // Handle the selected genre
+                String selectedGenre = parentView.getItemAtPosition(position).toString();
+                // You can use selectedGenre as needed
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parentView) {
+                // Do nothing here if nothing is selected
             }
         });
 
