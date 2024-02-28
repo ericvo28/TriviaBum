@@ -18,6 +18,8 @@ import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.json.JSONArray;
+import com.android.volley.toolbox.JsonArrayRequest;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -30,7 +32,7 @@ public class PlayActivity extends AppCompatActivity {
     private TextView questionTextbox;
     private ProgressBar timerProgressBar;
     private int currentQuestionIndex = 0;  // To keep track of the current question
-    private static final long COUNTDOWN_TIME = 15000; // 15 seconds
+    private static final long COUNTDOWN_TIME = 30000; // 30 seconds
     private CountDownTimer countDownTimer;
 
     @Override
@@ -83,29 +85,86 @@ public class PlayActivity extends AppCompatActivity {
         // Reset the timer and progress bar
         resetTimer();
 
-        // Fetch question data from your data source
-        //String[] questions = getResources().getStringArray(R.array.trivia_questions);
+        // Specify the URL of your backend API that fetches multiple-choice questions
+        String apiUrl = "https://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/" + "1"; // for now only loads ID 1 related multiple choice question
 
-//        if (currentQuestionIndex < questions.length) {
-//            // Display the question
-//           // questionTextbox.setText(questions[currentQuestionIndex]);
-//
-//            // Fetch and display answer choices based on the current question index
-//
-//            // Increment the current question index for the next question
-//            currentQuestionIndex++;
-//        } else {
-//            // No more questions, navigate to the leaderboard activity
-//            startActivity(new Intent(PlayActivity.this, LeaderboardActivity.class));
-//            finish();  // Close the current activity
-//        }
+        // Make a GET request using Volley to fetch the question data
+        RequestQueue queue = Volley.newRequestQueue(this);
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+                Request.Method.GET, apiUrl, null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        try {
+                            // Check if there are questions available
+                            if (currentQuestionIndex < response.length()) {
+                                // Get the current question from the JSON array
+                                JSONObject questionObject = response.getJSONObject(currentQuestionIndex);
+
+                                // Extract question and answer choices from the JSON object
+                                String question = questionObject.getString("question");
+                                String choice1 = questionObject.getString("choice1");
+                                String choice2 = questionObject.getString("choice2");
+                                String choice3 = questionObject.getString("choice3");
+                                String choice4 = questionObject.getString("choice4");
+
+                                // Display the question and answer choices
+                                questionTextbox.setText(question);
+                                choice1Button.setText(choice1);
+                                choice2Button.setText(choice2);
+                                choice3Button.setText(choice3);
+                                choice4Button.setText(choice4);
+
+                                // Increment the current question index for the next question
+                                currentQuestionIndex++;
+                            } else {
+                                // No more questions, navigate to the leaderboard activity
+                                startActivity(new Intent(PlayActivity.this, LeaderboardActivity.class));
+                                finish();  // Close the current activity
+                            }
+                        } catch (JSONException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle error responses here
+                        error.printStackTrace();
+                    }
+                }
+        );
+
+        // Add the request to the RequestQueue
+        queue.add(jsonArrayRequest);
     }
 
     private void checkAnswer(int selectedChoice) {
-        // Implement logic to check if the selected choice is correct
+        // Fetch the correct answer from the server or use a local variable
+        // For demonstration purposes, assuming you have a global variable named "correctAnswer"
+        // that stores the correct answer index (1, 2, 3, or 4).
+        int correctAnswer = getCorrectAnswerFromServer(); // Replace with your logic
 
-        // Load the next question
-        loadQuestion();
+        if (selectedChoice == correctAnswer) {
+            // Correct answer logic (you can update score, etc.)
+
+            // Load the next question
+            loadQuestion();
+        } else {
+            // Incorrect answer logic
+
+            // Start the leaderboard activity
+            startActivity(new Intent(PlayActivity.this, LeaderboardActivity.class));
+            finish();  // Close the current activity
+        }
+    }
+
+    // Replace this method with actual logic to fetch the correct answer from the server
+    private int getCorrectAnswerFromServer() {
+        // Example: Assume correct answer index is stored in the server response
+        // Modify this based on your actual server response structure
+        return 2; // Replace with actual correct answer index (1, 2, 3, or 4)
     }
 
     private void startTimer() {
@@ -146,5 +205,7 @@ public class PlayActivity extends AppCompatActivity {
         }
         super.onDestroy();
     }
+
+
 }
 
