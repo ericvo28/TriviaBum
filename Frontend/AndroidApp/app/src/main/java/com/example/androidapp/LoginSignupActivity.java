@@ -57,10 +57,10 @@ public class LoginSignupActivity extends AppCompatActivity {
                             errorText.setText("Username not found");
                         }
                         else{
-                            if(result.getString("playerUsername").equals(usernameText) &&
-                                    result.getString("playerHashedPassword").equals(passwordText)) {
+                            if(result.getString("playerUsername").equals(usernameText) && result.getString("playerHashedPassword").equals(passwordText)) {
                                 errorText.setText("Success");
                                 Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                                intent.putExtra("playerObject", result.toString());
                                 startActivity(intent);
                             }
                             else{
@@ -89,9 +89,9 @@ public class LoginSignupActivity extends AppCompatActivity {
                 VolleyCallback callback = new VolleyCallback() {
                     @Override
                 public void onSuccess(JSONObject result) {
-
                         errorText.setText("Success: New user "+ usernameText + "added");
                         Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                        intent.putExtra("playerObject", result.toString());
                         startActivity(intent);
                 }
 
