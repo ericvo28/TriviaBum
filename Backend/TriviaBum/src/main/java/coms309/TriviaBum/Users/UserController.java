@@ -56,15 +56,62 @@ public class UserController {
     }
 
     @GetMapping(path = "users/{username}/totalquestions")
-    int GetTotalQuestions(@PathVariable String username){
-    User usrtmp = new User();
+    int GetTotalQuestions(@PathVariable String username) {
+
+        List<User> userList = userRepository.findAll();
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
+                return userList.get(i).getTotalQuestions();
+            }
+        }
+        return 0;
+    }
+
+    @GetMapping(path = "users/{username}/totalcorrect")
+    int GetTotalCorrect(@PathVariable String username){
         List<User> userList = userRepository.findAll();
         for(int i = 0; i < userList.size(); i++){
             if(userList.get(i).getPlayerUsername().equals(username)){
-                usrtmp = userList.get(i);
+                return userList.get(i).getTotalCorrect();
             }
         }
+    return 0;
 
-        return usrtmp.getTotalQuestions();
+    }
+
+    @GetMapping(path = "users/{username}/currenstreak")
+    int GetCurrentStreak(@PathVariable String username){
+        List<User> userList = userRepository.findAll();
+        for(int i = 0; i < userList.size(); i++){
+            if(userList.get(i).getPlayerUsername().equals(username)){
+                return userList.get(i).getCurrentStreak();
+            }
+        }
+        return 0;
+
+    }
+
+    @GetMapping(path = "users/{username}/longeststreak")
+    int GetLongestStreak(@PathVariable String username){
+        List<User> userList = userRepository.findAll();
+        for(int i = 0; i < userList.size(); i++){
+            if(userList.get(i).getPlayerUsername().equals(username)){
+                return userList.get(i).getLongestStreak();
+            }
+        }
+        return 0;
+
+    }
+
+    @GetMapping(path = "users/{username}/correctratio")
+    double GetCorrectRatio(@PathVariable String username){
+        List<User> userList = userRepository.findAll();
+        for(int i = 0; i < userList.size(); i++){
+            if(userList.get(i).getPlayerUsername().equals(username)){
+                return userList.get(i).getCorrectRatio();
+            }
+        }
+        return 0;
+
     }
 }
