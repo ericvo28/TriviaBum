@@ -11,7 +11,7 @@ public class MultipleChoice{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private int id;
     QuestionType questionType;
     String answer1;
     String answer2;
