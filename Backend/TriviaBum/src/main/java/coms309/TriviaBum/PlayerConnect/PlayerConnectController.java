@@ -1,8 +1,10 @@
 package coms309.TriviaBum.PlayerConnect;
 
 
+import coms309.TriviaBum.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import coms309.TriviaBum.Organization.Organization;
 
 import java.util.List;
 import java.util.Optional;
@@ -23,7 +25,7 @@ public class PlayerConnectController {
     }
 
     @PostMapping(path = "playerconnect/{username}/{orgId}")
-    PlayerConnect PostPlayerConnectByPath(@PathVariable String username, @PathVariable int orgId){
+    PlayerConnect PostPlayerConnectByPath(@PathVariable User username, @PathVariable Organization orgId){
         PlayerConnect newPlayerConnect = new PlayerConnect(1, username, orgId);
         return playerConnectRepository.save(newPlayerConnect);
     }

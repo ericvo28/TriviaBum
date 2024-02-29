@@ -1,11 +1,16 @@
 package coms309.TriviaBum.Organization;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+
+import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Users.UserRepository;
+
+
+import java.util.List;
+
 @Entity
+
 public class Organization {
 
 
@@ -13,6 +18,10 @@ public class Organization {
     @GeneratedValue
     private int orgid;
     private String orgName;
+
+    @OneToMany(mappedBy = "organization")
+    private List<User> users;
+
     public Organization(int id, String orgName) {
         this.orgid = id;
         this.orgName = orgName;

@@ -1,10 +1,8 @@
 package coms309.TriviaBum.Users;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-
+import coms309.TriviaBum.Organization.Organization;
+import coms309.TriviaBum.Organization.OrganizationRepository;
+import jakarta.persistence.*;
 
 
 /**
@@ -15,6 +13,7 @@ import jakarta.persistence.Id;
 
 @Entity
 //@Table(name = "user")
+
 public class User {
 
      /* 
@@ -34,7 +33,9 @@ public class User {
     private int currentStreak;
     private int longestStreak;
     private double correctRatio;
-
+    @ManyToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "organization_id")
+    private Organization organization;
 
     public User(int id, String username, String password) {
         this.playerId = id;

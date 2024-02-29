@@ -1,9 +1,10 @@
 package coms309.TriviaBum.PlayerConnect;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Users.UserRepository;
+import coms309.TriviaBum.Organization.Organization;
+import coms309.TriviaBum.Organization.OrganizationRepository;
 
 
 
@@ -25,13 +26,20 @@ public class PlayerConnect {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int playerId;
     private String playerUsername;
-    private int orgId;
+
+    @ManyToOne
+    @JoinColumn(name = "user")
+    private User user;
+
+    @ManyToOne
+    @JoinColumn(name = "organization")
+    private Organization orgId;
 
 
 
-    public PlayerConnect(int id, String username, int orgId) {
+    public PlayerConnect(int id, User username, Organization orgId) {
         this.playerId = id;
-        this.playerUsername = username;
+        this.user = username;
         this.orgId = orgId;
     }
 
