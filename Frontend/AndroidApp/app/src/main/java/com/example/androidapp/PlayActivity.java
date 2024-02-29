@@ -142,7 +142,6 @@ public class PlayActivity extends AppCompatActivity {
 
     private void checkAnswer(int selectedChoice) {
         // Fetch the correct answer from the server or use a local variable
-        // For demonstration purposes, assuming you have a global variable named "correctAnswer"
         // that stores the correct answer index (1, 2, 3, or 4).
         int correctAnswer = getCorrectAnswerFromServer(); // Replace with your logic
 
@@ -164,7 +163,7 @@ public class PlayActivity extends AppCompatActivity {
     private int getCorrectAnswerFromServer() {
         // Example: Assume correct answer index is stored in the server response
         // Modify this based on your actual server response structure
-        return 2; // Replace with actual correct answer index (1, 2, 3, or 4)
+        return 1; // Replace with actual correct answer index (1, 2, 3, or 4)
     }
 
     private void startTimer() {
