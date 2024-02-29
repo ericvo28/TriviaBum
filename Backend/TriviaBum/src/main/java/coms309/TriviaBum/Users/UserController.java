@@ -26,7 +26,9 @@ public class UserController {
     @PostMapping(path = "users/post/{username}/{password}")
     User PostUserByPath( @PathVariable String username, @PathVariable String password){
         User newUser = new User(1, username, password);
+
         return userRepository.save(newUser);
+
     }
 
     @GetMapping(path = "users/{username}")

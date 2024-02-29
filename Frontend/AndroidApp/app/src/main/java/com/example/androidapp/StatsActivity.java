@@ -1,4 +1,65 @@
-package com.example.androidapp;
+package com.example.androidapp;//Types of widgets
+import android.accounts.Account;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.TextView;
 
-public class StatsActivity {
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class StatsActivity extends AppCompatActivity{
+
+    private Button backButton;
+
+    private JSONObject playerObject;
+    private String title, currStreak, longStreak, totQuestions, totCorr, corrRatio, username;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_stats);
+        // Retrieve the JSONObject from the Intent
+        Intent intent = getIntent();
+        if (intent.hasExtra("playerObject")) {
+            String jsonString = intent.getStringExtra("playerObject");
+
+            // Convert the String back to JSONObject
+            try {
+                assert jsonString != null;
+                playerObject = new JSONObject(jsonString);
+                username = playerObject.getString("playerUsername");
+                title = username + "'s Statistics";
+                currStreak = "Current Streak: " + playerObject.getInt("currentStreak");
+                longStreak = "Longest Streak: " + playerObject.getInt("longStreak");
+                totQuestions="Total Questions: " + playerObject.getInt("totalQuestions");
+                totCorr =    "Total Correct: " + playerObject.getInt("totalCorrect");
+                corrRatio =  "Correct Ratio: " + playerObject.getDouble("corrRatio");
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+        backButton = (Button) findViewById(R.id.backButton);
+        ((TextView)findViewById(R.id.statsTitle)).setText(title);
+        ((TextView)findViewById(R.id.currentStreak)).setText(currStreak);
+        ((TextView)findViewById(R.id.longestStreak)).setText(longStreak);
+        ((TextView)findViewById(R.id.totalQuestions)).setText(totQuestions);
+        ((TextView)findViewById(R.id.totalCorrect)).setText(totCorr);
+        ((TextView)findViewById(R.id.correctRatio)).setText(corrRatio);
+
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(StatsActivity.this, GameMenuActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                startActivity(intent);
+            }
+        });
+    }
 }

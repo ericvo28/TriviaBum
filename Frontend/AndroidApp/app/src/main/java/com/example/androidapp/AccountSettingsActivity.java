@@ -1,4 +1,6 @@
 package com.example.androidapp;//Types of widgets
+import static com.android.volley.Request.Method.GET;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -11,6 +13,7 @@ import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
@@ -23,16 +26,17 @@ public class AccountSettingsActivity extends AppCompatActivity{
 
     private Button backButton, deleteButton, usernameButton, passwordButton, orgChangeButton, orgLeaveButton;
     public TextView usernameTitle;
-    public TextView orgTitle;
+    public static TextView orgTitle;
     public static TextView usernameError;
     public TextView passwordError;
-    public TextView orgError;
+    public static TextView orgError;
 
     private JSONObject playerObject;
 
     private EditText usernameTextEntry, passwordTextEntry, passwordTextEntry2, orgTextEntry;
 
     private String usernameText, passwordText, orgText;
+    private static String orgID;
     private RequestQueue requestQueue;
 
 
@@ -81,6 +85,12 @@ public class AccountSettingsActivity extends AppCompatActivity{
             usernameTitle.setText("Username broken");
         }
 
+        //Edit the Org Title
+        try {
+            getOrg(requestQueue, playerObject);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -171,6 +181,40 @@ public class AccountSettingsActivity extends AppCompatActivity{
             }
 
         });
+        orgChangeButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                String orgId = orgTextEntry.getText().toString();
+                if (orgID == null){
+                    try {
+                        postOrg(requestQueue, playerObject, orgId);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                else{
+                    try{
+                        editOrg(requestQueue, playerObject, orgId);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+                orgTitle.setText("Organization: " + orgID);
+            }
+        });
+        orgLeaveButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                try {
+                    deleteOrg(requestQueue, playerObject);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+                orgTitle.setText("Organization: None");
+
+            }
+        });
+
     }
     public static void editUser(RequestQueue requestQueue, JSONObject player, final VolleyCallback callback) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
@@ -233,6 +277,134 @@ public class AccountSettingsActivity extends AppCompatActivity{
         // Add the request to the provided Volley queue
         requestQueue.add(jsonObjectRequest);
     }
+
+    public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        int id = player.getInt("playerId");
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                player,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        try {
+                            orgID = String.valueOf(response.getInt("orgId"));
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        orgError.setText(error.toString());
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
+    }
+    public void deleteOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        int id = player.getInt("playerId");
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.DELETE,
+                url,
+                player,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        orgError.setText("Removed Organization Link");
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        orgError.setText(error.toString());
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
+    }
+    public static void postOrg(RequestQueue requestQueue, JSONObject player, String orgId) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        String id = player.getInt("playerId") + '/' + orgId;
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.POST,
+                url,
+                player,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+                        try {
+                            orgID = String.valueOf(response.getInt("orgID"));
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        orgError.setText("Successfully added Organization");
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        orgError.setText(error.toString());
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
+    }
+    public static void editOrg(RequestQueue requestQueue, JSONObject player, String orgId) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        String id = player.getString("playerUsername") + "/" + orgID;
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                player,
+                new Response.Listener<JSONObject>() {
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+                        try {
+                            orgID = String.valueOf(response.getInt("orgID"));
+                        } catch (JSONException e) {
+                            throw new RuntimeException(e);
+                        }
+                        orgError.setText("Successfully updated Org");
+                        orgTitle.setText("Organization: " + orgID);
+
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        orgError.setText(error.toString());
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
+    }
+
     // Define a callback interface for handling the response
     public interface VolleyCallback {
         void onSuccess(JSONObject result) throws JSONException;
