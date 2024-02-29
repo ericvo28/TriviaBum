@@ -9,8 +9,9 @@ in the process of figuring out how to use it with the generic (but abstract) que
 
 public interface MultipleChoiceQuestionRepository extends JpaRepository<MultipleChoice, Long> {
 
-    MultipleChoice findById(int id);
-
-    void deleteById(int id);
+//    MultipleChoice findById(int id);
+//
+//
+//    void deleteById(int id);
 
 }
