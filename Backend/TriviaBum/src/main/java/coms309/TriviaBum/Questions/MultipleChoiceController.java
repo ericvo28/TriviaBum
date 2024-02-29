@@ -4,14 +4,13 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import coms309.TriviaBum.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-public class MultipleChoiceQuestionController {
+public class MultipleChoiceController{
     @Autowired
-    MultipleChoiceQuestionRepository MCquestionRepository;
+    MultipleChoiceRepository MCquestionRepository;
     private final String success = "{\"message\":\"success\"}";
     private final String failure = "{\"message\":\"failure\"}";
 
@@ -23,9 +22,7 @@ public class MultipleChoiceQuestionController {
     @GetMapping(path = "/multiplechoicequestion/{id}")
     Optional<MultipleChoice> findById(@PathVariable int id){
 
-        long lID = (long) id;
-
-        return MCquestionRepository.findById(lID);
+        return MCquestionRepository.findById((long) id);
     }
 
     @GetMapping(path = "/multiplechoicequestion/{question}")
@@ -102,14 +99,6 @@ public class MultipleChoiceQuestionController {
         return success;
     }
 
-
-//    @PostMapping(path = "/phones")
-//    String createPhone(Question question){
-//        if (question == null)
-//            return failure;
-//        MCquestionRepository.save(question);
-//        return success;
-//    }
 
 
 

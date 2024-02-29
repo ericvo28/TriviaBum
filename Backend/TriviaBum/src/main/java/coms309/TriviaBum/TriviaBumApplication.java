@@ -22,7 +22,7 @@ public class TriviaBumApplication {
 	 * currently messing around with this
 	 */
 	@Bean
-	CommandLineRunner initQuestion(MultipleChoiceQuestionRepository MCquestionRepository) {
+	CommandLineRunner initQuestion(MultipleChoiceRepository MCquestionRepository) {
 		return args -> {
 //			MultipleChoice question1 = new MultipleChoice("2","60","68","I don't know",
 //					"What is 1 + 1?");
