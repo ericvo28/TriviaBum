@@ -36,6 +36,36 @@ public class MultipleChoiceController{
         return "Question not found, unable to return ID";
     }
 
+    @GetMapping(path = "/multiplechoicequestion/getanswer1/{id}")
+    String getAnswer1(@PathVariable Long id){
+        MultipleChoice temp = MCquestionRepository.getReferenceById(id);
+         return temp.answer1;
+    }
+
+    @GetMapping(path = "/multiplechoicequestion/getanswer2/{id}")
+    String getAnswer2(@PathVariable Long id){
+        MultipleChoice temp = MCquestionRepository.getReferenceById(id);
+        return temp.answer2;
+    }
+
+    @GetMapping(path = "/multiplechoicequestion/getanswer3/{id}")
+    String getAnswer3(@PathVariable Long id){
+        MultipleChoice temp = MCquestionRepository.getReferenceById(id);
+        return temp.answer3;
+    }
+
+    @GetMapping(path = "/multiplechoicequestion/getanswer4/{id}")
+    String getAnswer4(@PathVariable Long id){
+        MultipleChoice temp = MCquestionRepository.getReferenceById(id);
+        return temp.answer4;
+    }
+
+    @GetMapping(path = "/multiplechoicequestion/getquestion/{id}")
+    String getQuestion(@PathVariable Long id){
+        MultipleChoice temp = MCquestionRepository.getReferenceById(id);
+        return temp.question;
+    }
+
     @DeleteMapping(path = "/multiplechoicequestion/{id}")
     String deleteMultipleChoice(@PathVariable Long id){
         MCquestionRepository.deleteById(id);
