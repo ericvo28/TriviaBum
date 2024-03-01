@@ -37,7 +37,7 @@ public class Organization {
         this.orgName = orgName;
     }
 
-    public String getOrgName() {
+    public String getOrganization() {
         return orgName;
     }
 

@@ -1,7 +1,6 @@
 package coms309.TriviaBum.Users;
 
-//import onetoone.Laptops.Laptop;
-//import onetoone.Laptops.LaptopRepository;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,7 +25,6 @@ public class UserController {
     @PostMapping(path = "users/post/{username}/{password}")
     User PostUserByPath( @PathVariable String username, @PathVariable String password){
         User newUser = new User(1, username, password);
-
         return userRepository.save(newUser);
 
     }
