@@ -2,26 +2,28 @@ package com.example.androidapp;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
-import android.widget.TextView;
-import android.widget.ProgressBar;
-
 import android.os.CountDownTimer;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
-import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
+import com.example.androidapp.GameMenuActivity;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.json.JSONArray;
-import com.android.volley.toolbox.JsonArrayRequest;
 
-import androidx.appcompat.app.AppCompatActivity;
+import java.util.Random;
 
 public class PlayActivity extends AppCompatActivity {
 
@@ -31,9 +33,14 @@ public class PlayActivity extends AppCompatActivity {
     private Button choice4Button;
     private TextView questionTextbox;
     private ProgressBar timerProgressBar;
-    private int currentQuestionIndex = 0;  // To keep track of the current question
     private static final long COUNTDOWN_TIME = 30000; // 30 seconds
     private CountDownTimer countDownTimer;
+
+    private String correctAnswer;
+    private RequestQueue requestQueue;
+    private int questionIndex = -1;  // To keep track of the current question index
+
+    private static final String BASE_URL = "http://coms-309-041.class.las.iastate.edu:8080";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,122 +55,108 @@ public class PlayActivity extends AppCompatActivity {
         questionTextbox = findViewById(R.id.questionTextbox);
         timerProgressBar = findViewById(R.id.timerProgressBar);
 
-        choice1Button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                checkAnswer(1);
-            }
-        });
+        // Initialize Volley request queue
+        requestQueue = Volley.newRequestQueue(this);
 
-        choice2Button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                checkAnswer(2);
-            }
-        });
+        // Initialize click listeners for choice buttons
+        choice1Button.setOnClickListener(v -> handleAnswer(choice1Button.getText().toString()));
+        choice2Button.setOnClickListener(v -> handleAnswer(choice2Button.getText().toString()));
+        choice3Button.setOnClickListener(v -> handleAnswer(choice3Button.getText().toString()));
+        choice4Button.setOnClickListener(v -> handleAnswer(choice4Button.getText().toString()));
 
-        choice3Button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                checkAnswer(3);
-            }
-        });
-
-        choice4Button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                checkAnswer(4);
-            }
-        });
-
-        // Load the first question and start the timer
-        loadQuestion();
-        startTimer();
+        // Call method to fetch and display the first question
+        fetchQuestion();
     }
 
-    private void loadQuestion() {
-        // Reset the timer and progress bar
-        resetTimer();
+    private void fetchQuestion() {
+        String url = BASE_URL + "/multiplechoicequestions";
 
-        // Specify the URL of your backend API that fetches multiple-choice questions
-        String apiUrl = "https://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/" + "1"; // for now only loads ID 1 related multiple choice question
-
-        // Make a GET request using Volley to fetch the question data
-        RequestQueue queue = Volley.newRequestQueue(this);
-        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
-                Request.Method.GET, apiUrl, null,
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
-                        try {
-                            // Check if there are questions available
-                            if (currentQuestionIndex < response.length()) {
-                                // Get the current question from the JSON array
-                                JSONObject questionObject = response.getJSONObject(currentQuestionIndex);
-
-                                // Extract question and answer choices from the JSON object
-                                String question = questionObject.getString("question");
-                                String choice1 = questionObject.getString("choice1");
-                                String choice2 = questionObject.getString("choice2");
-                                String choice3 = questionObject.getString("choice3");
-                                String choice4 = questionObject.getString("choice4");
-
-                                // Display the question and answer choices
-                                questionTextbox.setText(question);
-                                choice1Button.setText(choice1);
-                                choice2Button.setText(choice2);
-                                choice3Button.setText(choice3);
-                                choice4Button.setText(choice4);
-
-                                // Increment the current question index for the next question
-                                currentQuestionIndex++;
-                            } else {
-                                // No more questions, navigate to the leaderboard activity
-                                startActivity(new Intent(PlayActivity.this, LeaderboardActivity.class));
-                                finish();  // Close the current activity
-                            }
-                        } catch (JSONException e) {
-                            e.printStackTrace();
-                        }
+                        // Handle the JSON array response and update UI
+                        handleQuestionsResponse(response);
                     }
                 },
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle error responses here
-                        error.printStackTrace();
+                        // Handle error response
+                        String errorMessage = "Error fetching questions";
+                        if (error != null && error.getMessage() != null) {
+                            errorMessage += ": " + error.getMessage();
+                        }
+                        Log.e("PlayActivity", errorMessage);
+                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
                     }
-                }
-        );
+                });
 
         // Add the request to the RequestQueue
-        queue.add(jsonArrayRequest);
+        requestQueue.add(request);
     }
 
-    private void checkAnswer(int selectedChoice) {
-        // Fetch the correct answer from the server or use a local variable
-        // that stores the correct answer index (1, 2, 3, or 4).
-        int correctAnswer = getCorrectAnswerFromServer(); // Replace with your logic
+    private void handleQuestionsResponse(JSONArray questions) {
+        runOnUiThread(() -> {
+            if (questions.length() > 0) {
+                // Set the question index to a random value within the questions array length
+                questionIndex = new Random().nextInt(questions.length());
 
-        if (selectedChoice == correctAnswer) {
-            // Correct answer logic (you can update score, etc.)
+                // Update UI with the new question details
+                updateUIWithQuestion(questions.optJSONObject(questionIndex));
 
-            // Load the next question
-            loadQuestion();
-        } else {
-            // Incorrect answer logic
+                // Reset the timer for the new question
+                resetTimer();
+            } else {
+                Toast.makeText(PlayActivity.this, "No questions available", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
 
-            // Start the leaderboard activity
-            startActivity(new Intent(PlayActivity.this, LeaderboardActivity.class));
-            finish();  // Close the current activity
+    private void updateUIWithQuestion(JSONObject question) {
+        try {
+            String questionText = question.getString("question");
+            String answer1 = question.getString("answer1");
+            String answer2 = question.getString("answer2");
+            String answer3 = question.getString("answer3");
+            String answer4 = question.getString("answer4");
+
+            questionTextbox.setText(questionText);
+            choice1Button.setText(answer1);
+            choice2Button.setText(answer2);
+            choice3Button.setText(answer3);
+            choice4Button.setText(answer4);
+
+            correctAnswer = getCorrectAnswer(question);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Log.e("PlayActivity", "Error parsing question data: " + e.getMessage());
+            Toast.makeText(PlayActivity.this, "Error parsing question data", Toast.LENGTH_SHORT).show();
         }
     }
 
-    // Replace this method with actual logic to fetch the correct answer from the server
-    private int getCorrectAnswerFromServer() {
-        // Example: Assume correct answer index is stored in the server response
-        // Modify this based on your actual server response structure
-        return 1; // Replace with actual correct answer index (1, 2, 3, or 4)
+    private String getCorrectAnswer(JSONObject question) {
+        // Implement logic to extract the correct answer based on the question structure
+        // Modify this based on your actual JSON structure
+        return question.optString("answer1", "");
+    }
+
+    private void handleAnswer(String selectedAnswer) {
+        if (selectedAnswer.equals(correctAnswer)) {
+            // Correct answer, proceed to the next question
+            fetchQuestion();
+        } else {
+            //wrong ends it
+            endActivity();
+        }
+    }
+
+    private void endActivity() {
+        // Navigate back to GameMenuActivity
+        Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
+        startActivity(intent);
+        finish(); // Close the current activity
     }
 
     private void startTimer() {
@@ -177,9 +170,8 @@ public class PlayActivity extends AppCompatActivity {
 
             @Override
             public void onFinish() {
-                // Time's up, start the leaderboard activity
-                startActivity(new Intent(PlayActivity.this, LeaderboardActivity.class));
-                finish();  // Close the current activity
+                // Time's up, start the leaderboard activity or handle as needed
+                endActivity();
             }
         }.start();
     }
@@ -204,7 +196,4 @@ public class PlayActivity extends AppCompatActivity {
         }
         super.onDestroy();
     }
-
-
 }
-

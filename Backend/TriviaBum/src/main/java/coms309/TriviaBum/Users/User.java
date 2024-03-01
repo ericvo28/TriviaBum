@@ -4,6 +4,8 @@ import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import jakarta.persistence.*;
 
+import java.util.List;
+
 
 /**
  *
@@ -20,6 +22,11 @@ public class User {
      * The annotation @ID marks the field below as the primary key for the table created by springboot
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
+
+    @ManyToOne
+    @JoinColumn(name = "organization_id")
+    private Organization organization;
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int playerId;
@@ -33,9 +40,7 @@ public class User {
     private int currentStreak;
     private int longestStreak;
     private double correctRatio;
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "organization_id")
-    private Organization organization;
+
 
     public User(int id, String username, String password) {
         this.playerId = id;
@@ -87,5 +92,13 @@ public class User {
 
     public double getCorrectRatio(){return this.correctRatio;}
     public void setCorrectRatio(double ratio){this.correctRatio=ratio;}
+
+    public Organization getOrganization() {
+        return organization;
+    }
+
+    public void setOrganization(Organization organization) {
+        this.organization = organization;
+    }
     
 }

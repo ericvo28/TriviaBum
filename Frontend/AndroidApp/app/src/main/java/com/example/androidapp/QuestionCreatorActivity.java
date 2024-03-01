@@ -25,9 +25,11 @@ public class QuestionCreatorActivity extends AppCompatActivity {
     private EditText editTextQuestion;
     private EditText editTextQuestionId;
     private EditText editTextCorrect;
-    private EditText editTextIncorrect1;
-    private EditText editTextIncorrect2;
-    private EditText editTextIncorrect3;
+    private EditText editTextAnswer2;
+    private EditText editTextAnswer3;
+    private EditText editTextAnswer4;
+    private EditText editTextEDITid;
+    private Button editButton;
     private Button buttonSave;
     private Button buttonDelete;
     private Button backButton;
@@ -40,10 +42,12 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         // Initialize UI elements
         editTextQuestion = findViewById(R.id.editTextQuestion);
         editTextCorrect = findViewById(R.id.editTextCorrect);
-        editTextIncorrect1 = findViewById(R.id.editTextIncorrect1);
-        editTextIncorrect2 = findViewById(R.id.editTextIncorrect2);
-        editTextIncorrect3 = findViewById(R.id.editTextIncorrect3);
+        editTextAnswer2 = findViewById(R.id.editTextIncorrect1);
+        editTextAnswer3 = findViewById(R.id.editTextIncorrect2);
+        editTextAnswer4 = findViewById(R.id.editTextIncorrect3);
         editTextQuestionId = findViewById(R.id.editTextQuestionId);
+        editTextEDITid = findViewById(R.id.editTextEDITid);
+        editButton = findViewById(R.id.editButton);
         buttonSave = findViewById(R.id.buttonSave);
         buttonDelete = findViewById(R.id.buttonDelete);
         backButton = findViewById(R.id.backButton);
@@ -63,6 +67,13 @@ public class QuestionCreatorActivity extends AppCompatActivity {
             }
         });
 
+        editButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                editQuestion();
+            }
+        });
+
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -74,17 +85,13 @@ public class QuestionCreatorActivity extends AppCompatActivity {
 
     private void saveQuestion() {
         // Get the text from the EditText views
-        String correctAnswer = editTextCorrect.getText().toString();
-        String incorrect1 = editTextIncorrect1.getText().toString();
-        String incorrect2 = editTextIncorrect2.getText().toString();
-        String incorrect3 = editTextIncorrect3.getText().toString();
+        String answer1 = editTextCorrect.getText().toString();
+        String answer2 = editTextAnswer2.getText().toString();
+        String answer3 = editTextAnswer3.getText().toString();
+        String answer4 = editTextAnswer4.getText().toString();
         String question = editTextQuestion.getText().toString();
 
-        String requestBody = "correct=" + correctAnswer +
-                "&inc1=" + incorrect1 +
-                "&inc2=" + incorrect2 +
-                "&inc3=" + incorrect3 +
-                "&question=" + question;
+        String requestBody = answer1 + "%3A" + answer2 + "%3A" + answer3 + "%3A" + answer4 + "%3A" + question;
 
         // Specify the URL of your backend API for creating a multiple-choice question
         String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/create";
@@ -92,10 +99,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         // Create a JSON object with the question data
         JSONObject questionObject = new JSONObject();
         try {
-            questionObject.put("correct", correctAnswer);
-            questionObject.put("inc1", incorrect1);
-            questionObject.put("inc2", incorrect2);
-            questionObject.put("inc3", incorrect3);
+            questionObject.put("answer1", answer1);
+            questionObject.put("answer2", answer2);
+            questionObject.put("answer3", answer3);
+            questionObject.put("answer4", answer4);
             questionObject.put("question", question);
 
         } catch (JSONException e) {
@@ -123,7 +130,69 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         ) {
             @Override
             public byte[] getBody() {
-                // Convert the JSON object to a byte array
+                return requestBody.getBytes();
+            }
+
+            @Override
+            public String getBodyContentType() {
+                return "application/x-www-form-urlencoded; charset=UTF-8";
+            }
+        };
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+
+    private void editQuestion() {
+        // Get the text from the EditText views
+        String id = editTextEDITid.getText().toString();
+        String answer1 = editTextCorrect.getText().toString();
+        String answer2 = editTextAnswer2.getText().toString();
+        String answer3 = editTextAnswer3.getText().toString();
+        String answer4 = editTextAnswer4.getText().toString();
+        String question = editTextQuestion.getText().toString();
+
+        String requestBody = answer1 + "%3A" + answer2 + "%3A" + answer3 + "%3A" + answer4 + "%3A" + question;
+
+        // Specify the URL of your backend API for creating a multiple-choice question
+        String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/" + id;
+
+        // Create a JSON object with the question data
+        JSONObject questionObject = new JSONObject();
+        try {
+            questionObject.put("id", id);
+            questionObject.put("answer1", answer1);
+            questionObject.put("answer2", answer2);
+            questionObject.put("answer3", answer3);
+            questionObject.put("answer4", answer4);
+            questionObject.put("question", question);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(this);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.PUT, apiUrl,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(QuestionCreatorActivity.this, "Question saved successfully", Toast.LENGTH_SHORT).show();
+                        finish();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(QuestionCreatorActivity.this, "Error saving question", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                }
+        ) {
+            @Override
+            public byte[] getBody() {
                 return requestBody.getBytes();
             }
 
@@ -146,7 +215,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
             int questionId = Integer.parseInt(questionIdText);
 
             // Specify the URL of your backend API for deleting a multiple-choice question
-            String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/delete/" + questionId;
+            String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/" + questionId;
 
             // Make a DELETE request using Volley to delete the question
             RequestQueue queue = Volley.newRequestQueue(this);
