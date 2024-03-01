@@ -35,8 +35,8 @@ public class User {
     private double correctRatio;
 
 
-    public User(int id, String username, String password) {
-        this.playerId = id;
+    public User(String username, String password) {
+
         this.playerUsername = username;
         this.playerHashedPassword = password;
         this.totalCorrect = 0;
