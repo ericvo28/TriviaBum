@@ -21,7 +21,7 @@ public class OrganizationController {
         return organizationRepository.findAll();
     }
 
-    @PostMapping(path = "organizations/post/{organizationname}/")
+    @PostMapping(path = "organizations/post/{organizationname}")
     Organization PostOrganizationByPath( @PathVariable String organizationname){
         Organization newOrganization = new Organization(1, organizationname);
 

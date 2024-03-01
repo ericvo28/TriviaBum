@@ -48,4 +48,8 @@ public class Organization {
     public int getId() {
         return orgid;
     }
+
+    public void addUser(User user) {
+        this.user.add(user);
+    }
 }
