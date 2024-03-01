@@ -21,21 +21,10 @@ public class MultipleChoiceController{
     }
 
     @GetMapping(path = "/multiplechoicequestion/{id}")
-    Optional<MultipleChoice> findById(@PathVariable Long id){
-
-        return MCquestionRepository.findById(id);
+    MultipleChoice findById(@PathVariable Long id){
+        return MCquestionRepository.getReferenceById(id);
     }
 
-    @GetMapping(path = "multiplechoicequestion/{id}")
-    MultipleChoice getMultipleChoice(@PathVariable Long id){
-        List<MultipleChoice> MultipleChoicelist = MCquestionRepository.findAll();
-        for(int i = 0; i < MultipleChoicelist.size(); i++){
-            if(MultipleChoicelist.get(i).getId() == ((id))){
-                return MultipleChoicelist.get(i);
-            }
-        }
-        return null;
-    }
 
     @GetMapping(path = "/multiplechoicequestion/{question}")
     Object getMultipleChoiceId(@PathVariable String question){
