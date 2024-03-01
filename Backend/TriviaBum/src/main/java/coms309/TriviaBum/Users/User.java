@@ -33,9 +33,7 @@ public class User {
     private int currentStreak;
     private int longestStreak;
     private double correctRatio;
-    @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "organization_id")
-    private Organization organization;
+
 
     public User(int id, String username, String password) {
         this.playerId = id;
