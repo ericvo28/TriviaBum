@@ -1,6 +1,9 @@
 package coms309.TriviaBum.Users;
 
-
+import coms309.TriviaBum.Organization.Organization;
+import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -113,5 +116,10 @@ public class UserController {
         }
         return 0;
 
+    }
+
+    @GetMapping(path = "users/{id}/organization")
+    Organization getOrganization(@PathVariable Organization organization) {
+        return organization;
     }
 }
