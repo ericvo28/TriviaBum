@@ -20,52 +20,58 @@
 
     <TextView
         android:id="@+id/currentStreak"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="50sp"
-        android:layout_marginTop="10sp"
-        android:textSize='20sp'
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:layout_below="@id/statsTitle"
-        android:text="Current Streak: " />
+        android:layout_marginStart="50sp"
+        android:layout_marginTop="30dp"
+        android:text="Current Streak: "
+        android:background="#f52891cc"
+        android:textSize='20sp' />
 
     <TextView
         android:id="@+id/longestStreak"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="50sp"
-        android:layout_marginTop="10sp"
-        android:textSize='20sp'
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:layout_below="@id/currentStreak"
-        android:text="Longest Streak: " />
+        android:layout_marginStart="50sp"
+        android:layout_marginTop="20sp"
+        android:background="#f52891cc"
+        android:text="Longest Streak: "
+        android:textSize='20sp' />
+
     <TextView
         android:id="@+id/totalQuestions"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="50sp"
-        android:layout_marginTop="10sp"
-        android:textSize='20sp'
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:layout_below="@id/longestStreak"
-        android:text="Total Questions: " />
+        android:layout_marginStart="50sp"
+        android:layout_marginTop="20sp"
+        android:background="#f52891cc"
+        android:text="Total Questions: "
+        android:textSize='20sp' />
 
     <TextView
         android:id="@+id/totalCorrect"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="50sp"
-        android:layout_marginTop="10sp"
-        android:textSize='20sp'
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:layout_below="@id/totalQuestions"
-        android:text="Total Correct: " />
+        android:layout_marginStart="50sp"
+        android:layout_marginTop="20sp"
+        android:background="#f52891cc"
+        android:text="Total Correct: "
+        android:textSize='20sp' />
 
     <TextView
         android:id="@+id/correctRatio"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="50sp"
-        android:layout_marginTop="10sp"
-        android:textSize='20sp'
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:layout_below="@id/totalCorrect"
-        android:text="Correct Ratio: " />
+        android:layout_marginStart="50sp"
+        android:layout_marginTop="20sp"
+        android:background="#f52891cc"
+        android:text="Correct Ratio: "
+        android:textSize='20sp' />
 
 
 

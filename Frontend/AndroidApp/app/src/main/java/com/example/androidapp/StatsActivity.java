@@ -34,12 +34,17 @@ public class StatsActivity extends AppCompatActivity{
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
                 username = playerObject.getString("playerUsername");
-                title = username + "'s Statistics";
+                if(username.charAt(username.length() - 1) == 's'){
+                    title = username + "' Statistics";
+                }
+                else {
+                    title = username + "'s Statistics";
+                }
                 currStreak = "Current Streak: " + playerObject.getInt("currentStreak");
-                longStreak = "Longest Streak: " + playerObject.getInt("longStreak");
+                longStreak = "Longest Streak: " + playerObject.getInt("longestStreak");
                 totQuestions="Total Questions: " + playerObject.getInt("totalQuestions");
                 totCorr =    "Total Correct: " + playerObject.getInt("totalCorrect");
-                corrRatio =  "Correct Ratio: " + playerObject.getDouble("corrRatio");
+                corrRatio =  "Correct Ratio: " + playerObject.getDouble("correctRatio");
             } catch (JSONException e) {
                 e.printStackTrace();
             }
