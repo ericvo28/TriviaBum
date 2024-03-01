@@ -2,11 +2,9 @@ package coms309.TriviaBum.Organization;
 
 
 import jakarta.persistence.*;
-
+import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
-
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,19 +12,18 @@ import java.util.List;
 
 public class Organization {
 
-
-    @Id
-    @GeneratedValue
-    private int orgid;
-
     @OneToMany
     private List<User> user;
     private String orgName;
 
-    public Organization(int id, String orgName) {
-        this.orgid = id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private int orgid;
+
+    public Organization(String orgName) {
+
         this.orgName = orgName;
-        user = new ArrayList<>();
+        this.user = new ArrayList<>();
 
     }
 
