@@ -1,7 +1,9 @@
 package coms309.TriviaBum.Users;
 
-//import onetoone.Laptops.Laptop;
-//import onetoone.Laptops.LaptopRepository;
+import coms309.TriviaBum.Organization.Organization;
+import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Users.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,8 +27,7 @@ public class UserController {
 
     @PostMapping(path = "users/post/{username}/{password}")
     User PostUserByPath( @PathVariable String username, @PathVariable String password){
-        User newUser = new User(1, username, password);
-
+        User newUser = new User (username, password);
         return userRepository.save(newUser);
 
     }
@@ -115,5 +116,10 @@ public class UserController {
         }
         return 0;
 
+    }
+
+    @GetMapping(path = "users/{id}/organization")
+    Organization getOrganization(@PathVariable Organization organization) {
+        return organization;
     }
 }

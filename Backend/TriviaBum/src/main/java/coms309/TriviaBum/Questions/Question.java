@@ -1,6 +1,11 @@
 package coms309.TriviaBum.Questions;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
+@Entity
 public abstract class Question {
 
     QuestionType questionType;
@@ -9,6 +14,13 @@ public abstract class Question {
     String answer3;
     String answer4;
     String question;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    public Long id;
+
+    public Question() {
+
+    }
 
     public QuestionType getQuestionType(){
         return this.questionType;
@@ -21,5 +33,13 @@ public abstract class Question {
         this.answer4 = answer4; //THIS IS THE LEAST "CORRECT ANSWER"
         this.question = question;
         this.questionType = questionType;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getId() {
+        return id;
     }
 }
