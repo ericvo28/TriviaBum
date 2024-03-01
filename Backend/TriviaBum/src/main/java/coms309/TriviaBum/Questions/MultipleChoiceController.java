@@ -20,9 +20,9 @@ public class MultipleChoiceController{
     }
 
     @GetMapping(path = "/multiplechoicequestion/{id}")
-    Optional<MultipleChoice> findById(@PathVariable int id){
+    Optional<MultipleChoice> findById(@PathVariable Long id){
 
-        return MCquestionRepository.findById((long) id);
+        return MCquestionRepository.findById(id);
     }
 
     @GetMapping(path = "/multiplechoicequestion/{question}")
@@ -73,7 +73,6 @@ public class MultipleChoiceController{
             MultipleChoice old = MCquestionRepository.getReferenceById((long)id);
             if(answer1 != null){
                 old.setAnswer1(answer1);
-
             }
             if(answer2 != null){
                 old.setAnswer2(answer2);
