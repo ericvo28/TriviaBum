@@ -74,22 +74,22 @@ public class MultipleChoiceController{
     }
 
     //method to create from path variables
-    @PostMapping(path = "/multiplechoicequestion/create/{question}/{correct}/{inc1}/{inc2}/{inc3}")
-    String createMultipleChoice(@PathVariable String correct, @PathVariable String inc1,@PathVariable String inc2,
-                                @PathVariable String inc3,@PathVariable String question){
-        if (correct == null | inc1 == null | inc2 == null | inc3 == null | question == null){
+    @PostMapping(path = "/multiplechoicequestion/create/{answer1}/{answer2}/{answer3}/{answer4}/{question}")
+    String createMultipleChoice(@PathVariable String answer1, @PathVariable String answer2,@PathVariable String answer3,
+                                @PathVariable String answer4,@PathVariable String question){
+        if (answer1 == null | answer2 == null | answer3 == null | answer4 == null | question == null){
             return failure;
         }
-        MultipleChoice multipleChoice = new MultipleChoice(correct, inc1, inc2, inc3, question);
+        MultipleChoice multipleChoice = new MultipleChoice(answer1, answer2, answer3, answer4, question);
         MCquestionRepository.save(multipleChoice);
         return success;
     }
 
     //method to create using Requestbodies
     @PostMapping(path = "/multiplechoicequestion/create")
-    String createMultipleChoiceRB(@RequestBody String correct, @RequestBody String inc1,@RequestBody String inc2,
-                                @RequestBody String inc3,@RequestBody String question){
-        MultipleChoice multipleChoice = new MultipleChoice(correct, inc1, inc2, inc3, question);
+    String createMultipleChoiceRB(@RequestBody String answer1, @RequestBody String answer2,@RequestBody String answer3,
+                                @RequestBody String answer4,@RequestBody String question){
+        MultipleChoice multipleChoice = new MultipleChoice(answer1, answer2, answer3, answer4, question);
         MCquestionRepository.save(multipleChoice);
         return success;
     }
