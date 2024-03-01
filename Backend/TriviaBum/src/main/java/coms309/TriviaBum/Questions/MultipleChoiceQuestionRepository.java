@@ -7,7 +7,7 @@ for now using this repository with only multiplechoice questions
 in the process of figuring out how to use it with the generic (but abstract) questions
  */
 
-public interface MultipleChoiceRepository extends JpaRepository<MultipleChoice, Long> {
+public interface MultipleChoiceQuestionRepository extends JpaRepository<MultipleChoice, Long> {
 
 //    MultipleChoice findById(int id);
 //
