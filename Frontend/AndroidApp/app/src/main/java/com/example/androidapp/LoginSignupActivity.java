@@ -20,6 +20,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import androidx.appcompat.app.AppCompatActivity;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 public class LoginSignupActivity extends AppCompatActivity {
     EditText usernameEntry, passwordEntry;
@@ -57,7 +59,8 @@ public class LoginSignupActivity extends AppCompatActivity {
                             errorText.setText("Username not found");
                         }
                         else{
-                            if(result.getString("playerUsername").equals(usernameText) && result.getString("playerHashedPassword").equals(passwordText)) {
+
+                            if(result.getString("playerUsername").equals(usernameText) && result.getString("playerHashedPassword").equals(hashString(passwordText))) {
                                 errorText.setText("Success");
                                 Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                                 intent.putExtra("playerObject", result.toString());
@@ -118,6 +121,30 @@ public class LoginSignupActivity extends AppCompatActivity {
 
         });
     }
+    public static String hashString(String input) {
+        try {
+            // Create a MessageDigest instance for SHA-256
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+
+            // Update the digest with the input string
+            md.update(input.getBytes());
+
+            // Get the hash bytes
+            byte[] hashBytes = md.digest();
+
+            // Convert the hash bytes to a hexadecimal string
+            StringBuilder hashStringBuilder = new StringBuilder();
+            for (byte b : hashBytes) {
+                hashStringBuilder.append(String.format("%02x", b));
+            }
+
+            return hashStringBuilder.toString();
+        } catch (NoSuchAlgorithmException e) {
+            // Handle the exception (e.g., print an error message)
+            e.printStackTrace();
+            return null;
+        }
+    }
     // Make a GET request to retrieve user data
     public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/" + username;
@@ -153,13 +180,12 @@ public class LoginSignupActivity extends AppCompatActivity {
     // Make a POST request to create a new user
     public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback) throws JSONException {
         //url bad
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + password;
-        JSONObject newAccount = null;
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + hashString(password);
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.POST,
                 url,
                 //json body request
-                newAccount,
+                null,
                 new Response.Listener<JSONObject>() {
                     @Override
                     public void onResponse(JSONObject response) {
