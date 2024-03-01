@@ -7,6 +7,7 @@ import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -17,11 +18,15 @@ public class Organization {
     @Id
     @GeneratedValue
     private int orgid;
+
+    @OneToMany
+    private List<User> user;
     private String orgName;
 
     public Organization(int id, String orgName) {
         this.orgid = id;
         this.orgName = orgName;
+        user = new ArrayList<>();
 
     }
 
