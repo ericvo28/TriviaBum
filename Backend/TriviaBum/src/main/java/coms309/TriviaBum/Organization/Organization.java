@@ -19,9 +19,6 @@ public class Organization {
     private int orgid;
     private String orgName;
 
-    @OneToMany(mappedBy = "organization")
-    private List<User> users;
-
     public Organization(int id, String orgName) {
         this.orgid = id;
         this.orgName = orgName;
