@@ -26,7 +26,7 @@ public class MultipleChoiceController{
         return MCquestionRepository.findById(id);
     }
 
-    @GetMapping(path = "users/{id}")
+    @GetMapping(path = "multiplechoicequestion/{id}")
     MultipleChoice getMultipleChoice(@PathVariable Long id){
         List<MultipleChoice> MultipleChoicelist = MCquestionRepository.findAll();
         for(int i = 0; i < MultipleChoicelist.size(); i++){
