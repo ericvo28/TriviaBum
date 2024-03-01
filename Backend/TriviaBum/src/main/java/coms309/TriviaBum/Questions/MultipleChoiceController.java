@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import coms309.TriviaBum.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,6 +24,17 @@ public class MultipleChoiceController{
     Optional<MultipleChoice> findById(@PathVariable Long id){
 
         return MCquestionRepository.findById(id);
+    }
+
+    @GetMapping(path = "users/{id}")
+    MultipleChoice getMultipleChoice(@PathVariable Long id){
+        List<MultipleChoice> MultipleChoicelist = MCquestionRepository.findAll();
+        for(int i = 0; i < MultipleChoicelist.size(); i++){
+            if(MultipleChoicelist.get(i).getId() == ((id))){
+                return MultipleChoicelist.get(i);
+            }
+        }
+        return null;
     }
 
     @GetMapping(path = "/multiplechoicequestion/{question}")
