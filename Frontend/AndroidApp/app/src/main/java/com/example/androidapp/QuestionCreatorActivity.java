@@ -153,14 +153,15 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         String answer4 = editTextAnswer4.getText().toString();
         String question = editTextQuestion.getText().toString();
 
-        String requestBody = answer1 + "%3A" + answer2 + "%3A" + answer3 + "%3A" + answer4 + "%3A" + question;
+        String requestBody = answer1 + "%3A" + answer2 + "%3A" + answer3 + "%3A" + answer4 + "%3A" + question + "%3A" + id;
 
         // Specify the URL of your backend API for creating a multiple-choice question
-        String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/" + id;
+        String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/edit";
 
         // Create a JSON object with the question data
         JSONObject questionObject = new JSONObject();
         try {
+
             questionObject.put("id", id);
             questionObject.put("answer1", answer1);
             questionObject.put("answer2", answer2);
