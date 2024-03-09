@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import coms309.TriviaBum.Helpers.Q4RequestParser;
 import coms309.TriviaBum.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -28,15 +29,12 @@ public class TrueFalseQuestionController {
     }
 
     //method to get TrueFalse question object from "question" string
-    @GetMapping(path = "/{question}")
-    TrueFalse GetUserByPath(@PathVariable String question){
-        List<TrueFalse> trueFalseList = TrueFalseRepository.findAll();
-        for(int i = 0; i < trueFalseList.size(); i++){
-            if(trueFalseList.get(i).getQuestion().equals(question)){
-                return trueFalseList.get(i);
-            }
-        }
-        return null;
+    @PostMapping(path = "/multiplechoicequestion/create")
+    String createMultipleChoiceRB(@RequestBody String question){
+        Q4RequestParser temp = new Q4RequestParser(question);
+        TrueFalse truefalse = new TrueFalse(temp.getAnswer1(), temp.getAnswer2(), temp.getQuestion());
+        TrueFalseRepository.save(truefalse);
+        return success;
     }
 
     //method to create from path variables
