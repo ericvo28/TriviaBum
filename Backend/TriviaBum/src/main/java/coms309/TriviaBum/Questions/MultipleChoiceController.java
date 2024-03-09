@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import coms309.TriviaBum.Helpers.Q4RequestParser;
+import coms309.TriviaBum.Helpers.Q4RequestParserID;
 import coms309.TriviaBum.Users.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -87,9 +89,10 @@ public class MultipleChoiceController{
 
     //method to create using Requestbodies
     @PostMapping(path = "/multiplechoicequestion/create")
-    String createMultipleChoiceRB(@RequestBody String answer1, @RequestBody String answer2,@RequestBody String answer3,
-                                @RequestBody String answer4,@RequestBody String question){
-        MultipleChoice multipleChoice = new MultipleChoice(answer1, answer2, answer3, answer4, question);
+    String createMultipleChoiceRB(@RequestBody String question){
+        Q4RequestParser temp = new Q4RequestParser(question);
+        MultipleChoice multipleChoice = new MultipleChoice(temp.getAnswer1(), temp.getAnswer2(), temp.getAnswer3(),
+                temp.getAnswer4(), temp.getQuestion());
         MCquestionRepository.save(multipleChoice);
         return success;
     }
@@ -97,28 +100,28 @@ public class MultipleChoiceController{
 
 
 
-    @PutMapping(path = "multiplechoicequestion/{id}")
-    String editMultipleChoice(@RequestBody String answer1, @RequestBody String answer2, @RequestBody String answer3,
-                              @RequestBody String answer4, @RequestBody String question, @PathVariable int id){
+    @PutMapping(path = "multiplechoicequestion/edit")
+    String editMultipleChoice(@RequestBody String question){
         try {
-            MultipleChoice old = MCquestionRepository.getReferenceById((long)id);
-            if(answer1 != null){
-                old.setAnswer1(answer1);
+            Q4RequestParserID temp = new Q4RequestParserID(question);
+            MultipleChoice old = MCquestionRepository.getReferenceById((long)temp.getID());
+            if(temp.getAnswer1() != null){
+                old.setAnswer1(temp.getAnswer1());
             }
-            if(answer2 != null){
-                old.setAnswer2(answer2);
+            if(!(temp.getAnswer2().isEmpty())){
+                old.setAnswer2(temp.getAnswer2());
 
             }
-            if(answer3 != null){
-                old.setAnswer3(answer3);
+            if(!(temp.getAnswer3().isEmpty())){
+                old.setAnswer3(temp.getAnswer4());
 
             }
-            if(answer4 != null){
-                old.setAnswer4(answer4);
+            if(!(temp.getAnswer4().isEmpty())){
+                old.setAnswer4(temp.getAnswer4());
 
             }
-            if(question != null) {
-                old.setQuestion(question);
+            if(!(temp.getQuestion().isEmpty())) {
+                old.setQuestion(temp.getQuestion());
             }
             MCquestionRepository.save(old);
         }catch(Exception e){
