@@ -23,7 +23,7 @@ public class OrganizationController {
 
     @PostMapping(path = "organizations/post/{organizationname}")
     Organization PostOrganizationByPath( @PathVariable String organizationname){
-        Organization newOrganization = new Organization(1, organizationname);
+        Organization newOrganization = new Organization(organizationname);
 
         return organizationRepository.save(newOrganization);
 
