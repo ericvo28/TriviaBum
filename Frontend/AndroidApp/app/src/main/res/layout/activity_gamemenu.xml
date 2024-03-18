@@ -98,5 +98,16 @@
         android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:text="Start" />
+    <Button
+        android:id="@+id/leaderboardButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/genreSpinner"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="30dp"
+        android:textSize="10dp"
+        android:layout_alignStart="@id/statsButton"
+        android:text="Leaderboard" />
+
 
 </RelativeLayout>

@@ -27,7 +27,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class GameMenuActivity extends AppCompatActivity{
 
-    private Button backButton, startButton, accountButton, statsButton, creatorButton;
+    private Button backButton, startButton, accountButton, statsButton, creatorButton, leaderboardButton;
 
     private JSONObject playerObject;
     private TextView title;
@@ -57,6 +57,7 @@ public class GameMenuActivity extends AppCompatActivity{
         accountButton = (Button)findViewById(R.id.accountButton);
         statsButton = (Button)findViewById(R.id.statsButton);
         creatorButton = (Button)findViewById(R.id.creatorButton);
+        leaderboardButton = (Button)findViewById(R.id.leaderboardButton);
 
 
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -94,6 +95,13 @@ public class GameMenuActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
+                startActivity(intent);
+            }
+        });
+        leaderboardButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, LeaderboardActivity.class);
                 startActivity(intent);
             }
         });
