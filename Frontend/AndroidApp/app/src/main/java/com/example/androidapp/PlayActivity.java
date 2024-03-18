@@ -1,5 +1,6 @@
 package com.example.androidapp;
 
+import android.accounts.Account;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
@@ -24,6 +25,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Random;
+import com.example.androidapp.AccountSettingsActivity;
 
 public class PlayActivity extends AppCompatActivity {
 
@@ -40,12 +42,28 @@ public class PlayActivity extends AppCompatActivity {
     private RequestQueue requestQueue;
     private int questionIndex = -1;  // To keep track of the current question index
 
+    private JSONObject playerObject;
+
     private static final String BASE_URL = "http://coms-309-041.class.las.iastate.edu:8080";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
+
+        //get the player object
+        Intent intent = getIntent();
+        if (intent.hasExtra("playerObject")) {
+            String jsonString = intent.getStringExtra("playerObject");
+
+            // Convert the String back to JSONObject
+            assert jsonString != null;
+            try {
+                playerObject = new JSONObject(jsonString);
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
         // Initialize UI elements
         choice1Button = findViewById(R.id.choice1Button);
@@ -59,11 +77,34 @@ public class PlayActivity extends AppCompatActivity {
         requestQueue = Volley.newRequestQueue(this);
 
         // Initialize click listeners for choice buttons
-        choice1Button.setOnClickListener(v -> handleAnswer(choice1Button.getText().toString()));
-        choice2Button.setOnClickListener(v -> handleAnswer(choice2Button.getText().toString()));
-        choice3Button.setOnClickListener(v -> handleAnswer(choice3Button.getText().toString()));
-        choice4Button.setOnClickListener(v -> handleAnswer(choice4Button.getText().toString()));
-
+        choice1Button.setOnClickListener(v -> {
+            try {
+                handleAnswer(choice1Button.getText().toString());
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        choice2Button.setOnClickListener(v -> {
+            try {
+                handleAnswer(choice2Button.getText().toString());
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        choice3Button.setOnClickListener(v -> {
+            try {
+                handleAnswer(choice3Button.getText().toString());
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        });
+        choice4Button.setOnClickListener(v -> {
+            try {
+                handleAnswer(choice4Button.getText().toString());
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        });
         // Call method to fetch and display the first question
         fetchQuestion();
     }
@@ -142,19 +183,35 @@ public class PlayActivity extends AppCompatActivity {
         return question.optString("answer1", "");
     }
 
-    private void handleAnswer(String selectedAnswer) {
+    private void handleAnswer(String selectedAnswer) throws JSONException {
+
+        //increment total question counter
+        playerObject.put("totalQuestions", (int)playerObject.get("totalQuestions") + 1);
         if (selectedAnswer.equals(correctAnswer)) {
-            // Correct answer, proceed to the next question
+
+            // Correct answer, proceed to the next question with incrementation
+            playerObject.put("totalCorrect", (int)playerObject.get("totalCorrect") + 1);
+            playerObject.put("correctRatio", (int)playerObject.get("totalCorrect") / (double)playerObject.get("totalQuestions"));
+            playerObject.put("currentStreak", (int)playerObject.get("currentStreak") + 1);
+            //update longest streak if needed
+            if((int)playerObject.get("longestStreak") < (int)playerObject.get("currentStreak")){
+                playerObject.put("longestStreak", (int)playerObject.get("currentStreak"));
+            }
             fetchQuestion();
         } else {
             //wrong ends it
+            playerObject.put("currentStreak", 0);
+            playerObject.put("correctRatio", (int)playerObject.get("totalCorrect") / (double)playerObject.get("totalQuestions"));
             endActivity();
         }
     }
 
-    private void endActivity() {
+    private void endActivity() throws JSONException {
+        //update the player object
+        AccountSettingsActivity.editUser(requestQueue, playerObject, null);
         // Navigate back to GameMenuActivity
         Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
+        intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
         finish(); // Close the current activity
     }
@@ -171,7 +228,11 @@ public class PlayActivity extends AppCompatActivity {
             @Override
             public void onFinish() {
                 // Time's up, start the leaderboard activity or handle as needed
-                endActivity();
+                try {
+                    endActivity();
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
             }
         }.start();
     }

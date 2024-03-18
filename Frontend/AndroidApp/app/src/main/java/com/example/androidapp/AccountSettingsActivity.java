@@ -22,6 +22,9 @@ import org.w3c.dom.Text;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
 public class AccountSettingsActivity extends AppCompatActivity{
 
     private Button backButton, deleteButton, usernameButton, passwordButton, orgChangeButton, orgLeaveButton;
@@ -141,14 +144,14 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 if (passwordTextEntry.getText().toString().equals(passwordTextEntry2.getText().toString())) {
                     passwordText = passwordTextEntry.getText().toString();
                     try {
-                        playerObject.put("playerHashedPassword", passwordText);
+                        playerObject.put("playerHashedPassword", hashString(passwordText));
                     } catch (JSONException e) {
                         passwordError.setText("Cannot submit new password");
                     }
                     AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
                         @Override
                         public void onSuccess(JSONObject result) {
-                            String text = "Success! Changed to " + passwordText;
+                            String text = "Success! Password Changed";
                             passwordError.setText(text);
                         }
 
@@ -234,6 +237,30 @@ public class AccountSettingsActivity extends AppCompatActivity{
             }
         });
 
+    }
+    public static String hashString(String input) {
+        try {
+            // Create a MessageDigest instance for SHA-256
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+
+            // Update the digest with the input string
+            md.update(input.getBytes());
+
+            // Get the hash bytes
+            byte[] hashBytes = md.digest();
+
+            // Convert the hash bytes to a hexadecimal string
+            StringBuilder hashStringBuilder = new StringBuilder();
+            for (byte b : hashBytes) {
+                hashStringBuilder.append(String.format("%02x", b));
+            }
+
+            return hashStringBuilder.toString();
+        } catch (NoSuchAlgorithmException e) {
+            // Handle the exception (e.g., print an error message)
+            e.printStackTrace();
+            return null;
+        }
     }
     public static void editUser(RequestQueue requestQueue, JSONObject player, final VolleyCallback callback) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
