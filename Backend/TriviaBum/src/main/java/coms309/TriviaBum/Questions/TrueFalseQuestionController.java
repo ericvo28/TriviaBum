@@ -16,20 +16,20 @@ public class TrueFalseQuestionController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
-    @GetMapping(path = "/truefalsequestions")
+    @GetMapping(path = "/truefalse")
     List<TrueFalse> getAllQuestions(){
         return TrueFalseRepository.findAll();
     }
 
 
     //method to get truefalse question from ID tag
-    @GetMapping(path = "/truefalsequestion/{id}")
+    @GetMapping(path = "/truefalse/{id}")
     TrueFalse findById(@PathVariable int id){
         return TrueFalseRepository.findById(id);
     }
 
     //method to get TrueFalse question object from "question" string
-    @PostMapping(path = "/multiplechoicequestion/create")
+    @PostMapping(path = "/truefalse/create")
     String createMultipleChoiceRB(@RequestBody String question){
         Q4RequestParser temp = new Q4RequestParser(question);
         TrueFalse truefalse = new TrueFalse(temp.getAnswer1(), temp.getAnswer2(), temp.getQuestion());

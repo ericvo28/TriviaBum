@@ -13,12 +13,13 @@ public class Q4RequestParserID {
 
     public Q4RequestParserID(String s){
         String[] tokens = s.split("%3A");
-        answer1 = tokens[0].replace(plus," ");
-        answer2 = tokens[1].replace(plus," ");
-        answer3 = tokens[2].replace(plus," ");
-        answer4 = tokens[3].replace(plus," ");
-        question = tokens[4].replace(plus," ");
-        ID = tokens[5].replace(plus," ");
+        ID = tokens[0].replace(plus," ");
+        answer1 = tokens[1].replace(plus," ");
+        answer2 = tokens[2].replace(plus," ");
+        answer3 = tokens[3].replace(plus," ");
+        answer4 = tokens[4].replace(plus," ");
+        question = tokens[5].replace(plus," ");
+
     }
 
     public String getAnswer1() {
