@@ -153,7 +153,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         String answer4 = editTextAnswer4.getText().toString();
         String question = editTextQuestion.getText().toString();
 
-        String requestBody = answer1 + "%3A" + answer2 + "%3A" + answer3 + "%3A" + answer4 + "%3A" + question + "%3A" + id;
+        String requestBody = id + "%3A" + answer1 + "%3A" + answer2 + "%3A" + answer3 + "%3A" + answer4 + "%3A" + question;
 
         // Specify the URL of your backend API for creating a multiple-choice question
         String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/edit";
@@ -199,7 +199,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
 
             @Override
             public String getBodyContentType() {
-                return "application/x-www-form-urlencoded; charset=UTF-8";
+                return "application/java";
             }
         };
 
