@@ -132,7 +132,7 @@ public class MultipleChoiceController{
 //        return success;
 //    }
 
-    //method to create using Requestbodies
+
 
     /**
      * This is a method used to create a new multiplechoice question object
