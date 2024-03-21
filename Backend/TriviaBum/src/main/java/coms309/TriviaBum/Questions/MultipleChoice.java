@@ -20,7 +20,14 @@ public class MultipleChoice{
     String question;
 
 
-
+    /**
+     *
+     * @param correctAnswer the correct answer string
+     * @param incorrectAnswer1 one of the incorrect answer strings
+     * @param incorrectAnswer2 one of the incorrect answer strings
+     * @param incorrectAnswer3 one of the incorrect answer strings
+     * @param question the question string
+     */
     public MultipleChoice(String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3, String question){
         this.answer1 = correctAnswer;
         this.answer2 = incorrectAnswer1;
@@ -34,6 +41,7 @@ public class MultipleChoice{
     }
 
 // GETTERS AND SETTERS BELOW
+
     public void setId(int id) {
         this.id = id;
     }
