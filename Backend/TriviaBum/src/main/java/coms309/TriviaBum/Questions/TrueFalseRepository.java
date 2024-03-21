@@ -1,7 +1,7 @@
 package coms309.TriviaBum.Questions;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-public interface TrueFalseQuestionRepository extends JpaRepository<TrueFalse, Long>{
+public interface TrueFalseRepository extends JpaRepository<TrueFalse, Long>{
 
     TrueFalse findById(int id);
 
