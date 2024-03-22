@@ -122,7 +122,7 @@ public class GlobalChatSocket {
             broadcast(username + ": " + message);
         }
 
-        globalmsgRepo.save(new GlobalChatMessage(username, message));
+         globalmsgRepo.save(new GlobalChatMessage(username, message));
 
     }
 
