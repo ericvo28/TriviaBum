@@ -23,11 +23,6 @@ public class AdminChatSocket {
 
     private static AdminMessageRepository adminMsgRepo;
 
-    /**
-     * todo: copy format from GlobalChatSocket and make sure code is functional, then make
-     * sure the websocket is able to save the messages/logs to the database
-     */
-
     @Autowired
     public void setMessageRepository(AdminMessageRepository repo) {
         adminMsgRepo = repo;  // we are setting the static variable
