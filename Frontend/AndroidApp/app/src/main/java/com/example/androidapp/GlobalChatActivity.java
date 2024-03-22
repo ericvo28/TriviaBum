@@ -1,6 +1,8 @@
 package com.example.androidapp;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -9,15 +11,19 @@ import android.widget.EditText;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class GlobalChatActivity extends AppCompatActivity implements WebSocketListener {
 
-    private EditText etUsername;
     private EditText etMessage;
     private Button btnConnect;
     private Button btnSend;
     private TextView txChat;
     private ScrollView scrollView;
+    private JSONObject playerObject;
+
+    private String username;
 
     private WebSocketManager webSocketManager;
 
@@ -27,8 +33,20 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_globalchat);
 
-        // Initialize UI elements
-        etUsername = findViewById(R.id.et1);
+        Intent intent = getIntent();
+        if (intent.hasExtra("playerObject")) {
+            String jsonString = intent.getStringExtra("playerObject");
+
+            try {
+                assert jsonString != null;
+                playerObject = new JSONObject(jsonString);
+                username = playerObject.getString("playerUsername");
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+
         etMessage = findViewById(R.id.et2);
         btnConnect = findViewById(R.id.bt1);
         btnSend = findViewById(R.id.bt2);
@@ -45,7 +63,7 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
             @Override
             public void onClick(View v) {
                 // Connect to WebSocket server
-                String serverUrl = "ws://localhost:8080/chat/" + etUsername.getText().toString();
+                String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/chat/" + username;
                 webSocketManager.connectWebSocket(serverUrl);
             }
         });

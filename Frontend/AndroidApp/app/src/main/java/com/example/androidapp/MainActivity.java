@@ -29,7 +29,7 @@ public class MainActivity extends AppCompatActivity {
         creditsButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, GlobalChatActivity.class); //changed for testing
+                Intent intent = new Intent(MainActivity.this, CreditsActivity.class); //changed for testing
                 startActivity(intent);
             }
         });
