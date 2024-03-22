@@ -73,7 +73,7 @@ public class TrueFalseController {
      *      *                 this is used with the Q4parser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
-    @PutMapping(path = "multiplechoicequestion/edit")
+    @PutMapping(path = "truefalse/edit")
     String editMultipleChoice(@RequestBody String question){
         try {
             Q2RequestParserID temp = new Q2RequestParserID(question);
