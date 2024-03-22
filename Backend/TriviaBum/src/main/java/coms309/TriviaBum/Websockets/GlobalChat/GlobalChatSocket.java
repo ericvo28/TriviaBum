@@ -12,8 +12,10 @@ import jakarta.websocket.Session;
 import jakarta.websocket.server.PathParam;
 import jakarta.websocket.server.ServerEndpoint;
 
+import org.apache.logging.log4j.message.Message;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,6 +35,21 @@ import org.springframework.stereotype.Component;
 @ServerEndpoint("/chat/{username}")
 @Component
 public class GlobalChatSocket {
+
+
+    private static GlobalMessageRepository globalmsgRepo;
+
+    /*
+     * Grabs the MessageRepository singleton from the Spring Application
+     * Context.  This works because of the @Controller annotation on this
+     * class and because the variable is declared as static.
+     * There are other ways to set this. However, this approach is
+     * easiest.
+     */
+    @Autowired
+    public void setMessageRepository(GlobalMessageRepository repo) {
+        globalmsgRepo = repo;  // we are setting the static variable
+    }
 
     // Store all socket session and their corresponding username
     // Two maps for the ease of retrieval by key
@@ -67,6 +84,7 @@ public class GlobalChatSocket {
             // send to everyone in the chat
             broadcast("User: " + username + " has Joined the Chat");
         }
+
     }
 
     /**
@@ -103,6 +121,9 @@ public class GlobalChatSocket {
         else { // Message to whole chat
             broadcast(username + ": " + message);
         }
+
+        globalmsgRepo.save(new GlobalChatMessage(username, message));
+
     }
 
     /**
