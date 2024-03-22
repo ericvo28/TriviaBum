@@ -77,7 +77,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(QuestionCreatorActivity.this, MainActivity.class);
+                Intent intent = new Intent(QuestionCreatorActivity.this, GameMenuActivity.class);
                 startActivity(intent);
             }
         });
