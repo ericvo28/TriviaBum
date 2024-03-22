@@ -32,7 +32,7 @@ import org.springframework.stereotype.Component;
  */
 @ServerEndpoint("/chat/{username}")
 @Component
-public class GlobalChat {
+public class GlobalChatSocket {
 
     // Store all socket session and their corresponding username
     // Two maps for the ease of retrieval by key
@@ -40,7 +40,7 @@ public class GlobalChat {
     private static Map < String, Session > usernameSessionMap = new Hashtable < > ();
 
     // server side logger
-    private final Logger logger = LoggerFactory.getLogger(GlobalChat.class);
+    private final Logger logger = LoggerFactory.getLogger(GlobalChatSocket.class);
 
 
     @OnOpen
