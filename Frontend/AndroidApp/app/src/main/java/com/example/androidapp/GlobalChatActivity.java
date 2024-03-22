@@ -20,6 +20,8 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
     private Button btnConnect;
     private Button btnSend;
     private TextView txChat;
+
+    private Button btnExit;
     private ScrollView scrollView;
     private JSONObject playerObject;
 
@@ -50,6 +52,7 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
         etMessage = findViewById(R.id.et2);
         btnConnect = findViewById(R.id.bt1);
         btnSend = findViewById(R.id.bt2);
+        btnExit = findViewById(R.id.bt3);
         txChat = findViewById(R.id.tx1);
         scrollView = findViewById(R.id.scrollView);
 
@@ -65,6 +68,16 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
                 // Connect to WebSocket server
                 String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/chat/" + username;
                 webSocketManager.connectWebSocket(serverUrl);
+            }
+        });
+
+        btnExit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                webSocketManager.disconnectWebSocket();
+                Intent intent = new Intent(GlobalChatActivity.this, GameMenuActivity.class);
+                startActivity(intent);
             }
         });
 
