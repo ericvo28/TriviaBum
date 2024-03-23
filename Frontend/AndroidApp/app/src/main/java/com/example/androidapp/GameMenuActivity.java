@@ -27,10 +27,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class GameMenuActivity extends AppCompatActivity{
 
-    private Button backButton, startButton, accountButton, statsButton, creatorButton, leaderboardButton, globalchatButton;
+    private Button backButton, startButton, accountButton, statsButton, creatorButton, leaderboardButton, globalchatButton, helpButton;
 
     private JSONObject playerObject;
     private TextView title;
+    private Boolean isAdmin, isQuestionCreator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,6 +46,8 @@ public class GameMenuActivity extends AppCompatActivity{
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
+                isAdmin = playerObject.getBoolean("isAdmin");
+                isQuestionCreator = playerObject.getBoolean("isQuestionCreator");
 
                 // Now you can use the receivedJsonObject as needed
 
@@ -59,6 +62,20 @@ public class GameMenuActivity extends AppCompatActivity{
         creatorButton = (Button)findViewById(R.id.creatorButton);
         leaderboardButton = (Button)findViewById(R.id.leaderboardButton);
         globalchatButton = (Button)findViewById(R.id.chatButton);
+        helpButton = (Button)findViewById(R.id.helpButton);
+
+
+        if(isAdmin || isQuestionCreator){
+            startButton.setVisibility(View.INVISIBLE);
+            startButton.setClickable(false);
+
+            statsButton.setVisibility(View.INVISIBLE);
+            statsButton.setClickable(false);
+        }
+        else{
+            creatorButton.setVisibility(View.INVISIBLE);
+            creatorButton.setClickable(false);
+        }
 
 
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -112,6 +129,15 @@ public class GameMenuActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, GlobalChatActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                startActivity(intent);
+            }
+        });
+
+        helpButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
