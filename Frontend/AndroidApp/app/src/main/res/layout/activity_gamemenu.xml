@@ -118,15 +118,5 @@
         android:layout_marginTop="30dp"
         android:text="Chat" />
 
-    <Button
-        android:id="@+id/helpButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/startButton"
-        android:layout_alignStart="@id/backButton"
-        android:layout_marginTop="30dp"
-        android:text="Help" />
-
-
 
 </RelativeLayout>

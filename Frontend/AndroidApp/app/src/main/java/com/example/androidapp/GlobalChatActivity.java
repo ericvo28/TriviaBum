@@ -53,7 +53,6 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
         txChat = findViewById(R.id.tx1);
         scrollView = findViewById(R.id.scrollView);
 
-
         // Initialize WebSocketManager
         webSocketManager = WebSocketManager.getInstance();
 
