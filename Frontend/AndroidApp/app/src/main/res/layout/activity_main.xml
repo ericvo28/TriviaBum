@@ -42,5 +42,16 @@
         tools:layout_editor_absoluteY="678dp"
         />
 
+    <Button
+        android:id="@+id/skipSignin"
+        android:layout_width="180dp"
+        android:layout_height="60dp"
+        android:text="Skiper"
+        android:layout_gravity="center"
+        android:textAlignment="center"
+        tools:layout_editor_absoluteX="117dp"
+        tools:layout_editor_absoluteY="678dp"
+        />
+
 
 </androidx.appcompat.widget.LinearLayoutCompat>

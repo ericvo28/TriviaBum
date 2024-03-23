@@ -18,6 +18,7 @@ public class MainActivity extends AppCompatActivity {
 
         playButton = findViewById(R.id.play_Button);
         creditsButton = findViewById(R.id.credits_Button);
+        Button skipper = findViewById(R.id.skipSignin);
 
         playButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -30,6 +31,15 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, CreditsActivity.class); //changed for testing
+                startActivity(intent);
+            }
+        });
+        skipper.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MainActivity.this, GameMenuActivity.class); //changed for testing
+                String fakeAccount = "{ \"playerUsername\": \"ethan\",\"playerHashedPassword\":\"password\", \"isAdmin\" : \"True\", \"isQuestionCreator\" : \"True\"}";
+                intent.putExtra("playerObject", fakeAccount);
                 startActivity(intent);
             }
         });
