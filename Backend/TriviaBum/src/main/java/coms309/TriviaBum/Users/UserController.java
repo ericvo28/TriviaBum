@@ -48,6 +48,12 @@ public class UserController {
         if(userRepository.findById(id) == null){
             return null;
         }
+
+        double totalCorrect = request.getTotalCorrect();
+        double totalQuestions = request.getTotalQuestions();
+
+        request.setCorrectRatio(totalCorrect/totalQuestions);
+
         userRepository.save(request);
         return userRepository.findById(id);
     }
