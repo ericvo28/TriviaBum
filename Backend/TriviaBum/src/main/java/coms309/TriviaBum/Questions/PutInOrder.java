@@ -1,6 +1,6 @@
 package coms309.TriviaBum.Questions;
 
-import coms309.TriviaBum.Questions.Question;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -9,7 +9,7 @@ import jakarta.persistence.Id;
 @Entity
 public class PutInOrder{
 
-    //answer 1 will be the answer that should be 1st in the answer order
+    //answer 1 will be the answer that should be 1st in the answer order (most correct)
     //answer 4 should be the answer that is selected last (least correct)
 
     @Id
@@ -22,11 +22,19 @@ public class PutInOrder{
     String answer4;
     String question;
 
-    public PutInOrder(String correctAnswer, String incorrectAnswer1, String incorrectAnswer2, String incorrectAnswer3, String question){
-        this.answer1 = correctAnswer;
-        this.answer2 = incorrectAnswer1;
-        this.answer3 = incorrectAnswer2;
-        this.answer4 = incorrectAnswer3;
+    /**
+     * Constructor for a PutInOrder question object
+     * @param answer1 String of the most correct answer (1st option in correct answer)
+     * @param answer2 String of the 2nd most correct answer (2nd option)
+     * @param answer3 String of the 3rd most correct answer (3rd option)
+     * @param answer4 String of the 4th most correct answer (least correct, last in sorting order)
+     * @param question String of the question
+     */
+    public PutInOrder(String answer1, String answer2, String answer3, String answer4, String question){
+        this.answer1 = answer1;
+        this.answer2 = answer2;
+        this.answer3 = answer3;
+        this.answer4 = answer4;
         this.questionType = QuestionType.PUTINORDER;
     }
 
