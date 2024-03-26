@@ -5,5 +5,6 @@ public enum QuestionType {
     SELECT,
     TRUEFALSE,
     PUTINORDER,
-    FILLBLANK
+    FILLBLANK,
+    DRAGANDDROP
 }
