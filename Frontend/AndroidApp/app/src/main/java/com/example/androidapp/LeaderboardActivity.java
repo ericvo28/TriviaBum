@@ -64,11 +64,7 @@ public class LeaderboardActivity extends AppCompatActivity{
         });
         requestQueue = Volley.newRequestQueue(this);
         //get the JSON Array
-        try {
-            getTopPlayers((int)playerObject.get("orgId"));
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
-        }
+        getTopPlayers();
 
         //fill the leaderboard with the players and their stats
         ArrayList<String> leaderboardContents = new ArrayList<String>();
@@ -80,7 +76,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                         leaderboardContents.add(i, "Not enough players");
                     } else {
                         JSONObject player = new JSONObject(topPlayers.get(i).toString());
-                        leaderboardContents.add(i, "#1\n" + player.get("playerUsername") + "\n" + "Correct Ratio: " + player.get("correctRatio"));
+                        leaderboardContents.add(i, "#" + i + "\n" + player.get("playerUsername") + "\n" + "Correct Ratio: " + player.get("correctRatio"));
                     }
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
@@ -94,15 +90,16 @@ public class LeaderboardActivity extends AppCompatActivity{
         }
     }
 
-    public static void getTopPlayers(int orgId){
+    public static void getTopPlayers(){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
-                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/" + orgId,
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard",
                 null,
                 new Response.Listener<JSONArray>() {
                     @Override
                     public void onResponse(JSONArray response) {
                         topPlayers = response;
+                        errorBox.setText(response.toString());
                     }
                 },
                 new Response.ErrorListener() {

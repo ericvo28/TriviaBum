@@ -186,24 +186,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
         orgChangeButton.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v) {
-                AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
-                    @Override
-                    public void onSuccess(JSONObject result) throws JSONException {
-                        getOrg(requestQueue, playerObject);
-                        orgError.setText("Successfully changed Organization");
-                    }
-
-                    @Override
-                    public void onError(String error) throws JSONException {
-                        playerObject.put("orgId", oldOrgId);
-                        orgError.setText(error);
-                    }
-                };
                 String orgId = orgTextEntry.getText().toString();
                 try {
-                    oldOrgId = playerObject.getInt("orgId");
-                    playerObject.put("orgId", orgId);
-                    editUser(requestQueue, playerObject, callback);
+                    setOrg(requestQueue, playerObject, orgId);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -226,7 +211,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     }
                 };
                 try {
-                    oldOrgId = playerObject.getInt("orgId");
+                    oldOrgId = playerObject.getInt("organization");
                     playerObject.put("orgId", 1);
                     editUser(requestQueue, playerObject, callback);
                 } catch (JSONException e) {
@@ -330,8 +315,8 @@ public class AccountSettingsActivity extends AppCompatActivity{
 
     public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
-        int id = player.getInt("playerId");
-        url += id;
+        String username = player.getString("playerUsername");
+        url += username;
 
         StringRequest stringRequest = new StringRequest(
                 Request.Method.GET,
@@ -354,7 +339,32 @@ public class AccountSettingsActivity extends AppCompatActivity{
         // Add the request to the provided Volley queue
         requestQueue.add(stringRequest);
     }
+    public void setOrg(RequestQueue requestQueue, JSONObject player, String newUserOrg) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        int id = player.getInt("playerId");
+        url += id + '/' + newUserOrg;
 
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.PUT,
+                url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        orgTitle.setText("Organization: " + response);
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        orgError.setText(error.toString() + newUserOrg);
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(stringRequest);
+    }
     // Define a callback interface for handling the response
     public interface VolleyCallback {
         void onSuccess(JSONObject result) throws JSONException;

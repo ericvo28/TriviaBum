@@ -46,8 +46,8 @@ public class GameMenuActivity extends AppCompatActivity{
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
-                isAdmin = playerObject.getBoolean("isAdmin");
-                isQuestionCreator = playerObject.getBoolean("isQuestionCreator");
+                isAdmin = playerObject.getBoolean("admin");
+                isQuestionCreator = playerObject.getBoolean("questionMaster");
 
                 // Now you can use the receivedJsonObject as needed
 
