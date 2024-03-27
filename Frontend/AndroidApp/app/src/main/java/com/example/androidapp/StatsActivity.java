@@ -13,13 +13,16 @@ import org.json.JSONObject;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-
+/**
+ * The class linking xlm elements to display a user's stats using
+ * the user's object.
+ */
 public class StatsActivity extends AppCompatActivity{
 
-    private Button backButton;
-
+    /**
+     * The JSON object of a user, containing its stats information.
+     */
     private JSONObject playerObject;
-    private String title, currStreak, longStreak, totQuestions, totCorr, corrRatio, username;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +30,14 @@ public class StatsActivity extends AppCompatActivity{
         setContentView(R.layout.activity_stats);
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
+        String title = null;
+        String currStreak = null;
+        String longStreak = null;
+        String totQuestions = null;
+        String totCorr = null;
+        String corrRatio = null;
+        String username = null;
+
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
@@ -50,7 +61,7 @@ public class StatsActivity extends AppCompatActivity{
                 e.printStackTrace();
             }
         }
-        backButton = (Button) findViewById(R.id.backButton);
+        Button backButton = (Button) findViewById(R.id.backButton);
         ((TextView)findViewById(R.id.statsTitle)).setText(title);
         ((TextView)findViewById(R.id.currentStreak)).setText(currStreak);
         ((TextView)findViewById(R.id.longestStreak)).setText(longStreak);
@@ -60,6 +71,10 @@ public class StatsActivity extends AppCompatActivity{
 
 
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the Game Menu with the player object
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(StatsActivity.this, GameMenuActivity.class);
