@@ -127,7 +127,7 @@ public class UserController {
     }
 
     @PutMapping(path = "userorg/{userId}/{newOrgId}")
-    public User setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
+    public String setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
         // Retrieve the user by ID
         Optional<User> optionalUser = userRepository.findById(userId);
 
@@ -135,24 +135,25 @@ public class UserController {
 
             // Retrieve the organization by ID
             Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
-            if (optionalOrganization.isPresent()) {
+
                 Organization newOrganization = optionalOrganization.get();
 
                 // Update user's organization
                 user.setOrganization(newOrganization);
 
                 // Save the updated user entity
-                return userRepository.save(user);
-            }
+                 userRepository.save(user);
 
-        return user;
+
+            return newOrganization.getOrgName();
+
     }
     @GetMapping(path = "userorg/{username}")
-    Organization getOrganization(@PathVariable String username) {
+    String getOrganization(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
         for (int i = 0; i < userList.size(); i++) {
             if (userList.get(i).getPlayerUsername().equals(username)) {
-                return userList.get(i).getOrganization();
+                return userList.get(i).getOrganization().getOrgName();
             }
         }
         return null;
