@@ -28,13 +28,14 @@ public class Organization {
     }
 
     public Organization() {
+
     }
 
     public void setOrgName(String orgName) {
         this.orgName = orgName;
     }
 
-    public String getOrganization() {
+    public String getOrgName() {
         return orgName;
     }
 
