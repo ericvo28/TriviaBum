@@ -106,5 +106,21 @@ public class User {
     public void setOrganization(Organization organization) {
         this.organization = organization;
     }
-    
+
+    public Boolean getAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(Boolean admin) {
+        this.isAdmin = admin;
+    }
+
+
+    public boolean isQuestionMaster() {
+        return isQuestionMaster;
+    }
+
+    public void setQuestionMaster(boolean questionMaster) {
+        isQuestionMaster = questionMaster;
+    }
 }
