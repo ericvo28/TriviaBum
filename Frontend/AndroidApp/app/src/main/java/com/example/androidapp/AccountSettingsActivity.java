@@ -25,24 +25,83 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
+/**
+ *  Class that monitors and controls a screen process where users can access their account information
+ *  such as usernames, passwords, and organizations. A series of buttons and text entries dictates updating
+ *  user information in the backend through REST functions.
+ */
 public class AccountSettingsActivity extends AppCompatActivity{
 
-    private Button backButton, deleteButton, usernameButton, passwordButton, orgChangeButton, orgLeaveButton;
+
+    /**
+     * Text box used to display a user's username within the account settings
+     */
     public TextView usernameTitle;
+
+    /**
+     * The text box used to display a user's organization key within the account settings page
+     */
     public static TextView orgTitle;
+    /**
+     * The text box used to display error messages when updating account info
+     */
     public static TextView usernameError;
+    /**
+     * The text box used to display error messages when account password info
+     */
     public TextView passwordError;
+    /**
+     * The text box used to display error messages when updating account organization info
+     */
     public static TextView orgError;
 
+    /**
+     * The JSON object of the user object containing its account info
+     */
     private JSONObject playerObject;
 
-    private EditText usernameTextEntry, passwordTextEntry, passwordTextEntry2, orgTextEntry;
+    /**
+     * The text entry box for the user to input their desired new username
+     */
+    private EditText usernameTextEntry;
+    /**
+     * The text entry box for the user to input their desired new password
+     */
+    private EditText passwordTextEntry;
+    /**
+     * The text entry box for the user to input their desired new password again for verification
+     */
+    private EditText passwordTextEntry2;
+    /**
+     * The text entry box for the user to input their desired new organization ID
+     */
+    private EditText orgTextEntry;
 
-    private String usernameText, passwordText, oldUsername, oldPassword;
+    /**
+     * The String value to set the text that was entered into the username text entry
+     */
+    private String usernameText;
+    /**
+     * The String value to set the text that was entered into the password text entry
+     */
+    private String passwordText;
+    /**
+     * The volley request Queue to make new Volley CRUDL operations
+     */
     private RequestQueue requestQueue;
-    private int oldOrgId;
+    /**
+     * Value of a user's organization ID, stored for updating
+     */
+    private String oldOrgId;
 
-
+    /**
+     * The function that creates and binds xml objects with functionalities for the account
+     * settings page
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     *
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -65,21 +124,21 @@ public class AccountSettingsActivity extends AppCompatActivity{
         }
 
         requestQueue = Volley.newRequestQueue(this);
-        backButton = (Button) findViewById(R.id.backButton);
+        Button backButton = (Button) findViewById(R.id.backButton);
         usernameTitle = (TextView) findViewById(R.id.usernameChangeText);
         usernameTextEntry = (EditText) findViewById(R.id.usernameChangeTextEntry);
-        usernameButton = (Button) findViewById(R.id.usernameChangeButton);
+        Button usernameButton = (Button) findViewById(R.id.usernameChangeButton);
         passwordTextEntry = (EditText) findViewById(R.id.passwordChangeTextEntry);
         passwordTextEntry2 = (EditText) findViewById(R.id.passwordChangeTextEntry2);
-        passwordButton = (Button) findViewById(R.id.passwordChangeButton);
+        Button passwordButton = (Button) findViewById(R.id.passwordChangeButton);
         orgTitle = (TextView) findViewById(R.id.orgChangeText);
         orgTextEntry = (EditText) findViewById(R.id.orgChangeTextEntry);
-        orgChangeButton = (Button) findViewById(R.id.orgChangeButton);
-        orgLeaveButton = (Button) findViewById(R.id.orgLeaveButton);
+        Button orgChangeButton = (Button) findViewById(R.id.orgChangeButton);
+        Button orgLeaveButton = (Button) findViewById(R.id.orgLeaveButton);
         usernameError = (TextView) findViewById(R.id.usernameChangeResponseText);
         passwordError = (TextView) findViewById(R.id.passwordChangeResponseText);
         orgError = (TextView) findViewById(R.id.orgChangeResponseText);
-        deleteButton = (Button) findViewById(R.id.deleteButton);
+        Button deleteButton = (Button) findViewById(R.id.deleteButton);
 
         try {
             String text = "Username: " + playerObject.getString("playerUsername");
@@ -211,7 +270,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     }
                 };
                 try {
-                    oldOrgId = playerObject.getInt("organization");
+                    oldOrgId = String.valueOf(playerObject.getInt("organization"));
                     playerObject.put("orgId", 1);
                     editUser(requestQueue, playerObject, callback);
                 } catch (JSONException e) {
@@ -223,6 +282,12 @@ public class AccountSettingsActivity extends AppCompatActivity{
         });
 
     }
+
+    /**
+     * Hashes a string input with encryption
+     * @param input The String you would like hashed
+     * @return The hashed string of the String input
+     */
     public static String hashString(String input) {
         try {
             // Create a MessageDigest instance for SHA-256
@@ -247,6 +312,14 @@ public class AccountSettingsActivity extends AppCompatActivity{
             return null;
         }
     }
+
+    /**
+     * Performs a PUT operation, editing a user in the database
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @param callback The function to return to after editing the user
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+     */
     public static void editUser(RequestQueue requestQueue, JSONObject player, final VolleyCallback callback) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
         int id = player.getInt("playerId");
@@ -283,6 +356,15 @@ public class AccountSettingsActivity extends AppCompatActivity{
         // Add the request to the provided Volley queue
         requestQueue.add(jsonObjectRequest);
     }
+
+    /**
+     * Completes the DELETE operation for a user, deleting them from the database,
+     * and exits to the title page
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+
+     */
     public void deleteUser(RequestQueue requestQueue, JSONObject player) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
         int id = player.getInt("playerId");
@@ -313,6 +395,13 @@ public class AccountSettingsActivity extends AppCompatActivity{
         requestQueue.add(jsonObjectRequest);
     }
 
+    /**
+     * Performs the GET CRUDL operation that gets the organization name of a user
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+
+     */
     public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
         String username = player.getString("playerUsername");
@@ -339,6 +428,14 @@ public class AccountSettingsActivity extends AppCompatActivity{
         // Add the request to the provided Volley queue
         requestQueue.add(stringRequest);
     }
+
+    /**
+     * Completes a PUT request to edit the organization of a user
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @param newUserOrg The desired new Organization ID for the user
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+     */
     public void setOrg(RequestQueue requestQueue, JSONObject player, String newUserOrg) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
         int id = player.getInt("playerId");
@@ -365,9 +462,24 @@ public class AccountSettingsActivity extends AppCompatActivity{
         // Add the request to the provided Volley queue
         requestQueue.add(stringRequest);
     }
-    // Define a callback interface for handling the response
+
+    /**
+     * A defined callback response function to operate specific instructions based
+     * on a success or a failure.
+     */
     public interface VolleyCallback {
+        /**
+         * Operates when a successful Volley CRUDL operation was performed
+         * @param result The resulting JSON object from the operation
+         * @throws JSONException An exception is thrown when the user's object or expected attributes aren't found
+         */
         void onSuccess(JSONObject result) throws JSONException;
+
+        /**
+         * Operates when an unsuccessful Volley CRUDL operation was performed
+         * @param error The Volley String error
+         * @throws JSONException An exception is thrown when the user's object or expected attributes aren't found
+         */
         void onError(String error) throws JSONException;
     }
 }

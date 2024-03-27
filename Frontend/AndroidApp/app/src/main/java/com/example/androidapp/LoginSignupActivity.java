@@ -23,26 +23,56 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
+/**
+ * The class that binds and dictates the fucntionality of xml design elements
+ * to login or signup users using Volley CRUDL requests.
+ */
 public class LoginSignupActivity extends AppCompatActivity {
-    EditText usernameEntry, passwordEntry;
-    static TextView errorText;
-    Button loginButton, signupButton, backButton;
-    String usernameText, passwordText;
+    /**
+     * The text entry box for the username for login/signup
+     */
+    EditText usernameEntry;
+    /**
+     * The text entry box for the password for login/signup
+     */
+    EditText passwordEntry;
+    /**
+     * The text box to display any Volley errors for login/signup
+     */
+    private static TextView errorText;
+    /**
+     * The string set to hold the value placed in the username text entry box
+     */
+    String usernameText;
+    /**
+     * The string set to hold the value placed in the password text entry box
+     */
+    String passwordText;
 
-    // Create a RequestQueue using Volley
+    /**
+     * The Volley request queue to help perform CRUDL operations
+     */
     private RequestQueue requestQueue;
-    private static final String TAG = LoginSignupActivity.class.getSimpleName();
 
 
+    /**
+     * The creation and binding of xml design elements to manage buttons and text boxes
+     * with functionality of a login/signup page.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     *
+     */
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_loginsignup);
 
-        loginButton = (Button) findViewById(R.id.Login_Button);
-        signupButton = (Button) findViewById(R.id.Signup_Button);
+        Button loginButton = (Button) findViewById(R.id.Login_Button);
+        Button signupButton = (Button) findViewById(R.id.Signup_Button);
         usernameEntry = (EditText) findViewById(R.id.Username_Entry);
         passwordEntry = (EditText) findViewById(R.id.Password_Entry);
-        backButton = (Button) findViewById(R.id.Back_Button1);
+        Button backButton = (Button) findViewById(R.id.Back_Button1);
         errorText = (TextView) findViewById(R.id.Error_Text);
         requestQueue = Volley.newRequestQueue(this);
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -105,11 +135,8 @@ public class LoginSignupActivity extends AppCompatActivity {
                 };
 
                 //Add a new user with volley
-                try {
-                    signupUser(requestQueue, usernameText, passwordText, callback);
-                } catch (JSONException e) {
-                    throw new RuntimeException(e);
-                }
+                signupUser(requestQueue, usernameText, passwordText, callback);
+
             }
         });
         backButton.setOnClickListener(new View.OnClickListener(){
@@ -121,6 +148,12 @@ public class LoginSignupActivity extends AppCompatActivity {
 
         });
     }
+
+    /**
+     * Hashes a string input with encryption
+     * @param input The String you would like hashed
+     * @return The hashed string of the String input
+     */
     public static String hashString(String input) {
         try {
             // Create a MessageDigest instance for SHA-256
@@ -145,6 +178,13 @@ public class LoginSignupActivity extends AppCompatActivity {
             return null;
         }
     }
+
+    /**
+     * Performs the GET CRUDL operation that gets object of an existing user
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param username The JSON player object's username with the account's username
+     * @param callback The defined function to run after a response or error was made by Volley
+     */
     // Make a GET request to retrieve user data
     public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/" + username;
@@ -177,8 +217,14 @@ public class LoginSignupActivity extends AppCompatActivity {
         requestQueue.add(jsonObjectRequest);
     }
 
-    // Make a POST request to create a new user
-    public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback) throws JSONException {
+    /**
+     * The POST CRUDL operation that creates a new user object in the database and logs you in
+     * @param requestQueue The Volley Request Queue that helps perform the CRUDL operation.
+     * @param username The username of the user, found from the text entry
+     * @param password The hashed password of the user, found and hashed from the text entry
+     * @param callback The defined function to run after a response or error was made by Volley
+     */
+    public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback){
         //url bad
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + hashString(password);
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(

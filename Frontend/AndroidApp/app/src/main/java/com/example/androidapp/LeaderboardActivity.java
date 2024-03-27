@@ -24,14 +24,37 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.Map;
 
+/**
+ * Controller for the Leaderboard screen to display the top 5 scoring
+ * players on the leaderboard by using xml object design.
+ */
 public class LeaderboardActivity extends AppCompatActivity{
+    /**
+     * The JSON object of the user, holding its information
+     */
     private JSONObject playerObject;
+    /**
+     * The JSON Array that is set with the top 5 scoring players
+     */
     private static JSONArray topPlayers;
+    /**
+     * The Volley request queue to perform the CRUDL operations
+     */
     private static RequestQueue requestQueue;
+    /**
+     * The error text box to display any Volley errors
+     */
     private static TextView errorBox;
-    private Button backButton;
 
 
+    /**
+     * Method to create and bind xml design units to the Leaderboard screen
+     * to view, press, and set display.
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     *
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -52,7 +75,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                 e.printStackTrace();
             }
         }
-        backButton = (Button) findViewById(R.id.backButton);
+        Button backButton = (Button) findViewById(R.id.backButton);
         errorBox = (TextView)findViewById(R.id.errorBox);
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -90,6 +113,9 @@ public class LeaderboardActivity extends AppCompatActivity{
         }
     }
 
+    /**
+     * The Get request to get a JSON Array of the top scoring 5 players and set them to topPlayers
+     */
     public static void getTopPlayers(){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
