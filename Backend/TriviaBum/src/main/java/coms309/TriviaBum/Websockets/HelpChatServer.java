@@ -33,7 +33,7 @@ public class HelpChatServer {
     private static Map<Session, String > sessionUsernameMap = new Hashtable< >();
     private static Map < String, Session > usernameSessionMap = new Hashtable < > ();
 
-    private static Queue<String> helpQueue = new LinkedList<>(); // Queue to maintain users waiting for help
+    private static LinkedList<String> helpQueue = new LinkedList<>(); // Queue to maintain users waiting for help
 
 
     // server side logger
@@ -80,7 +80,7 @@ public class HelpChatServer {
         String username = sessionUsernameMap.get(session);
         sessionUsernameMap.remove(session);
         usernameSessionMap.remove(username);
-        helpQueue.remove(username); // Remove user from the help queue
+
 
         String message = username + " disconnected";
 
@@ -109,7 +109,7 @@ public class HelpChatServer {
 
     // Method to get the user at the top of the queue
     public static String getTopOfQueue() {
-        return helpQueue.peek();
+        return helpQueue.pop();
     }
 
     public void connectAdminToUserAtTop() {

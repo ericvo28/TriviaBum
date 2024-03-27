@@ -16,27 +16,29 @@ public class UserController {
 
     @Autowired
     UserRepository userRepository;
+    @Autowired
+    OrganizationRepository organizationRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
     @GetMapping(path = "users")
-    List<User> getAllUsers(){
+    List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
     @PostMapping(path = "users/post/{username}/{password}")
-    User PostUserByPath( @PathVariable String username, @PathVariable String password){
-        User newUser = new User (username, password);
+    User PostUserByPath(@PathVariable String username, @PathVariable String password) {
+        User newUser = new User(username, password);
         return userRepository.save(newUser);
 
     }
 
     @GetMapping(path = "users/{username}")
-    User GetUserByPath(@PathVariable String username){
+    User GetUserByPath(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
-        for(int i = 0; i < userList.size(); i++){
-            if(userList.get(i).getPlayerUsername().equals(username)){
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
                 return userList.get(i);
             }
         }
@@ -44,22 +46,22 @@ public class UserController {
     }
 
     @PutMapping("users/{id}")
-    Optional<User> updateUser(@PathVariable Long id, @RequestBody User request){
-        if(userRepository.findById(id) == null){
+    Optional<User> updateUser(@PathVariable Long id, @RequestBody User request) {
+        if (userRepository.findById(id) == null) {
             return null;
         }
 
         double totalCorrect = request.getTotalCorrect();
         double totalQuestions = request.getTotalQuestions();
 
-        request.setCorrectRatio(totalCorrect/totalQuestions);
+        request.setCorrectRatio(totalCorrect / totalQuestions);
 
         userRepository.save(request);
         return userRepository.findById(id);
     }
 
     @DeleteMapping(path = "users/{id}")
-    String deleteUser(@PathVariable Long id){
+    String deleteUser(@PathVariable Long id) {
         userRepository.deleteById(id);
         return success;
     }
@@ -77,22 +79,22 @@ public class UserController {
     }
 
     @GetMapping(path = "users/{username}/totalcorrect")
-    int GetTotalCorrect(@PathVariable String username){
+    int GetTotalCorrect(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
-        for(int i = 0; i < userList.size(); i++){
-            if(userList.get(i).getPlayerUsername().equals(username)){
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
                 return userList.get(i).getTotalCorrect();
             }
         }
-    return 0;
+        return 0;
 
     }
 
     @GetMapping(path = "users/{username}/currenstreak")
-    int GetCurrentStreak(@PathVariable String username){
+    int GetCurrentStreak(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
-        for(int i = 0; i < userList.size(); i++){
-            if(userList.get(i).getPlayerUsername().equals(username)){
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
                 return userList.get(i).getCurrentStreak();
             }
         }
@@ -101,10 +103,10 @@ public class UserController {
     }
 
     @GetMapping(path = "users/{username}/longeststreak")
-    int GetLongestStreak(@PathVariable String username){
+    int GetLongestStreak(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
-        for(int i = 0; i < userList.size(); i++){
-            if(userList.get(i).getPlayerUsername().equals(username)){
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
                 return userList.get(i).getLongestStreak();
             }
         }
@@ -113,10 +115,10 @@ public class UserController {
     }
 
     @GetMapping(path = "users/{username}/correctratio")
-    double GetCorrectRatio(@PathVariable String username){
+    double GetCorrectRatio(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
-        for(int i = 0; i < userList.size(); i++){
-            if(userList.get(i).getPlayerUsername().equals(username)){
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
                 return userList.get(i).getCorrectRatio();
             }
         }
@@ -124,8 +126,35 @@ public class UserController {
 
     }
 
-    @GetMapping(path = "users/{id}/organization")
-    Organization getOrganization(@PathVariable Organization organization) {
-        return organization;
+    @PutMapping(path = "userorg/{userId}/{newOrgId}")
+    public User setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
+        // Retrieve the user by ID
+        Optional<User> optionalUser = userRepository.findById(userId);
+
+            User user = optionalUser.get();
+
+            // Retrieve the organization by ID
+            Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
+            if (optionalOrganization.isPresent()) {
+                Organization newOrganization = optionalOrganization.get();
+
+                // Update user's organization
+                user.setOrganization(newOrganization);
+
+                // Save the updated user entity
+                return userRepository.save(user);
+            }
+
+        return user;
+    }
+    @GetMapping(path = "userorg/{username}")
+    Organization getOrganization(@PathVariable String username) {
+        List<User> userList = userRepository.findAll();
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
+                return userList.get(i).getOrganization();
+            }
+        }
+        return null;
     }
 }

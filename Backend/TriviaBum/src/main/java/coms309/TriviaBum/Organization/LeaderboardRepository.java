@@ -1,10 +1,9 @@
-package coms309.TriviaBum.Organization;
-
-import coms309.TriviaBum.Users.User;
-import org.springframework.data.jpa.repository.JpaRepository;
-
-import java.util.List;
-
-public interface LeaderboardRepository extends JpaRepository<Leaderboard, Long> {
-    List<Leaderboard> findTop5ByOrderByScoreDesc();
-}
+//import org.springframework.data.jpa.repository.JpaRepository;
+//import org.springframework.stereotype.Repository;
+//import java.util.List;
+//import coms309.TriviaBum.Organization.Leader;
+//
+//@Repository
+//public interface LeaderboardRepository extends JpaRepository<Leaderboard, Long> {
+//    List<Leaderboard> findTop5ByOrderByScoreDesc();
+//}
