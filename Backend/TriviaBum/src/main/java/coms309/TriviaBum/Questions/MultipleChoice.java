@@ -20,6 +20,7 @@ public class MultipleChoice{
 
 
     /**
+     * constructor for multiplechoice question object
      *
      * @param correctAnswer the correct answer string
      * @param incorrectAnswer1 one of the incorrect answer strings
