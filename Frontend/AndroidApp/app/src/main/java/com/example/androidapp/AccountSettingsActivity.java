@@ -155,6 +155,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
         }
 
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the Game Menu with its information
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(AccountSettingsActivity.this, GameMenuActivity.class);
@@ -164,6 +168,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
         });
         usernameButton.setOnClickListener(new View.OnClickListener() {
 
+            /**
+             * Attempts to edit the username
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 usernameText = usernameTextEntry.getText().toString();
@@ -174,6 +182,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 }
 
                 AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
+                    /**
+                     * Displays the successful operation response in the username textbox
+                     * @param result The resulting JSON object from the operation
+                     */
                     @Override
                     public void onSuccess(JSONObject result) {
                         String text = "Success! Changed to " + usernameText;
@@ -182,6 +194,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
                         usernameTitle.setText(text);
                     }
 
+                    /**
+                     * Display the error message in the user text box from the Volley query
+                     * @param error The Volley String error
+                     */
                     @Override
                     public void onError(String error) {
                         usernameError.setText(error);
@@ -198,6 +214,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
         });
         passwordButton.setOnClickListener(new View.OnClickListener() {
 
+            /**
+             * Attempts to change the password
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 if (passwordTextEntry.getText().toString().equals(passwordTextEntry2.getText().toString())) {
@@ -231,7 +251,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
             }
         });
         deleteButton.setOnClickListener(new View.OnClickListener() {
-
+            /**
+             * Attempts to delete the user
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 try {
@@ -243,6 +266,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
 
         });
         orgChangeButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * Attempts to change the user's organization
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 String orgId = orgTextEntry.getText().toString();
@@ -254,6 +281,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
             }
         });
         orgLeaveButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * Attempts to leave the user's organization
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
@@ -329,7 +360,12 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 Request.Method.PUT,
                 url,
                 player,
+
                 new Response.Listener<JSONObject>() {
+                    /**
+                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                     * @param response The Volley JSON object response from the PUT request
+                     */
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
@@ -341,6 +377,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * Calls the error function to display the error message for the appropriate change
+                     * @param error The Volley error that caused the PUT request to fail
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
@@ -375,6 +415,10 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 url,
                 player,
                 new Response.Listener<JSONObject>() {
+                    /**
+                     * On a successful deletion of a user, the user is routed back to the login/signup screen
+                     * @param response The JSON Object returned from the DELETE request
+                     */
                     @Override
                     public void onResponse(JSONObject response) {
 
@@ -382,7 +426,12 @@ public class AccountSettingsActivity extends AppCompatActivity{
                         startActivity(intent);
                     }
                 },
+
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful deletion of a user, the user is shown the error in the error textbox
+                     * @param error The Volley error causing the unsuccessful DELETE request
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
@@ -411,12 +460,20 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 Request.Method.GET,
                 url,
                 new Response.Listener<String>() {
+                    /**
+                     * On a successful GET request, the organization text display is updated to show the user's organization
+                     * @param response The String of the user's organization from the GET request
+                     */
                     @Override
                     public void onResponse(String response) {
                         orgTitle.setText("Organization: " + response);
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the error is displayed to the text box
+                     * @param error The Volley error that caused an unsuccessful GET request
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
@@ -445,12 +502,20 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 Request.Method.PUT,
                 url,
                 new Response.Listener<String>() {
+                    /**
+                     * On a successful PUT request, the users new organization is displayed
+                     * @param response The String of the user's new organization from the PUT request
+                     */
                     @Override
                     public void onResponse(String response) {
                         orgTitle.setText("Organization: " + response);
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful PUT request, the Volley Error is displayed to the screen
+                     * @param error The Volley error causing the request to fail
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors

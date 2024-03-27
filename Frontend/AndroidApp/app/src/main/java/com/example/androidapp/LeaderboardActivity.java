@@ -78,6 +78,10 @@ public class LeaderboardActivity extends AppCompatActivity{
         Button backButton = (Button) findViewById(R.id.backButton);
         errorBox = (TextView)findViewById(R.id.errorBox);
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the GameMenu page with their info
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(LeaderboardActivity.this, GameMenuActivity.class);
@@ -119,9 +123,13 @@ public class LeaderboardActivity extends AppCompatActivity{
     public static void getTopPlayers(){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
-                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard",
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top",
                 null,
                 new Response.Listener<JSONArray>() {
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
                     @Override
                     public void onResponse(JSONArray response) {
                         topPlayers = response;
@@ -129,6 +137,10 @@ public class LeaderboardActivity extends AppCompatActivity{
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors

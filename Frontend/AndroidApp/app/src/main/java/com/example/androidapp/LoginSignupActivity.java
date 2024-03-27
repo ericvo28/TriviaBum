@@ -43,7 +43,7 @@ public class LoginSignupActivity extends AppCompatActivity {
     /**
      * The string set to hold the value placed in the username text entry box
      */
-    String usernameText;
+    static String usernameText;
     /**
      * The string set to hold the value placed in the password text entry box
      */
@@ -76,70 +76,39 @@ public class LoginSignupActivity extends AppCompatActivity {
         errorText = (TextView) findViewById(R.id.Error_Text);
         requestQueue = Volley.newRequestQueue(this);
         loginButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Attempts to login as a user with the given credentials
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 usernameText = usernameEntry.getText().toString();
                 passwordText = passwordEntry.getText().toString();
 
-                //Do the functionality for checking the username and password
-                VolleyCallback callback1 = new VolleyCallback() {
-                    @Override
-                    public void onSuccess(JSONObject result) throws JSONException {
-                        if(result == null){
-                            errorText.setText("Username not found");
-                        }
-                        else{
-
-                            if(result.getString("playerUsername").equals(usernameText) && result.getString("playerHashedPassword").equals(hashString(passwordText))) {
-                                errorText.setText("Success");
-                                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
-                                intent.putExtra("playerObject", result.toString());
-                                startActivity(intent);
-                            }
-                            else{
-                                errorText.setText("Incorrect Password");
-                            }
-                        }
-                    }
-
-                    @Override
-                    public void onError(String error) {
-                        errorText.setText(error);
-                    }
-                };
-
                 //grab the json object of the user with volley
-                loginUser(requestQueue, usernameText,  callback1);
+                loginUser(requestQueue, usernameText);
 
             }
         });
         signupButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Attempts to sign up a user with the entered credentials
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 String usernameText = usernameEntry.getText().toString();
                 String passwordText = passwordEntry.getText().toString();
-
-                VolleyCallback callback = new VolleyCallback() {
-                    @Override
-                public void onSuccess(JSONObject result) {
-                        errorText.setText("Success: New user "+ usernameText + "added");
-                        Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
-                        intent.putExtra("playerObject", result.toString());
-                        startActivity(intent);
-                }
-
-                    @Override
-                    public void onError(String error) {
-                        errorText.setText(error);;
-                    }
-                };
-
                 //Add a new user with volley
-                signupUser(requestQueue, usernameText, passwordText, callback);
+                signupUser(requestQueue, usernameText, passwordText);
 
             }
         });
         backButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * Sends user back to the main screen
+              * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v){
                 Intent intent = new Intent(LoginSignupActivity.this, MainActivity.class);
@@ -183,10 +152,9 @@ public class LoginSignupActivity extends AppCompatActivity {
      * Performs the GET CRUDL operation that gets object of an existing user
      * @param requestQueue The volley request queue to run CRUDL operations
      * @param username The JSON player object's username with the account's username
-     * @param callback The defined function to run after a response or error was made by Volley
      */
     // Make a GET request to retrieve user data
-    public static void loginUser(RequestQueue requestQueue, String username, final VolleyCallback callback) {
+    public void loginUser(RequestQueue requestQueue, String username) {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/" + username;
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
@@ -194,21 +162,44 @@ public class LoginSignupActivity extends AppCompatActivity {
                 url,
                 null,
                 new Response.Listener<JSONObject>() {
+                    /**
+                     * On a successful GET request, check the password, if correct, display a success message, and route the user to the GameMenu page
+                     * If the password is not correct, display the password was incorrect
+                     * @param response The Volley returned JSONObject of the user with the username
+                     */
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
-                        try {
-                            callback.onSuccess(response);
-                        } catch (JSONException e) {
-                            errorText.setText(e.toString());
+                        if(response == null){
+                            errorText.setText("Username not found");
+                        }
+                        else{
+
+                            try {
+                                if(response.getString("playerUsername").equals(usernameText) && response.getString("playerHashedPassword").equals(hashString(passwordText))) {
+                                    errorText.setText("Success");
+                                    Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                                    intent.putExtra("playerObject", response.toString());
+                                    startActivity(intent);
+                                }
+                                else{
+                                    errorText.setText("Incorrect Password");
+                                }
+                            } catch (JSONException e) {
+                                throw new RuntimeException(e);
+                            }
                         }
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, display the error message to the screen
+                     * @param error The Volley error that caused the GET request to fail
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        callback.onError(error.toString());
+                        errorText.setText(error.toString());
                     }
                 }
         );
@@ -222,9 +213,8 @@ public class LoginSignupActivity extends AppCompatActivity {
      * @param requestQueue The Volley Request Queue that helps perform the CRUDL operation.
      * @param username The username of the user, found from the text entry
      * @param password The hashed password of the user, found and hashed from the text entry
-     * @param callback The defined function to run after a response or error was made by Volley
      */
-    public static void signupUser(RequestQueue requestQueue, String username, String password, final VolleyCallback callback){
+    public void signupUser(RequestQueue requestQueue, String username, String password){
         //url bad
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + hashString(password);
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
@@ -233,32 +223,33 @@ public class LoginSignupActivity extends AppCompatActivity {
                 //json body request
                 null,
                 new Response.Listener<JSONObject>() {
+                    /**
+                     * On a successful response, display the success message and send user to the GameMenu page
+                     * @param response The Volley returned JSONObject of the user
+                     */
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
-                        try {
-                            callback.onSuccess(response);
-                        } catch (JSONException e) {
-                            errorText.setText(e.toString());
-                        }
+                        errorText.setText("Success: New user "+ usernameText + "added");
+                        Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                        intent.putExtra("playerObject", response.toString());
+                        startActivity(intent);
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful POST request, display the error to the screen
+                     * @param error The Volley error that caused a failure in the POST request
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        callback.onError(error.toString());
+                        errorText.setText(error.toString());
                     }
                 }
         );
 
         // Add the request to the provided Volley queue
         requestQueue.add(jsonObjectRequest);
-    }
-
-    // Define a callback interface for handling the response
-    public interface VolleyCallback {
-        void onSuccess(JSONObject result) throws JSONException;
-        void onError(String error);
     }
 }

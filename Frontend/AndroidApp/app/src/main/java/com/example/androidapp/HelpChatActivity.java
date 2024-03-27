@@ -119,6 +119,10 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
         }
 
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the GameMenu page
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(HelpChatActivity.this, GameMenuActivity.class);
@@ -127,6 +131,10 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
             }
         });
         connectButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Attempts to connect the user to the websocket ws://{serverURL}/help/{username}
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 // Connect to WebSocket server
@@ -148,6 +156,10 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
         });
 
         sendButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Attempts to send a message over the websocket connection
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 // Send message
@@ -226,13 +238,22 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
         StringRequest stringRequest = new StringRequest(
                 Request.Method.GET,
                 url,
+
                 new Response.Listener<String>() {
+                    /**
+                     * On a successful GET request, the next username is set as an instance variable
+                     * @param response The Volley response of the String of the next username in the queue
+                     */
                     @Override
                     public void onResponse(String response) {
                         nextUsername = response;
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the error is added to the scrolling text box
+                     * @param error The Volley error causing the request to fail
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors

@@ -33,6 +33,10 @@ public class CreditsActivity extends AppCompatActivity {
         Button backButton = findViewById(R.id.credits_back_button);
 
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the Main Activity
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(CreditsActivity.this, MainActivity.class);
