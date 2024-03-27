@@ -7,10 +7,25 @@ import java.util.Optional;
 import coms309.TriviaBum.Helpers.Q4RequestParser;
 import coms309.TriviaBum.Helpers.Q4RequestParserID;
 import coms309.TriviaBum.Users.User;
+import io.swagger.v3.oas.annotations.OpenAPIDefinition;
+import io.swagger.v3.oas.annotations.info.Info;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import org.springframework.web.bind.annotation.*;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+
 @RestController
+//@Api(tags = "MultipleChoice Controller", description = "Controller for multiple choice question objects")
+@OpenAPIDefinition(
+        info = @Info(
+                title = "Multiplechoice question",
+                version = "1.0",
+                description = "Your API Description"
+        )
+)
 public class MultipleChoiceController{
     @Autowired
     MultipleChoiceRepository MCquestionRepository;
@@ -22,6 +37,7 @@ public class MultipleChoiceController{
      * Method to get all questions
      * @return an array of all of the multiplechoice question objects
      */
+    @Operation(summary = "Method to get all questions")
     @GetMapping(path = "/multiplechoicequestions")
     List<MultipleChoice> getAllQuestions(){
         return MCquestionRepository.findAll();
@@ -32,6 +48,7 @@ public class MultipleChoiceController{
      * @param id The ID of the question you are trying to find
      * @return the multiplechoice object associated with the ID given
      */
+    @Operation(summary = "Method to get a certain multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/{id}")
     MultipleChoice findById(@PathVariable Long id){
         return MCquestionRepository.getReferenceById(id);
@@ -43,6 +60,7 @@ public class MultipleChoiceController{
      * @param question the exact question string of the question ID you are trying to find
      * @return the associated ID of the question, or returns an error message
      */
+    @Operation(summary = "Method to get the ID number of a multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/{question}")
     Object getMultipleChoiceId(@PathVariable String question){
         for(int i = 0; i < MCquestionRepository.count(); i++) {
@@ -59,6 +77,7 @@ public class MultipleChoiceController{
      * @param id the ID of the question you are trying to search about
      * @return returns the string of the correct answer
      */
+    @Operation(summary = "Method used to get the correct answer of a multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/getanswer1/{id}")
     String getAnswer1(@PathVariable Long id){
         MultipleChoice temp = MCquestionRepository.getReferenceById(id);
@@ -70,6 +89,7 @@ public class MultipleChoiceController{
      * @param id the ID of the question you are trying to search about
      * @return returns the string of the first incorrect answer
      */
+    @Operation(summary = "Method used to get the first incorrect answer of a multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/getanswer2/{id}")
     String getAnswer2(@PathVariable Long id){
         MultipleChoice temp = MCquestionRepository.getReferenceById(id);
@@ -81,6 +101,7 @@ public class MultipleChoiceController{
      * @param id the ID of the question you are trying to search about
      * @return returns the string of the second answer
      */
+    @Operation(summary = "Method used to get the second incorrect answer of a multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/getanswer3/{id}")
     String getAnswer3(@PathVariable Long id){
         MultipleChoice temp = MCquestionRepository.getReferenceById(id);
@@ -92,6 +113,7 @@ public class MultipleChoiceController{
      * @param id the ID of the question you are trying to find
      * @return returns the string of the third incorrect answer
      */
+    @Operation(summary = "Method used to get the third incorrect answer of a multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/getanswer4/{id}")
     String getAnswer4(@PathVariable Long id){
         MultipleChoice temp = MCquestionRepository.getReferenceById(id);
@@ -103,6 +125,7 @@ public class MultipleChoiceController{
      * @param id the ID of the question you are trying to search about
      * @return returns the string of the question
      */
+    @Operation(summary = "Method to get the question of a multiplechoice question object")
     @GetMapping(path = "/multiplechoicequestion/getquestion/{id}")
     String getQuestion(@PathVariable Long id){
         MultipleChoice temp = MCquestionRepository.getReferenceById(id);
@@ -114,6 +137,7 @@ public class MultipleChoiceController{
      * @param id the ID of the question you are trying to search about
      * @return a string based that reads either success or failure depending on if the delete task worked
      */
+    @Operation(summary = "Method used to delete a multiplechoice question object from its respective repository")
     @DeleteMapping(path = "/multiplechoicequestion/{id}")
     String deleteMultipleChoice(@PathVariable Long id){
         MCquestionRepository.deleteById(id);
@@ -140,6 +164,7 @@ public class MultipleChoiceController{
      *                 this is used with the Q4parser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
+    @Operation(summary = "Method used to create a new multiplechoice question object")
     @PostMapping(path = "/multiplechoicequestion/create")
     String createMultipleChoiceRB(@RequestBody String question){
         Q4RequestParser temp = new Q4RequestParser(question);
@@ -156,6 +181,7 @@ public class MultipleChoiceController{
      *      *                 this is used with the Q4parser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
+    @Operation(summary = "Method used to edit an already existing multiplechoice question object")
     @PutMapping(path = "multiplechoicequestion/edit")
     String editMultipleChoice(@RequestBody String question){
         try {
