@@ -1,28 +1,21 @@
-package coms309.TriviaBum.Questions;
+package coms309.TriviaBum.Questions.PutInOrder;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 import coms309.TriviaBum.Helpers.Q4RequestParser;
 import coms309.TriviaBum.Helpers.Q4RequestParserID;
-import coms309.TriviaBum.Users.User;
-import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.Parameter;
-import io.swagger.v3.oas.annotations.info.Info;
-import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 
 @RestController
 public class PutInOrderController {
     @Autowired
-    PutInOrderRepository PutInOrderRepository;
+    coms309.TriviaBum.Questions.PutInOrder.PutInOrderRepository PutInOrderRepository;
     private final String success = "{\"message\":\"success\"}";
     private final String failure = "{\"message\":\"failure\"}";
 

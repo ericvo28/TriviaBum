@@ -1,4 +1,4 @@
-package coms309.TriviaBum.Websockets;
+package coms309.TriviaBum.Websockets.HelpChat;
 
 
 import jakarta.websocket.*;
@@ -7,24 +7,15 @@ import jakarta.websocket.server.ServerEndpoint;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Controller;
 
 import java.io.IOException;
 import java.util.Hashtable;
-import java.util.List;
 import java.util.Map;
 import java.util.LinkedList;
-import java.util.Queue;
-import java.util.concurrent.ConcurrentHashMap;
 
 
 import jakarta.websocket.OnOpen;
-import jakarta.websocket.server.ServerEndpoint;
 import org.springframework.stereotype.Component;
-import org.springframework.web.socket.server.standard.ServerEndpointExporter;
 
 @ServerEndpoint("/help/{username}")
 @Component

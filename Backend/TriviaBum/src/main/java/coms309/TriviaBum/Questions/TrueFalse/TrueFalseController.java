@@ -1,10 +1,9 @@
-package coms309.TriviaBum.Questions;
+package coms309.TriviaBum.Questions.TrueFalse;
 
 import java.util.List;
 
 import coms309.TriviaBum.Helpers.Q2RequestParserID;
 import coms309.TriviaBum.Helpers.Q4RequestParser;
-import coms309.TriviaBum.Helpers.Q4RequestParserID;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -12,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 public class TrueFalseController {
     @Autowired
-    coms309.TriviaBum.Questions.TrueFalseRepository TrueFalseRepository;
+    coms309.TriviaBum.Questions.TrueFalse.TrueFalseRepository TrueFalseRepository;
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 

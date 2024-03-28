@@ -1,21 +1,15 @@
-package coms309.TriviaBum.Questions;
+package coms309.TriviaBum.Questions.MultipleChoice;
 
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 
 import coms309.TriviaBum.Helpers.Q4RequestParser;
 import coms309.TriviaBum.Helpers.Q4RequestParserID;
-import coms309.TriviaBum.Users.User;
-import io.swagger.v3.oas.annotations.OpenAPIDefinition;
 import io.swagger.v3.oas.annotations.Parameter;
-import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 @RestController
 //@Api(tags = "MultipleChoice Controller", description = "Controller for multiple choice question objects")
