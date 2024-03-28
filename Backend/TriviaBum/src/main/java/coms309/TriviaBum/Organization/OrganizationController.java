@@ -2,6 +2,7 @@ package coms309.TriviaBum.Organization;
 
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,11 +17,14 @@ public class OrganizationController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
+    @Operation(summary = "Method to get all organizations")
     @GetMapping(path = "organizations")
     List<Organization> getAllOrganizations(){
         return organizationRepository.findAll();
     }
 
+
+    @Operation(summary = "Method to make a new organization")
     @PostMapping(path = "organizations/post/{organizationname}")
     Organization PostOrganizationByPath( @PathVariable String organizationname){
         Organization newOrganization = new Organization(organizationname);
@@ -29,6 +33,7 @@ public class OrganizationController {
 
     }
 
+    @Operation(summary = "Method to return organization object by orgName")
     @GetMapping(path = "organizations/{organizationname}")
     Organization GetOrganizationByPath(@PathVariable String organizationname){
         List<Organization> organizationList = organizationRepository.findAll();
@@ -40,6 +45,8 @@ public class OrganizationController {
         return null;
     }
 
+
+    @Operation(summary = "Method to update organization by orgId and org json object")
     @PutMapping("organizations/{id}")
     Optional<Organization> updateOrganization(@PathVariable Long id, @RequestBody Organization request){
         if(organizationRepository.findById(id) == null){
@@ -49,6 +56,7 @@ public class OrganizationController {
         return organizationRepository.findById(id);
     }
 
+    @Operation(summary = "Method to delete organization by ID")
     @DeleteMapping(path = "organizations/{id}")
     String deleteOrganization(@PathVariable Long id){
         organizationRepository.deleteById(id);
