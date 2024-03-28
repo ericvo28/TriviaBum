@@ -33,6 +33,9 @@ public class User {
     private String playerUsername;
     private String playerHashedPassword;
 
+    private boolean isAdmin;
+    private boolean isQuestionMaster;
+
     private int totalQuestions;
 
     private int totalCorrect;
@@ -51,6 +54,9 @@ public class User {
         this.currentStreak = 0;
         this.longestStreak = 0;
         this.correctRatio = 0;
+        this.isAdmin = false;
+        this.isQuestionMaster = false;
+
     }
 
     public User() {
@@ -100,5 +106,21 @@ public class User {
     public void setOrganization(Organization organization) {
         this.organization = organization;
     }
-    
+
+    public Boolean getAdmin() {
+        return isAdmin;
+    }
+
+    public void setAdmin(Boolean admin) {
+        this.isAdmin = admin;
+    }
+
+
+    public boolean isQuestionMaster() {
+        return isQuestionMaster;
+    }
+
+    public void setQuestionMaster(boolean questionMaster) {
+        isQuestionMaster = questionMaster;
+    }
 }
