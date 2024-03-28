@@ -4,6 +4,7 @@ import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,11 +23,14 @@ public class UserController {
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
 
+
+    @Operation(summary = "Method to get all users")
     @GetMapping(path = "users")
     List<User> getAllUsers() {
         return userRepository.findAll();
     }
 
+    @Operation(summary = "Method to make a new user")
     @PostMapping(path = "users/post/{username}/{password}")
     User PostUserByPath(@PathVariable String username, @PathVariable String password) {
         User newUser = new User(username, password);
@@ -34,6 +38,7 @@ public class UserController {
 
     }
 
+    @Operation(summary = "Method to get user's json object by their username")
     @GetMapping(path = "users/{username}")
     User GetUserByPath(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
@@ -45,6 +50,7 @@ public class UserController {
         return null;
     }
 
+    @Operation(summary = "Method to update user information by ID and user json object")
     @PutMapping("users/{id}")
     Optional<User> updateUser(@PathVariable Long id, @RequestBody User request) {
         if (userRepository.findById(id) == null) {
@@ -60,12 +66,14 @@ public class UserController {
         return userRepository.findById(id);
     }
 
+    @Operation(summary = "Method to delete a user by ID")
     @DeleteMapping(path = "users/{id}")
     String deleteUser(@PathVariable Long id) {
         userRepository.deleteById(id);
         return success;
     }
 
+    @Operation(summary = "Method to get a user's total questions answered")
     @GetMapping(path = "users/{username}/totalquestions")
     int GetTotalQuestions(@PathVariable String username) {
 
@@ -78,6 +86,7 @@ public class UserController {
         return 0;
     }
 
+    @Operation(summary = "Method to get a user's total correct questions")
     @GetMapping(path = "users/{username}/totalcorrect")
     int GetTotalCorrect(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
@@ -90,6 +99,7 @@ public class UserController {
 
     }
 
+    @Operation(summary = "Method to get a user's current streak")
     @GetMapping(path = "users/{username}/currenstreak")
     int GetCurrentStreak(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
@@ -102,6 +112,7 @@ public class UserController {
 
     }
 
+    @Operation(summary = "Method to get a user's longest streak")
     @GetMapping(path = "users/{username}/longeststreak")
     int GetLongestStreak(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
@@ -114,6 +125,7 @@ public class UserController {
 
     }
 
+    @Operation(summary = "Method to get get a user's correct ratio")
     @GetMapping(path = "users/{username}/correctratio")
     double GetCorrectRatio(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
@@ -126,6 +138,7 @@ public class UserController {
 
     }
 
+    @Operation(summary = "Method to assign user to organization")
     @PutMapping(path = "userorg/{userId}/{newOrgId}")
     public String setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
         // Retrieve the user by ID
@@ -148,6 +161,7 @@ public class UserController {
             return newOrganization.getOrgName();
 
     }
+    @Operation(summary = "Method to get organization that user belongs to")
     @GetMapping(path = "userorg/{username}")
     String getOrganization(@PathVariable String username) {
         List<User> userList = userRepository.findAll();
