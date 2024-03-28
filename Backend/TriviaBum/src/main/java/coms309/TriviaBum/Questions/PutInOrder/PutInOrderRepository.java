@@ -1,6 +1,6 @@
-package coms309.TriviaBum.Questions;
+package coms309.TriviaBum.Questions.PutInOrder;
 
-import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Questions.PutInOrder.PutInOrder;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface PutInOrderRepository extends JpaRepository<PutInOrder, Long> {

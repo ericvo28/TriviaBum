@@ -1,4 +1,6 @@
-package coms309.TriviaBum.Questions;
+package coms309.TriviaBum.Questions.Select;
+
+import coms309.TriviaBum.Questions.QuestionType;
 
 public class Select{
 

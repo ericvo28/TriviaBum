@@ -1,4 +1,4 @@
-package coms309.TriviaBum.Websockets;
+package coms309.TriviaBum.Websockets.HelpChat;
 
 import java.util.Date;
 

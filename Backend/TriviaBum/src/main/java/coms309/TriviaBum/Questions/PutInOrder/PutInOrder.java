@@ -1,6 +1,7 @@
-package coms309.TriviaBum.Questions;
+package coms309.TriviaBum.Questions.PutInOrder;
 
 
+import coms309.TriviaBum.Questions.QuestionType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
