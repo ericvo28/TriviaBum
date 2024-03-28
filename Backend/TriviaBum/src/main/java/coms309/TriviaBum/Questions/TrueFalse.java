@@ -1,6 +1,5 @@
 package coms309.TriviaBum.Questions;
 import jakarta.persistence.Entity;
-import coms309.TriviaBum.Questions.Question;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -16,7 +15,12 @@ public class TrueFalse{
     @Id
     private int id;
 
-
+    /**
+     * Constructor for the TrueFalse question object
+     * @param correctAnswer String containing the correct answer
+     * @param incorrectAnswer String containing the incorrect answer
+     * @param question String containing the question
+     */
     public TrueFalse(String correctAnswer, String incorrectAnswer, String question){
         this.correctAnswer = correctAnswer;
         this.incorrectAnswer = incorrectAnswer;
