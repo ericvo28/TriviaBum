@@ -25,6 +25,9 @@ import android.widget.Spinner;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * loads the trivia games main menu, allowing the user to edit settings use chats edit questions and play the game.
+ */
 public class GameMenuActivity extends AppCompatActivity{
     /**
      * button starts previous activity.

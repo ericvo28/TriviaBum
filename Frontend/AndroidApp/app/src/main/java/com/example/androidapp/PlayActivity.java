@@ -29,6 +29,9 @@ import java.sql.SQLOutput;
 import java.util.Random;
 import com.example.androidapp.AccountSettingsActivity;
 
+/**
+ * Class that implements all of the aspects of the "trivia game" allowing users to answer questions and receive feedback with their answers.
+ */
 public class PlayActivity extends AppCompatActivity {
     /**
      * Selectable button on screen for question.

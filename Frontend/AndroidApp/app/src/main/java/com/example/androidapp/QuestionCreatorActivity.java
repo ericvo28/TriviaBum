@@ -20,6 +20,9 @@ import com.android.volley.toolbox.Volley;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Class that implements an activity that is used to control the creation/deletion/editing of questions through the app.
+ */
 public class QuestionCreatorActivity extends AppCompatActivity {
 
     /**

@@ -14,6 +14,9 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+/**
+ * Class that implements a global chat room for Users through the game menu.
+ */
 public class GlobalChatActivity extends AppCompatActivity implements WebSocketListener {
 
     /**
