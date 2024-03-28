@@ -8,24 +8,17 @@ import coms309.TriviaBum.Helpers.Q4RequestParser;
 import coms309.TriviaBum.Helpers.Q4RequestParserID;
 import coms309.TriviaBum.Users.User;
 import io.swagger.v3.oas.annotations.OpenAPIDefinition;
-import io.swagger.v3.oas.annotations.info.Info;
+import io.swagger.v3.oas.annotations.Parameter;
+import org.springdoc.api.annotations.ParameterObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import org.springframework.web.bind.annotation.*;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 
 @RestController
 //@Api(tags = "MultipleChoice Controller", description = "Controller for multiple choice question objects")
-@OpenAPIDefinition(
-        info = @Info(
-                title = "Multiplechoice question",
-                version = "1.0",
-                description = "Your API Description"
-        )
-)
 public class MultipleChoiceController{
     @Autowired
     MultipleChoiceRepository MCquestionRepository;
@@ -164,6 +157,7 @@ public class MultipleChoiceController{
      *                 this is used with the Q4parser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
+    @Parameter(description = "The field must contain the correct answer, 3 inncorrect answers and the question in that order seperated by '%3A'")
     @Operation(summary = "Method used to create a new multiplechoice question object")
     @PostMapping(path = "/multiplechoicequestion/create")
     String createMultipleChoiceRB(@RequestBody String question){
@@ -181,6 +175,8 @@ public class MultipleChoiceController{
      *      *                 this is used with the Q4parser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
+
+    @Parameter(description = "The field must contain the question id, correct answer, 3 inncorrect answers and the question in that order seperated by '%3A'")
     @Operation(summary = "Method used to edit an already existing multiplechoice question object")
     @PutMapping(path = "multiplechoicequestion/edit")
     String editMultipleChoice(@RequestBody String question){

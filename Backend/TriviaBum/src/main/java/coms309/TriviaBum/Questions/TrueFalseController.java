@@ -5,6 +5,7 @@ import java.util.List;
 import coms309.TriviaBum.Helpers.Q2RequestParserID;
 import coms309.TriviaBum.Helpers.Q4RequestParser;
 import coms309.TriviaBum.Helpers.Q4RequestParserID;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,6 +21,8 @@ public class TrueFalseController {
      * method to get all of the truefalse question object
      * @return An array of type TrueFalse containing all of the truefalse objects
      */
+
+    @Operation(summary = "Method to get all truefalse questions")
     @GetMapping(path = "/truefalse")
     List<TrueFalse> getAllQuestions(){
         return TrueFalseRepository.findAll();
@@ -32,6 +35,8 @@ public class TrueFalseController {
      * @param id the ID of the truefalse object you are trying to find
      * @return the truefalse object with the given ID tag
      */
+
+    @Operation(summary = "Method to get a truefalse question from ID tag")
     @GetMapping(path = "/truefalse/{id}")
     TrueFalse findById(@PathVariable int id){
         return TrueFalseRepository.findById(id);
@@ -44,6 +49,8 @@ public class TrueFalseController {
      *                 the string needs to contain the correct answer, incorrect answer, and question
      * @return a string that reads success or failure depending if the task was
      */
+
+    @Operation(summary = "Method to get truefalse question object from question string")
     @PostMapping(path = "/truefalse/create")
     String createMultipleChoiceRB(@RequestBody String question){
         Q4RequestParser temp = new Q4RequestParser(question);
@@ -59,6 +66,8 @@ public class TrueFalseController {
      * @param id the associated id of the question you want to delete
      * @return A string that reads either success of failure depending on if deletion was successful or not
      */
+
+    @Operation(summary = "Method to delete a truefalse question object from the ID tag")
     @DeleteMapping(path = "/truefalse/{id}")
     String deleteTrueFalse(@PathVariable int id){
         TrueFalseRepository.deleteById(id);
@@ -73,6 +82,8 @@ public class TrueFalseController {
      *      *                 this is used with the Q4parser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
+
+    @Operation(summary = "Method used to edit an already existing truefalse question object")
     @PutMapping(path = "truefalse/edit")
     String editMultipleChoice(@RequestBody String question){
         try {
