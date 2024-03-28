@@ -30,24 +30,77 @@ import java.util.Random;
 import com.example.androidapp.AccountSettingsActivity;
 
 public class PlayActivity extends AppCompatActivity {
-
+    /**
+     * Selectable button on screen for question.
+     */
     private Button choice1Button;
+
+    /**
+     * Selectable button on screen for question.
+     */
     private Button choice2Button;
+
+    /**
+     * Selectable button on screen for question.
+     */
     private Button choice3Button;
+
+    /**
+     * Selectable button on screen for question.
+     */
     private Button choice4Button;
+
+    /**
+     * Displays the current question message.
+     */
     private TextView questionTextbox;
+
+    /**
+     * Progress Bar object to keep track of remaining time in a question.
+     */
     private ProgressBar timerProgressBar;
+
+    /**
+     * variable used to countdown the timer.
+     */
     private static final long COUNTDOWN_TIME = 30000; // 30 seconds
+
+    /**
+     * CountdownTimer object.
+     */
     private CountDownTimer countDownTimer;
 
+    /**
+     * stores the text of the correct Answer.
+     */
     private String correctAnswer;
+
+    /**
+     * queue object to run one volley request at a time.
+     */
     private RequestQueue requestQueue;
+
+    /**
+     * used to increment through the list of question ids.
+     */
     private int questionIndex = -1;  // To keep track of the current question index
 
+    /**
+     * object that stores players information
+     */
     private JSONObject playerObject;
 
+    /**
+     * Url for the connection to the server.
+     */
     private static final String BASE_URL = "http://coms-309-041.class.las.iastate.edu:8080";
 
+    /**
+     * loads the activity xml and view on creation.
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -74,12 +127,16 @@ public class PlayActivity extends AppCompatActivity {
         choice4Button = findViewById(R.id.choice4Button);
         questionTextbox = findViewById(R.id.questionTextbox);
         timerProgressBar = findViewById(R.id.timerProgressBar);
-        System.out.println("Bruh");
+
         // Initialize Volley request queue
         requestQueue = Volley.newRequestQueue(this);
 
         // Initialize click listeners for choice buttons
         choice1Button.setOnClickListener(new View.OnClickListener() {
+            /**
+             * selects the first question option.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 try {
@@ -90,6 +147,10 @@ public class PlayActivity extends AppCompatActivity {
             }
         });
         choice2Button.setOnClickListener(new View.OnClickListener() {
+            /**
+             * selects the second question option.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 try {
@@ -100,6 +161,10 @@ public class PlayActivity extends AppCompatActivity {
             }
         });
         choice3Button.setOnClickListener(new View.OnClickListener() {
+            /**
+             * selects the third question option.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 try {
@@ -110,6 +175,10 @@ public class PlayActivity extends AppCompatActivity {
             }
         });
         choice4Button.setOnClickListener(new View.OnClickListener() {
+            /**
+             * selects the fourth question option.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 try {
@@ -123,11 +192,18 @@ public class PlayActivity extends AppCompatActivity {
         fetchQuestion();
     }
 
+    /**
+     * selects the question from the database using volley
+     */
     private void fetchQuestion() {
         String url = BASE_URL + "/multiplechoicequestions";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
+                    /**
+                     * sends the response to the handleQuestion response method.
+                     * @param response - JSON Array that is received from volley
+                     */
                     @Override
                     public void onResponse(JSONArray response) {
                         // Handle the JSON array response and update UI
@@ -135,6 +211,10 @@ public class PlayActivity extends AppCompatActivity {
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * handles volley errors
+                     * @param error - error received from an incorrect volley connection.
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle error response
@@ -151,6 +231,10 @@ public class PlayActivity extends AppCompatActivity {
         requestQueue.add(request);
     }
 
+    /**
+     * updates the ui with the loaded questions from the JSON Array.
+     * @param questions - Array object of questions fetched from the database.
+     */
     private void handleQuestionsResponse(JSONArray questions) {
         runOnUiThread(() -> {
             if (questions.length() > 0) {
@@ -168,6 +252,10 @@ public class PlayActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * updates the ui with the collected information from handleQuestionResponse
+     * @param question - json object received from handleQuestionResponse
+     */
     private void updateUIWithQuestion(JSONObject question) {
         try {
             String questionText = question.getString("question");
@@ -190,6 +278,12 @@ public class PlayActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * retrieves the correct answer from the question object
+     * @param question - stores the question info in an object
+     * @return - displays the correct answer on the screen of the application.
+     * @throws JSONException
+     */
     private String getCorrectAnswer(JSONObject question) throws JSONException {
         // Implement logic to extract the correct answer based on the question structure
         // Modify this based on your actual JSON structure
@@ -197,6 +291,12 @@ public class PlayActivity extends AppCompatActivity {
         return question.getString("answer1");
     }
 
+    /**
+     * takes the selectedAnswer from the OnClick listeners when a button is pressed.
+     * updates logic with player stats and if incorrect ends the game.
+     * @param selectedAnswer - answer button chosen
+     * @throws JSONException
+     */
     private void handleAnswer(String selectedAnswer) throws JSONException {
 
         //increment total question counter
@@ -221,9 +321,12 @@ public class PlayActivity extends AppCompatActivity {
         }
     }
 
+    /**
+     * ends the activity if the wrong answer is selected or the timer runs out.
+     * @throws JSONException
+     */
     private void endActivity() throws JSONException {
         //update the player object
-
         AccountSettingsActivity.editUser(requestQueue, playerObject, null);
         // Navigate back to GameMenuActivity
         Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
@@ -231,18 +334,26 @@ public class PlayActivity extends AppCompatActivity {
         startActivity(intent);
     }
 
+    /**
+     * starts timer on activity creation or on a reset.
+     */
     private void startTimer() {
         countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {
+            /**
+             * updates the timer based on ticks, and measures with remaining time.
+             * @param millisUntilFinished The amount of time until finished.
+             */
             @Override
             public void onTick(long millisUntilFinished) {
-                // Update the progress bar based on the remaining time
                 int progress = (int) (millisUntilFinished / 1000);
                 timerProgressBar.setProgress(progress);
             }
 
+            /**
+             * when the timer bar runs out ends the activity
+             */
             @Override
             public void onFinish() {
-                // Time's up, start the leaderboard activity or handle as needed
                 try {
                     endActivity();
                 } catch (JSONException e) {
@@ -252,6 +363,9 @@ public class PlayActivity extends AppCompatActivity {
         }.start();
     }
 
+    /**
+     * resets the timer bar when a new question is loaded, after a correct answer is selected
+     */
     private void resetTimer() {
         if (countDownTimer != null) {
             countDownTimer.cancel();
@@ -264,9 +378,12 @@ public class PlayActivity extends AppCompatActivity {
         startTimer();
     }
 
+    /**
+     * closes the timer bar when the app is destroyed to prevent memory leaks.
+     */
     @Override
     protected void onDestroy() {
-        // Cancel the timer to avoid memory leaks
+
         if (countDownTimer != null) {
             countDownTimer.cancel();
         }

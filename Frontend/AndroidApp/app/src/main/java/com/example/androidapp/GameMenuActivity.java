@@ -26,13 +26,68 @@ import android.widget.Spinner;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class GameMenuActivity extends AppCompatActivity{
+    /**
+     * button starts previous activity.
+     */
+    private Button backButton;
 
-    private Button backButton, startButton, accountButton, statsButton, creatorButton, leaderboardButton, globalchatButton, helpButton;
+    /**
+     * button that begins the play activity.
+     */
+    private Button startButton;
 
+    /**
+     * loads the activity to the users account settings
+     */
+    private Button accountButton;
+
+    /**
+     * loads the users stats activity.
+     */
+    private Button statsButton;
+
+    /**
+     * loads the question creator activity.
+     */
+    private Button creatorButton;
+
+    /**
+     * loads the leaderboard activity.
+     */
+    private Button leaderboardButton;
+
+    /**
+     * loads the global chat activity.
+     */
+    private Button globalchatButton;
+
+    /**
+     * loads the help chat activity.
+     */
+    private Button helpButton;
+
+    /**
+     * object that stores player data.
+     */
     private JSONObject playerObject;
+
+    /**
+     * displays the games title
+     */
     private TextView title;
+
+    /**
+     * bool to check is the user is an admin, player, or question creator.
+     */
     private Boolean isAdmin, isQuestionCreator;
 
+    /**
+     * loads the activity and view from the xml file and manifest.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -79,6 +134,10 @@ public class GameMenuActivity extends AppCompatActivity{
 
 
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * when clicked loads the previous activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, LoginSignupActivity.class);
@@ -86,6 +145,10 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
         startButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * starts the play activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
@@ -94,6 +157,10 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
         accountButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the user's account settings activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v){
                 Intent intent = new Intent(GameMenuActivity.this, AccountSettingsActivity.class);
@@ -102,6 +169,10 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
         statsButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the user's stats activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v){
                 Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);
@@ -110,6 +181,10 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
         creatorButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * loads the question creator activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
@@ -117,6 +192,10 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
         leaderboardButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the leaderboard activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, LeaderboardActivity.class);
@@ -126,6 +205,10 @@ public class GameMenuActivity extends AppCompatActivity{
         });
 
         globalchatButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the global chat activity page.
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, GlobalChatActivity.class);
@@ -135,6 +218,10 @@ public class GameMenuActivity extends AppCompatActivity{
         });
 
         helpButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the help chat activity page
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);
@@ -155,6 +242,14 @@ public class GameMenuActivity extends AppCompatActivity{
 
         // Set up a listener for difficulty Spinner
         difficultySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            /**
+             * dropdown for question difficulty selection
+             *
+             * @param parentView The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
                 // Handle the selected difficulty
@@ -162,6 +257,10 @@ public class GameMenuActivity extends AppCompatActivity{
                 // You can use selectedDifficulty as needed
             }
 
+            /**
+             * does nothing if there is no selection.
+             * @param parentView The AdapterView that now contains no selected item.
+             */
             @Override
             public void onNothingSelected(AdapterView<?> parentView) {
                 // Do nothing here if nothing is selected
@@ -178,6 +277,14 @@ public class GameMenuActivity extends AppCompatActivity{
 
         // Set up a listener for genre Spinner
         genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            /**
+             * dropdown for selecting question type.
+             *
+             * @param parentView The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
                 // Handle the selected genre
@@ -185,6 +292,10 @@ public class GameMenuActivity extends AppCompatActivity{
                 // You can use selectedGenre as needed
             }
 
+            /**
+             * does nothing when nothing is selected from the dropdown.
+             * @param parentView The AdapterView that now contains no selected item.
+             */
             @Override
             public void onNothingSelected(AdapterView<?> parentView) {
                 // Do nothing here if nothing is selected

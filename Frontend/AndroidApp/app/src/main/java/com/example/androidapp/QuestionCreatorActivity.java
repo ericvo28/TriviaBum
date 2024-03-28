@@ -22,18 +22,68 @@ import org.json.JSONObject;
 
 public class QuestionCreatorActivity extends AppCompatActivity {
 
+    /**
+     * edits the question being asked on screen.
+     */
     private EditText editTextQuestion;
-    private EditText editTextQuestionId;
+
+    /**
+     * selects the question to delete based on the id entered.
+     */
+    private EditText deleteQuestionId;
+
+    /**
+     * edits the text of the correct answer.
+     */
     private EditText editTextCorrect;
+
+    /**
+     * edits the second displayed answer on screen.
+     */
     private EditText editTextAnswer2;
+
+    /**
+     * edits the third answer on screen.
+     */
     private EditText editTextAnswer3;
+
+    /**
+     * edits the fourth answer on screen.
+     */
     private EditText editTextAnswer4;
+
+    /**
+     * id of question to be edited.
+     */
     private EditText editTextEDITid;
+
+    /**
+     * button to send the question edited.
+     */
     private Button editButton;
+
+    /**
+     * sends new question to be created.
+     */
     private Button buttonSave;
+
+    /**
+     * sends the question to be deleted.
+     */
     private Button buttonDelete;
+
+    /**
+     * backs out of the activity.
+     */
     private Button backButton;
 
+    /**
+     * creates the activity and loads the xml view.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -45,15 +95,18 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         editTextAnswer2 = findViewById(R.id.editTextIncorrect1);
         editTextAnswer3 = findViewById(R.id.editTextIncorrect2);
         editTextAnswer4 = findViewById(R.id.editTextIncorrect3);
-        editTextQuestionId = findViewById(R.id.editTextQuestionId);
+        deleteQuestionId = findViewById(R.id.editTextQuestionId);
         editTextEDITid = findViewById(R.id.editTextEDITid);
         editButton = findViewById(R.id.editButton);
         buttonSave = findViewById(R.id.buttonSave);
         buttonDelete = findViewById(R.id.buttonDelete);
         backButton = findViewById(R.id.backButton);
 
-        // Set up the click listener for the Save button
+
         buttonSave.setOnClickListener(new View.OnClickListener() {
+            /**
+             * sends the entered question to be created in the database.
+             */
             @Override
             public void onClick(View view) {
                 saveQuestion();
@@ -61,6 +114,9 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         });
 
         buttonDelete.setOnClickListener(new View.OnClickListener() {
+            /**
+             * when clicked sends the entered question by its id to be removed from the database.
+             */
             @Override
             public void onClick(View view) {
                 deleteQuestion();
@@ -68,13 +124,20 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         });
 
         editButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * when clicked sends the edited question to the database.
+             */
             @Override
-            public void onClick(View v) {
+            public void onClick(View view) {
                 editQuestion();
             }
         });
 
         backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * loads the previous activity
+             * @param v The view that was clicked.
+             */
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(QuestionCreatorActivity.this, GameMenuActivity.class);
@@ -83,6 +146,9 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         });
     }
 
+    /**
+     * loads the entered text from the entry boxes to be sent to the database as a new question.
+     */
     private void saveQuestion() {
         // Get the text from the EditText views
         String answer1 = editTextCorrect.getText().toString();
@@ -114,6 +180,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         StringRequest stringRequest = new StringRequest(
                 Request.Method.POST, apiUrl,
                 new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
                     @Override
                     public void onResponse(String response) {
                         Toast.makeText(QuestionCreatorActivity.this, "Question saved successfully", Toast.LENGTH_SHORT).show();
@@ -121,6 +191,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(QuestionCreatorActivity.this, "Error saving question", Toast.LENGTH_SHORT).show();
@@ -128,11 +202,19 @@ public class QuestionCreatorActivity extends AppCompatActivity {
                     }
                 }
         ) {
+            /**
+             * gets the request body by Bytes.
+             * @return - returns the bytes of data in request body.
+             */
             @Override
             public byte[] getBody() {
                 return requestBody.getBytes();
             }
 
+            /**
+             * retrieves the body content type.
+             * @return - body type data.
+             */
             @Override
             public String getBodyContentType() {
                 return "application/x-www-form-urlencoded; charset=UTF-8";
@@ -143,7 +225,9 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         queue.add(stringRequest);
     }
 
-
+    /**
+     * loads the entered question data to edit an existing question in the database by its id.
+     */
     private void editQuestion() {
         // Get the text from the EditText views
         String id = editTextEDITid.getText().toString();
@@ -178,6 +262,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         StringRequest stringRequest = new StringRequest(
                 Request.Method.PUT, apiUrl,
                 new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question was saved correctly.
+                     * @param response - text displayed on screen.
+                     */
                     @Override
                     public void onResponse(String response) {
                         Toast.makeText(QuestionCreatorActivity.this, "Question saved successfully", Toast.LENGTH_SHORT).show();
@@ -185,6 +273,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
                     }
                 },
                 new Response.ErrorListener() {
+                    /**
+                     * sends an error message when the question text might have an issue or if volley doesn't work.
+                     * @param error - text displayed on screen.
+                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         Toast.makeText(QuestionCreatorActivity.this, "Error saving question", Toast.LENGTH_SHORT).show();
@@ -192,11 +284,19 @@ public class QuestionCreatorActivity extends AppCompatActivity {
                     }
                 }
         ) {
+            /**
+             * gets the Bytes of data from the request body.
+             * @return - bytes of request body data.
+             */
             @Override
             public byte[] getBody() {
                 return requestBody.getBytes();
             }
 
+            /**
+             * retrieves the body content type.
+             * @return - type of content.
+             */
             @Override
             public String getBodyContentType() {
                 return "application/java";
@@ -207,9 +307,12 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         queue.add(stringRequest);
     }
 
+    /**
+     * deletes the loaded question by the given Id in the text entry box.
+     */
     private void deleteQuestion() {
         // Retrieve the text from the EditText for question ID
-        String questionIdText = editTextQuestionId.getText().toString();
+        String questionIdText = deleteQuestionId.getText().toString();
 
         // Check if the entered ID is not empty
         if (!questionIdText.isEmpty()) {
@@ -223,6 +326,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
             StringRequest stringRequest = new StringRequest(
                     Request.Method.DELETE, apiUrl,
                     new Response.Listener<String>() {
+                        /**
+                         * sends a message when the question is succesfully deleted
+                         * @param response - text displayed on screen.
+                         */
                         @Override
                         public void onResponse(String response) {
                             Toast.makeText(QuestionCreatorActivity.this, "Question deleted successfully", Toast.LENGTH_SHORT).show();
@@ -230,6 +337,10 @@ public class QuestionCreatorActivity extends AppCompatActivity {
                         }
                     },
                     new Response.ErrorListener() {
+                        /**
+                         * sends error message when the question cant be found by Id or volley fails.
+                         * @param error - text displayed on screen.
+                         */
                         @Override
                         public void onErrorResponse(VolleyError error) {
                             Toast.makeText(QuestionCreatorActivity.this, "Error deleting question", Toast.LENGTH_SHORT).show();
