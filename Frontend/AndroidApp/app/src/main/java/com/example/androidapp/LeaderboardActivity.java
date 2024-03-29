@@ -175,7 +175,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                         leaderboardContents.add(i, "Not enough data");
                     } else {
                         JSONObject org = new JSONObject(topPlayers.get(i).toString());
-                        leaderboardContents.add(i, "#" + i + "\n" + org.get("orgName") + "\n" + "Correct Ratio: " + org.get("correctRatio"));
+                        leaderboardContents.add(i, "#" + i + "\n" + org.get("orgName"));
                     }
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
