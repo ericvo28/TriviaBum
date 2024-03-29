@@ -88,7 +88,33 @@
         android:textSize='20sp'
         android:textAlignment="center"/>
 
+    <Button
+        android:id="@+id/allPlayersButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/errorBox"
+        android:layout_toLeftOf="@id/orgsButton"
 
+        android:layout_marginStart="10sp"
+
+        android:text="All Players" />
+    <Button
+        android:id="@+id/orgsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/errorBox"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="10sp"
+        android:text="Clans" />
+
+    <Button
+        android:id="@+id/myOrgButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/errorBox"
+        android:layout_toEndOf="@id/orgsButton"
+        android:layout_marginStart="10sp"
+        android:text="My Clan" />
 
 
 </RelativeLayout>
