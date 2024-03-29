@@ -11,6 +11,7 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
@@ -26,7 +27,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.sql.SQLOutput;
+import java.util.ArrayList;
 import java.util.Random;
+import java.util.Collections;
+import java.util.List;
 import com.example.androidapp.AccountSettingsActivity;
 
 /**
@@ -199,29 +203,32 @@ public class PlayActivity extends AppCompatActivity {
      * selects the question from the database using volley
      */
     private void fetchQuestion() {
+        Random random = new Random();
+        // Randomly select between multiple choice and true/false
+        int questionType = random.nextInt(2); // 0 for multiple choice, 1 for true/false
+
+        if (questionType == 0) {
+            fetchMultipleChoiceQuestion();
+        } else {
+            fetchTrueFalseQuestion();
+        }
+    }
+
+    private void fetchMultipleChoiceQuestion() {
         String url = BASE_URL + "/multiplechoicequestions";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
                 new Response.Listener<JSONArray>() {
-                    /**
-                     * sends the response to the handleQuestion response method.
-                     * @param response - JSON Array that is received from volley
-                     */
                     @Override
                     public void onResponse(JSONArray response) {
                         // Handle the JSON array response and update UI
-                        handleQuestionsResponse(response);
+                        handleQuestionsResponse(response, true); // Pass true for multiple choice
                     }
                 },
                 new Response.ErrorListener() {
-                    /**
-                     * handles volley errors
-                     * @param error - error received from an incorrect volley connection.
-                     */
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        // Handle error response
-                        String errorMessage = "Error fetching questions";
+                        String errorMessage = "Error fetching multiple choice questions";
                         if (error != null && error.getMessage() != null) {
                             errorMessage += ": " + error.getMessage();
                         }
@@ -234,20 +241,74 @@ public class PlayActivity extends AppCompatActivity {
         requestQueue.add(request);
     }
 
+    private void fetchTrueFalseQuestion() {
+        String url = BASE_URL + "/truefalse";
+
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+                        handleQuestionsResponse(response, false); // Pass false for true/false
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        String errorMessage = "Error fetching true/false questions";
+                        if (error != null && error.getMessage() != null) {
+                            errorMessage += ": " + error.getMessage();
+                        }
+                        Log.e("PlayActivity", errorMessage);
+                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        // Add the request to the RequestQueue
+        requestQueue.add(request);
+    }
+
+    private void updateUIWithTrueFalseQuestion(JSONObject question) {
+        try {
+            String questionText = question.getString("question");
+
+            questionTextbox.setText(questionText);
+            choice1Button.setText("True");
+            choice2Button.setText("False");
+            // Make sure to make the buttons visible
+            choice1Button.setVisibility(View.VISIBLE);
+            choice2Button.setVisibility(View.VISIBLE);
+            // Hide other buttons if they were previously visible
+            choice3Button.setVisibility(View.INVISIBLE);
+            choice4Button.setVisibility(View.INVISIBLE);
+
+            // Store the correct answer
+            correctAnswer = question.getBoolean("correctAnswer") ? "True" : "False";
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Log.e("PlayActivity", "Error parsing true/false question data: " + e.getMessage());
+        }
+    }
+
     /**
      * updates the ui with the loaded questions from the JSON Array.
      * @param questions - Array object of questions fetched from the database.
      */
-    private void handleQuestionsResponse(JSONArray questions) {
+    private void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice) {
         runOnUiThread(() -> {
             if (questions.length() > 0) {
                 // Set the question index to a random value within the questions array length
                 questionIndex = new Random().nextInt(questions.length());
 
-                // Update UI with the new question details
-                updateUIWithQuestion(questions.optJSONObject(questionIndex));
+                JSONObject questionObject = questions.optJSONObject(questionIndex);
 
-                // Reset the timer for the new question
+                if (isMultipleChoice) {
+                    updateUIWithMultipleChoiceQuestion(questionObject);
+                } else {
+                    updateUIWithTrueFalseQuestion(questionObject);
+                }
+
                 resetTimer();
             } else {
                 Toast.makeText(PlayActivity.this, "No questions available", Toast.LENGTH_SHORT).show();
@@ -259,7 +320,7 @@ public class PlayActivity extends AppCompatActivity {
      * updates the ui with the collected information from handleQuestionResponse
      * @param question - json object received from handleQuestionResponse
      */
-    private void updateUIWithQuestion(JSONObject question) {
+    private void updateUIWithMultipleChoiceQuestion(JSONObject question) {
         try {
             String questionText = question.getString("question");
             String answer1 = question.getString("answer1");
@@ -267,11 +328,23 @@ public class PlayActivity extends AppCompatActivity {
             String answer3 = question.getString("answer3");
             String answer4 = question.getString("answer4");
 
+            List<String> choices = new ArrayList<>();
+            choices.add(answer1);
+            choices.add(answer2);
+            choices.add(answer3);
+            choices.add(answer4);
+
+            // Shuffle the choices
+            Collections.shuffle(choices);
+
+            choice3Button.setVisibility(View.VISIBLE);
+            choice4Button.setVisibility(View.VISIBLE);
+
             questionTextbox.setText(questionText);
-            choice1Button.setText(answer1);
-            choice2Button.setText(answer2);
-            choice3Button.setText(answer3);
-            choice4Button.setText(answer4);
+            choice1Button.setText(choices.get(0));
+            choice2Button.setText(choices.get(1));
+            choice3Button.setText(choices.get(2));
+            choice4Button.setText(choices.get(3));
 
             correctAnswer = getCorrectAnswer(question);
 
