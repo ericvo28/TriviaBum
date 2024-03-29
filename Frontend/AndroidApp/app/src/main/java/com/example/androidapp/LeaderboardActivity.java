@@ -60,6 +60,11 @@ public class LeaderboardActivity extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_leaderboard);
         requestQueue = Volley.newRequestQueue(this);
+        Button backButton = (Button) findViewById(R.id.backButton);
+        Button orgsButton = (Button) findViewById(R.id.orgsButton);
+        Button myOrgButton = (Button) findViewById(R.id.myOrgButton);
+        Button allPlayersButton = (Button) findViewById(R.id.allPlayersButton);
+        errorBox = (TextView) findViewById(R.id.errorBox);
 
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
@@ -70,6 +75,10 @@ public class LeaderboardActivity extends AppCompatActivity{
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
+                if(playerObject.getBoolean("admin") || playerObject.getBoolean("questionMaster")){
+                    myOrgButton.setVisibility(View.INVISIBLE);
+                    myOrgButton.setClickable(false);
+                }
 
                 // Now you can use the receivedJsonObject as needed
 
@@ -77,11 +86,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                 e.printStackTrace();
             }
         }
-        Button backButton = (Button) findViewById(R.id.backButton);
-        Button orgsButton = (Button) findViewById(R.id.orgsButton);
-        Button myOrgButton = (Button) findViewById(R.id.myOrgButton);
-        Button allPlayersButton = (Button) findViewById(R.id.allPlayersButton);
-        errorBox = (TextView) findViewById(R.id.errorBox);
+
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
              * Sends the user back to the GameMenu page with their info
