@@ -91,7 +91,7 @@ public class SelectQ{
         this.answer1correct = answer1correct;
     }
 
-    public String etAnswer2correct() {
+    public String getAnswer2correct() {
         return answer2correct;
     }
 

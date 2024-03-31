@@ -122,6 +122,34 @@ public class SelectController{
         return temp.question;
     }
 
+    @Operation(summary = "Method to get the question of a Select question object")
+    @GetMapping(path = "/select/answer1boolean/{id}")
+    String getAnswer1Boolean(@PathVariable Long id){
+        SelectQ temp = selectRepository.getReferenceById(id);
+        return temp.getAnswer1correct();
+    }
+
+    @Operation(summary = "Method to get the question of a Select question object")
+    @GetMapping(path = "/select/answer2boolean/{id}")
+    String getAnswer2Boolean(@PathVariable Long id){
+        SelectQ temp = selectRepository.getReferenceById(id);
+        return temp.getAnswer2correct();
+    }
+
+    @Operation(summary = "Method to get the question of a Select question object")
+    @GetMapping(path = "/select/answer3boolean/{id}")
+    String getAnswer3Boolean(@PathVariable Long id){
+        SelectQ temp = selectRepository.getReferenceById(id);
+        return temp.getAnswer3correct();
+    }
+
+    @Operation(summary = "Method to get the question of a Select question object")
+    @GetMapping(path = "/select/answer4boolean/{id}")
+    String getAnswer4Boolean(@PathVariable Long id){
+        SelectQ temp = selectRepository.getReferenceById(id);
+        return temp.getAnswer4correct();
+    }
+
     /**
      * this is a method used to delete a Select question object from its respective repository
      * @param id the ID of the question you are trying to search about
@@ -144,9 +172,10 @@ public class SelectController{
      *                 this is used with the SelectParser get the separate strings
      * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
      */
-    @Parameter(description = "The field must contain the correct answer, 3 inncorrect answers and the question in that order seperated by '%3A'")
+    @Parameter(description = "The field must contain an answer, followed by either 'true' or 'false' for 4 answers, " +
+            "then the question needs to follow. All of these must be seperated by '%3A'")
     @Operation(summary = "Method used to create a new Select question object")
-    @PostMapping(path = "/Select/create")
+    @PostMapping(path = "/select/create")
     String createSelectRB(@RequestBody String question){
         SelectParser temp = new SelectParser(question);
         SelectQ Select = new SelectQ(temp.getAnswer1(), temp.getAnswer2(), temp.getAnswer3(), temp.getAnswer4(),
@@ -165,7 +194,7 @@ public class SelectController{
 
     @Parameter(description = "The field must contain the question id, correct answer, 3 inncorrect answers and the question in that order seperated by '%3A'")
     @Operation(summary = "Method used to edit an already existing Select question object")
-    @PutMapping(path = "Select/edit")
+    @PutMapping(path = "select/edit")
     String editSelect(@RequestBody String question){
         try {
             SelectParserID temp = new SelectParserID(question);
