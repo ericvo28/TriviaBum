@@ -63,7 +63,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
     /**
      * button to send the question edited.
      */
-    private Button editButton;
+    private Button editQuestionButton;
 
     /**
      * sends new question to be created.
@@ -98,9 +98,9 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         editTextAnswer2 = findViewById(R.id.editTextIncorrect1);
         editTextAnswer3 = findViewById(R.id.editTextIncorrect2);
         editTextAnswer4 = findViewById(R.id.editTextIncorrect3);
-        deleteQuestionId = findViewById(R.id.editTextQuestionId);
-        editTextEDITid = findViewById(R.id.editTextEDITid);
-        editButton = findViewById(R.id.editButton);
+        deleteQuestionId = findViewById(R.id.deleteId);
+        editTextEDITid = findViewById(R.id.editquestionid);
+        editQuestionButton = findViewById(R.id.editButton);
         buttonSave = findViewById(R.id.buttonSave);
         buttonDelete = findViewById(R.id.buttonDelete);
         backButton = findViewById(R.id.backButton);
@@ -126,7 +126,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
             }
         });
 
-        editButton.setOnClickListener(new View.OnClickListener() {
+        editQuestionButton.setOnClickListener(new View.OnClickListener() {
             /**
              * when clicked sends the edited question to the database.
              */
