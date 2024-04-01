@@ -1,4 +1,5 @@
 package coms309.TriviaBum.Questions.TrueFalse;
+import coms309.TriviaBum.Questions.QuestionType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 

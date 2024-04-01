@@ -5,22 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="14ef0caa-a90f-44be-ad98-d1c748f7dba0" name="Changes" comment="Finally fixed literally everything wrong with the world">
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Helpers/Parsers/SelectParser.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Helpers/Parsers/SelectParser.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Helpers/Parsers/SelectParserID.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Helpers/Parsers/SelectParserID.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Helpers/Questions/QuestionHelpers.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Helpers/Questions/QuestionHelpers.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/FillBlank/FillBlank.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/FillBlank/FillBlank.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/FillBlank/FillBlankRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/FillBlank/FillBlankRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/MultipleChoice.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/MultipleChoice/MultipleChoice.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/MultipleChoice/MultipleChoice.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/MultipleChoiceController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/MultipleChoiceRepository.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrder/PutInOrderController.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrder/PutInOrderController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrderController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/Select.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrder/PutInOrder.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrder/PutInOrder.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/Select/SelectQ.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/Select/SelectQ.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/TrueFalse/TrueFalse.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/TrueFalse/TrueFalse.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/TrueFalseController.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/TrueFalseRepository.java" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -304,7 +291,15 @@
       <option name="project" value="LOCAL" />
       <updated>1711940966306</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Finally fixed literally everything wrong with the world">
+      <option name="closed" value="true" />
+      <created>1711943720812</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1711943720812</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
