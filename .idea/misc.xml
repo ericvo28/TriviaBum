@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ExternalStorageConfigurationManager" enabled="true" />
-  <component name="FrameworkDetectionExcludesConfiguration">
-    <file type="web" url="file://$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_2_volley/AndroidExample" />
-  </component>
   <component name="MavenProjectsManager">
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/Backend/TriviaBum/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Ethan/exp4/tutorials-springboot_unit1_1_helloworld/helloworld/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Ethan/exp5/tutorials-springboot_unit1_2_hellopeople/hellopeople/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Ethan/exp6/tutorials-springboot_unit1_3_petclinic_example/Spring/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 1/SB1/helloworld/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 1/SB2/hellopeople/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_1_onetoone/springboot_example/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_2_onetomany/springboot_example/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_3_filerequests/springboot_example/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_1_onetoone_mysql/springboot_example/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketSpringboot/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_websockets/websocket3/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/backend/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-springboot_unit3_2_complex_relations_example/EMS/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Carter/ex1/helloworld/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Carter/ex2/asciititle/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Carter/ex3/Spring/pom.xml" />
+        <option value="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketSpringboot/pom.xml" />
       </list>
     </option>
   </component>
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_19" default="true" project-jdk-name="corretto-19" project-jdk-type="JavaSDK">
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_X" default="true" project-jdk-name="openjdk-22" project-jdk-type="JavaSDK">
     <output url="file://$PROJECT_DIR$/out" />
   </component>
 </project>

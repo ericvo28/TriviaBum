@@ -1,3 +1,4 @@
+<!-- res/layout/activity_question_creator.xml -->
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -8,31 +9,14 @@
         android:layout_height="60dp"
         android:layout_marginStart="10sp"
         android:layout_marginBottom="60dp"
-        android:text="Back" />
-
-    <EditText
-        android:id="@+id/editTextEDITid"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="70dp"
-        android:layout_marginBottom="16dp"
-        android:hint="Enter Edit ID" />
-
-    <Button
-        android:id="@+id/editButton"
-        android:layout_width="wrap_content"
-        android:layout_height="48dp"
-        android:layout_marginBottom="16dp"
-        android:layout_below="@id/editTextIncorrect3"
-        android:layout_toRightOf="@id/buttonSave"
-        android:text="Edit" />
+        android:text="Back"
+        />
 
     <EditText
         android:id="@+id/editTextQuestion"
         android:layout_width="match_parent"
         android:layout_height="48dp"
-        android:layout_below="@id/editTextEDITid"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="70dp"
         android:hint="Enter Question" />
 
     <EditText
@@ -40,7 +24,7 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/editTextQuestion"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="16dp"
         android:hint="Correct Answer" />
 
     <EditText
@@ -48,7 +32,7 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/editTextCorrect"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="16dp"
         android:hint="Incorrect Answer 1" />
 
     <EditText
@@ -56,7 +40,7 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/editTextIncorrect1"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="16dp"
         android:hint="Incorrect Answer 2" />
 
     <EditText
@@ -64,25 +48,23 @@
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/editTextIncorrect2"
-        android:layout_marginBottom="16dp"
+        android:layout_marginTop="16dp"
         android:hint="Incorrect Answer 3" />
 
     <Button
         android:id="@+id/buttonSave"
         android:layout_width="wrap_content"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:layout_below="@id/editTextIncorrect3"
-        android:layout_marginBottom="16dp"
-        android:layout_marginLeft="5sp"
-        android:layout_marginRight="10dp"
-        android:text="Save" />
+        android:layout_marginTop="16dp"
+        android:text="Save Question" />
 
     <EditText
         android:id="@+id/editTextQuestionId"
         android:layout_width="match_parent"
         android:layout_height="48dp"
         android:layout_below="@id/buttonSave"
-        android:layout_marginBottom="10dp"
+        android:layout_marginTop="16dp"
         android:hint="Enter Question ID" />
 
     <Button
@@ -90,8 +72,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/editTextQuestionId"
-        android:layout_marginBottom="16dp"
-        android:layout_marginLeft="5sp"
-        android:text="Delete" />
+        android:layout_marginTop="16dp"
+        android:text="Delete Question" />
 
 </RelativeLayout>

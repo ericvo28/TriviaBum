@@ -1,4 +1,4 @@
-package coms309.TriviaBum.Websockets;
+package coms309.TriviaBum.Websockets.HelpChat;
 
 
 import jakarta.websocket.*;
@@ -7,26 +7,21 @@ import jakarta.websocket.server.ServerEndpoint;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.stereotype.Controller;
 
 import java.io.IOException;
 import java.util.Hashtable;
-import java.util.List;
 import java.util.Map;
 import java.util.LinkedList;
-import java.util.Queue;
-import java.util.concurrent.ConcurrentHashMap;
 
 
 import jakarta.websocket.OnOpen;
-import jakarta.websocket.server.ServerEndpoint;
+import org.springframework.boot.autoconfigure.graphql.GraphQlProperties;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Component;
-import org.springframework.web.socket.server.standard.ServerEndpointExporter;
+import org.springframework.web.socket.WebSocketSession;
 
-@ServerEndpoint("/help/{username}")
+@ServerEndpoint("/help/queue/{username}")
 @Component
 public class HelpChatServer {
 
@@ -112,13 +107,28 @@ public class HelpChatServer {
         return helpQueue.pop();
     }
 
-    public void connectAdminToUserAtTop() {
-        String userAtTop = getTopOfQueue();
-        if (userAtTop != null) {
-            // Get the session of the user at the top of the queue
-            Session userSession = usernameSessionMap.get(userAtTop);
-            sendMessageToPArticularUser(userAtTop, "Admin is connecting...");
+    @MessageMapping("/admin/connect/{adminId}")
+    public void connectAdminToNextUser(Session adminSession, @PathParam("adminId") String adminUsername) {
+        String nextUser = getTopOfQueue(); // Implement this method to get the next user from the queue
+        if (nextUser != null) {
+            Session userSession = usernameSessionMap.get(nextUser);
+            if (userSession != null) {
+                // Establish WebSocket connection between admin and user
+                sessionUsernameMap.put(adminSession, adminUsername);
+                sessionUsernameMap.put(userSession, nextUser);
+
+                // Notify admin and user about the connection
+                sendMessageToPArticularUser(adminUsername, "Connected to user: " + nextUser);
+                sendMessageToPArticularUser(nextUser, "Admin connected");
+            } else {
+                // Handle case where user session is not found (e.g., user left queue)
+                sendMessageToPArticularUser(adminUsername, "No user available");
+            }
+        } else {
+            // Handle case where queue is empty
+            sendMessageToPArticularUser(adminUsername, "Queue is empty");
         }
     }
+
 }
 
