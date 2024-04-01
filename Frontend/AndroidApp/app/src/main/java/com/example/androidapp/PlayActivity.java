@@ -116,6 +116,13 @@ public class PlayActivity extends AppCompatActivity {
     public boolean isMultipleChoiceQuestion;
     public boolean isTrueFalseQuestion;
     public boolean isFillBlankQuestion;
+    public boolean isSelectQuestion;
+
+    private Button checkboxOption1;
+    private Button checkboxOption2;
+    private Button checkboxOption3;
+    private Button checkboxOption4;
+    private Button submitButton;
 
     /**
      * loads the activity xml and view on creation.
@@ -155,6 +162,11 @@ public class PlayActivity extends AppCompatActivity {
         timerProgressBar = findViewById(R.id.timerProgressBar);
         fillBlank = findViewById(R.id.editTextFillBlank);
         enterButton = findViewById(R.id.enterButton);
+        checkboxOption1 = findViewById(R.id.checkboxOption1);
+        checkboxOption2 = findViewById(R.id.checkboxOption2);
+        checkboxOption3 = findViewById(R.id.checkboxOption3);
+        checkboxOption4 = findViewById(R.id.checkboxOption4);
+        submitButton = findViewById(R.id.submitBtn);
 
         // Initialize Volley request queue
         requestQueue = Volley.newRequestQueue(this);
@@ -226,6 +238,7 @@ public class PlayActivity extends AppCompatActivity {
                 }
             }
         });
+
         fetchQuestion();
     }
 
@@ -242,11 +255,20 @@ public class PlayActivity extends AppCompatActivity {
             isTrueFalseQuestion = false;
             isFillBlankQuestion = false;
             fetchMultipleChoiceQuestion();
-        } else if(questionType == 1) {
+
+        } else if(questionType == 1){
+            isMultipleChoiceQuestion = false;
+            isTrueFalseQuestion = false;
+            isFillBlankQuestion =false;
+            isSelectQuestion = true;
+            fetchSelectQuestion();
+
+        } else if(questionType == 2) {
             isMultipleChoiceQuestion = false;
             isTrueFalseQuestion = true;
             isFillBlankQuestion = false;
             fetchTrueFalseQuestion();
+
         } else if(questionType == 4) {
             isMultipleChoiceQuestion = false;
             isTrueFalseQuestion = false;
@@ -334,6 +356,31 @@ public class PlayActivity extends AppCompatActivity {
         requestQueue.add(request);
     }
 
+    private void fetchSelectQuestion(){
+        String url = BASE_URL + "/select";
+
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+                        handleQuestionsResponse(response, false,false,true,false,false); // Pass false for fill in the blank
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        String errorMessage = "Error fetching checkbox select questions";
+                        if (error != null && error.getMessage() != null) {
+                            errorMessage += ": " + error.getMessage();
+                        }
+                        Log.e("PlayActivity", errorMessage);
+                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+                    }
+                });
+        requestQueue.add(request);
+    }
+
     /**
      * updates the ui with the loaded questions from the JSON Array.
      * @param questions - Array object of questions fetched from the database.
@@ -352,6 +399,8 @@ public class PlayActivity extends AppCompatActivity {
                     updateUIWithTrueFalseQuestion(questionObject);
                 } else if(isFillBlankQuestion){
                     updateUIWithfillBlankQuestion(questionObject);
+                } else if(isSelectQuestion){
+                    updateUIWithSelectQuestion(questionObject);
                 }
                 resetTimer();
             } else {
@@ -443,6 +492,24 @@ public class PlayActivity extends AppCompatActivity {
         } catch (JSONException e) {
             e.printStackTrace();
             Log.e("PlayActivity", "Error parsing fill in the blank question data: " + e.getMessage());
+        }
+    }
+
+    private void updateUIWithSelectQuestion(JSONObject question){
+        try{
+            String questionText = question.getString("question");
+
+            questionTextbox.setText(questionText);
+            choice1Button.setVisibility(View.INVISIBLE);
+            choice2Button.setVisibility(View.INVISIBLE);
+            choice3Button.setVisibility(View.INVISIBLE);
+            choice4Button.setVisibility(View.INVISIBLE);
+            fillBlank.setVisibility(View.INVISIBLE);
+            enterButton.setVisibility(View.INVISIBLE);
+
+        } catch (JSONException e){
+            e.printStackTrace();
+            Log.e("PlayActivity", "Error parsing checkbox select question data: " + e.getMessage());
         }
     }
 
