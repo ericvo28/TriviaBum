@@ -99,8 +99,8 @@ public class QuestionCreatorActivity extends AppCompatActivity {
         editTextAnswer3 = findViewById(R.id.editTextIncorrect2);
         editTextAnswer4 = findViewById(R.id.editTextIncorrect3);
         deleteQuestionId = findViewById(R.id.editTextQuestionId);
-        editTextEDITid = findViewById(R.id.editTextEDITid);
-        editButton = findViewById(R.id.editButton);
+        //editTextEDITid = findViewById(R.id.editTextEDITid);
+        //editButton = findViewById(R.id.editButton);
         buttonSave = findViewById(R.id.buttonSave);
         buttonDelete = findViewById(R.id.buttonDelete);
         backButton = findViewById(R.id.backButton);

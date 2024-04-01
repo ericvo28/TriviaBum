@@ -70,6 +70,13 @@ public class GameMenuActivity extends AppCompatActivity{
     private Button helpButton;
 
     /**
+     * loads the admin activity.
+     */
+    private Button adminButton;
+
+
+
+    /**
      * object that stores player data.
      */
     private JSONObject playerObject;
@@ -121,18 +128,33 @@ public class GameMenuActivity extends AppCompatActivity{
         leaderboardButton = (Button)findViewById(R.id.leaderboardButton);
         globalchatButton = (Button)findViewById(R.id.chatButton);
         helpButton = (Button)findViewById(R.id.helpButton);
+        adminButton = (Button)findViewById(R.id.adminButton);
 
 
-        if(isAdmin || isQuestionCreator){
+        if(isAdmin){
             startButton.setVisibility(View.INVISIBLE);
             startButton.setClickable(false);
 
             statsButton.setVisibility(View.INVISIBLE);
             statsButton.setClickable(false);
+
+        }
+        else if(isQuestionCreator){
+            startButton.setVisibility(View.INVISIBLE);
+            startButton.setClickable(false);
+
+            statsButton.setVisibility(View.INVISIBLE);
+            statsButton.setClickable(false);
+
+            adminButton.setVisibility(View.INVISIBLE);
+            adminButton.setClickable(false);
         }
         else{
             creatorButton.setVisibility(View.INVISIBLE);
             creatorButton.setClickable(false);
+
+            adminButton.setVisibility(View.INVISIBLE);
+            adminButton.setClickable(false);
         }
 
 
@@ -229,6 +251,19 @@ public class GameMenuActivity extends AppCompatActivity{
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                startActivity(intent);
+            }
+        });
+        adminButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("loadUsers", true);
                 startActivity(intent);
             }
         });
