@@ -1,13 +1,24 @@
 package com.example.androidapp;
 
+import static com.example.androidapp.LoginSignupActivity.hashString;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -41,6 +52,14 @@ public class AdminActivity extends AppCompatActivity {
      */
     private EditText passwordEntry;
     /**
+     * The text entry box for changing a user's username when admin is inspecting users
+     */
+    private EditText usernameChangeEntry;
+    /**
+     * The text entry box for changing a user's password when admin is inspecting users
+     */
+    private EditText passwordChangeEntry;
+    /**
      * The text entry box for a user's clan code when admin is inspecting users
      */
     private EditText orgCodeEntry;
@@ -73,6 +92,11 @@ public class AdminActivity extends AppCompatActivity {
      */
     private CheckBox isQuestionCreatorCheck;
 
+    /**
+     * Volley requeust queue to use to make volley requests for CRUDL operations
+     */
+    private RequestQueue requestQueue;
+
 
     /**
      * loads the activity and view from the xml file and manifest.
@@ -89,6 +113,7 @@ public class AdminActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
+        requestQueue = Volley.newRequestQueue(this);
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
@@ -115,12 +140,14 @@ public class AdminActivity extends AppCompatActivity {
             Button leaveOrgButton = (Button)findViewById(R.id.orgLeaveButton);
             Button deleteUserButton = (Button)findViewById(R.id.deleteUserButton);
             usernameEntry = (EditText)findViewById(R.id.usernameTextEntry);
-            passwordEntry = (EditText)findViewById(R.id.passwordChangeTextEntry);
+            passwordEntry = (EditText)findViewById(R.id.passwordTextEntry);
             orgCodeEntry = (EditText)findViewById(R.id.orgChangeTextEntry);
             newUserAdmin = (CheckBox)findViewById(R.id.isAdminCheckbox);
             newUserQuestionCreator = (CheckBox)findViewById(R.id.isQuestionMasterCheckbox);
             isAdminCheck =(CheckBox)findViewById(R.id.changeIsAdminCheckbox);
             isQuestionCreatorCheck = (CheckBox)findViewById(R.id.changeIsQuestionMasterCheckbox);
+            usernameChangeEntry = (EditText)findViewById(R.id.usernameChangeTextEntry);
+            passwordChangeEntry = (EditText)findViewById(R.id.passwordChangeTextEntry);
             clansOptionButton.setOnClickListener(new View.OnClickListener() {
                 /**
                  * Refreshed the admin page to view clans
@@ -134,6 +161,195 @@ public class AdminActivity extends AppCompatActivity {
                     startActivity(intent);
                 }
             });
+            changeUsernameButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Changes a user's username with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+                        JSONObject player = null;
+                        player.put("playerUsername", usernameChangeEntry.getText().toString());
+                        editUser(requestQueue, player);
+                    }
+                    catch(JSONException e){
+                        Toast.makeText(AdminActivity.this, "Could not edit user's password", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+            changePasswordButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Changes a user's username with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+                        JSONObject player = null;
+                        player.put("playerHashedPassword", hashString(passwordChangeEntry.getText().toString()));
+                        editUser(requestQueue, player);
+                    }
+                    catch(JSONException e){
+                        Toast.makeText(AdminActivity.this, "Could not edit user's password", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+            changeOrgButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Changes a user's org with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    JSONObject player = null;
+                    String newOrg = orgCodeEntry.getText().toString();
+                    changeOrg(player, newOrg);
+                }
+            });
+            leaveOrgButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Leaves the user's organization
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    JSONObject player = null;
+                    //default organization
+                    String newOrg = "6";
+                    changeOrg(player, newOrg);
+                }
+            });
+            deleteUserButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Deletes the selected user
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
+                    JSONObject player = null;
+                    int id = 0;
+                    try {
+                        id = player.getInt("playerId");
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                    url += id;
+
+                    JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                            Request.Method.DELETE,
+                            url,
+                            player,
+                            new Response.Listener<JSONObject>() {
+                                /**
+                                 * On a successful deletion of a user, the user is routed back to the login/signup screen
+                                 * @param response The JSON Object returned from the DELETE request
+                                 */
+                                @Override
+                                public void onResponse(JSONObject response) {
+
+                                    Toast.makeText(AdminActivity.this, "Successfully deleted user", Toast.LENGTH_SHORT).show();
+                                }
+                            },
+
+                            new Response.ErrorListener() {
+                                /**
+                                 * On an unsuccessful deletion of a user, the user is shown the error in the error textbox
+                                 * @param error The Volley error causing the unsuccessful DELETE request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+                                    Toast.makeText(AdminActivity.this, "Could not delete user", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                    );
+
+                    // Add the request to the provided Volley queue
+                    requestQueue.add(jsonObjectRequest);
+                }
+            });
+            newUserButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Creates a new user using the creditials provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v){
+
+                    String username = usernameEntry.getText().toString();
+                    int isAdminNum;
+                    if (newUserAdmin.isChecked()){
+                        isAdminNum = 1;
+                    }
+                    else{
+                        isAdminNum = 0;
+                    }
+
+                    int isQuestionCreatorNum;
+                    if (newUserQuestionCreator.isChecked()){
+                        isQuestionCreatorNum = 1;
+                    }
+                    else{
+                        isQuestionCreatorNum = 0;
+                    }
+                    String password = passwordEntry.getText().toString();
+
+                    String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + hashString(password) +'/' + isAdminNum + '/' + isQuestionCreatorNum;
+                    JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                            Request.Method.POST,
+                            url,
+                            //json body request
+                            null,
+                            new Response.Listener<JSONObject>() {
+                                /**
+                                 * On a successful response, display the success message and send user to the GameMenu page
+                                 * @param response The Volley returned JSONObject of the user
+                                 */
+                                @Override
+                                public void onResponse(JSONObject response) {
+                                    // Handle the JSON response
+                                    Toast.makeText(AdminActivity.this, "Success: New user added", Toast.LENGTH_SHORT).show();
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                /**
+                                 * On an unsuccessful POST request, display the error to the screen
+                                 * @param error The Volley error that caused a failure in the POST request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+                                    Toast.makeText(AdminActivity.this, "Question saved successfully", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                    );
+
+                    // Add the request to the provided Volley queue
+                    requestQueue.add(jsonObjectRequest);
+                }
+            });
+            changePriviledgesButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Changes a user's privileges with the checkboxes provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+                        JSONObject player = null;
+                        player.put("admin", isAdminCheck.isChecked());
+                        player.put("questionmaster", isQuestionCreatorCheck.isChecked());
+                        editUser(requestQueue, player);
+                    }
+                    catch(JSONException e){
+                        Toast.makeText(AdminActivity.this, "Could not edit user", Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
+
         }
         else{
             setContentView(R.layout.activity_admin_clans);
@@ -157,6 +373,136 @@ public class AdminActivity extends AppCompatActivity {
                     startActivity(intent);
                 }
             });
+            changeOrgButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Changes a clan's name with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    JSONObject org = null;
+                    int orgId = 0;
+                    try {
+                        orgId = org.getInt("orgId");
+                        org.put("orgName", orgNameEntry.getText().toString());
+                        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                                Request.Method.PUT,
+                                "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + orgId,
+                                org,
+                                new Response.Listener<JSONObject>() {
+                                    /**
+                                     * On a successful response, display the success message
+                                     * @param response The Volley returned JSONObject of the user
+                                     */
+                                    @Override
+                                    public void onResponse(JSONObject response) {
+                                        // Handle the JSON response
+                                        Toast.makeText(AdminActivity.this, "Success: Clan name changed", Toast.LENGTH_SHORT).show();
+                                    }
+                                },
+                                new Response.ErrorListener() {
+                                    /**
+                                     * On an unsuccessful PUT request, display the error to the screen
+                                     * @param error The Volley error that caused a failure in the PUT request
+                                     */
+                                    @Override
+                                    public void onErrorResponse(VolleyError error) {
+                                        // Handle errors
+                                        Toast.makeText(AdminActivity.this, "Error: " + error.toString(), Toast.LENGTH_SHORT).show();
+                                    }
+                                }
+                                );
+                        // Add the request to the provided Volley queue
+                        requestQueue.add(jsonObjectRequest);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            });
+            deleteOrgButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Deletes the selected organization, resetting all clan's players to the default clan
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    JSONObject org = null;
+                    int id = 0;
+                    try {
+                        id = org.getInt("orgId");
+                    StringRequest request = new StringRequest(
+                          Request.Method.DELETE,
+                            "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + id,
+                            new Response.Listener<String>() {
+                                /**
+                                 * On a successful response, display the success message
+                                 * @param response The Volley returned String name of the organization deleted
+                                 */
+                                @Override
+                                public void onResponse(String response) {
+                                    // Handle the String response
+                                    Toast.makeText(AdminActivity.this, "Success: Clan deleted", Toast.LENGTH_SHORT).show();
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                /**
+                                 * On an unsuccessful DELETE request, display the error to the screen
+                                 * @param error The Volley error that caused a failure in the DELETE request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+                                    Toast.makeText(AdminActivity.this, "Error: " + error.toString(), Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                            );
+                        // Add the request to the provided Volley queue
+                        requestQueue.add(request);
+                    } catch (JSONException e) {
+                        Toast.makeText(AdminActivity.this, "Error: could not delete clan", Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+            });
+            newOrgButton.setOnClickListener(new View.OnClickListener() {
+                /**
+                 * Creates a new clan using the name provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    JsonObjectRequest request = new JsonObjectRequest(
+                            Request.Method.POST,
+                            "http://coms-309-041.class.las.iastate.edu:8080/organizations/post/" + neworgNameEntry.getText().toString(),
+                            null,
+                            new Response.Listener<JSONObject>() {
+                                /**
+                                 * On a successful response, display the success message
+                                 * @param response The Volley returned JSON object of the organization added
+                                 */
+                                @Override
+                                public void onResponse(JSONObject response) {
+                                    // Handle the String response
+                                    Toast.makeText(AdminActivity.this, "Success: Clan added", Toast.LENGTH_SHORT).show();
+                                }
+                            },
+                            new Response.ErrorListener() {
+                                /**
+                                 * On an unsuccessful GET request, display the error to the screen
+                                 * @param error The Volley error that caused a failure in the GET request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+                                    Toast.makeText(AdminActivity.this, "Error: " + error.toString(), Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                    );
+
+                    // Add the request to the provided Volley queue
+                    requestQueue.add(request);
+                }
+            });
         }
         Button backButton = (Button)findViewById(R.id.backButton);
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -172,4 +518,83 @@ public class AdminActivity extends AppCompatActivity {
             }
         });
     }
+    public void editUser(RequestQueue requestQueue, JSONObject player) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
+        int id = player.getInt("playerId");
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                player,
+
+                new Response.Listener<JSONObject>() {
+                    /**
+                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                     * @param response The Volley JSON object response from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+                        Toast.makeText(AdminActivity.this, "User Successfully edited", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * Calls the error function to display the error message for the appropriate change
+                     * @param error The Volley error that caused the PUT request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        Toast.makeText(AdminActivity.this, "Could not edit user" + error.toString(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
+    }
+    private void changeOrg(JSONObject player, String newOrg){
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        int id = 0;
+        try {
+            id = player.getInt("playerId");
+        } catch (JSONException e) {
+            Toast.makeText(AdminActivity.this, "Could not edit user's organization ", Toast.LENGTH_SHORT).show();
+
+        }
+        url += id + '/' + newOrg;
+
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.PUT,
+                url,
+                new Response.Listener<String>() {
+                    /**
+                     * On a successful PUT request, the users new organization is displayed
+                     * @param response The String of the user's new organization from the PUT request
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(AdminActivity.this, "Successfully edited user's organization", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful PUT request, the Volley Error is displayed to the screen
+                     * @param error The Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        Toast.makeText(AdminActivity.this, "Could not edit user's organization " + error.toString(), Toast.LENGTH_SHORT).show();
+
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(stringRequest);
+    }
+
 }

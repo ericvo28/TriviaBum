@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -134,7 +135,8 @@ public class LeaderboardActivity extends AppCompatActivity{
                 try {
                     getTopInOrg(playerObject.getInt("playerId"));
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard", Toast.LENGTH_SHORT).show();
+                    ;
                 };
             }
         });
@@ -159,7 +161,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                         leaderboardContents.add(i, "#" + i + "\n" + player.get("playerUsername") + "\n" + "Correct Ratio: " + player.get("correctRatio"));
                     }
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard", Toast.LENGTH_SHORT).show();
                 }
                 ((TextView) findViewById(R.id.player1)).setText(leaderboardContents.get(0));
                 ((TextView) findViewById(R.id.player2)).setText(leaderboardContents.get(1));
@@ -178,7 +180,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                         leaderboardContents.add(i, "#" + i + "\n" + org.get("orgName"));
                     }
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard", Toast.LENGTH_SHORT).show();
                 }
                 ((TextView) findViewById(R.id.player1)).setText(leaderboardContents.get(0));
                 ((TextView) findViewById(R.id.player2)).setText(leaderboardContents.get(1));
