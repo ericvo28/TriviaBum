@@ -5,8 +5,13 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import com.android.volley.Request;
 import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.Volley;
 import com.example.androidapp.LoginSignupActivity;
 
@@ -30,6 +35,11 @@ public class StatsActivity extends AppCompatActivity{
     private JSONObject playerObject;
 
     /**
+     * The request queue for volley get request
+     */
+    private RequestQueue requestQueue;
+
+    /**
      * The Volley request queue to help perform CRUDL operations
      */
     @Override
@@ -45,6 +55,7 @@ public class StatsActivity extends AppCompatActivity{
         String totCorr = null;
         String corrRatio = null;
         String username = null;
+        requestQueue = Volley.newRequestQueue(this);
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
@@ -54,7 +65,7 @@ public class StatsActivity extends AppCompatActivity{
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
                 username = playerObject.getString("playerUsername");
-
+                getPlayer(username);
                 if(username.charAt(username.length() - 1) == 's'){
                     title = username + "' Statistics";
                 }
@@ -92,4 +103,36 @@ public class StatsActivity extends AppCompatActivity{
             }
         });
     }
+    private void getPlayer(String username){
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/" + username;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.GET,
+                url,
+                null,
+                new Response.Listener<JSONObject>() {
+                    /**
+                     * Sets the instance variable of the playerObject on a valid Volley response
+                     * @param response
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        playerObject = response;
+                    }
+                },
+                /**
+                 * Displays an error that the player could not be updated
+                 */
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(StatsActivity.this, "Could not update user's statistical data", Toast.LENGTH_SHORT).show();
+
+
+                    }
+                }
+                );
+        requestQueue.add(jsonObjectRequest);
+    }
+
 }
