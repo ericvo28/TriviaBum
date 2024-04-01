@@ -20,7 +20,7 @@ public class FillBlank{
     public FillBlank(String correctAnswer, String question){
         this.answer1 = correctAnswer;
         this.question = question;
-        this.questionType = QuestionType.TRUEFALSE;
+        this.questionType = QuestionType.FILLBLANK;
     }
 
     public FillBlank() {

@@ -1,10 +1,10 @@
-package coms309.TriviaBum.Helpers;
+package coms309.TriviaBum.Helpers.Parsers;
 
-public class Q1RequestParserID {
+public class Q2RequestParser {
 
     private String answer1;
+    private String answer2;
     private String question;
-    private String ID;
 
     private String plus = "+";
 
@@ -13,10 +13,10 @@ public class Q1RequestParserID {
      * @param s string parsed in specific format containing the correct answer, incorrect answer and question string
      *          in that order. The different answers/questions need to be seperated with "%3A"
      */
-    public Q1RequestParserID(String s){
+    public Q2RequestParser(String s){
         String[] tokens = s.split("%3A");
-        ID = tokens[0].replace(plus," ");
-        answer1 = tokens[1].replace(plus," ");
+        answer1 = tokens[0].replace(plus," ");
+        answer2 = tokens[1].replace(plus," ");
         question = tokens[2].replace(plus," ");
     }
 
@@ -28,6 +28,14 @@ public class Q1RequestParserID {
         return answer1;
     }
 
+    /**
+     * Method to get the incorrect answer
+     * @return A string containing the incorrect answer
+     */
+    public String getAnswer2() {
+        return answer2;
+    }
+
 
     /**
      * Method to get the question
@@ -35,10 +43,6 @@ public class Q1RequestParserID {
      */
     public String getQuestion() {
         return question;
-    }
-
-    public int getID() {
-        return Integer.parseInt(ID);
     }
 
 }

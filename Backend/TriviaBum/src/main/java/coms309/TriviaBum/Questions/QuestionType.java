@@ -6,5 +6,5 @@ public enum QuestionType {
     TRUEFALSE,
     PUTINORDER,
     FILLBLANK,
-    DRAGANDDROP
+
 }

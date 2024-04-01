@@ -1,4 +1,4 @@
-package coms309.TriviaBum.Helpers;
+package coms309.TriviaBum.Helpers.Parsers;
 
 public class Q4RequestParser {
     private String answer1;

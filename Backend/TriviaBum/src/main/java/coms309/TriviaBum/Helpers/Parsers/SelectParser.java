@@ -1,4 +1,4 @@
-package coms309.TriviaBum.Helpers;
+package coms309.TriviaBum.Helpers.Parsers;
 
 import coms309.TriviaBum.Questions.QuestionType;
 

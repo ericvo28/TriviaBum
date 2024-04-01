@@ -3,8 +3,8 @@ package coms309.TriviaBum.Questions.PutInOrder;
 import java.util.List;
 import java.util.Objects;
 
-import coms309.TriviaBum.Helpers.Q4RequestParser;
-import coms309.TriviaBum.Helpers.Q4RequestParserID;
+import coms309.TriviaBum.Helpers.Parsers.Q4RequestParser;
+import coms309.TriviaBum.Helpers.Parsers.Q4RequestParserID;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;

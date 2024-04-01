@@ -3,11 +3,8 @@ package coms309.TriviaBum.Questions.Select;
 import java.util.List;
 import java.util.Objects;
 
-import coms309.TriviaBum.Helpers.SelectParser;
-import coms309.TriviaBum.Helpers.SelectParser;
-import coms309.TriviaBum.Helpers.SelectParserID;
-import coms309.TriviaBum.Questions.Select.SelectQ;
-import coms309.TriviaBum.Questions.Select.SelectRepository;
+import coms309.TriviaBum.Helpers.Parsers.SelectParser;
+import coms309.TriviaBum.Helpers.Parsers.SelectParserID;
 import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
