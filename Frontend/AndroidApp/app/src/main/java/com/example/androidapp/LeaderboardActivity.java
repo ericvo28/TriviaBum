@@ -59,6 +59,13 @@ public class LeaderboardActivity extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_leaderboard);
+        requestQueue = Volley.newRequestQueue(this);
+        Button backButton = (Button) findViewById(R.id.backButton);
+        Button orgsButton = (Button) findViewById(R.id.orgsButton);
+        Button myOrgButton = (Button) findViewById(R.id.myOrgButton);
+        Button allPlayersButton = (Button) findViewById(R.id.allPlayersButton);
+        errorBox = (TextView) findViewById(R.id.errorBox);
+
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
         if (intent.hasExtra("playerObject")) {
@@ -68,6 +75,10 @@ public class LeaderboardActivity extends AppCompatActivity{
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
+                if(playerObject.getBoolean("admin") || playerObject.getBoolean("questionMaster")){
+                    myOrgButton.setVisibility(View.INVISIBLE);
+                    myOrgButton.setClickable(false);
+                }
 
                 // Now you can use the receivedJsonObject as needed
 
@@ -75,11 +86,11 @@ public class LeaderboardActivity extends AppCompatActivity{
                 e.printStackTrace();
             }
         }
-        Button backButton = (Button) findViewById(R.id.backButton);
-        errorBox = (TextView)findViewById(R.id.errorBox);
+
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
              * Sends the user back to the GameMenu page with their info
+             *
              * @param v The view that was clicked.
              */
             @Override
@@ -89,21 +100,82 @@ public class LeaderboardActivity extends AppCompatActivity{
                 startActivity(intent);
             }
         });
-        requestQueue = Volley.newRequestQueue(this);
-        //get the JSON Array
+        allPlayersButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the GameMenu page with their info
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                getTopPlayers();
+            }
+        });
+        orgsButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the GameMenu page with their info
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                getTopOrgs();
+            }
+        });
+        myOrgButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user back to the GameMenu page with their info
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+
+                try {
+                    getTopInOrg(playerObject.getInt("playerId"));
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                };
+            }
+        });
         getTopPlayers();
+    }
+
+    /**
+     * Places a list of data from the topPlayer's instance variable into the leaderboard
+     */
+    public void placeInData(boolean players){
 
         //fill the leaderboard with the players and their stats
         ArrayList<String> leaderboardContents = new ArrayList<String>();
 
-        if(topPlayers != null){
+        if(players){
             for(int i = 0; i < 5; i++) {
                 try {
                     if (topPlayers.get(i) == null) {
-                        leaderboardContents.add(i, "Not enough players");
+                        leaderboardContents.add(i, "Not enough data");
                     } else {
                         JSONObject player = new JSONObject(topPlayers.get(i).toString());
                         leaderboardContents.add(i, "#" + i + "\n" + player.get("playerUsername") + "\n" + "Correct Ratio: " + player.get("correctRatio"));
+                    }
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+                ((TextView) findViewById(R.id.player1)).setText(leaderboardContents.get(0));
+                ((TextView) findViewById(R.id.player2)).setText(leaderboardContents.get(1));
+                ((TextView) findViewById(R.id.player3)).setText(leaderboardContents.get(2));
+                ((TextView) findViewById(R.id.player4)).setText(leaderboardContents.get(3));
+                ((TextView) findViewById(R.id.player5)).setText(leaderboardContents.get(4));
+            }
+        }
+        else{
+            for(int i = 0; i < 5; i++) {
+                try {
+                    if (topPlayers.get(i) == null) {
+                        leaderboardContents.add(i, "Not enough data");
+                    } else {
+                        JSONObject org = new JSONObject(topPlayers.get(i).toString());
+                        leaderboardContents.add(i, "#" + i + "\n" + org.get("orgName"));
                     }
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
@@ -120,7 +192,7 @@ public class LeaderboardActivity extends AppCompatActivity{
     /**
      * The Get request to get a JSON Array of the top scoring 5 players and set them to topPlayers
      */
-    public static void getTopPlayers(){
+    private void getTopPlayers(){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
                 "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top",
@@ -133,7 +205,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(JSONArray response) {
                         topPlayers = response;
-                        errorBox.setText(response.toString());
+                        placeInData(true);
                     }
                 },
                 new Response.ErrorListener() {
@@ -153,5 +225,81 @@ public class LeaderboardActivity extends AppCompatActivity{
         );
         requestQueue.add(jsonArrayRequest);
     }
+
+    /**
+     * Gets the top organizations to display onto the leaderboard
+     */
+    private void getTopOrgs(){
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+                Request.Method.GET,
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/topOrgs",
+                null,
+                new Response.Listener<JSONArray>() {
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        topPlayers = response;
+                        placeInData(false);
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        errorBox.setText(error.toString());
+                        topPlayers = null;
+                    }
+                }
+
+
+        );
+        requestQueue.add(jsonArrayRequest);
+    }
+
+    /**
+     * Gets the top 5 players within an organization
+     */
+    private void getTopInOrg(int id){
+        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
+                Request.Method.GET,
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/topInOrg/" + id,
+                null,
+                new Response.Listener<JSONArray>() {
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        topPlayers = response;
+                        placeInData(true);
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        errorBox.setText(error.toString());
+                        topPlayers = null;
+                    }
+                }
+
+
+        );
+        requestQueue.add(jsonArrayRequest);
+    }
+
+
 
 }

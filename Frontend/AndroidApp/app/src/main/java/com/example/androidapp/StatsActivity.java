@@ -6,6 +6,11 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.Volley;
+import com.example.androidapp.LoginSignupActivity;
+
+
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -24,6 +29,9 @@ public class StatsActivity extends AppCompatActivity{
      */
     private JSONObject playerObject;
 
+    /**
+     * The Volley request queue to help perform CRUDL operations
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,6 +54,7 @@ public class StatsActivity extends AppCompatActivity{
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
                 username = playerObject.getString("playerUsername");
+
                 if(username.charAt(username.length() - 1) == 's'){
                     title = username + "' Statistics";
                 }
