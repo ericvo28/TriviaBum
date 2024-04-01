@@ -15,9 +15,13 @@ import java.util.LinkedList;
 
 
 import jakarta.websocket.OnOpen;
+import org.springframework.boot.autoconfigure.graphql.GraphQlProperties;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Component;
+import org.springframework.web.socket.WebSocketSession;
 
-@ServerEndpoint("/help/{username}")
+@ServerEndpoint("/help/queue/{username}")
 @Component
 public class HelpChatServer {
 
@@ -103,13 +107,28 @@ public class HelpChatServer {
         return helpQueue.pop();
     }
 
-    public void connectAdminToUserAtTop() {
-        String userAtTop = getTopOfQueue();
-        if (userAtTop != null) {
-            // Get the session of the user at the top of the queue
-            Session userSession = usernameSessionMap.get(userAtTop);
-            sendMessageToPArticularUser(userAtTop, "Admin is connecting...");
+    @MessageMapping("/admin/connect/{adminId}")
+    public void connectAdminToNextUser(Session adminSession, @PathParam("adminId") String adminUsername) {
+        String nextUser = getTopOfQueue(); // Implement this method to get the next user from the queue
+        if (nextUser != null) {
+            Session userSession = usernameSessionMap.get(nextUser);
+            if (userSession != null) {
+                // Establish WebSocket connection between admin and user
+                sessionUsernameMap.put(adminSession, adminUsername);
+                sessionUsernameMap.put(userSession, nextUser);
+
+                // Notify admin and user about the connection
+                sendMessageToPArticularUser(adminUsername, "Connected to user: " + nextUser);
+                sendMessageToPArticularUser(nextUser, "Admin connected");
+            } else {
+                // Handle case where user session is not found (e.g., user left queue)
+                sendMessageToPArticularUser(adminUsername, "No user available");
+            }
+        } else {
+            // Handle case where queue is empty
+            sendMessageToPArticularUser(adminUsername, "Queue is empty");
         }
     }
+
 }
 
