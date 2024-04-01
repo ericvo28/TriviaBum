@@ -102,7 +102,7 @@
         android:layout_toRightOf="@id/usernameChangeTextEntry"
         android:layout_below="@id/isAdminCheckbox"
         android:layout_marginStart="100sp"
-        android:text="Admin Privledges" />
+        android:text="Question Creator" />
 
     <View
         android:id="@+id/divider3"
@@ -233,7 +233,7 @@
         android:layout_toRightOf="@id/usernameChangeTextEntry"
         android:layout_below="@id/changeIsAdminCheckbox"
         android:layout_marginStart="100sp"
-        android:text="Admin Privledges" />
+        android:text="Question Creator" />
     <Button
         android:id="@+id/updatePriviledgesButton"
         android:layout_below="@id/changeIsQuestionMasterCheckbox"
