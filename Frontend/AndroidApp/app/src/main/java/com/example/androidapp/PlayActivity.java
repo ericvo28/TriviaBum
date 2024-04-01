@@ -7,6 +7,7 @@ import android.os.CountDownTimer;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -63,6 +64,16 @@ public class PlayActivity extends AppCompatActivity {
     private TextView questionTextbox;
 
     /**
+     * Displays Fill in the Blank area
+     */
+    private EditText fillBlank;
+
+    /**
+     * used to submit an answer
+     */
+    private Button enterButton;
+
+    /**
      * Progress Bar object to keep track of remaining time in a question.
      */
     private ProgressBar timerProgressBar;
@@ -102,6 +113,10 @@ public class PlayActivity extends AppCompatActivity {
      */
     private static final String BASE_URL = "http://coms-309-041.class.las.iastate.edu:8080";
 
+    public boolean isMultipleChoiceQuestion;
+    public boolean isTrueFalseQuestion;
+    public boolean isFillBlankQuestion;
+
     /**
      * loads the activity xml and view on creation.
      * @param savedInstanceState If the activity is being re-initialized after
@@ -112,6 +127,10 @@ public class PlayActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
+
+        isMultipleChoiceQuestion = false;
+        isTrueFalseQuestion = false;
+        isFillBlankQuestion = false;
 
         //get the player object
         Intent intent = getIntent();
@@ -134,6 +153,8 @@ public class PlayActivity extends AppCompatActivity {
         choice4Button = findViewById(R.id.choice4Button);
         questionTextbox = findViewById(R.id.questionTextbox);
         timerProgressBar = findViewById(R.id.timerProgressBar);
+        fillBlank = findViewById(R.id.editTextFillBlank);
+        enterButton = findViewById(R.id.enterButton);
 
         // Initialize Volley request queue
         requestQueue = Volley.newRequestQueue(this);
@@ -195,7 +216,16 @@ public class PlayActivity extends AppCompatActivity {
                 }
             }
         });
-        // Call method to fetch and display the first question
+        enterButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try{
+                    handleAnswer(fillBlank.getText().toString());
+                } catch (JSONException e){
+                    throw new RuntimeException(e);
+                }
+            }
+        });
         fetchQuestion();
     }
 
@@ -203,14 +233,25 @@ public class PlayActivity extends AppCompatActivity {
      * selects the question from the database using volley
      */
     private void fetchQuestion() {
+        fillBlank.setText("");
         Random random = new Random();
-        // Randomly select between multiple choice and true/false
-        int questionType = random.nextInt(2); // 0 for multiple choice, 1 for true/false
+        int questionType = random.nextInt(6);
 
         if (questionType == 0) {
+            isMultipleChoiceQuestion = true;
+            isTrueFalseQuestion = false;
+            isFillBlankQuestion = false;
             fetchMultipleChoiceQuestion();
-        } else {
+        } else if(questionType == 1) {
+            isMultipleChoiceQuestion = false;
+            isTrueFalseQuestion = true;
+            isFillBlankQuestion = false;
             fetchTrueFalseQuestion();
+        } else if(questionType == 4) {
+            isMultipleChoiceQuestion = false;
+            isTrueFalseQuestion = false;
+            isFillBlankQuestion = true;
+            fetchfillBlankQuestion();
         }
     }
 
@@ -222,7 +263,7 @@ public class PlayActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONArray response) {
                         // Handle the JSON array response and update UI
-                        handleQuestionsResponse(response, true); // Pass true for multiple choice
+                        handleQuestionsResponse(response, true,false,false,false,false); // Pass true for multiple choice
                     }
                 },
                 new Response.ErrorListener() {
@@ -249,7 +290,7 @@ public class PlayActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONArray response) {
                         // Handle the JSON array response and update UI
-                        handleQuestionsResponse(response, false); // Pass false for true/false
+                        handleQuestionsResponse(response, false,false,false,false,true); // Pass false for true/false
                     }
                 },
                 new Response.ErrorListener() {
@@ -268,34 +309,36 @@ public class PlayActivity extends AppCompatActivity {
         requestQueue.add(request);
     }
 
-    private void updateUIWithTrueFalseQuestion(JSONObject question) {
-        try {
-            String questionText = question.getString("question");
+    private void fetchfillBlankQuestion() {
+        String url = BASE_URL + "/fillblanks";
 
-            questionTextbox.setText(questionText);
-            choice1Button.setText("True");
-            choice2Button.setText("False");
-            // Make sure to make the buttons visible
-            choice1Button.setVisibility(View.VISIBLE);
-            choice2Button.setVisibility(View.VISIBLE);
-            // Hide other buttons if they were previously visible
-            choice3Button.setVisibility(View.INVISIBLE);
-            choice4Button.setVisibility(View.INVISIBLE);
-
-            // Store the correct answer
-            correctAnswer = question.getBoolean("correctAnswer") ? "True" : "False";
-
-        } catch (JSONException e) {
-            e.printStackTrace();
-            Log.e("PlayActivity", "Error parsing true/false question data: " + e.getMessage());
-        }
+        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
+                new Response.Listener<JSONArray>() {
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+                        handleQuestionsResponse(response, false,true,false,false,false); // Pass false for fill in the blank
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        String errorMessage = "Error fetching fill in the blank questions";
+                        if (error != null && error.getMessage() != null) {
+                            errorMessage += ": " + error.getMessage();
+                        }
+                        Log.e("PlayActivity", errorMessage);
+                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+                    }
+                });
+        requestQueue.add(request);
     }
 
     /**
      * updates the ui with the loaded questions from the JSON Array.
      * @param questions - Array object of questions fetched from the database.
      */
-    private void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice) {
+    private void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice, boolean isFillBlankQuestion, boolean isSelectQuestion, boolean isPutInOrderQuestion, boolean isTrueFalseQuestion) {
         runOnUiThread(() -> {
             if (questions.length() > 0) {
                 // Set the question index to a random value within the questions array length
@@ -305,10 +348,11 @@ public class PlayActivity extends AppCompatActivity {
 
                 if (isMultipleChoice) {
                     updateUIWithMultipleChoiceQuestion(questionObject);
-                } else {
+                } else if(isTrueFalseQuestion){
                     updateUIWithTrueFalseQuestion(questionObject);
+                } else if(isFillBlankQuestion){
+                    updateUIWithfillBlankQuestion(questionObject);
                 }
-
                 resetTimer();
             } else {
                 Toast.makeText(PlayActivity.this, "No questions available", Toast.LENGTH_SHORT).show();
@@ -339,6 +383,8 @@ public class PlayActivity extends AppCompatActivity {
 
             choice3Button.setVisibility(View.VISIBLE);
             choice4Button.setVisibility(View.VISIBLE);
+            fillBlank.setVisibility(View.INVISIBLE);
+            enterButton.setVisibility(View.INVISIBLE);
 
             questionTextbox.setText(questionText);
             choice1Button.setText(choices.get(0));
@@ -351,6 +397,52 @@ public class PlayActivity extends AppCompatActivity {
         } catch (JSONException e) {
             e.printStackTrace();
             Log.e("PlayActivity", "Error parsing question data: " + e.getMessage());
+        }
+    }
+
+    private void updateUIWithTrueFalseQuestion(JSONObject question) {
+        try {
+            String questionText = question.getString("question");
+
+            questionTextbox.setText(questionText);
+            choice1Button.setText("True");
+            choice2Button.setText("False");
+            // Make sure to make the buttons visible
+            choice1Button.setVisibility(View.VISIBLE);
+            choice2Button.setVisibility(View.VISIBLE);
+            // Hide other buttons if they were previously visible
+            choice3Button.setVisibility(View.INVISIBLE);
+            choice4Button.setVisibility(View.INVISIBLE);
+            fillBlank.setVisibility(View.INVISIBLE);
+            enterButton.setVisibility(View.INVISIBLE);
+
+            // Store the correct answer
+            correctAnswer = question.getBoolean("correctAnswer") ? "True" : "False";
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Log.e("PlayActivity", "Error parsing true/false question data: " + e.getMessage());
+        }
+    }
+
+    private void updateUIWithfillBlankQuestion(JSONObject question){
+        try {
+            String questionText = question.getString("question");
+
+            questionTextbox.setText(questionText);
+            choice1Button.setVisibility(View.INVISIBLE);
+            choice2Button.setVisibility(View.INVISIBLE);
+            choice3Button.setVisibility(View.INVISIBLE);
+            choice4Button.setVisibility(View.INVISIBLE);
+            fillBlank.setVisibility(View.VISIBLE);
+            enterButton.setVisibility(View.VISIBLE);
+
+            // Store the correct answer
+            correctAnswer = getCorrectAnswer(question);
+
+        } catch (JSONException e) {
+            e.printStackTrace();
+            Log.e("PlayActivity", "Error parsing fill in the blank question data: " + e.getMessage());
         }
     }
 
@@ -374,27 +466,36 @@ public class PlayActivity extends AppCompatActivity {
      * @throws JSONException
      */
     private void handleAnswer(String selectedAnswer) throws JSONException {
+        // Convert both selectedAnswer and correctAnswer to lowercase for case-insensitive comparison
+        String lowercaseSelectedAnswer = selectedAnswer.toLowerCase();
+        String lowercaseCorrectAnswer = correctAnswer.toLowerCase();
 
-        //increment total question counter
-        playerObject.put("totalQuestions", (int)playerObject.get("totalQuestions") + 1);
-        if (selectedAnswer.equals(correctAnswer)) {
+        // Increment total question counter
+        playerObject.put("totalQuestions", (int) playerObject.get("totalQuestions"));
+
+        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer)) {
             // Correct answer, proceed to the next question with incrementation
-            int newTotalCorrect = (int)playerObject.get("totalCorrect") + 1;
+            int newTotalCorrect = (int) playerObject.get("totalCorrect") + 1;
             playerObject.put("totalCorrect", newTotalCorrect);
 
-            int newCurrentStreak = (int)playerObject.get("currentStreak") + 1;
+            int newCurrentStreak = (int) playerObject.get("currentStreak") + 1;
             playerObject.put("currentStreak", newCurrentStreak);
 
-            //update longest streak if needed
-            if((int)playerObject.get("longestStreak") < (int)playerObject.get("currentStreak")) {
+            // Update longest streak if needed
+            if ((int) playerObject.get("longestStreak") < (int) playerObject.get("currentStreak")) {
                 playerObject.put("longestStreak", (int) playerObject.get("currentStreak"));
             }
             fetchQuestion();
         } else {
-            //wrong ends it
+            // Wrong answer, end the game
             playerObject.put("currentStreak", 0);
-            endActivity();
+            try {
+                endActivity();
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
         }
+        fillBlank.setText("");
     }
 
     /**
