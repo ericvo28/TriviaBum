@@ -2,13 +2,8 @@ package coms309.TriviaBum.Helpers.Questions;
 
 import coms309.TriviaBum.Questions.FillBlank.FillBlank;
 import coms309.TriviaBum.Questions.FillBlank.FillBlankRepository;
-import coms309.TriviaBum.Questions.MultipleChoice.MultipleChoice;
-import coms309.TriviaBum.Questions.MultipleChoice.MultipleChoiceController;
-import coms309.TriviaBum.Questions.MultipleChoice.MultipleChoiceRepository;
 import coms309.TriviaBum.Questions.PutInOrder.PutInOrder;
 import coms309.TriviaBum.Questions.PutInOrder.PutInOrderRepository;
-import coms309.TriviaBum.Questions.Select.SelectQ;
-import coms309.TriviaBum.Questions.Select.SelectRepository;
 import coms309.TriviaBum.Questions.TrueFalse.TrueFalse;
 import coms309.TriviaBum.Questions.TrueFalse.TrueFalseRepository;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -1,7 +1,5 @@
 package coms309.TriviaBum.Helpers.Parsers;
 
-import coms309.TriviaBum.Questions.QuestionType;
-
 public class SelectParser {
     QuestionType questionType;
     String answer1;

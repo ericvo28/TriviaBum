@@ -1,7 +1,5 @@
 package coms309.TriviaBum.Helpers.Parsers;
 
-import coms309.TriviaBum.Questions.QuestionType;
-
 public class SelectParserID {
 
     QuestionType questionType;
