@@ -177,7 +177,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                         leaderboardContents.add(i, "Not enough data");
                     } else {
                         JSONObject org = new JSONObject(topPlayers.get(i).toString());
-                        leaderboardContents.add(i, "#" + i + "\n" + org.get("orgName"));
+                        leaderboardContents.add(i, "#" + i + "\n" + org.getString("orgName"));
                     }
                 } catch (JSONException e) {
                     Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard", Toast.LENGTH_SHORT).show();
