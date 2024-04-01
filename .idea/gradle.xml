@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketAndorid" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketAndorid" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_1_volley/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_1_volley/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_2_volley/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_2_volley/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/project-practice" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Carter/project-practice" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_1_volley/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_1_volley/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_2_volley/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_2_volley/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketAndorid" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketAndorid" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+      <GradleProjectSettings>
+        <option name="externalProjectPath" value="$PROJECT_DIR$/Frontend/AndroidApp" />
+        <option name="gradleJvm" value="corretto-19" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/Frontend/AndroidApp" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>
