@@ -33,11 +33,26 @@ import java.util.Random;
 import java.util.Collections;
 import java.util.List;
 import com.example.androidapp.AccountSettingsActivity;
+import org.java_websocket.handshake.ServerHandshake;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 /**
  * Class that implements all of the aspects of the "trivia game" allowing users to answer questions and receive feedback with their answers.
  */
-public class PlayActivity extends AppCompatActivity {
+public class PlayActivity extends AppCompatActivity implements WebSocketScoreListener{
+
+    private WebSocketScore webSocketScoreManager;
+
     /**
      * Selectable button on screen for question.
      */
@@ -124,6 +139,8 @@ public class PlayActivity extends AppCompatActivity {
     private Button checkboxOption4;
     private Button submitButton;
 
+    public String serverUrl;
+
     /**
      * loads the activity xml and view on creation.
      * @param savedInstanceState If the activity is being re-initialized after
@@ -135,9 +152,9 @@ public class PlayActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
 
-        isMultipleChoiceQuestion = false;
-        isTrueFalseQuestion = false;
-        isFillBlankQuestion = false;
+//        isMultipleChoiceQuestion = false;
+//        isTrueFalseQuestion = false;
+//        isFillBlankQuestion = false;
 
         //get the player object
         Intent intent = getIntent();
@@ -152,6 +169,16 @@ public class PlayActivity extends AppCompatActivity {
                 throw new RuntimeException(e);
             }
         }
+
+        webSocketScoreManager = WebSocketScore.getInstance();
+        webSocketScoreManager.setWebSocketScoreListener(this);
+
+        try {
+            serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/score/" + playerObject.getString("playerUsername");
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+        webSocketScoreManager.connectWebSocket(serverUrl);
 
         // Initialize UI elements
         choice1Button = findViewById(R.id.choice1Button);
@@ -248,7 +275,7 @@ public class PlayActivity extends AppCompatActivity {
     private void fetchQuestion() {
         fillBlank.setText("");
         Random random = new Random();
-        int questionType = random.nextInt(6);
+        int questionType =  0;// random.nextInt(6);
 
         if (questionType == 0) {
             isMultipleChoiceQuestion = true;
@@ -552,6 +579,8 @@ public class PlayActivity extends AppCompatActivity {
             if ((int) playerObject.get("longestStreak") < (int) playerObject.get("currentStreak")) {
                 playerObject.put("longestStreak", (int) playerObject.get("currentStreak"));
             }
+
+            timeTook();
             fetchQuestion();
         } else {
             // Wrong answer, end the game
@@ -576,12 +605,14 @@ public class PlayActivity extends AppCompatActivity {
         Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
+        webSocketScoreManager.disconnectScoreWebSocket();
     }
 
     /**
      * starts timer on activity creation or on a reset.
      */
     private void startTimer() {
+
         countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {
             /**
              * updates the timer based on ticks, and measures with remaining time.
@@ -589,7 +620,8 @@ public class PlayActivity extends AppCompatActivity {
              */
             @Override
             public void onTick(long millisUntilFinished) {
-                int progress = (int) (millisUntilFinished / 1000);
+                int progress;
+                progress = (int) (millisUntilFinished / 1000);
                 timerProgressBar.setProgress(progress);
             }
 
@@ -605,6 +637,30 @@ public class PlayActivity extends AppCompatActivity {
                 }
             }
         }.start();
+    }
+
+    private void timeTook(){
+        webSocketScoreManager.sendScore(String.valueOf(timerProgressBar.getProgress()));
+    }
+
+    @Override
+    public void onWebSocketScoreOpen(ServerHandshake handshakedata) {
+        Log.d("WebSocket", "Connected");
+    }
+
+    @Override
+    public void onWebSocketScoreClose(int code, String reason, boolean remote) {
+        Log.d("WebSocket", "Closed");
+    }
+
+    @Override
+    public void onWebSocketScoreError(Exception ex) {
+        Log.e("WebSocket", "Error: " + ex.getMessage());
+    }
+
+    @Override
+    public void onWebSocketScore(int score) {
+        runOnUiThread(() -> Toast.makeText(PlayActivity.this, "Score received: " + score, Toast.LENGTH_SHORT).show());
     }
 
     /**
