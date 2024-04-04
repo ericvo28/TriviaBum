@@ -160,23 +160,24 @@ public class UserController {
         // Retrieve the user by ID
         Optional<User> optionalUser = userRepository.findById(userId);
 
-            User user = optionalUser.get();
+        User user = optionalUser.get();
 
-            // Retrieve the organization by ID
-            Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
+        // Retrieve the organization by ID
+        Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
 
-                Organization newOrganization = optionalOrganization.get();
+        Organization newOrganization = optionalOrganization.get();
 
-                // Update user's organization
-                user.setOrganization(newOrganization);
+        // Update user's organization
+        user.setOrganization(newOrganization);
 
-                // Save the updated user entity
-                 userRepository.save(user);
+        // Save the updated user entity
+        userRepository.save(user);
 
 
-            return user;
+        return user;
 
     }
+
     @Operation(summary = "Method to get organization that user belongs to")
     @GetMapping(path = "userorg/{username}")
     String getOrganization(@PathVariable String username) {
@@ -202,8 +203,8 @@ public class UserController {
     }
 
     @Operation(summary = "Method to delete a specific friend from a user{username}")
-    @DeleteMapping(path = "friends/{username}")
-    String deleteFriends(@PathVariable String username, @RequestBody String usernametodelete) {
+    @DeleteMapping(path = "friends/{username}/{usernametodelete}")
+    String deleteFriends(@PathVariable String username, @PathVariable String usernametodelete) {
         List<User> userList = userRepository.findAll();
         for (int i = 0; i < userList.size(); i++) {
             if (userList.get(i).getPlayerUsername().equals(username)) {
@@ -217,18 +218,28 @@ public class UserController {
     }
 
     @Operation(summary = "Method to add a friend to the friends list of a user {username}")
-    @PostMapping(path = "friends/{username}")
-    String addFriends(@PathVariable String username, @RequestBody String usernametoadd) {
+    @PostMapping(path = "friends/{username}/{usernametoadd}")
+    String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
         List<User> userList = userRepository.findAll();
         for (int i = 0; i < userList.size(); i++) {
             if (userList.get(i).getPlayerUsername().equals(username)) {
                 User user = userList.get(i);
-                user.addFriend(usernametoadd);
-                userRepository.save(user);
-                return "success";
+                if (user.getFriendlist().contains(usernametoadd)) {
+                    return "User is already friends with this player";
+                }
+                for (int j = 0; i < userList.size(); i++) {
+                    if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
+                        user.addFriend(usernametoadd);
+                        userRepository.save(user);
+                        return "succes";
+
+                    }
+
+                }
+                return "User to add not found";
             }
+
         }
         return "fail";
     }
-
 }
