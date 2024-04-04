@@ -12,7 +12,7 @@ import java.util.List;
 
 public class Organization {
 
-    @OneToMany(mappedBy = "organization")
+    @OneToMany//(mappedBy = "organization") -> creates some sort of recursion error
     public List<User> user;
     private String orgName;
 
