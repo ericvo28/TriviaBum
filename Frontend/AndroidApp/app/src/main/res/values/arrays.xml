@@ -10,6 +10,6 @@
         <item>True or False</item>
         <item>Fill in the Blank</item>
         <item>Multiple Choice</item>
-        <item>Drag and Drop</item>
+        <item>Check Box</item>
     </string-array>
 </resources>

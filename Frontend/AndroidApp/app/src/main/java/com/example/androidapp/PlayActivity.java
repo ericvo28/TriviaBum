@@ -1,12 +1,12 @@
 package com.example.androidapp;
 
-import android.accounts.Account;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -21,30 +21,17 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.Volley;
-import com.example.androidapp.GameMenuActivity;
 
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.Random;
 import java.util.Collections;
 import java.util.List;
-import com.example.androidapp.AccountSettingsActivity;
-import org.java_websocket.handshake.ServerHandshake;
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.util.Log;
-import android.view.View;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ScrollView;
-import android.widget.TextView;
-import org.json.JSONException;
-import org.json.JSONObject;
+import org.java_websocket.handshake.ServerHandshake;
 
 /**
  * Class that implements all of the aspects of the "trivia game" allowing users to answer questions and receive feedback with their answers.
@@ -133,13 +120,20 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     public boolean isFillBlankQuestion;
     public boolean isSelectQuestion;
 
-    private Button checkboxOption1;
-    private Button checkboxOption2;
-    private Button checkboxOption3;
-    private Button checkboxOption4;
+    private CompoundButton checkboxOption1;
+    private CompoundButton checkboxOption2;
+    private CompoundButton checkboxOption3;
+    private CompoundButton checkboxOption4;
     private Button submitButton;
 
     public String serverUrl;
+
+    public boolean isChecked1;
+    public boolean isChecked2;
+    public boolean isChecked3;
+    public boolean isChecked4;
+
+    public String check1, check2, check3, check4;
 
     /**
      * loads the activity xml and view on creation.
@@ -151,10 +145,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
-
-//        isMultipleChoiceQuestion = false;
-//        isTrueFalseQuestion = false;
-//        isFillBlankQuestion = false;
 
         //get the player object
         Intent intent = getIntent();
@@ -185,10 +175,13 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         choice2Button = findViewById(R.id.choice2Button);
         choice3Button = findViewById(R.id.choice3Button);
         choice4Button = findViewById(R.id.choice4Button);
+
         questionTextbox = findViewById(R.id.questionTextbox);
         timerProgressBar = findViewById(R.id.timerProgressBar);
+
         fillBlank = findViewById(R.id.editTextFillBlank);
         enterButton = findViewById(R.id.enterButton);
+
         checkboxOption1 = findViewById(R.id.checkboxOption1);
         checkboxOption2 = findViewById(R.id.checkboxOption2);
         checkboxOption3 = findViewById(R.id.checkboxOption3);
@@ -266,6 +259,97 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             }
         });
 
+        checkboxOption1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(isChecked1){
+                    isChecked1 = false;
+                }else{
+                    isChecked1 = true;
+                }
+            }
+        });
+
+        checkboxOption2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(isChecked2){
+                    isChecked2 = false;
+                }else{
+                    isChecked2 = true;
+                }
+            }
+        });
+
+        checkboxOption3.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(isChecked3){
+                    isChecked3 = false;
+                }else{
+                    isChecked3 = true;
+                }
+            }
+        });
+        checkboxOption4.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(isChecked4){
+                    isChecked4 = false;
+                }else{
+                    isChecked4 = true;
+                }
+            }
+        });
+
+        submitButton.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+
+                if(isChecked1){
+                    check1 = "true";
+                }else{
+                    check1 = "false";
+                }
+
+                if(isChecked2){
+                    check2 = "true";
+                }else{
+                    check2 = "false";
+                }
+
+                if(isChecked3){
+                    check3 = "true";
+                }else{
+                    check3 = "false";
+                }
+
+                if(isChecked4){
+                    check4 = "true";
+                }else{
+                    check4 = "false";
+                }
+
+               String selectedAnswers = check1 + check2 + check3 + check4;
+
+                try{
+                    handleAnswer(selectedAnswers);
+
+                    isChecked1 = false;
+                    isChecked2 = false;
+                    isChecked3 = false;
+                    isChecked4 = false;
+
+                    checkboxOption1.setChecked(false);
+                    checkboxOption2.setChecked(false);
+                    checkboxOption3.setChecked(false);
+                    checkboxOption4.setChecked(false);
+
+                } catch (JSONException e){
+                    throw new RuntimeException(e);
+                }
+            }
+        });
         fetchQuestion();
     }
 
@@ -275,12 +359,13 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     private void fetchQuestion() {
         fillBlank.setText("");
         Random random = new Random();
-        int questionType =  0;// random.nextInt(6);
+        int questionType = random.nextInt(5);
 
         if (questionType == 0) {
             isMultipleChoiceQuestion = true;
             isTrueFalseQuestion = false;
             isFillBlankQuestion = false;
+            isSelectQuestion = false;
             fetchMultipleChoiceQuestion();
 
         } else if(questionType == 1){
@@ -293,12 +378,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         } else if(questionType == 2) {
             isMultipleChoiceQuestion = false;
             isTrueFalseQuestion = true;
+            isSelectQuestion = false;
             isFillBlankQuestion = false;
             fetchTrueFalseQuestion();
 
         } else if(questionType == 4) {
             isMultipleChoiceQuestion = false;
             isTrueFalseQuestion = false;
+            isSelectQuestion = false;
             isFillBlankQuestion = true;
             fetchfillBlankQuestion();
         }
@@ -457,10 +544,19 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             // Shuffle the choices
             Collections.shuffle(choices);
 
+            choice1Button.setVisibility(View.VISIBLE);
+            choice2Button.setVisibility(View.VISIBLE);
             choice3Button.setVisibility(View.VISIBLE);
             choice4Button.setVisibility(View.VISIBLE);
+
             fillBlank.setVisibility(View.INVISIBLE);
             enterButton.setVisibility(View.INVISIBLE);
+
+            checkboxOption1.setVisibility(View.INVISIBLE);
+            checkboxOption2.setVisibility(View.INVISIBLE);
+            checkboxOption3.setVisibility(View.INVISIBLE);
+            checkboxOption4.setVisibility(View.INVISIBLE);
+            submitButton.setVisibility(View.INVISIBLE);
 
             questionTextbox.setText(questionText);
             choice1Button.setText(choices.get(0));
@@ -483,14 +579,21 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             questionTextbox.setText(questionText);
             choice1Button.setText("True");
             choice2Button.setText("False");
+
             // Make sure to make the buttons visible
             choice1Button.setVisibility(View.VISIBLE);
             choice2Button.setVisibility(View.VISIBLE);
-            // Hide other buttons if they were previously visible
             choice3Button.setVisibility(View.INVISIBLE);
             choice4Button.setVisibility(View.INVISIBLE);
+
             fillBlank.setVisibility(View.INVISIBLE);
             enterButton.setVisibility(View.INVISIBLE);
+
+            checkboxOption1.setVisibility(View.INVISIBLE);
+            checkboxOption2.setVisibility(View.INVISIBLE);
+            checkboxOption3.setVisibility(View.INVISIBLE);
+            checkboxOption4.setVisibility(View.INVISIBLE);
+            submitButton.setVisibility(View.INVISIBLE);
 
             // Store the correct answer
             correctAnswer = question.getBoolean("correctAnswer") ? "True" : "False";
@@ -510,6 +613,13 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             choice2Button.setVisibility(View.INVISIBLE);
             choice3Button.setVisibility(View.INVISIBLE);
             choice4Button.setVisibility(View.INVISIBLE);
+
+            checkboxOption1.setVisibility(View.INVISIBLE);
+            checkboxOption2.setVisibility(View.INVISIBLE);
+            checkboxOption3.setVisibility(View.INVISIBLE);
+            checkboxOption4.setVisibility(View.INVISIBLE);
+            submitButton.setVisibility(View.INVISIBLE);
+
             fillBlank.setVisibility(View.VISIBLE);
             enterButton.setVisibility(View.VISIBLE);
 
@@ -523,18 +633,43 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     }
 
     private void updateUIWithSelectQuestion(JSONObject question){
-        try{
+
+        choice1Button.setVisibility(View.INVISIBLE);
+        choice2Button.setVisibility(View.INVISIBLE);
+        choice3Button.setVisibility(View.INVISIBLE);
+        choice4Button.setVisibility(View.INVISIBLE);
+
+        fillBlank.setVisibility(View.INVISIBLE);
+        enterButton.setVisibility(View.INVISIBLE);
+
+        try {
             String questionText = question.getString("question");
+            String answer1 = question.getString("answer1");
+            String answer1correct = question.getString("answer1correct");
+            String answer2 = question.getString("answer2");
+            String answer2correct = question.getString("answer2correct");
+            String answer3 = question.getString("answer3");
+            String answer3correct = question.getString("answer3correct");
+            String answer4 = question.getString("answer4");
+            String answer4correct = question.getString("answer4correct");
 
             questionTextbox.setText(questionText);
-            choice1Button.setVisibility(View.INVISIBLE);
-            choice2Button.setVisibility(View.INVISIBLE);
-            choice3Button.setVisibility(View.INVISIBLE);
-            choice4Button.setVisibility(View.INVISIBLE);
-            fillBlank.setVisibility(View.INVISIBLE);
-            enterButton.setVisibility(View.INVISIBLE);
 
-        } catch (JSONException e){
+            checkboxOption1.setVisibility(View.VISIBLE);
+            checkboxOption2.setVisibility(View.VISIBLE);
+            checkboxOption3.setVisibility(View.VISIBLE);
+            checkboxOption4.setVisibility(View.VISIBLE);
+
+            checkboxOption1.setText(answer1);
+            checkboxOption2.setText(answer2);
+            checkboxOption3.setText(answer3);
+            checkboxOption4.setText(answer4);
+
+            submitButton.setVisibility(View.VISIBLE);
+
+            correctAnswer = answer1correct + answer2correct + answer3correct + answer4correct;
+
+        } catch (JSONException e) {
             e.printStackTrace();
             Log.e("PlayActivity", "Error parsing checkbox select question data: " + e.getMessage());
         }

@@ -268,42 +268,39 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
 
-
-        //Dropdown related code
-
-        Spinner difficultySpinner = findViewById(R.id.difficultySpinner);
-        ArrayAdapter<CharSequence> difficultyAdapter = ArrayAdapter.createFromResource(
-                this, R.array.difficulty_array, android.R.layout.simple_spinner_item
-        );
-        difficultyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        difficultySpinner.setAdapter(difficultyAdapter);
-
-        // Set up a listener for difficulty Spinner
-        difficultySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            /**
-             * dropdown for question difficulty selection
-             *
-             * @param parentView The AdapterView where the selection happened
-             * @param selectedItemView The view within the AdapterView that was clicked
-             * @param position The position of the view in the adapter
-             * @param id The row id of the item that is selected
-             */
-            @Override
-            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
-                // Handle the selected difficulty
-                String selectedDifficulty = parentView.getItemAtPosition(position).toString();
-                // You can use selectedDifficulty as needed
-            }
-
-            /**
-             * does nothing if there is no selection.
-             * @param parentView The AdapterView that now contains no selected item.
-             */
-            @Override
-            public void onNothingSelected(AdapterView<?> parentView) {
-                // Do nothing here if nothing is selected
-            }
-        });
+//        Spinner difficultySpinner = findViewById(R.id.difficultySpinner);
+//        ArrayAdapter<CharSequence> difficultyAdapter = ArrayAdapter.createFromResource(
+//                this, R.array.difficulty_array, android.R.layout.simple_spinner_item
+//        );
+//        difficultyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+//        difficultySpinner.setAdapter(difficultyAdapter);
+//
+//        // Set up a listener for difficulty Spinner
+//        difficultySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+//            /**
+//             * dropdown for question difficulty selection
+//             *
+//             * @param parentView The AdapterView where the selection happened
+//             * @param selectedItemView The view within the AdapterView that was clicked
+//             * @param position The position of the view in the adapter
+//             * @param id The row id of the item that is selected
+//             */
+//            @Override
+//            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+//                // Handle the selected difficulty
+//                String selectedDifficulty = parentView.getItemAtPosition(position).toString();
+//                // You can use selectedDifficulty as needed
+//            }
+//
+//            /**
+//             * does nothing if there is no selection.
+//             * @param parentView The AdapterView that now contains no selected item.
+//             */
+//            @Override
+//            public void onNothingSelected(AdapterView<?> parentView) {
+//                // Do nothing here if nothing is selected
+//            }
+//        });
 
         // Initialize genre Spinner
         Spinner genreSpinner = findViewById(R.id.genreSpinner);
@@ -313,7 +310,6 @@ public class GameMenuActivity extends AppCompatActivity{
         genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         genreSpinner.setAdapter(genreAdapter);
 
-        // Set up a listener for genre Spinner
         genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /**
              * dropdown for selecting question type.
