@@ -209,9 +209,15 @@ public class UserController {
         for (int i = 0; i < userList.size(); i++) {
             if (userList.get(i).getPlayerUsername().equals(username)) {
                 User user = userList.get(i);
-                user.deleteFriend(usernametodelete);
-                userRepository.save(user);
-                return success;
+                if (user.getFriendlist().contains(usernametodelete)){
+                    user.deleteFriend(usernametodelete);
+                    userRepository.save(user);
+                    return success;
+                }
+                else{
+                    return "user is not friends with user you requested to delete";
+                }
+
             }
         }
         return failure;
