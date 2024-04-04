@@ -59,7 +59,12 @@ public class OrganizationController {
     @Operation(summary = "Method to delete organization by ID")
     @DeleteMapping(path = "organizations/{id}")
     String deleteOrganization(@PathVariable Long id){
+       if(id == 6L) {
+           return null;
+       }
+
         organizationRepository.deleteById(id);
+
         return success;
     }
 

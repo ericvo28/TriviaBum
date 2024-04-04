@@ -6,6 +6,7 @@ import java.util.Objects;
 import coms309.TriviaBum.Helpers.Parsers.SelectParser;
 import coms309.TriviaBum.Helpers.Parsers.SelectParserID;
 import io.swagger.v3.oas.annotations.Parameter;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -152,6 +153,8 @@ public class SelectController{
      * @param id the ID of the question you are trying to search about
      * @return a string based that reads either success or failure depending on if the delete task worked
      */
+
+    @Transactional
     @Operation(summary = "Method used to delete a Select question object from its respective repository")
     @DeleteMapping(path = "/select/{id}")
     String deleteSelect(@PathVariable Long id){

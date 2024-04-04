@@ -1,8 +1,10 @@
 package coms309.TriviaBum.Users;
 
 import coms309.TriviaBum.Organization.Organization;
+import coms309.TriviaBum.Organization.OrganizationController;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import jakarta.persistence.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
@@ -27,6 +29,8 @@ public class User {
     @JoinColumn(name = "organization_id")
     private Organization organization;
 
+
+
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int playerId;
@@ -44,6 +48,8 @@ public class User {
     private int longestStreak;
     private double correctRatio;
 
+    private String friendlist;
+
 
     public User(String username, String password) {
 
@@ -56,6 +62,9 @@ public class User {
         this.correctRatio = 0;
         this.isAdmin = false;
         this.isQuestionMaster = false;
+        this.friendlist = "";
+
+
 
     }
 
@@ -123,4 +132,18 @@ public class User {
     public void setQuestionMaster(boolean questionMaster) {
         isQuestionMaster = questionMaster;
     }
+
+    public String getFriendlist() {
+        return friendlist;
+    }
+
+
+    public void deleteFriend(String usernameToDelete){
+        friendlist = friendlist.replace(usernameToDelete + " ", "");
+    }
+
+    public void addFriend(String newFriend){
+        friendlist += newFriend + " ";
+    }
+
 }
