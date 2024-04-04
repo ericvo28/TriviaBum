@@ -51,8 +51,7 @@ public class HelpChatServer {
 
         helpQueue.offer(username); // Add user to the help queue
 
-        String message="User:" + username + " has entered the chat.";
-        broadcast(message);
+
     }
 
     @OnMessage
