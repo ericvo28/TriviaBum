@@ -5,9 +5,12 @@ import static com.example.androidapp.LoginSignupActivity.hashString;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Spinner;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,12 +19,16 @@ import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import java.util.Arrays;
 
 
 /**
@@ -97,6 +104,26 @@ public class AdminActivity extends AppCompatActivity {
      */
     private RequestQueue requestQueue;
 
+    /**
+     * The ID of the selected option from the dropdown menu
+     */
+    private int configurationID;
+
+    /**
+     * Holds the JSON array of the clans and the users to select from
+     */
+    private JSONArray objects;
+
+    /**
+     * The saved names of the users and organizations to place into the dropdowns
+     */
+    private String[] names;
+
+    /**
+     * The spinner for selecting the user and clans to edit
+     */
+    private Spinner spinner;
+
 
     /**
      * loads the activity and view from the xml file and manifest.
@@ -121,9 +148,6 @@ public class AdminActivity extends AppCompatActivity {
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
-                isAdmin = playerObject.getBoolean("admin");
-                isQuestionCreator = playerObject.getBoolean("questionMaster");
-
 
             } catch (JSONException e) {
                 e.printStackTrace();
@@ -148,6 +172,7 @@ public class AdminActivity extends AppCompatActivity {
             isQuestionCreatorCheck = (CheckBox)findViewById(R.id.changeIsQuestionMasterCheckbox);
             usernameChangeEntry = (EditText)findViewById(R.id.usernameChangeTextEntry);
             passwordChangeEntry = (EditText)findViewById(R.id.passwordChangeTextEntry);
+
             clansOptionButton.setOnClickListener(new View.OnClickListener() {
                 /**
                  * Refreshed the admin page to view clans
@@ -169,7 +194,7 @@ public class AdminActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     try {
-                        JSONObject player = null;
+                        JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());
                         player.put("playerUsername", usernameChangeEntry.getText().toString());
                         editUser(requestQueue, player);
                     }
@@ -186,7 +211,7 @@ public class AdminActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     try {
-                        JSONObject player = null;
+                        JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());
                         player.put("playerHashedPassword", hashString(passwordChangeEntry.getText().toString()));
                         editUser(requestQueue, player);
                     }
@@ -203,8 +228,14 @@ public class AdminActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     JSONObject player = null;
-                    String newOrg = orgCodeEntry.getText().toString();
-                    changeOrg(player, newOrg);
+                    try {
+                        player = objects.getJSONObject(spinner.getSelectedItemPosition());
+                        String newOrg = orgCodeEntry.getText().toString();
+                        changeOrg(player, newOrg);
+                    } catch (JSONException e) {
+                        Toast.makeText(AdminActivity.this, "Could not change organization", Toast.LENGTH_SHORT).show();
+                    }
+
                 }
             });
             leaveOrgButton.setOnClickListener(new View.OnClickListener() {
@@ -215,6 +246,11 @@ public class AdminActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     JSONObject player = null;
+                    try {
+                        player = objects.getJSONObject(spinner.getSelectedItemPosition());
+                    } catch (JSONException e) {
+                        Toast.makeText(AdminActivity.this, "Could not leave organization", Toast.LENGTH_SHORT).show();
+                    }
                     //default organization
                     String newOrg = "6";
                     changeOrg(player, newOrg);
@@ -231,9 +267,11 @@ public class AdminActivity extends AppCompatActivity {
                     JSONObject player = null;
                     int id = 0;
                     try {
+
+                        player = objects.getJSONObject(spinner.getSelectedItemPosition());
                         id = player.getInt("playerId");
                     } catch (JSONException e) {
-                        throw new RuntimeException(e);
+                        Toast.makeText(AdminActivity.this, e.toString(), Toast.LENGTH_SHORT).show();
                     }
                     url += id;
 
@@ -338,7 +376,7 @@ public class AdminActivity extends AppCompatActivity {
                 @Override
                 public void onClick(View v) {
                     try {
-                        JSONObject player = null;
+                        JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());
                         player.put("admin", isAdminCheck.isChecked());
                         player.put("questionmaster", isQuestionCreatorCheck.isChecked());
                         editUser(requestQueue, player);
@@ -380,10 +418,10 @@ public class AdminActivity extends AppCompatActivity {
                  */
                 @Override
                 public void onClick(View v) {
-                    JSONObject org = null;
-                    int orgId = 0;
                     try {
-                        orgId = org.getInt("orgId");
+                        JSONObject org = objects.getJSONObject(spinner.getSelectedItemPosition());
+                        int orgId = 0;
+                        orgId = org.getInt("id");
                         org.put("orgName", orgNameEntry.getText().toString());
                         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                                 Request.Method.PUT,
@@ -415,7 +453,7 @@ public class AdminActivity extends AppCompatActivity {
                         // Add the request to the provided Volley queue
                         requestQueue.add(jsonObjectRequest);
                     } catch (JSONException e) {
-                        throw new RuntimeException(e);
+                        Toast.makeText(AdminActivity.this, "Error: " + e.toString(), Toast.LENGTH_SHORT).show();
                     }
                 }
             });
@@ -426,10 +464,10 @@ public class AdminActivity extends AppCompatActivity {
                  */
                 @Override
                 public void onClick(View v) {
-                    JSONObject org = null;
-                    int id = 0;
                     try {
-                        id = org.getInt("orgId");
+                        JSONObject org = objects.getJSONObject(spinner.getSelectedItemPosition());
+                        int id = 0;
+                        id = org.getInt("id");
                     StringRequest request = new StringRequest(
                           Request.Method.DELETE,
                             "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + id,
@@ -517,6 +555,41 @@ public class AdminActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        //set dropdown
+        spinner = (Spinner)findViewById(R.id.configurations);
+
+
+        getArray(intent.getBooleanExtra("loadUsers", true));
+        String[] array = {"Option 1", "Option 2", "Option 3", "Option 4", "Option5", "Option6"};
+        ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_item, array);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        spinner.setAdapter(adapter);
+        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            /**
+             * Sets the instance variable of which item is selected by the user
+             * @param parent The AdapterView where the selection happened
+             * @param view The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                // Get the selected item
+                configurationID = (int)id;
+            }
+
+            /**
+             * Handles the case where nothing is selected, chooses first option
+             * @param parent The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Handle the case where nothing is selected.
+                configurationID = 0;
+            }
+        });
     }
     public void editUser(RequestQueue requestQueue, JSONObject player) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
@@ -562,7 +635,6 @@ public class AdminActivity extends AppCompatActivity {
             id = player.getInt("playerId");
         } catch (JSONException e) {
             Toast.makeText(AdminActivity.this, "Could not edit user's organization ", Toast.LENGTH_SHORT).show();
-
         }
         url += id + '/' + newOrg;
 
@@ -595,6 +667,55 @@ public class AdminActivity extends AppCompatActivity {
 
         // Add the request to the provided Volley queue
         requestQueue.add(stringRequest);
+    }
+    private void getArray(boolean getUsers){
+        String url = "http://coms-309-041.class.las.iastate.edu:8080";
+        if(getUsers){
+            url += "/users";
+        }
+        else{
+            url +="/organizations";
+        }
+        JsonArrayRequest arrayRequest = new JsonArrayRequest(
+                url,
+                new Response.Listener<JSONArray>() {
+                    /**
+                     * On a successful GET request, the array object is updated
+                     * @param response The JSONArray of the objects request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        objects = response;
+                        names = new String[objects.length()];
+                        for(int i = 0; i < objects.length();i++){
+                            try {
+                                JSONObject object = objects.getJSONObject(i);
+                                if(getUsers) {
+                                    names[i] = object.getString("playerUsername");
+                                }
+                                else {
+                                    names[i] = object.getString("orgName");
+                                }
+                            } catch (JSONException e) {
+                                Toast.makeText(AdminActivity.this, "Could not load data", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the Volley Error is displayed to the screen
+                     * @param error The Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        Toast.makeText(AdminActivity.this,  error.toString(), Toast.LENGTH_SHORT).show();
+
+                    }
+                }
+        );
+        requestQueue.add(arrayRequest);
     }
 
 }
