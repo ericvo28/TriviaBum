@@ -14,7 +14,7 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import kotlinx.coroutines.scheduling.GlobalQueue;
+//import kotlinx.coroutines.scheduling.GlobalQueue;
 
 /**
  * Class that implements a global chat room for Users through the game menu.
@@ -125,6 +125,7 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
                 // Connect to WebSocket server
                 Intent intent = new Intent(GlobalChatActivity.this, GameMenuActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                webSocketManager.disconnectWebSocket();
                 startActivity(intent);
             }
         });
