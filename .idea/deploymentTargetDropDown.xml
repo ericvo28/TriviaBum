@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="deploymentTargetDropDown">
+    <value>
+      <entry key="AndroidApp.app">
+        <State />
+      </entry>
+      <entry key="AndroidApp.app.androidTest">
+        <State />
+      </entry>
+      <entry key="AndroidApp.app.main">
+        <State />
+      </entry>
+      <entry key="AndroidApp.app.unitTest">
+        <State />
+      </entry>
+      <entry key="AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="AndroidExample.app.unitTest">
+        <State />
+      </entry>
+      <entry key="Frontend.AndroidApp.app">
+        <State />
+      </entry>
+      <entry key="MainActivity">
+        <State />
+      </entry>
+      <entry key="WebSocketAndorid.app">
+        <State />
+      </entry>
+      <entry key="ex4.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="ex5.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="ex6.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="ex7.tutorials-android_unit2_2_volley.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_1_helloworld.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_2_intent.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_3_login_signup.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit2_1_volley.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit2_2_volley.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_1_websockets.WebSocketAndorid.app">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_2_image_handling.AndroidExample.app">
+        <State />
+      </entry>
+    </value>
+  </component>
+</project>

@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.util.Hashtable;
 import java.util.Map;
 import java.util.LinkedList;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 
 import jakarta.websocket.OnOpen;
@@ -26,13 +28,16 @@ import org.springframework.web.socket.WebSocketSession;
 public class HelpChatServer {
 
     private static Map<Session, String > sessionUsernameMap = new Hashtable< >();
+    private static Map<Session, String > adminSessionUsernameMap = new Hashtable< >();
     private static Map < String, Session > usernameSessionMap = new Hashtable < > ();
+    private static Map < String, Session > adminUsernameSessionMap = new Hashtable < > ();
+    private static Map < Session, Session > adminUserSessionMap = new Hashtable < > ();
 
-    private static LinkedList<String> helpQueue = new LinkedList<>(); // Queue to maintain users waiting for help
+    private static Queue<String> helpQueue = new ConcurrentLinkedQueue<>(); // Queue to maintain users waiting for help
 
 
     // server side logger
-    private final Logger logger = LoggerFactory.getLogger(HelpChatServer.class);
+    private static Logger logger = LoggerFactory.getLogger(HelpChatServer.class);
 
 
 
@@ -46,24 +51,39 @@ public class HelpChatServer {
 
         helpQueue.offer(username); // Add user to the help queue
 
-        String message="User:" + username + " has entered the chat.";
-        broadcast(message);
+
     }
 
     @OnMessage
     public void OnMessage(Session session, String message) throws IOException {
-        logger.info("Entered into message: Got Message: " + message);
+//        logger.info("Entered into message: Got Message: " + message);
+
         String username = sessionUsernameMap.get(session);
+        boolean adminSession = adminUserSessionMap.containsValue(session);
 
-        if (message.startsWith("@")) {
+        if (adminSession) {
+            // Admin is sending the message
+            // Handle admin messages, e.g., broadcast to users or perform admin-specific actions
 
-            String destUsername = message.split(" ")[0].substring(1);
-            sendMessageToPArticularUser(destUsername, "[DM] " + username + ": " + message);
-            sendMessageToPArticularUser(username, "[DM] " + username + ": " + message);
+                AdminEndpoint.sendMessage(adminUsernameSessionMap.get(username),message);
+
         }
-        else
-        {
-            broadcast(username + ": " + message);
+        else if (username != null) {
+            // Regular user is sending the message
+            int queuePos = -1; // Initialize index to -1 (not found)
+            for (Map.Entry<Session, String> entry : sessionUsernameMap.entrySet()) {
+                if (entry.getValue().equals(username)) {
+                    queuePos = new LinkedList<>(sessionUsernameMap.keySet()).indexOf(entry.getKey());
+                    break; // Break the loop once the user's session is found
+                }
+            }
+            if(queuePos == 1) {
+                sendMessageToPArticularUser(username, "There is " + queuePos + " user ahead of you. Please wait until the next admin is available"); // Notify the user
+
+            }
+            else {
+                sendMessageToPArticularUser(username, "There are " + queuePos + " users ahead of you. Please wait until the next admin is available"); // Notify the user
+            }
         }
     }
 
@@ -91,9 +111,17 @@ public class HelpChatServer {
             e.printStackTrace();
         }
     }
+    private void sendMessageToAdminUser(String username , String message) {
+        try {
+            adminUsernameSessionMap.get(username).getBasicRemote().sendText(message);
+        } catch (IOException e) {
+            logger.info("Exception: " + e.getMessage().toString());
+            e.printStackTrace();
+        }
+    }
 
-    private void broadcast(String message) {
-        sessionUsernameMap.forEach((session, username) -> {
+    private static void broadcast(String message) {
+        adminSessionUsernameMap.forEach((session, username) -> {
             try {
                 session.getBasicRemote().sendText(message);
             } catch (IOException e) {
@@ -104,31 +132,94 @@ public class HelpChatServer {
 
     // Method to get the user at the top of the queue
     public static String getTopOfQueue() {
-        return helpQueue.pop();
+        return helpQueue.poll();
     }
 
-    @MessageMapping("/admin/connect/{adminId}")
-    public void connectAdminToNextUser(Session adminSession, @PathParam("adminId") String adminUsername) {
-        String nextUser = getTopOfQueue(); // Implement this method to get the next user from the queue
-        if (nextUser != null) {
-            Session userSession = usernameSessionMap.get(nextUser);
-            if (userSession != null) {
-                // Establish WebSocket connection between admin and user
-                sessionUsernameMap.put(adminSession, adminUsername);
-                sessionUsernameMap.put(userSession, nextUser);
+//    @MessageMapping("/admin/connect/{adminId}")
+//    public void connectAdminToNextUser(Session adminSession, @PathParam("adminId") String adminUsername) {
+//        String nextUser = getTopOfQueue(); // Implement this method to get the next user from the queue
+//        if (nextUser != null) {
+//            Session userSession = usernameSessionMap.get(nextUser);
+//            if (userSession != null) {
+//                // Establish WebSocket connection between admin and user
+//                sessionUsernameMap.put(adminSession, adminUsername);
+//                sessionUsernameMap.put(userSession, nextUser);
+//
+//                // Notify admin and user about the connection
+//                sendMessageToPArticularUser(adminUsername, "Connected to user: " + nextUser);
+//                sendMessageToPArticularUser(nextUser, "Admin connected");
+//            } else {
+//                // Handle case where user session is not found (e.g., user left queue)
+//                sendMessageToPArticularUser(adminUsername, "No user available");
+//            }
+//        } else {
+//            // Handle case where queue is empty
+//            sendMessageToPArticularUser(adminUsername, "Queue is empty");
+//        }
+//    }
 
-                // Notify admin and user about the connection
-                sendMessageToPArticularUser(adminUsername, "Connected to user: " + nextUser);
-                sendMessageToPArticularUser(nextUser, "Admin connected");
+    // WebSocket endpoint for admins to connect
+    @ServerEndpoint("/help/admin/{adminId}")
+    @Component
+    public static class AdminEndpoint {
+
+        String nextUser = null;
+        @OnOpen
+        public void onOpen(Session adminSession, @PathParam("adminId") String adminId) throws IOException {
+            logger.info("Admin '{}' connected", adminId);
+            nextUser = HelpChatServer.getTopOfQueue();
+            if (nextUser != null) {
+                Session userSession = usernameSessionMap.get(nextUser);
+                if (userSession != null) {
+                    // Establish WebSocket connection between admin and user
+                    HelpChatServer.adminUserSessionMap.put(adminSession, userSession);
+                    HelpChatServer.adminSessionUsernameMap.put(adminSession, nextUser);
+                    HelpChatServer.adminSessionUsernameMap.put(userSession, adminId);
+                    HelpChatServer.adminUsernameSessionMap.put(nextUser, adminSession);
+                    HelpChatServer.usernameSessionMap.remove(userSession);
+                    HelpChatServer.sessionUsernameMap.remove(nextUser);
+                    // Notify admin and user about the connection
+                    sendMessage(adminSession, "Connected to user: " + nextUser);
+                    sendMessage(userSession, "Admin connected");
+                } else {
+                    sendMessage(adminSession, "No user available");
+                }
             } else {
-                // Handle case where user session is not found (e.g., user left queue)
-                sendMessageToPArticularUser(adminUsername, "No user available");
+                sendMessage(adminSession, "Queue is empty");
             }
-        } else {
-            // Handle case where queue is empty
-            sendMessageToPArticularUser(adminUsername, "Queue is empty");
         }
-    }
 
+        @OnClose
+        public void onClose(Session adminSession) throws IOException {
+            String adminId = adminSessionUsernameMap.get(adminSession);
+            logger.info("Admin '{}' disconnected", adminId);
+
+            adminSessionUsernameMap.remove(adminSession);
+            adminSessionUsernameMap.remove(sessionUsernameMap.get(nextUser));
+            broadcast("Admin '" + adminId + "' disconnected");
+        }
+
+
+        @OnMessage
+        public static void handleMessageFromAdmin(Session adminSession, String message) {
+            // Retrieve user session associated with admin
+            Session userSession = adminUserSessionMap.get(adminSession);
+
+            // Broadcast message to user
+            if (userSession != null) {
+                sendMessage(userSession, "[Admin]: " + message);
+
+            }
+        }
+
+       private static void sendMessage(Session session, String message) {
+           try {
+               session.getBasicRemote().sendText(message);
+           } catch (IOException e) {
+               logger.error("Error sending message: {}", e.getMessage());
+           }
+       }
+    }
 }
+
 

@@ -1,18 +1,22 @@
 package coms309.TriviaBum.Questions.TrueFalse;
 import coms309.TriviaBum.Questions.QuestionType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 
 @Entity
 public class TrueFalse{
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int id;
     QuestionType questionType;
     String correctAnswer;
     String incorrectAnswer;
     String question;
-    @Id
-    private int id;
+
 
     /**
      * Constructor for the TrueFalse question object

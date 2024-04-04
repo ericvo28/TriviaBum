@@ -2,9 +2,12 @@ package coms309.TriviaBum.Questions.TrueFalse;
 
 import java.util.List;
 
+import coms309.TriviaBum.Helpers.Parsers.Q1RequestParser;
+import coms309.TriviaBum.Helpers.Parsers.Q2RequestParser;
 import coms309.TriviaBum.Helpers.Parsers.Q2RequestParserID;
 import coms309.TriviaBum.Helpers.Parsers.Q4RequestParser;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -52,7 +55,7 @@ public class TrueFalseController {
     @Operation(summary = "Method to get truefalse question object from question string")
     @PostMapping(path = "/truefalse/create")
     String createMultipleChoiceRB(@RequestBody String question){
-        Q4RequestParser temp = new Q4RequestParser(question);
+        Q2RequestParser temp = new Q2RequestParser(question);
         TrueFalse truefalse = new TrueFalse(temp.getAnswer1(), temp.getAnswer2(), temp.getQuestion());
         TrueFalseRepository.save(truefalse);
         return success;
@@ -66,6 +69,7 @@ public class TrueFalseController {
      * @return A string that reads either success of failure depending on if deletion was successful or not
      */
 
+    @Transactional
     @Operation(summary = "Method to delete a truefalse question object from the ID tag")
     @DeleteMapping(path = "/truefalse/{id}")
     String deleteTrueFalse(@PathVariable int id){
