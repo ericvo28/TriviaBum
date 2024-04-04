@@ -366,7 +366,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     private void fetchQuestion() {
         fillBlank.setText("");
         Random random = new Random();
-        int questionType = 0;//random.nextInt(4);
+        int questionType = random.nextInt(4);
 
         if (questionType == 0) {
             isMultipleChoiceQuestion = true;
