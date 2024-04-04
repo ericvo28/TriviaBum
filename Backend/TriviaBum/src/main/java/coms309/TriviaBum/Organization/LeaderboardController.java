@@ -57,10 +57,10 @@ public class LeaderboardController {
 
     @Operation(summary = "Method to get Top 5 players per organization")
     @GetMapping(path = "leaderboard/top/orgs")
-    List<Object[]> getOrgTopOrgs() {
+    List<Organization> getOrgTopOrgs() {
 
-        List<Object[]> organizations = organizationRepository.findTop5ByOrderByTotalCorrectDesc();
-        List<Object[]> filledTopOrgs = new ArrayList<>();
+        List<Organization> organizations = organizationRepository.findTop5ByOrderByTotalCorrectDesc();
+        List<Organization> filledTopOrgs = new ArrayList<>();
 
         for (int i = 0; i < 5; i++) {
             if (i < organizations.size()) {

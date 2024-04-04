@@ -9,12 +9,11 @@ import java.util.List;
 
 public interface OrganizationRepository extends JpaRepository<Organization, Long> {
 
-    @Query(value = "SELECT o.orgid, o.org_name, SUM(u.total_correct) AS total_correct_sum " +
-            "FROM organization o " +
-            "JOIN user u ON o.orgid = u.organization_id " +
-            "GROUP BY o.orgid, o.org_name " +
-            "ORDER BY total_correct_sum DESC " +
-            "LIMIT 5", nativeQuery = true)
-    List<Object[]> findTop5ByOrderByTotalCorrectDesc();
+    @Query(value = "SELECT o FROM Organization o " +
+            "JOIN User u ON o.orgid = u.organization.orgid " +
+            "GROUP BY o.orgid, o.orgName " +
+            "ORDER BY SUM(u.totalCorrect) DESC " +
+            "LIMIT 5")
+    List<Organization> findTop5ByOrderByTotalCorrectDesc();
 
 }
