@@ -26,6 +26,15 @@
         android:textSize="18sp" />
 
     <EditText
+        android:id="@+id/ScoreBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/timerProgressBar"
+        android:textAlignment="center"
+        android:text="Score:"
+        android:textSize="18sp" />
+
+    <EditText
         android:id="@+id/editTextFillBlank"
         android:layout_width="match_parent"
         android:layout_height="48dp"

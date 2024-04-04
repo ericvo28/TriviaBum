@@ -14,6 +14,8 @@ import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+//import kotlinx.coroutines.scheduling.GlobalQueue;
+
 /**
  * Class that implements a global chat room for Users through the game menu.
  */
@@ -91,6 +93,7 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
         btnSend = findViewById(R.id.bt2);
         txChat = findViewById(R.id.tx1);
         scrollView = findViewById(R.id.scrollView);
+        Button backButton = findViewById(R.id.bt3);
 
 
         // Initialize WebSocketManager
@@ -111,6 +114,22 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
                 webSocketManager.connectWebSocket(serverUrl);
             }
         });
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * connects the user to the chat using their username.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                // Connect to WebSocket server
+                Intent intent = new Intent(GlobalChatActivity.this, GameMenuActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                webSocketManager.disconnectWebSocket();
+                startActivity(intent);
+            }
+        });
+
 
         btnSend.setOnClickListener(new View.OnClickListener() {
             /**
