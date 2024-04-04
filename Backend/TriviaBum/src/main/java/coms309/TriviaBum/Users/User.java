@@ -1,8 +1,10 @@
 package coms309.TriviaBum.Users;
 
 import coms309.TriviaBum.Organization.Organization;
+import coms309.TriviaBum.Organization.OrganizationController;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import jakarta.persistence.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
@@ -26,6 +28,8 @@ public class User {
     @ManyToOne
     @JoinColumn(name = "organization_id")
     private Organization organization;
+
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -56,6 +60,8 @@ public class User {
         this.correctRatio = 0;
         this.isAdmin = false;
         this.isQuestionMaster = false;
+
+
 
     }
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
@@ -15,6 +16,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -23,6 +25,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -31,6 +34,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -63,6 +67,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -71,6 +76,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -79,6 +85,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -111,6 +118,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample" />
+            <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample/app" />
           </set>
         </option>
       </GradleProjectSettings>
@@ -120,6 +128,7 @@
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$/Frontend/AndroidApp" />
+            <option value="$PROJECT_DIR$/Frontend/AndroidApp/app" />
           </set>
         </option>
       </GradleProjectSettings>

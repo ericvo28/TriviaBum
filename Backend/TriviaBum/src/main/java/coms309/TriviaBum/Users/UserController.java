@@ -31,10 +31,26 @@ public class UserController {
     }
 
     @Operation(summary = "Method to make a new user")
-    @PostMapping(path = "users/post/{username}/{password}")
-    User PostUserByPath(@PathVariable String username, @PathVariable String password) {
+    @PostMapping(path = "users/post/{username}/{password}/{isAdmin}/{isQuestionMaster}")
+    User PostUserByPath(@PathVariable String username, @PathVariable String password, @PathVariable int isAdmin, @PathVariable int isQuestionMaster) {
+
         User newUser = new User(username, password);
+        if (isAdmin == 1) {
+            newUser.setAdmin(true);
+        }
+        if (isQuestionMaster == 1) {
+            newUser.setQuestionMaster(true);
+        }
+
+        Optional<Organization> optionalOrganization = organizationRepository.findById(6L);
+
+        Organization newOrganization = optionalOrganization.get();
+
+        // Update user's organization
+        newUser.setOrganization(newOrganization);
+
         return userRepository.save(newUser);
+
 
     }
 
@@ -56,12 +72,12 @@ public class UserController {
         if (userRepository.findById(id) == null) {
             return null;
         }
+        if (!(request.getTotalQuestions() == 0) || !(request.getTotalCorrect() == 0)) {
+            double totalCorrect = request.getTotalCorrect();
+            double totalQuestions = request.getTotalQuestions();
 
-        double totalCorrect = request.getTotalCorrect();
-        double totalQuestions = request.getTotalQuestions();
-
-        request.setCorrectRatio(totalCorrect / totalQuestions);
-
+            request.setCorrectRatio(totalCorrect / totalQuestions);
+        }
         userRepository.save(request);
         return userRepository.findById(id);
     }
@@ -140,7 +156,7 @@ public class UserController {
 
     @Operation(summary = "Method to assign user to organization")
     @PutMapping(path = "userorg/{userId}/{newOrgId}")
-    public String setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
+    public User setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
         // Retrieve the user by ID
         Optional<User> optionalUser = userRepository.findById(userId);
 
@@ -158,7 +174,7 @@ public class UserController {
                  userRepository.save(user);
 
 
-            return newOrganization.getOrgName();
+            return user;
 
     }
     @Operation(summary = "Method to get organization that user belongs to")

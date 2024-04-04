@@ -12,8 +12,8 @@ import java.util.List;
 
 public class Organization {
 
-    @OneToMany
-    private List<User> user;
+    @OneToMany(mappedBy = "organization")
+    public List<User> user;
     private String orgName;
 
     @Id
