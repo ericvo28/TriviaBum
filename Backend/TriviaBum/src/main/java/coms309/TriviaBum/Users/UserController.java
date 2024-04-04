@@ -188,4 +188,47 @@ public class UserController {
         }
         return null;
     }
+
+    @Operation(summary = "Method to get the usernames of the friends of {username}")
+    @GetMapping(path = "friends/{username}")
+    String getFriends(@PathVariable String username) {
+        List<User> userList = userRepository.findAll();
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
+                return userList.get(i).getFriendlist();
+            }
+        }
+        return "";
+    }
+
+    @Operation(summary = "Method to delete a specific friend from a user{username}")
+    @DeleteMapping(path = "friends/{username}")
+    String deleteFriends(@PathVariable String username, @RequestBody String usernametodelete) {
+        List<User> userList = userRepository.findAll();
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
+                User user = userList.get(i);
+                user.deleteFriend(usernametodelete);
+                userRepository.save(user);
+                return success;
+            }
+        }
+        return failure;
+    }
+
+    @Operation(summary = "Method to add a friend to the friends list of a user {username}")
+    @PostMapping(path = "friends/{username}")
+    String addFriends(@PathVariable String username, @RequestBody String usernametoadd) {
+        List<User> userList = userRepository.findAll();
+        for (int i = 0; i < userList.size(); i++) {
+            if (userList.get(i).getPlayerUsername().equals(username)) {
+                User user = userList.get(i);
+                user.addFriend(usernametoadd);
+                userRepository.save(user);
+                return "success";
+            }
+        }
+        return "fail";
+    }
+
 }

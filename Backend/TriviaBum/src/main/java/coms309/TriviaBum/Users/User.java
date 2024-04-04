@@ -48,6 +48,8 @@ public class User {
     private int longestStreak;
     private double correctRatio;
 
+    private String friendlist;
+
 
     public User(String username, String password) {
 
@@ -60,6 +62,7 @@ public class User {
         this.correctRatio = 0;
         this.isAdmin = false;
         this.isQuestionMaster = false;
+        this.friendlist = "";
 
 
 
@@ -129,4 +132,18 @@ public class User {
     public void setQuestionMaster(boolean questionMaster) {
         isQuestionMaster = questionMaster;
     }
+
+    public String getFriendlist() {
+        return friendlist;
+    }
+
+
+    public void deleteFriend(String usernameToDelete){
+        friendlist = friendlist.replace(usernameToDelete + " ", "");
+    }
+
+    public void addFriend(String newFriend){
+        friendlist += newFriend + " ";
+    }
+
 }
