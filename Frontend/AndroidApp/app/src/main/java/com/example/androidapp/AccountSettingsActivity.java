@@ -496,7 +496,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
         url += "" + id + '/' + newUserOrg;
 
         JsonObjectRequest stringRequest = new JsonObjectRequest(
+                Request.Method.PUT,
                 url,
+                null,
                 new Response.Listener<JSONObject>() {
                     /**
                      * On a successful PUT request, the users new organization is displayed
