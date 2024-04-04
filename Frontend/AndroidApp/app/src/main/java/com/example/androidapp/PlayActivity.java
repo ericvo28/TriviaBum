@@ -135,6 +135,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
     public String check1, check2, check3, check4;
 
+    private int currentScore;
+    private EditText scoreBox;
+
     /**
      * loads the activity xml and view on creation.
      * @param savedInstanceState If the activity is being re-initialized after
@@ -145,6 +148,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
+        currentScore = 0;
 
         //get the player object
         Intent intent = getIntent();
@@ -187,6 +191,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         checkboxOption3 = findViewById(R.id.checkboxOption3);
         checkboxOption4 = findViewById(R.id.checkboxOption4);
         submitButton = findViewById(R.id.submitBtn);
+
+        scoreBox = findViewById(R.id.ScoreBox);
 
         // Initialize Volley request queue
         requestQueue = Volley.newRequestQueue(this);
@@ -291,6 +297,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
+
         checkboxOption4.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -359,7 +366,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     private void fetchQuestion() {
         fillBlank.setText("");
         Random random = new Random();
-        int questionType = random.nextInt(5);
+        int questionType = 0;//random.nextInt(4);
 
         if (questionType == 0) {
             isMultipleChoiceQuestion = true;
@@ -382,7 +389,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             isFillBlankQuestion = false;
             fetchTrueFalseQuestion();
 
-        } else if(questionType == 4) {
+        } else if (questionType == 3){
             isMultipleChoiceQuestion = false;
             isTrueFalseQuestion = false;
             isSelectQuestion = false;
@@ -740,6 +747,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
+        currentScore =0;
         webSocketScoreManager.disconnectScoreWebSocket();
     }
 
@@ -795,7 +803,12 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
     @Override
     public void onWebSocketScore(int score) {
-        runOnUiThread(() -> Toast.makeText(PlayActivity.this, "Score received: " + score, Toast.LENGTH_SHORT).show());
+
+        currentScore += score;
+
+        runOnUiThread(() ->{
+           scoreBox.setText("Score:" + currentScore);
+        });
     }
 
     /**

@@ -34,6 +34,14 @@ public class QuestionCreatorActivity extends AppCompatActivity {
     private Button backButton;
 
     /**
+     * player info object
+     */
+    JSONObject playerObject;
+
+    // Spinner object
+    private Spinner genreSpinner;
+
+    /**
      * creates the activity and loads the xml view.
      *
      * @param savedInstanceState If the activity is being re-initialized after
@@ -44,6 +52,19 @@ public class QuestionCreatorActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_question_creator);
+
+        Intent intent = getIntent();
+        if (intent.hasExtra("playerObject")) {
+            String jsonString = intent.getStringExtra("playerObject");
+
+            // Convert the String back to JSONObject
+            assert jsonString != null;
+            try {
+                playerObject = new JSONObject(jsonString);
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        }
 
         // Initialize UI elements
         backButton = findViewById(R.id.backButton);
@@ -56,11 +77,13 @@ public class QuestionCreatorActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(QuestionCreatorActivity.this, GameMenuActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
 
-        Spinner genreSpinner = findViewById(R.id.typeSpinner);
+        // Initialize spinner
+        genreSpinner = findViewById(R.id.typeSpinner);
         ArrayAdapter<CharSequence> genreAdapter = ArrayAdapter.createFromResource(
                 this, R.array.genre_array, android.R.layout.simple_spinner_item
         );
@@ -73,20 +96,23 @@ public class QuestionCreatorActivity extends AppCompatActivity {
             /**
              * dropdown for selecting question type.
              *
-             * @param parentView The AdapterView where the selection happened
+             * @param parentView       The AdapterView where the selection happened
              * @param selectedItemView The view within the AdapterView that was clicked
-             * @param position The position of the view in the adapter
-             * @param id The row id of the item that is selected
+             * @param position         The position of the view in the adapter
+             * @param id               The row id of the item that is selected
              */
             @Override
-            public void onItemSelected (AdapterView < ? > parentView, View selectedItemView,
-                                        int position, long id){
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView,
+                                       int position, long id) {
 
                 String selectedGenre = parentView.getItemAtPosition(position).toString();
 
                 Intent intent = null;
 
                 switch (selectedGenre) {
+                    case "Choose Option":
+                        intent = null;
+                        break;
                     case "Multiple Choice":
                         intent = new Intent(QuestionCreatorActivity.this, MultipleChoiceActivity.class);
                         break;
@@ -106,8 +132,6 @@ public class QuestionCreatorActivity extends AppCompatActivity {
 
                 if (intent != null) {
                     startActivity(intent);
-                } else {
-                    Toast.makeText(QuestionCreatorActivity.this, "Invalid genre selected", Toast.LENGTH_SHORT).show();
                 }
             }
 
@@ -116,9 +140,18 @@ public class QuestionCreatorActivity extends AppCompatActivity {
              * @param parentView The AdapterView that now contains no selected item.
              */
             @Override
-            public void onNothingSelected (AdapterView < ? > parentView){
+            public void onNothingSelected(AdapterView<?> parentView) {
                 // Do nothing here if nothing is selected
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Clear spinner selection
+        if (genreSpinner != null) {
+            genreSpinner.setSelection(0);
+        }
     }
 }

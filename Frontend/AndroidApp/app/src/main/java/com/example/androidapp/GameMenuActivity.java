@@ -213,6 +213,7 @@ public class GameMenuActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
