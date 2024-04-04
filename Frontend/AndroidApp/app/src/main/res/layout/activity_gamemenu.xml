@@ -20,7 +20,7 @@
         android:textAlignment="center"
         android:layout_alignStart="@id/backButton"
         android:layout_marginTop="30dp"
-        android:layout_below="@id/genreSpinner"
+        android:layout_below="@id/helpButton"
         android:text="Create" />
 
     <Button
@@ -55,29 +55,12 @@
         android:textSize="24sp" />
 
     <TextView
-        android:id="@+id/difficultyTitle"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/menuTitle"
-        android:layout_marginTop="30dp"
-        android:text="Select Difficulty"
-        android:textSize="18sp" />
-
-    <Spinner
-        android:id="@+id/difficultySpinner"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_below="@id/difficultyTitle"
-        android:layout_marginTop="10dp"
-        android:padding="10dp"
-        android:entries="@array/difficulty_array" />
-
-    <TextView
         android:id="@+id/genreTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/difficultySpinner"
+        android:layout_below="@id/menuTitle"
         android:layout_marginTop="20dp"
+        android:layout_marginStart="20dp"
         android:text="Select Type"
         android:textSize="18sp" />
 
@@ -98,6 +81,7 @@
         android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:text="Start" />
+
     <Button
         android:id="@+id/leaderboardButton"
         android:layout_width="wrap_content"
@@ -122,11 +106,65 @@
         android:id="@+id/helpButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/startButton"
+        android:layout_below="@id/genreSpinner"
         android:layout_alignStart="@id/backButton"
         android:layout_marginTop="30dp"
         android:text="Help" />
 
+    <Button
+        android:id="@+id/adminButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/startButton"
+        android:layout_alignStart="@id/statsButton"
+        android:layout_toRightOf="@id/chatButton"
+        android:layout_marginTop="30dp"
+        android:text="Admin" />
 
+    <ScrollView
+        android:layout_width="360dp"
+        android:layout_height="320dp"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/chatButton">
+
+        <RelativeLayout
+            android:layout_width="360dp"
+            android:layout_height="48dp">
+
+            <!-- Search EditText -->
+            <EditText
+                android:id="@+id/searchEditText"
+                android:layout_width="250dp"
+                android:layout_height="48dp"
+                android:hint="Search"
+                android:layout_marginTop="10dp"
+                android:padding="10dp" />
+
+            <Button
+                android:id="@+id/addbutton"
+                android:layout_width="65dp"
+                android:layout_height="48dp"
+                android:layout_below="@id/searchEditText"
+                android:text="Add" />
+
+            <Button
+                android:id="@+id/removebutton"
+                android:layout_width="100dp"
+                android:layout_marginLeft="10sp"
+                android:layout_height="48dp"
+                android:layout_toRightOf="@id/addbutton"
+                android:layout_below="@id/searchEditText"
+                android:text="Remove" />
+
+            <Spinner
+                android:id="@+id/playerListView"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_below="@id/addbutton"
+                android:layout_marginTop="10dp" />
+
+        </RelativeLayout>
+
+    </ScrollView>
 
 </RelativeLayout>

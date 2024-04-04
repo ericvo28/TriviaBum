@@ -107,7 +107,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
         // Set WebSocketListener
         webSocketManager.setWebSocketListener(this);
         try {
-            if(playerObject.getBoolean("isAdmin")){
+            if(playerObject.getBoolean("admin")){
                 //get the string of the username of next in queue
                 connectButton.setText("Connect/Next");
             }
@@ -141,13 +141,13 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                 String serverUrl = null;
                 try {
                     int userId= playerObject.getInt("playerId");
-                    if(playerObject.getBoolean("isAdmin")){
+                    if(playerObject.getBoolean("admin")){
                         //get the string of the username of next in queue
                         getQueue();
-                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/admin/connect/" + nextUserId + '/' + userId;
+                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/admin/connect/" + username;
                     }
                     else {
-                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/queue/" + userId;
+                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/queue/" + username;
                     }
                 } catch (JSONException e) {
                     throw new RuntimeException(e);

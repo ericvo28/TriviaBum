@@ -2,28 +2,38 @@ package com.example.androidapp;//Types of widgets
 import android.accounts.Account;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.TextView;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.w3c.dom.Text;
 
-//dropdown imports
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * loads the trivia games main menu, allowing the user to edit settings use chats edit questions and play the game.
@@ -70,19 +80,29 @@ public class GameMenuActivity extends AppCompatActivity{
     private Button helpButton;
 
     /**
+     * loads the admin activity.
+     */
+    private Button adminButton;
+
+    /**
      * object that stores player data.
      */
     private JSONObject playerObject;
 
     /**
-     * displays the games title
-     */
-    private TextView title;
-
-    /**
      * bool to check is the user is an admin, player, or question creator.
      */
     private Boolean isAdmin, isQuestionCreator;
+
+    private String username;
+    private Button addButton;
+    private Button removeButton;
+    private EditText usertoAdd;
+    private Spinner friendsDropdown;
+
+    private String friendsArray;
+
+    private String[] friendsArray1;
 
     /**
      * loads the activity and view from the xml file and manifest.
@@ -95,24 +115,24 @@ public class GameMenuActivity extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamemenu);
-        // Retrieve the JSONObject from the Intent
+        friendsList();
+
         Intent intent = getIntent();
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
-            // Convert the String back to JSONObject
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
                 isAdmin = playerObject.getBoolean("admin");
                 isQuestionCreator = playerObject.getBoolean("questionMaster");
-
-                // Now you can use the receivedJsonObject as needed
+                username = playerObject.getString("playerUsername");
 
             } catch (JSONException e) {
                 e.printStackTrace();
             }
         }
+
         backButton = (Button)findViewById(R.id.backButton);
         startButton = (Button)findViewById(R.id.startButton);
         accountButton = (Button)findViewById(R.id.accountButton);
@@ -121,20 +141,37 @@ public class GameMenuActivity extends AppCompatActivity{
         leaderboardButton = (Button)findViewById(R.id.leaderboardButton);
         globalchatButton = (Button)findViewById(R.id.chatButton);
         helpButton = (Button)findViewById(R.id.helpButton);
+        adminButton = (Button)findViewById(R.id.adminButton);
+        addButton = (Button)findViewById(R.id.addbutton);
+        removeButton = (Button)findViewById(R.id.removebutton);
+        usertoAdd = (EditText)findViewById(R.id.searchEditText);
+        friendsDropdown = (Spinner)findViewById(R.id.playerListView);
 
-
-        if(isAdmin || isQuestionCreator){
+        if(isAdmin){
             startButton.setVisibility(View.INVISIBLE);
             startButton.setClickable(false);
 
             statsButton.setVisibility(View.INVISIBLE);
             statsButton.setClickable(false);
+
+        }
+        else if(isQuestionCreator){
+            startButton.setVisibility(View.INVISIBLE);
+            startButton.setClickable(false);
+
+            statsButton.setVisibility(View.INVISIBLE);
+            statsButton.setClickable(false);
+
+            adminButton.setVisibility(View.INVISIBLE);
+            adminButton.setClickable(false);
         }
         else{
             creatorButton.setVisibility(View.INVISIBLE);
             creatorButton.setClickable(false);
-        }
 
+            adminButton.setVisibility(View.INVISIBLE);
+            adminButton.setClickable(false);
+        }
 
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
@@ -191,6 +228,7 @@ public class GameMenuActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
@@ -232,43 +270,42 @@ public class GameMenuActivity extends AppCompatActivity{
                 startActivity(intent);
             }
         });
-
-
-        //Dropdown related code
-
-        Spinner difficultySpinner = findViewById(R.id.difficultySpinner);
-        ArrayAdapter<CharSequence> difficultyAdapter = ArrayAdapter.createFromResource(
-                this, R.array.difficulty_array, android.R.layout.simple_spinner_item
-        );
-        difficultyAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        difficultySpinner.setAdapter(difficultyAdapter);
-
-        // Set up a listener for difficulty Spinner
-        difficultySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        adminButton.setOnClickListener(new View.OnClickListener(){
             /**
-             * dropdown for question difficulty selection
-             *
-             * @param parentView The AdapterView where the selection happened
-             * @param selectedItemView The view within the AdapterView that was clicked
-             * @param position The position of the view in the adapter
-             * @param id The row id of the item that is selected
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
              */
             @Override
-            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
-                // Handle the selected difficulty
-                String selectedDifficulty = parentView.getItemAtPosition(position).toString();
-                // You can use selectedDifficulty as needed
-            }
-
-            /**
-             * does nothing if there is no selection.
-             * @param parentView The AdapterView that now contains no selected item.
-             */
-            @Override
-            public void onNothingSelected(AdapterView<?> parentView) {
-                // Do nothing here if nothing is selected
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("loadUsers", true);
+                startActivity(intent);
             }
         });
+
+        addButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+               addFriend();
+            }
+        });
+
+        removeButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                removeFriend();
+            }
+        });
+
 
         // Initialize genre Spinner
         Spinner genreSpinner = findViewById(R.id.genreSpinner);
@@ -278,7 +315,6 @@ public class GameMenuActivity extends AppCompatActivity{
         genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         genreSpinner.setAdapter(genreAdapter);
 
-        // Set up a listener for genre Spinner
         genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /**
              * dropdown for selecting question type.
@@ -305,5 +341,137 @@ public class GameMenuActivity extends AppCompatActivity{
             }
         });
 
+        friendsDropdown.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            /**
+             * dropdown for selecting question type.
+             *
+             * @param parentView The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
+                friendsList();
+            }
+
+            /**
+             * does nothing when nothing is selected from the dropdown.
+             * @param parentView The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView<?> parentView) {
+                // Do nothing here if nothing is selected
+            }
+        });
     };
+
+    private void friendsList() {
+        String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/friends/" + username;
+
+        // Make a GET request using Volley to fetch the list of friends
+        RequestQueue queue = Volley.newRequestQueue(this);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.GET, apiUrl,
+                new Response.Listener<String>() {
+                    /**
+                     * Handle the response containing the string of friends.
+                     * @param response The string response containing the list of friends.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        // Split the string response into an array of friend usernames
+                        friendsArray1 = response.split(" ");
+
+                        ArrayAdapter<String> adapter = new ArrayAdapter<>(GameMenuActivity.this, android.R.layout.simple_spinner_item, friendsArray1);
+                        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+                        Spinner friendsDropdown = findViewById(R.id.playerListView);
+                        friendsDropdown.setAdapter(adapter);
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * Handle errors that occur during the GET request.
+                     * @param error The error object containing details about the error.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(GameMenuActivity.this, "Error fetching friends", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                }
+        );
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+    private void removeFriend(){
+        String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/friends/" + username + "/" + usertoAdd.getText().toString();
+
+        // Make a DELETE request using Volley to delete the question
+        RequestQueue queue = Volley.newRequestQueue(this);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.DELETE, apiUrl,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message when the question is succesfully deleted
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(GameMenuActivity.this, "Friend Removed", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends error message when the question cant be found by Id or volley fails.
+                     * @param error - text displayed on screen.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(GameMenuActivity.this, "Error Removing Friend", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                }
+        );
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+    private void addFriend(){
+        String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/friends/" + username + "/" + usertoAdd.getText().toString();
+
+        // Make a DELETE request using Volley to delete the question
+        RequestQueue queue = Volley.newRequestQueue(this);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.POST, apiUrl,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message when the question is succesfully deleted
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(GameMenuActivity.this, "Friend added", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends error message when the question cant be found by Id or volley fails.
+                     * @param error - text displayed on screen.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(GameMenuActivity.this, "Error Adding Friend", Toast.LENGTH_SHORT).show();
+                        error.printStackTrace();
+                    }
+                }
+        );
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
 }

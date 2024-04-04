@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, GameMenuActivity.class); //changed for testing
-                String fakeAccount = "{ \"playerUsername\": \"ethan\",\"playerHashedPassword\":\"password\", \"admin\" : \"False\", \"questionMaster\" : \"False\"}";
+                String fakeAccount = "{ \"playerUsername\": \"ethan\",\"playerHashedPassword\":\"password\", \"admin\" : \"True\", \"questionMaster\" : \"False\"}";
                 intent.putExtra("playerObject", fakeAccount);
                 startActivity(intent);
             }
