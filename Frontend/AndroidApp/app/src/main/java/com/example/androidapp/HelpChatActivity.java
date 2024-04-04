@@ -144,7 +144,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                     if(playerObject.getBoolean("admin")){
                         //get the string of the username of next in queue
                         getQueue();
-                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/admin/" + username;
+                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/admin/connect/" + username;
                     }
                     else {
                         serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/queue/" + username;

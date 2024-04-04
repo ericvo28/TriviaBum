@@ -216,7 +216,7 @@ public class LoginSignupActivity extends AppCompatActivity {
      */
     public void signupUser(RequestQueue requestQueue, String username, String password){
         //url bad
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + hashString(password);
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/post/" + username + '/' + hashString(password) +"/0/0";
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                 Request.Method.POST,
                 url,

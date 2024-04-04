@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -132,9 +133,9 @@ public class LeaderboardActivity extends AppCompatActivity{
             public void onClick(View v) {
 
                 try {
-                    getTopInOrg(playerObject.getInt("playerId"));
+                    getTopInOrg(playerObject.getJSONObject("organization").getInt("id"));
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard bitch be broke", Toast.LENGTH_SHORT).show();
                 };
             }
         });
@@ -147,45 +148,57 @@ public class LeaderboardActivity extends AppCompatActivity{
     public void placeInData(boolean players){
 
         //fill the leaderboard with the players and their stats
-        ArrayList<String> leaderboardContents = new ArrayList<String>();
+        ArrayList<String> leaderboardContents = new ArrayList<>();
 
         if(players){
             for(int i = 0; i < 5; i++) {
                 try {
-                    if (topPlayers.get(i) == null) {
+                    if (topPlayers.getJSONObject(i) == null) {
                         leaderboardContents.add(i, "Not enough data");
                     } else {
-                        JSONObject player = new JSONObject(topPlayers.get(i).toString());
-                        leaderboardContents.add(i, "#" + i + "\n" + player.get("playerUsername") + "\n" + "Correct Ratio: " + player.get("correctRatio"));
+                        JSONObject player = topPlayers.getJSONObject(i);
+                        String message = "#" + (i + 1) + ": " + player.getString("playerUsername") + "\n" + "Correct Ratio: " + player.getDouble("correctRatio");
+                        leaderboardContents.add(i, message);
                     }
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard", Toast.LENGTH_SHORT).show();
                 }
-                ((TextView) findViewById(R.id.player1)).setText(leaderboardContents.get(0));
-                ((TextView) findViewById(R.id.player2)).setText(leaderboardContents.get(1));
-                ((TextView) findViewById(R.id.player3)).setText(leaderboardContents.get(2));
-                ((TextView) findViewById(R.id.player4)).setText(leaderboardContents.get(3));
-                ((TextView) findViewById(R.id.player5)).setText(leaderboardContents.get(4));
             }
+            ((TextView)findViewById(R.id.player1)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player2)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player3)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player4)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player5)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player1)).setText(leaderboardContents.get(0));
+            ((TextView)findViewById(R.id.player2)).setText(leaderboardContents.get(1));
+            ((TextView)findViewById(R.id.player3)).setText(leaderboardContents.get(2));
+            ((TextView)findViewById(R.id.player4)).setText(leaderboardContents.get(3));
+            ((TextView)findViewById(R.id.player5)).setText(leaderboardContents.get(4));
         }
         else{
             for(int i = 0; i < 5; i++) {
                 try {
-                    if (topPlayers.get(i) == null) {
+                    if (topPlayers.getJSONObject(i) == null) {
                         leaderboardContents.add(i, "Not enough data");
                     } else {
-                        JSONObject org = new JSONObject(topPlayers.get(i).toString());
-                        leaderboardContents.add(i, "#" + i + "\n" + org.get("orgName"));
+                        JSONObject org = topPlayers.getJSONObject(i);
+                        String message = "#" + (i+1) + "\n" + org.getString("orgName");
+                        leaderboardContents.add(i, message);
                     }
                 } catch (JSONException e) {
-                    throw new RuntimeException(e);
+                    Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard", Toast.LENGTH_SHORT).show();
                 }
-                ((TextView) findViewById(R.id.player1)).setText(leaderboardContents.get(0));
-                ((TextView) findViewById(R.id.player2)).setText(leaderboardContents.get(1));
-                ((TextView) findViewById(R.id.player3)).setText(leaderboardContents.get(2));
-                ((TextView) findViewById(R.id.player4)).setText(leaderboardContents.get(3));
-                ((TextView) findViewById(R.id.player5)).setText(leaderboardContents.get(4));
             }
+            ((TextView)findViewById(R.id.player1)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player2)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player3)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player4)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player5)).setText("Not Enough Data");
+            ((TextView)findViewById(R.id.player1)).setText(leaderboardContents.get(0));
+            ((TextView)findViewById(R.id.player2)).setText(leaderboardContents.get(1));
+            ((TextView)findViewById(R.id.player3)).setText(leaderboardContents.get(2));
+            ((TextView)findViewById(R.id.player4)).setText(leaderboardContents.get(3));
+            ((TextView)findViewById(R.id.player5)).setText(leaderboardContents.get(4));
         }
     }
 
@@ -232,7 +245,7 @@ public class LeaderboardActivity extends AppCompatActivity{
     private void getTopOrgs(){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
-                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/topOrgs",
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/orgs",
                 null,
                 new Response.Listener<JSONArray>() {
                     /**
@@ -242,7 +255,12 @@ public class LeaderboardActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(JSONArray response) {
                         topPlayers = response;
-                        placeInData(false);
+                        try {
+                            placeInData(false);
+                        }
+                        catch(Exception e){
+                            errorBox.setText(e.toString());
+                        }
                     }
                 },
                 new Response.ErrorListener() {
@@ -269,7 +287,7 @@ public class LeaderboardActivity extends AppCompatActivity{
     private void getTopInOrg(int id){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
-                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/topInOrg/" + id,
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/" + id,
                 null,
                 new Response.Listener<JSONArray>() {
                     /**

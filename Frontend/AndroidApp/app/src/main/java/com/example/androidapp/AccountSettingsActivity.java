@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -89,10 +90,6 @@ public class AccountSettingsActivity extends AppCompatActivity{
      * The volley request Queue to make new Volley CRUDL operations
      */
     private RequestQueue requestQueue;
-    /**
-     * Value of a user's organization ID, stored for updating
-     */
-    private String oldOrgId;
 
     /**
      * The function that creates and binds xml objects with functionalities for the account
@@ -162,7 +159,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(AccountSettingsActivity.this, GameMenuActivity.class);
-                intent.putExtra("jsonObject", playerObject.toString());
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
@@ -275,6 +272,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 String orgId = orgTextEntry.getText().toString();
                 try {
                     setOrg(requestQueue, playerObject, orgId);
+                    getOrg(requestQueue, playerObject);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -290,20 +288,19 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
                     @Override
                     public void onSuccess(JSONObject result) {
-                        String text = "Success! Changed to NORG";
+                        String text = "Success! Changed to default organization";
                         orgError.setText(text);
                     }
 
                     @Override
                     public void onError(String error) {
                         orgError.setText(error);
-                        ;
+
                     }
                 };
                 try {
-                    oldOrgId = String.valueOf(playerObject.getInt("organization"));
-                    playerObject.put("orgId", 1);
-                    editUser(requestQueue, playerObject, callback);
+
+                    setOrg(requestQueue, playerObject, "6");
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -496,19 +493,18 @@ public class AccountSettingsActivity extends AppCompatActivity{
     public void setOrg(RequestQueue requestQueue, JSONObject player, String newUserOrg) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
         int id = player.getInt("playerId");
-        url += id + '/' + newUserOrg;
+        url += "" + id + '/' + newUserOrg;
 
-        StringRequest stringRequest = new StringRequest(
-                Request.Method.PUT,
+        JsonObjectRequest stringRequest = new JsonObjectRequest(
                 url,
-                new Response.Listener<String>() {
+                new Response.Listener<JSONObject>() {
                     /**
                      * On a successful PUT request, the users new organization is displayed
-                     * @param response The String of the user's new organization from the PUT request
+                     * @param response The object of the user's new organization from the PUT request
                      */
                     @Override
-                    public void onResponse(String response) {
-                        orgTitle.setText("Organization: " + response);
+                    public void onResponse(JSONObject response) {
+                        playerObject = response;
                     }
                 },
                 new Response.ErrorListener() {
