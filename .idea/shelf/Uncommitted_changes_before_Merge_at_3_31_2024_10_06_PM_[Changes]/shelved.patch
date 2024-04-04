@@ -1,0 +1,722 @@
+Index: Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/Readme.md
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/Readme.md b/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/Readme.md
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/Readme.md	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,15 +0,0 @@
+-## HelloWorld Spring Boot application (altered for EXP 3)
+-
+-### Functionalities
+-1. This is a basic counter with the CRUD functions implemented 
+-2. Use http://localhost:8080/counter while running the code
+-
+-
+-### Pre requisites
+-
+-1. Maven has to be installed on command line OR your IDE must be configured with maven
+-2. Java version 1.8 - 1.10 (Some versions of springboot are really unhappy with java 11)
+-
+-### To Run the project 
+-1. IDE : Right click on Application.java and run as Java Application
+-
+Index: Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/pom.xml
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/pom.xml b/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/pom.xml
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/pom.xml	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,48 +0,0 @@
+-<?xml version="1.0" encoding="UTF-8"?>
+-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+-  xmlns="http://maven.apache.org/POM/4.0.0"
+-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+-
+-  <modelVersion>4.0.0</modelVersion>
+-  <groupId>coms309</groupId>
+-  <artifactId>3)</artifactId>
+-  <version>1.0.0</version>
+-
+-  <!-- To make it a spring boot project -->
+-  <parent>
+-    <groupId>org.springframework.boot</groupId>
+-    <artifactId>spring-boot-starter-parent</artifactId>
+-    <version>3.1.4</version>
+-  </parent>
+-
+-  <name>helloworld</name>
+-
+-  <properties>
+-
+-    <!-- Generic properties -->
+-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+-    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+-
+-  </properties>
+-
+-  <dependencies>
+-
+-    <!-- Spring Boot Web dependencies -->
+-    <dependency>
+-      <groupId>org.springframework.boot</groupId>
+-      <artifactId>spring-boot-starter-web</artifactId>
+-    </dependency>
+-
+-  </dependencies>
+-
+-  <build>
+-    <plugins>
+-      <plugin>
+-        <groupId>org.springframework.boot</groupId>
+-        <artifactId>spring-boot-maven-plugin</artifactId>
+-      </plugin>
+-    </plugins>
+-  </build>
+-  
+-
+-</project>
+Index: Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/Application.java
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/Application.java b/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/Application.java
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/Application.java	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,19 +0,0 @@
+-package coms309;
+-
+-import org.springframework.boot.SpringApplication;
+-import org.springframework.boot.autoconfigure.SpringBootApplication;
+-
+-/**
+- * PetClinic Spring Boot Application.
+- * 
+- * @author Vivek Bengre
+- */
+-
+-@SpringBootApplication
+-public class Application {
+-	
+-    public static void main(String[] args) throws Exception {
+-        SpringApplication.run(Application.class, args);
+-    }
+-
+-}
+Index: Experiments/Yonas/unit 1/SB3/.gitignore
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/.gitignore b/Experiments/Yonas/unit 1/SB3/.gitignore
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/.gitignore	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,2 +0,0 @@
+-.idea
+-.DS_Store
+Index: Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/.gitignore
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/.gitignore b/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/.gitignore
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/.gitignore	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,127 +0,0 @@
+-*#
+-*.iml
+-*.ipr
+-*.iws
+-*.jar
+-*.sw?
+-*~
+-.#*
+-.*.md.html
+-.DS_Store
+-.attach_pid*
+-.classpath
+-.factorypath
+-.gradle
+-.idea
+-.metadata
+-.project
+-.recommenders
+-.settings
+-.springBeans
+-.vscode
+-/code
+-MANIFEST.MF
+-_site/
+-activemq-data
+-bin
+-build
+-!/**/src/**/bin
+-!/**/src/**/build
+-build.log
+-dependency-reduced-pom.xml
+-dump.rdb
+-interpolated*.xml
+-lib/
+-manifest.yml
+-out
+-overridedb.*
+-target/*
+-transaction-logs
+-.flattened-pom.xml
+-secrets.yml
+-.gradletasknamecache
+-.sts4-cache
+-
+-# Covers JetBrains IDEs: IntelliJ, RubyMine, PhpStorm, AppCode, PyCharm, CLion, Android Studio, WebStorm and Rider
+-# Reference: https://intellij-support.jetbrains.com/hc/en-us/articles/206544839
+-
+-# User-specific stuff
+-.idea/**/workspace.xml
+-.idea/**/tasks.xml
+-.idea/**/usage.statistics.xml
+-.idea/**/dictionaries
+-.idea/**/shelf
+-
+-# Generated files
+-.idea/**/contentModel.xml
+-
+-# Sensitive or high-churn files
+-.idea/**/dataSources/
+-.idea/**/dataSources.ids
+-.idea/**/dataSources.local.xml
+-.idea/**/sqlDataSources.xml
+-.idea/**/dynamic.xml
+-.idea/**/uiDesigner.xml
+-.idea/**/dbnavigator.xml
+-
+-# Gradle
+-.idea/**/gradle.xml
+-.idea/**/libraries
+-
+-# Gradle and Maven with auto-import
+-# When using Gradle or Maven with auto-import, you should exclude module files,
+-# since they will be recreated, and may cause churn.  Uncomment if using
+-# auto-import.
+-# .idea/artifacts
+-# .idea/compiler.xml
+-# .idea/jarRepositories.xml
+-# .idea/modules.xml
+-# .idea/*.iml
+-# .idea/modules
+-# *.iml
+-# *.ipr
+-
+-# CMake
+-cmake-build-*/
+-
+-# Mongo Explorer plugin
+-.idea/**/mongoSettings.xml
+-
+-# File-based project format
+-*.iws
+-
+-# IntelliJ
+-out/
+-
+-# mpeltonen/sbt-idea plugin
+-.idea_modules/
+-
+-# JIRA plugin
+-atlassian-ide-plugin.xml
+-
+-# Cursive Clojure plugin
+-.idea/replstate.xml
+-
+-# Crashlytics plugin (for Android Studio and IntelliJ)
+-com_crashlytics_export_strings.xml
+-crashlytics.properties
+-crashlytics-build.properties
+-fabric.properties
+-
+-# Editor-based Rest Client
+-.idea/httpRequests
+-
+-# Android studio 3.1+ serialized cache file
+-.idea/caches/build_file_checksums.ser
+-
+-#VScode
+- 
+-.vscode/*
+-!.vscode/settings.json
+-!.vscode/tasks.json
+-!.vscode/launch.json
+-!.vscode/extensions.json
+-*.code-workspace
+-
+-# Local History for Visual Studio Code
+-.history/
+Index: Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/resources/application.properties
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/resources/application.properties b/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/resources/application.properties
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/resources/application.properties	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,1 +0,0 @@
+-server.port = 8080 
+Index: Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/WelcomeController.java
+===================================================================
+diff --git a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/WelcomeController.java b/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/WelcomeController.java
+deleted file mode 100644
+--- a/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java/coms309/WelcomeController.java	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
++++ /dev/null	(revision 1e05e50ec8c0f2ec4acef6a75996263c66f9c7e5)
+@@ -1,71 +0,0 @@
+-package coms309;
+-
+-import org.springframework.web.bind.annotation.*;
+-
+-@RestController
+-class WelcomeController {
+-
+-    int i = 0;
+-    boolean initialized = false;
+-
+-    @GetMapping("/")
+-    public String welcome() {
+-        return "Hello, add /counter to the url and mess around with the CRUD features :)";
+-    }
+-
+-    //initialize a "counter"
+-    @RequestMapping(method =  RequestMethod.POST, path = "/counter")
+-    public String initializeCounter(){
+-        if(!initialized) {
+-            int i = 0;
+-            initialized = true;
+-            return "Integer i has been initialized with a default value of 0";
+-        }
+-        else {
+-            return "Integer i has already been initialized, no reason to initialize again!";
+-        }
+-    }
+-
+-    //returns the current value of the "counter"
+-    @RequestMapping(method = RequestMethod.GET, path = "/counter")
+-    public String getCounter(){
+-        if(initialized){
+-            i += 1;
+-            return ("Currently the integer i has a value of " + (i - 1) + "\n" +"Now adding 1 to the value of i...");
+-        }
+-        else{
+-            return ("Integer i has not been initialized yet");
+-        }
+-    }
+-
+-    //updates the value of the "counter" from input
+-    @RequestMapping(method =  RequestMethod.PUT, path = "/counter/{number}")
+-    public String updateCounter(@PathVariable("number") int number){
+-        if(initialized){
+-            i = number;
+-            return ("Integer i has been updated to the value of " + i);
+-        }
+-        else{
+-            return ("Integer i has not been initialized yet, cannot update value" );
+-        }
+-    }
+-
+-    //"Delete" (not really) the counter
+-    @RequestMapping(method = RequestMethod.DELETE, path = "/counter")
+-    public String deleteCounter(){
+-        if(initialized){
+-            int i = 0;
+-            initialized = false;
+-            return ("Integer i has been deleted and de-initialized");
+-        }
+-        else{
+-            return ("Integer i has not been initialized. You dummy, you can't delete something that doesn't exist.");
+-        }
+-    }
+-
+-
+-    @GetMapping("/{name}")
+-    public String welcome(@PathVariable String name) {
+-        return "Hello " + name + ", add /counter to the url and mess around with the CRUD features :)";
+-    }
+-}
+Index: .idea/.gitignore
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/.gitignore b/.idea/.gitignore
+new file mode 100644
+--- /dev/null	(date 1711940813271)
++++ b/.idea/.gitignore	(date 1711940813271)
+@@ -0,0 +1,8 @@
++# Default ignored files
++/shelf/
++/workspace.xml
++# Editor-based HTTP Client requests
++/httpRequests/
++# Datasource local storage ignored files
++/dataSources/
++/dataSources.local.xml
+Index: .idea/jarRepositories.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/jarRepositories.xml b/.idea/jarRepositories.xml
+new file mode 100644
+--- /dev/null	(date 1711940813273)
++++ b/.idea/jarRepositories.xml	(date 1711940813273)
+@@ -0,0 +1,20 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="RemoteRepositoriesConfiguration">
++    <remote-repository>
++      <option name="id" value="central" />
++      <option name="name" value="Central Repository" />
++      <option name="url" value="https://repo.maven.apache.org/maven2" />
++    </remote-repository>
++    <remote-repository>
++      <option name="id" value="central" />
++      <option name="name" value="Maven Central repository" />
++      <option name="url" value="https://repo1.maven.org/maven2" />
++    </remote-repository>
++    <remote-repository>
++      <option name="id" value="jboss.community" />
++      <option name="name" value="JBoss Community repository" />
++      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
++    </remote-repository>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/gradle.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/gradle.xml b/.idea/gradle.xml
+new file mode 100644
+--- /dev/null	(date 1711940813272)
++++ b/.idea/gradle.xml	(date 1711940813272)
+@@ -0,0 +1,128 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="GradleSettings">
++    <option name="linkedExternalProjectsSettings">
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketAndorid" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketAndorid" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_1_volley/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_1_volley/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_2_volley/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_2_volley/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Carter/project-practice" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Carter/project-practice" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_1_volley/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_1_volley/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_2_volley/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_2_volley/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketAndorid" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketAndorid" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++      <GradleProjectSettings>
++        <option name="externalProjectPath" value="$PROJECT_DIR$/Frontend/AndroidApp" />
++        <option name="gradleJvm" value="openjdk-22 (2)" />
++        <option name="modules">
++          <set>
++            <option value="$PROJECT_DIR$/Frontend/AndroidApp" />
++          </set>
++        </option>
++      </GradleProjectSettings>
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/encodings.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/encodings.xml b/.idea/encodings.xml
+new file mode 100644
+--- /dev/null	(date 1711940813272)
++++ b/.idea/encodings.xml	(date 1711940813272)
+@@ -0,0 +1,24 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="Encoding">
++    <file url="file://$PROJECT_DIR$/Backend/TriviaBum/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketSpringboot/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Carter/ex1/helloworld/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Carter/ex2/asciititle/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Carter/ex3/Spring/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Ethan/exp4/tutorials-springboot_unit1_1_helloworld/helloworld/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Ethan/exp5/tutorials-springboot_unit1_2_hellopeople/hellopeople/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Ethan/exp6/tutorials-springboot_unit1_3_petclinic_example/Spring/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 1/SB1/helloworld/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 1/SB2/hellopeople/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_1_onetoone/springboot_example/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_1_onetoone_mysql/springboot_example/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_2_onetomany/springboot_example/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_3_filerequests/springboot_example/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-springboot_unit3_2_complex_relations_example/EMS/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketSpringboot/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/backend/src/main/java" charset="UTF-8" />
++    <file url="file://$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_websockets/websocket3/src/main/java" charset="UTF-8" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/modules.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/modules.xml b/.idea/modules.xml
+new file mode 100644
+--- /dev/null	(date 1711940813274)
++++ b/.idea/modules.xml	(date 1711940813274)
+@@ -0,0 +1,8 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ProjectModuleManager">
++    <modules>
++      <module fileurl="file://$PROJECT_DIR$/.idea/mu3_2.iml" filepath="$PROJECT_DIR$/.idea/mu3_2.iml" />
++    </modules>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/mu3_2.iml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/mu3_2.iml b/.idea/mu3_2.iml
+new file mode 100644
+--- /dev/null	(date 1711940813274)
++++ b/.idea/mu3_2.iml	(date 1711940813274)
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<module type="JAVA_MODULE" version="4">
++  <component name="NewModuleRootManager" inherit-compiler-output="true">
++    <exclude-output />
++    <content url="file://$MODULE_DIR$" />
++    <orderEntry type="inheritedJdk" />
++    <orderEntry type="sourceFolder" forTests="false" />
++  </component>
++</module>
+\ No newline at end of file
+Index: .idea/compiler.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/compiler.xml b/.idea/compiler.xml
+new file mode 100644
+--- /dev/null	(date 1711940813272)
++++ b/.idea/compiler.xml	(date 1711940813272)
+@@ -0,0 +1,57 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="CompilerConfiguration">
++    <annotationProcessing>
++      <profile default="true" name="Default" enabled="true" />
++      <profile name="Maven default annotation processors profile" enabled="true">
++        <sourceOutputDir name="target/generated-sources/annotations" />
++        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
++        <outputRelativeToContentRoot value="true" />
++        <module name="helloworld" />
++        <module name="helloworld (1)" />
++        <module name="onetomany" />
++        <module name="WebSocketServer" />
++        <module name="WebSocketServer (1)" />
++        <module name="onetoone" />
++        <module name="EMS" />
++        <module name="hellopeople (1)" />
++        <module name="TriviaBum" />
++        <module name="spring-petclinic" />
++        <module name="hellopeople" />
++        <module name="onetoone (1)" />
++        <module name="backend" />
++        <module name="helloworld (3)" />
++        <module name="helloworld (2)" />
++        <module name="onetomany (1)" />
++        <module name="websocket3" />
++        <module name="spring-petclinic (1)" />
++      </profile>
++    </annotationProcessing>
++    <bytecodeTargetLevel>
++      <module name="helloworld (exp. 3)" target="17" />
++    </bytecodeTargetLevel>
++  </component>
++  <component name="JavacSettings">
++    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
++      <module name="EMS" options="-parameters" />
++      <module name="TriviaBum" options="-parameters" />
++      <module name="WebSocketServer" options="-parameters" />
++      <module name="WebSocketServer (1)" options="-parameters" />
++      <module name="backend" options="-parameters" />
++      <module name="hellopeople" options="-parameters" />
++      <module name="hellopeople (1)" options="-parameters" />
++      <module name="helloworld" options="-parameters" />
++      <module name="helloworld (1)" options="-parameters" />
++      <module name="helloworld (2)" options="-parameters" />
++      <module name="helloworld (3)" options="-parameters" />
++      <module name="helloworld (exp. 3)" options="-parameters" />
++      <module name="onetomany" options="-parameters" />
++      <module name="onetomany (1)" options="-parameters" />
++      <module name="onetoone" options="-parameters" />
++      <module name="onetoone (1)" options="-parameters" />
++      <module name="spring-petclinic" options="-parameters" />
++      <module name="spring-petclinic (1)" options="-parameters" />
++      <module name="websocket3" options="-parameters" />
++    </option>
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/misc.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/misc.xml b/.idea/misc.xml
+new file mode 100644
+--- /dev/null	(date 1711940813273)
++++ b/.idea/misc.xml	(date 1711940813273)
+@@ -0,0 +1,32 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="ExternalStorageConfigurationManager" enabled="true" />
++  <component name="MavenProjectsManager">
++    <option name="originalFiles">
++      <list>
++        <option value="$PROJECT_DIR$/Backend/TriviaBum/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Ethan/exp4/tutorials-springboot_unit1_1_helloworld/helloworld/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Ethan/exp5/tutorials-springboot_unit1_2_hellopeople/hellopeople/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Ethan/exp6/tutorials-springboot_unit1_3_petclinic_example/Spring/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 1/SB1/helloworld/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 1/SB2/hellopeople/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 1/SB3/helloworld (exp. 3)/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_1_onetoone/springboot_example/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_2_onetomany/springboot_example/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_3_filerequests/springboot_example/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 2/tutorials-springboot_unit2_1_onetoone_mysql/springboot_example/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketSpringboot/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_websockets/websocket3/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/backend/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-springboot_unit3_2_complex_relations_example/EMS/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Carter/ex1/helloworld/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Carter/ex2/asciititle/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Carter/ex3/Spring/pom.xml" />
++        <option value="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketSpringboot/pom.xml" />
++      </list>
++    </option>
++  </component>
++  <component name="ProjectRootManager" version="2" languageLevel="JDK_X" default="true" project-jdk-name="openjdk-22" project-jdk-type="JavaSDK">
++    <output url="file://$PROJECT_DIR$/out" />
++  </component>
++</project>
+\ No newline at end of file
+Index: .idea/vcs.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.idea/vcs.xml b/.idea/vcs.xml
+new file mode 100644
+--- /dev/null	(date 1711940813274)
++++ b/.idea/vcs.xml	(date 1711940813274)
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<project version="4">
++  <component name="VcsDirectoryMappings">
++    <mapping directory="" vcs="Git" />
++  </component>
++</project>
+\ No newline at end of file

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="14ef0caa-a90f-44be-ad98-d1c748f7dba0" name="Changes" comment="Finally fixed literally everything wrong with the world">
+      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrder/PutInOrder.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/PutInOrder/PutInOrder.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/Select/SelectQ.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/Select/SelectQ.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/TrueFalse/TrueFalse.java" beforeDir="false" afterPath="$PROJECT_DIR$/Backend/TriviaBum/src/main/java/coms309/TriviaBum/Questions/TrueFalse/TrueFalse.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ExternalProjectsData">
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/Test websocket/tutorials-unit3_1_websockets/WebSocketAndorid">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/ex4/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/ex5/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/ex6/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_1_volley/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/ex7/tutorials-android_unit2_2_volley/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Carter/project-practice">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Ethan/exp1/tutorials-android_unit1_1_helloworld/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Ethan/exp2/tutorials-android_unit1_2_intent/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Ethan/exp3/tutorials-android_unit1_3_login_signup/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_1_volley/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Ethan/tutorials-android_unit2_2_volley/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_1_websockets/WebSocketAndorid">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Experiments/Yonas/unit 3/tutorials-unit3_2_image_handling/AndroidExample">
+      <ProjectState />
+    </projectState>
+    <projectState path="$PROJECT_DIR$/Frontend/AndroidApp">
+      <ProjectState />
+    </projectState>
+  </component>
+  <component name="ExternalProjectsManager">
+    <system id="GRADLE">
+      <state>
+        <projects_view>
+          <tree_state>
+            <expand />
+            <select />
+          </tree_state>
+        </projects_view>
+      </state>
+    </system>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="backend" />
+      </map>
+    </option>
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="2eTskzS6uefKmjdczbRF0eIz4AM" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Maven.TriviaBum [package].executor": "Run",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.OpenProjectViewOnStart": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "Spring Boot.TriviaBumApplication.executor": "Run",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/spring2024/coms309/mu3_2",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "run.configurations.included.in.services": "true",
+    "settings.editor.selected.configurable": "reference.settingsdialog.project.gradle",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunDashboard">
+    <option name="configurationTypes">
+      <set>
+        <option value="MicronautRunConfigurationType" />
+        <option value="QuarkusRunConfigurationType" />
+        <option value="SpringBootApplicationConfigurationType" />
+      </set>
+    </option>
+  </component>
+  <component name="RunManager" selected="Spring Boot.TriviaBumApplication">
+    <configuration name="App" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="EMS" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.mycompany.app.App" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="hellopeople" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="helloworld (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application (3)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="hellopeople (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application (4)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="helloworld (2)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application (5)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="helloworld (2)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application (6)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="helloworld (3)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="helloworld" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="DemoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="backend" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.demo.DemoApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="onetomany" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="onetomany.Main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main (2)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="onetoone (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="onetoone.Main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main (3)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="onetomany (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="onetomany.Main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Main" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="onetoone" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="onetoone.Main" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PetClinicApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="spring-petclinic (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.springframework.samples.petclinic.PetClinicApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PetClinicApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="spring-petclinic" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="org.springframework.samples.petclinic.PetClinicApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="TriviaBumApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="TriviaBum" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="coms309.TriviaBum.TriviaBumApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="WebSocketSpringbootApplication (1)" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="WebSocketServer (1)" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.demo.WebSocketSpringbootApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="WebSocketSpringbootApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <module name="WebSocketServer" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.demo.WebSocketSpringbootApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Websocket3Application" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="websocket3" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.cs309.websocket3.Websocket3Application" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="jdk-19.0.2-corretto-19.0.2-4caba194b151-48ba4555" />
+        <option value="jdk-22-openjdk-22-4caba194b151-f504ca98" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="14ef0caa-a90f-44be-ad98-d1c748f7dba0" name="Changes" comment="" />
+      <created>1711940051945</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1711940051945</updated>
+      <workItem from="1711940052951" duration="1897000" />
+    </task>
+    <task id="LOCAL-00001" summary="Finally fixed literally everything wrong with the world">
+      <option name="closed" value="true" />
+      <created>1711940966306</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1711940966306</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Finally fixed literally everything wrong with the world">
+      <option name="closed" value="true" />
+      <created>1711943720812</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1711943720812</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Finally fixed literally everything wrong with the world" />
+    <option name="LAST_COMMIT_MESSAGE" value="Finally fixed literally everything wrong with the world" />
+  </component>
+</project>

@@ -55,9 +55,9 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
      */
     private String username;
     /**
-     * Set to the next user's username in the help queue
+     * Set to the next user's id in the help queue
      */
-    private static String nextUsername;
+    private static String nextUserId;
     /**
      * The text entry box for the user to place a message they want to be
      * sent over the websocket connection.
@@ -140,13 +140,14 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                 // Connect to WebSocket server
                 String serverUrl = null;
                 try {
+                    int userId= playerObject.getInt("playerId");
                     if(playerObject.getBoolean("isAdmin")){
                         //get the string of the username of next in queue
                         getQueue();
-                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/" + nextUsername;
+                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/admin/connect/" + nextUserId + '/' + userId;
                     }
                     else {
-                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/" + username;
+                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/queue/" + userId;
                     }
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
@@ -246,7 +247,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                      */
                     @Override
                     public void onResponse(String response) {
-                        nextUsername = response;
+                        nextUserId = response;
                     }
                 },
                 new Response.ErrorListener() {
