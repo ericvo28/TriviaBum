@@ -1,6 +1,7 @@
 package com.example.androidapp;//Types of widgets
 import static com.android.volley.Request.Method.GET;
 
+import android.accounts.Account;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -272,7 +273,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 String orgId = orgTextEntry.getText().toString();
                 try {
                     setOrg(requestQueue, playerObject, orgId);
-                    getOrg(requestQueue, playerObject);
+                    Intent intent = new Intent(AccountSettingsActivity.this, AccountSettingsActivity.class);
+                    intent.putExtra("playerObject", playerObject.toString());
+                    startActivity(intent);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -304,7 +307,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
-                orgTitle.setText("Organization: None");
+                orgTitle.setText("Organization: default");
 
             }
         });

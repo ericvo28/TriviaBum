@@ -115,8 +115,6 @@ public class GameMenuActivity extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamemenu);
-        friendsList();
-
         Intent intent = getIntent();
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");

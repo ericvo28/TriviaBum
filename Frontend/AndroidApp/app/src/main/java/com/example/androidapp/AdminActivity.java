@@ -591,6 +591,13 @@ public class AdminActivity extends AppCompatActivity {
             }
         });
     }
+
+    /**
+     * Edits a user with a volley request
+     * @param requestQueue The Volley request queue to submit the PUT request
+     * @param player the JSONObject of the player
+     * @throws JSONException If the JSONObject was queried incorrectly this is thrown.
+     */
     public void editUser(RequestQueue requestQueue, JSONObject player) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
         int id = player.getInt("playerId");
@@ -628,6 +635,12 @@ public class AdminActivity extends AppCompatActivity {
         // Add the request to the provided Volley queue
         requestQueue.add(jsonObjectRequest);
     }
+
+    /**
+     * Changes a user's organization through a Volley request
+     * @param player the jsonObject of the player
+     * @param newOrg the string of the id of the player's new organization
+     */
     private void changeOrg(JSONObject player, String newOrg){
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
         int id = 0;
@@ -668,6 +681,10 @@ public class AdminActivity extends AppCompatActivity {
         // Add the request to the provided Volley queue
         requestQueue.add(stringRequest);
     }
+    /**
+     * Gets and saved an array of users/orgs and their names
+     * @param getUsers True if you want to save the array of users, false if organizations
+     */
     private void getArray(boolean getUsers){
         String url = "http://coms-309-041.class.las.iastate.edu:8080";
         if(getUsers){
