@@ -36,8 +36,6 @@ public class MainActivity extends AppCompatActivity {
 
         playButton = findViewById(R.id.play_Button);
         creditsButton = findViewById(R.id.credits_Button);
-        Button skipper = findViewById(R.id.skipSignin);
-
         playButton.setOnClickListener(new View.OnClickListener() {
             /**
              * loads the gamemenu activity page
@@ -57,19 +55,6 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, CreditsActivity.class); //changed for testing
-                startActivity(intent);
-            }
-        });
-        skipper.setOnClickListener(new View.OnClickListener() {
-            /**
-             * used to skip activities for debugging.
-             * @param v The view that was clicked.
-             */
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, GameMenuActivity.class); //changed for testing
-                String fakeAccount = "{ \"playerUsername\": \"ethan\",\"playerHashedPassword\":\"password\", \"admin\" : \"True\", \"questionMaster\" : \"False\"}";
-                intent.putExtra("playerObject", fakeAccount);
                 startActivity(intent);
             }
         });

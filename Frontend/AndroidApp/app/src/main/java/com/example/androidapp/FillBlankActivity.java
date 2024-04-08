@@ -69,6 +69,11 @@ public class FillBlankActivity extends AppCompatActivity {
     private Button backButton;
 
     /**
+     * Holds the JSON object for the player including its information
+     */
+    private JSONObject playerObject;
+
+    /**
      * creates the activity and loads the xml view.
      *
      * @param savedInstanceState If the activity is being re-initialized after
@@ -89,6 +94,11 @@ public class FillBlankActivity extends AppCompatActivity {
         buttonSave = findViewById(R.id.buttonSave);
         buttonDelete = findViewById(R.id.buttonDelete);
         backButton = findViewById(R.id.backButton);
+        try {
+            playerObject = new JSONObject(getIntent().getStringExtra("playerObject"));
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
 
         buttonSave.setOnClickListener(new View.OnClickListener() {
             /**
@@ -128,6 +138,7 @@ public class FillBlankActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(FillBlankActivity.this, QuestionCreatorActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
