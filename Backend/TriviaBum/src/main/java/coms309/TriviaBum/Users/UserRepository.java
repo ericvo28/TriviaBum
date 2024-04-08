@@ -19,4 +19,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findAllByOrderByCorrectRatioDesc();
     List<User>findByOrganizationIdOrderByCorrectRatioDesc(Long organization_id);
 
+
+
 }

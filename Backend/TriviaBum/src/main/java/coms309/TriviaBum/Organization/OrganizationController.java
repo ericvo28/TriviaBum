@@ -2,6 +2,8 @@ package coms309.TriviaBum.Organization;
 
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Users.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -13,6 +15,8 @@ import java.util.Optional;
 public class OrganizationController {
     @Autowired
     OrganizationRepository organizationRepository;
+    @Autowired
+    UserRepository userRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -67,6 +71,20 @@ public class OrganizationController {
 
         return success;
     }
+
+    @Operation(summary = "Method to get all users in organization")
+    @GetMapping(path = "organizations/{orgId}/users")
+    List<User> getUsersInOrg(@PathVariable Long orgId) {
+        Organization organization = organizationRepository.findById(orgId).orElse(null);
+        if (organization != null) {
+            return organization.getUsers();
+        } else {
+            return null; // Handle the case where the organization with the given ID does not exist
+        }
+    }
+
+
+
 
 
 

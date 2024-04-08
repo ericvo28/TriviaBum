@@ -71,9 +71,10 @@ public class HelpChatServer {
         else if (username != null) {
             // Regular user is sending the message
             int queuePos = -1; // Initialize index to -1 (not found)
-            for (Map.Entry<Session, String> entry : sessionUsernameMap.entrySet()) {
-                if (entry.getValue().equals(username)) {
-                    queuePos = new LinkedList<>(sessionUsernameMap.keySet()).indexOf(entry.getKey());
+            for (String user : helpQueue) {
+                queuePos += 1;
+                if (user.equals(username)) {
+
                     break; // Break the loop once the user's session is found
                 }
             }
