@@ -1,6 +1,5 @@
 package coms309.TriviaBum.Organization;
 
-import coms309.TriviaBum.Users.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,7 +15,5 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
             "ORDER BY SUM(u.totalCorrect) DESC " +
             "LIMIT 5")
     List<Organization> findTop5ByOrderByTotalCorrectDesc();
-
-
 
 }

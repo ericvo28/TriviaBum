@@ -1,21 +1,18 @@
 package coms309.TriviaBum.Organization;
 
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 @Entity
 
 public class Organization {
 
-    @OneToMany(mappedBy = "organization",fetch = FetchType.LAZY) //-> creates some sort of recursion error
-    @JsonIgnore
+    @OneToMany//(mappedBy = "organization") -> creates some sort of recursion error
     public List<User> user;
     private String orgName;
 
@@ -26,6 +23,7 @@ public class Organization {
     public Organization(String orgName) {
 
         this.orgName = orgName;
+        this.user = new ArrayList<>();
 
     }
 
@@ -52,14 +50,4 @@ public class Organization {
     public void addUser(User user) {
         this.user.add(user);
     }
-
-    public void removeUser(User user) { this.user.remove(user);
-    }
-
-    public List<User> getUsers() {
-        return user;
-    }
-
-
-    }
-
+}

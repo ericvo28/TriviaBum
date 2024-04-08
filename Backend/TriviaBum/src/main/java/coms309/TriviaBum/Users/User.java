@@ -1,6 +1,5 @@
 package coms309.TriviaBum.Users;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationController;
 import coms309.TriviaBum.Organization.OrganizationRepository;
@@ -26,9 +25,8 @@ public class User {
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "organization_id")
-    @JsonIgnore
     private Organization organization;
 
 
@@ -116,8 +114,6 @@ public class User {
 
     public void setOrganization(Organization organization) {
         this.organization = organization;
-        organization.addUser(this);
-
     }
 
     public Boolean getAdmin() {
