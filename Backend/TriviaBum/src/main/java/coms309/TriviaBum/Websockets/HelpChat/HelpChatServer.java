@@ -96,6 +96,7 @@ public class HelpChatServer {
         String username = sessionUsernameMap.get(session);
         sessionUsernameMap.remove(session);
         usernameSessionMap.remove(username);
+        helpQueue.remove(username);
 
 
         String message = username + " disconnected";
@@ -195,8 +196,9 @@ public class HelpChatServer {
             String adminId = adminSessionUsernameMap.get(adminSession);
             logger.info("Admin '{}' disconnected", adminId);
 
+
             adminSessionUsernameMap.remove(adminSession);
-            adminSessionUsernameMap.remove(sessionUsernameMap.get(nextUser));
+            adminSessionUsernameMap.remove(usernameSessionMap.get(nextUser));
             broadcast("Admin '" + adminId + "' disconnected");
         }
 

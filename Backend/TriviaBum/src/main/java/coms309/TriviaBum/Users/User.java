@@ -52,7 +52,6 @@ public class User {
 
     private String friendlist;
 
-
     public User(String username, String password) {
 
         this.playerUsername = username;

@@ -18,7 +18,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findTop5ByOrderByCorrectRatioDesc();
     List<User> findAllByOrderByCorrectRatioDesc();
     List<User>findByOrganizationIdOrderByCorrectRatioDesc(Long organization_id);
-
-
-
+    User findByPlayerUsername(String username);
 }
