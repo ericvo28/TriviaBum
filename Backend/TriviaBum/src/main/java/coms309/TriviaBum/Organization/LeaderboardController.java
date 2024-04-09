@@ -3,12 +3,15 @@ package coms309.TriviaBum.Organization;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.websocket.server.PathParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @RestController
 public class LeaderboardController {
@@ -70,6 +73,19 @@ public class LeaderboardController {
             }
         }
         return filledTopOrgs;
+
+    }
+    @Operation(summary = "Method to get leaderboard of top 5 player's on a user's friendslist")
+    @GetMapping(path = "leaderboard/top/friends/{username}")
+    List<User> getTop5Friends(@PathParam ("username") String username) {
+        String[] userFriends = userRepository.findByPlayerUsername("barfer").getFriendlist().split(" ");
+        List<User> userFriendsList = new ArrayList<>();
+
+        for (int i = 0; i < userFriends.length - 1; i++) {
+            userFriendsList.add(userRepository.findByPlayerUsername(userFriends[i]));
+        }
+
+        return userFriendsList.stream().sorted(Comparator.comparingDouble(User::getCorrectRatio).reversed()).toList();
 
     }
 

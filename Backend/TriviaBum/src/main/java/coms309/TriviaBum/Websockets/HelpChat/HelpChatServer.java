@@ -71,10 +71,9 @@ public class HelpChatServer {
         else if (username != null) {
             // Regular user is sending the message
             int queuePos = -1; // Initialize index to -1 (not found)
-            for (String user : helpQueue) {
-                queuePos += 1;
-                if (user.equals(username)) {
-
+            for (Map.Entry<Session, String> entry : sessionUsernameMap.entrySet()) {
+                if (entry.getValue().equals(username)) {
+                    queuePos = new LinkedList<>(sessionUsernameMap.keySet()).indexOf(entry.getKey());
                     break; // Break the loop once the user's session is found
                 }
             }
@@ -96,6 +95,7 @@ public class HelpChatServer {
         String username = sessionUsernameMap.get(session);
         sessionUsernameMap.remove(session);
         usernameSessionMap.remove(username);
+        helpQueue.remove(username);
 
 
         String message = username + " disconnected";
@@ -195,8 +195,9 @@ public class HelpChatServer {
             String adminId = adminSessionUsernameMap.get(adminSession);
             logger.info("Admin '{}' disconnected", adminId);
 
+
             adminSessionUsernameMap.remove(adminSession);
-            adminSessionUsernameMap.remove(sessionUsernameMap.get(nextUser));
+            adminSessionUsernameMap.remove(usernameSessionMap.get(nextUser));
             broadcast("Admin '" + adminId + "' disconnected");
         }
 
