@@ -162,20 +162,26 @@ public class UserController {
 
         User user = optionalUser.get();
 
-        // Retrieve the organization by ID
-        Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
+            // Retrieve the organization by ID
 
+
+        Organization organization = user.getOrganization();
+        if(organization != null) {
+            organization.removeUser(user);
+        }
+
+        Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
         Organization newOrganization = optionalOrganization.get();
 
         // Update user's organization
         user.setOrganization(newOrganization);
+
 
         // Save the updated user entity
         userRepository.save(user);
 
 
         return user;
-
     }
 
     @Operation(summary = "Method to get organization that user belongs to")
@@ -237,7 +243,7 @@ public class UserController {
                     if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
                         user.addFriend(usernametoadd);
                         userRepository.save(user);
-                        return "success";
+                        return "succes";
 
                     }
 
@@ -248,6 +254,4 @@ public class UserController {
         }
         return "fail";
     }
-
-
 }
