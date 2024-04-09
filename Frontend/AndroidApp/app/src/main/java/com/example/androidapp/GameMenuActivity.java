@@ -215,6 +215,7 @@ public class GameMenuActivity extends AppCompatActivity{
             public void onClick(View v){
                 Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("statsObject", playerObject.toString());
                 startActivity(intent);
             }
         });
