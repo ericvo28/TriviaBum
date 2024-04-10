@@ -93,15 +93,36 @@ public class GameMenuActivity extends AppCompatActivity{
      * bool to check is the user is an admin, player, or question creator.
      */
     private Boolean isAdmin, isQuestionCreator;
-
+    /**
+     * Holds the username of the player
+     */
     private String username;
+
+    /**
+     * The add button for adding friends
+     */
     private Button addButton;
+    /**
+     * The remove button for removing a friend
+     */
     private Button removeButton;
+    /**
+     * The clans button to show the clans page
+     */
+    private Button clansButton;
+    /**
+     * Edit text to enter the username of a friend to add
+     */
     private EditText usertoAdd;
+    /**
+     * Dropdown containing the user's friend's usernames
+     */
     private Spinner friendsDropdown;
 
-    private String friendsArray;
 
+    /**
+     * String array containing the user's friend's usernames
+     */
     private String[] friendsArray1;
 
     /**
@@ -144,6 +165,7 @@ public class GameMenuActivity extends AppCompatActivity{
         removeButton = (Button)findViewById(R.id.removebutton);
         usertoAdd = (EditText)findViewById(R.id.searchEditText);
         friendsDropdown = (Spinner)findViewById(R.id.playerListView);
+        clansButton = (Button)findViewById(R.id.clansButton);
 
         if(isAdmin){
             startButton.setVisibility(View.INVISIBLE);
@@ -279,6 +301,18 @@ public class GameMenuActivity extends AppCompatActivity{
                 Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("loadUsers", true);
+                startActivity(intent);
+            }
+        });
+        clansButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameMenuActivity.this, ClansActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });

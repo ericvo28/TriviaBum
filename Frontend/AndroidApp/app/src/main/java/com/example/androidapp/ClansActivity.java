@@ -12,10 +12,26 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
 /**
  * This class operates the clans page where you can message and add friends from members within the clan
  */
 public class ClansActivity extends AppCompatActivity {
+
+    /**
+     * Holds the value of the JSON user object and their info
+     */
+    private JSONObject playerObject;
+    /**
+     * Volley requeust queue to use to make volley requests for CRUDL operations
+     */
+    private RequestQueue requestQueue;
+
 
     /**
      * Binds the back button to route back to the MainActivity page
@@ -28,8 +44,22 @@ public class ClansActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_clans);
+        Intent intent = getIntent();
+        requestQueue = Volley.newRequestQueue(this);
+        if (intent.hasExtra("playerObject")) {
+            String jsonString = intent.getStringExtra("playerObject");
 
-        Button backButton = findViewById(R.id.back_button);
+            // Convert the String back to JSONObject
+            try {
+                assert jsonString != null;
+                playerObject = new JSONObject(jsonString);
+
+            } catch (JSONException e) {
+                e.printStackTrace();
+            }
+        }
+
+        Button backButton = findViewById(R.id.backButton);
 
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
@@ -39,8 +69,10 @@ public class ClansActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(ClansActivity.this, MainActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
+
     }
 }
