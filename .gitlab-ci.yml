@@ -29,7 +29,7 @@ maven-test:
      - cd Backend       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
      - mvn test         # maven test
   artifacts:
-    path:
+    paths:
       - Backend/target/*.jar    #should be the jar file built from the backend branch (THIS WAS MANUALLY PUT IN BY YONAS)
   only:
     refs:
