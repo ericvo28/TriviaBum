@@ -244,6 +244,7 @@ public class GameMenuActivity extends AppCompatActivity {
                 Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("statsObject", playerObject.toString());
+                intent.putExtra("routeTo", 0);
                 startActivity(intent);
             }
         });

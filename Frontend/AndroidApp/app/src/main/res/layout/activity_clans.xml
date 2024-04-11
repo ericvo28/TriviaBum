@@ -32,7 +32,7 @@
         android:textSize="17sp"
         android:layout_gravity="center" />
     <Spinner
-        android:id="@+id/friendSpinner"
+        android:id="@+id/usernameSpinner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:entries="@array/friends_user_array"
@@ -44,17 +44,29 @@
         android:layout_centerHorizontal="true"
         android:text="Add Friend" />
 
+    <Button
+        android:id="@+id/friendStatsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="100sp"
+        android:layout_marginTop="-50sp"
+        android:text="View Stats" />
+
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="310dp"
         android:layout_height="450dp"
         android:fillViewport="true"
-        android:layout_gravity="center_horizontal">
+        android:layout_gravity="center_horizontal"
+        android:id="@+id/scrollView">
 
-        <LinearLayout
+
+        <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical" />
+            android:orientation="vertical"
+            android:id="@+id/chatText"/>
     </androidx.core.widget.NestedScrollView>
 
     <EditText

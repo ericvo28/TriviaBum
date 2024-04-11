@@ -223,6 +223,7 @@ public class UserController {
         return failure;
     }
 
+    //yeet. I yeeted or yote?? bruh
     @Operation(summary = "Method to add a friend to the friends list of a user {username}")
     @PostMapping(path = "friends/{username}/{usernametoadd}")
     String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
@@ -233,7 +234,7 @@ public class UserController {
                 if (user.getFriendlist().contains(usernametoadd)) {
                     return "User is already friends with this player";
                 }
-                for (int j = 0; i < userList.size(); i++) {
+                for (int j = 0; j < userList.size(); j++) {
                     if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
                         user.addFriend(usernametoadd);
                         userRepository.save(user);
