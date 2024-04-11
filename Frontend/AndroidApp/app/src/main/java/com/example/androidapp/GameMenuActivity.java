@@ -35,7 +35,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-//yo was poppin
+//yo was poppin2
 
 /**
  * loads the trivia games main menu, allowing the user to edit settings use chats edit questions and play the game.
