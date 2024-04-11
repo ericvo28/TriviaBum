@@ -239,7 +239,7 @@ public class UserController {
                 if (user.getFriendlist().contains(usernametoadd)) {
                     return "User is already friends with this player";
                 }
-                for (int j = 0; i < userList.size(); i++) {
+                for (int j = 0; j < userList.size(); j++) {
                     if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
                         user.addFriend(usernametoadd);
                         userRepository.save(user);
