@@ -242,7 +242,7 @@ public class UserController {
                 for (int j = 0; j < userList.size(); j++) {
                     if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
                         user.addFriend(usernametoadd);
-                        userRepository.save(user);
+                        userRepository.save(user); //test
                         return "success";
 
                     }
