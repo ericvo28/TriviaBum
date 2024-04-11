@@ -60,6 +60,10 @@ public class StatsActivity extends AppCompatActivity{
      * int holding the position currently selected by the spinner
      */
     private int spinner_position = 0;
+    /**
+     * Where to route to when pressing the back button. 0 = GameMenu, 1 = Clan Page
+     */
+    private int backRouter;
 
     /**
      * The Volley request queue to help perform CRUDL operations
@@ -82,6 +86,7 @@ public class StatsActivity extends AppCompatActivity{
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
             String jsonString2 = intent.getStringExtra("statsObject");
+            backRouter = intent.getIntExtra("routeTo", 0);
 
             // Convert the String back to JSONObject
             try {
@@ -155,7 +160,7 @@ public class StatsActivity extends AppCompatActivity{
         requestQueue.add(stringRequest);
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /**
-             * dropdown for selecting question type.
+             * dropdown for selecting a friend to view their stats
              *
              * @param parentView The AdapterView where the selection happened
              * @param selectedItemView The view within the AdapterView that was clicked
@@ -184,7 +189,13 @@ public class StatsActivity extends AppCompatActivity{
              */
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(StatsActivity.this, GameMenuActivity.class);
+                Intent intent = null;
+                if(backRouter == 0) {
+                    intent = new Intent(StatsActivity.this, GameMenuActivity.class);
+                }
+                else{
+                    intent = new Intent(StatsActivity.this, ClansActivity.class);
+                }
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
