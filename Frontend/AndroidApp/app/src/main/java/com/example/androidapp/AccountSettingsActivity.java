@@ -92,6 +92,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
      */
     private RequestQueue requestQueue;
 
+
     /**
      * The function that creates and binds xml objects with functionalities for the account
      * settings page

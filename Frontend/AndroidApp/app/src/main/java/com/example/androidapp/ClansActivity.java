@@ -144,14 +144,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
 
         try{
             getOrg(username);
-            getClanList(clanName);
 
-            // Initialize WebSocketManager
-            webSocketManager = WebSocketManager.getInstance();
-            // Set WebSocketListener
-            webSocketManager.setWebSocketListener(this);
-            String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/clan/chat/" + clanName + '/' + username;
-            webSocketManager.connectWebSocket(serverUrl);
         }
         catch(Error e){
             Toast.makeText(ClansActivity.this, "Could not load Clan chat. Exiting", Toast.LENGTH_SHORT).show();
@@ -160,10 +153,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
             startActivity(intent);
         }
 
-        clanList = new String[]{"carter", "eric", "barfer"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(ClansActivity.this, android.R.layout.simple_spinner_item, clanList);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        spinner.setAdapter(adapter);
+
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             /**
              * dropdown for selecting the user of a clan.
@@ -355,7 +345,8 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                      */
                     @Override
                     public void onResponse(String response) {
-                        clanName = response;
+                        getClanList(response);
+                        startSockets(response);
                         ((TextView)findViewById(R.id.clansTitle)).setText("Clan: " + response);
                     }
                 },
@@ -367,6 +358,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
+
 
                     }
                 }
@@ -390,12 +382,13 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                         clanList = new String[response.length()];
                         for(int i = 0; i < response.length(); i++){
                             try {
-                                clanList[i] = response.getString(i);
+                                JSONObject object =  new JSONObject(response.getString(i));
+                                clanList[i] =object.getString("playerUsername");
                             } catch (JSONException e) {
                                 Toast.makeText(ClansActivity.this, "Could not load all clan members", Toast.LENGTH_SHORT).show();
                             }
                         }
-                        Toast.makeText(ClansActivity.this, "Loaded clan members", Toast.LENGTH_SHORT).show();
+                        adapterSetup(clanList);
                     }
                 },
                 new Response.ErrorListener() {
@@ -406,11 +399,24 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        Toast.makeText(ClansActivity.this, "Could not load clan members.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(ClansActivity.this, error.toString(), Toast.LENGTH_SHORT).show();
                     }
                 }
         );
 
         requestQueue.add(arrayRequest);
+    }
+    private void startSockets(String clanName){
+        // Initialize WebSocketManager
+        webSocketManager = WebSocketManager.getInstance();
+        // Set WebSocketListener
+        webSocketManager.setWebSocketListener(this);
+        String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/clan/chat/" + clanName + '/' + username;
+        webSocketManager.connectWebSocket(serverUrl);
+    }
+    private void adapterSetup(String[] clanList){
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(ClansActivity.this, android.R.layout.simple_spinner_item, clanList);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
     }
 }
