@@ -229,7 +229,7 @@ public class UserController {
         return failure;
     }
 
-    //mannn
+    //mann
     @Operation(summary = "Method to add a friend to the friends list of a user {username}")
     @PostMapping(path = "friends/{username}/{usernametoadd}")
     String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
