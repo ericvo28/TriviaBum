@@ -57,7 +57,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
     /**
      * Holds the list of usernames of all users in the clan
      */
-    private String[] clanList;
+    private static String[] clanList;
     /**
      * The dropdown to hold all the members of the clan to add them as a friend or view their stats
      */
@@ -116,40 +116,42 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
+                username = playerObject.getString("playerUsername");
 
             } catch (JSONException e) {
-                e.printStackTrace();
+                Toast.makeText(ClansActivity.this, "Could not load Clan Page. Exiting", Toast.LENGTH_SHORT).show();
+                intent = new Intent(ClansActivity.this, GameMenuActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                startActivity(intent);
             }
         }
-
         // Initialize WebSocketManager
         webSocketManager = WebSocketManager.getInstance();
 
         // Set WebSocketListener
         webSocketManager.setWebSocketListener(this);
+
+
         Button backButton = findViewById(R.id.back_button);
         Button sendButton = findViewById(R.id.sendButton);
         Button friendButton = findViewById(R.id.friendButton);
         Button statsButton = findViewById(R.id.friendStatsButton);
         spinner = findViewById(R.id.usernameSpinner);
         chatEntry = findViewById(R.id.chatTextEntry);
-        TextView clanTitle = findViewById(R.id.clansTitle);
-        txChat = findViewById(R.id.chatText);
-        scrollView = findViewById(R.id.scrollView);
+        txChat = (TextView)findViewById(R.id.chatText);
+        scrollView = (ScrollView)findViewById(R.id.scrollView);
 
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
         try {
-            username = playerObject.getString("playerUsername");
+            //get the user's org name
+            getOrg(requestQueue, playerObject);
         } catch (JSONException e) {
-            Toast.makeText(ClansActivity.this, "Could not load Clan Page. Exiting", Toast.LENGTH_SHORT).show();
+            Toast.makeText(ClansActivity.this, "Could not find your Clan. Exiting", Toast.LENGTH_SHORT).show();
             intent = new Intent(ClansActivity.this, GameMenuActivity.class);
             intent.putExtra("playerObject", playerObject.toString());
             startActivity(intent);
-
         }
-
         try{
-            String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/" + orgName;
+            String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/clan/chat/" + orgName + '/' + username;
             webSocketManager.connectWebSocket(serverUrl);
         }
         catch(Error e){
@@ -159,7 +161,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
             startActivity(intent);
         }
 
-        url = "http://coms-309-041.class.las.iastate.edu:8080/" + orgName + "/users";
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + orgName + "/users";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(
                 url,
@@ -178,6 +180,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                                 Toast.makeText(ClansActivity.this, "Could not load all clan members", Toast.LENGTH_SHORT).show();
                             }
                         }
+                        Toast.makeText(ClansActivity.this, "Loaded clan members", Toast.LENGTH_SHORT).show();
                     }
                 },
                 new Response.ErrorListener() {
@@ -194,7 +197,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
         );
 
         requestQueue.add(arrayRequest);
-
+        clanList = new String[]{"carter", "eric", "barfer"};
         ArrayAdapter<String> adapter = new ArrayAdapter<>(ClansActivity.this, android.R.layout.simple_spinner_item, clanList);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
@@ -235,6 +238,18 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                 startActivity(intent);
             }
         });
+
+        sendButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * Sends the user input to the clan chat
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                webSocketManager.sendMessage(chatEntry.getText().toString());
+            }
+        });
         statsButton.setOnClickListener(new View.OnClickListener(){
             @Override
             public void onClick(View v){
@@ -247,7 +262,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                         new Response.Listener<JSONObject>() {
                             /**
                              * Sets the instance variable of the playerObject on a valid Volley response
-                             * @param response
+                             * @param response The JSON object of the player selected
                              */
                             @Override
                             public void onResponse(JSONObject response) {
@@ -363,5 +378,41 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
         super.onDestroy();
         // Disconnect WebSocket when activity is destroyed
         webSocketManager.disconnectWebSocket();
+    }
+
+    public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
+        String username = player.getString("playerUsername");
+        url += username;
+
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.GET,
+                url,
+                new Response.Listener<String>() {
+                    /**
+                     * On a successful GET request, the organization text display is updated to show the user's organization
+                     * @param response The String of the user's organization from the GET request
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        orgName = response;
+                        ((TextView)findViewById(R.id.clansTitle)).setText("Clan: " + response);
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * On an unsuccessful GET request, the error is displayed to the text box
+                     * @param error The Volley error that caused an unsuccessful GET request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+
+                    }
+                }
+        );
+
+        // Add the request to the provided Volley queue
+        requestQueue.add(stringRequest);
     }
 }

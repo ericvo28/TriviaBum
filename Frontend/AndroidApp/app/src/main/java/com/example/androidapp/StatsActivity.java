@@ -135,8 +135,7 @@ public class StatsActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(String response) {
                         // Split the string response into an array of friend usernames
-                        String shouldBeResponse = "carter eric admin barfer";
-                        friendsArray = shouldBeResponse.split(" ");
+                        friendsArray = response.split(" ");
                         ArrayAdapter<String> adapter = new ArrayAdapter<>(StatsActivity.this, android.R.layout.simple_spinner_item, friendsArray);
                         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
