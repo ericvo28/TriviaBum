@@ -94,6 +94,11 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
      */
     private WebSocketManager webSocketManager;
 
+    /**
+     * Holds the string name of the user's clan
+     */
+    private String clanName;
+
 
     /**
      * Binds the back button to route back to the MainActivity page
@@ -141,17 +146,10 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
         txChat = (TextView)findViewById(R.id.chatText);
         scrollView = (ScrollView)findViewById(R.id.scrollView);
 
-        try {
-            //get the user's org name
-            getOrg(requestQueue, playerObject);
-        } catch (JSONException e) {
-            Toast.makeText(ClansActivity.this, "Could not find your Clan. Exiting", Toast.LENGTH_SHORT).show();
-            intent = new Intent(ClansActivity.this, GameMenuActivity.class);
-            intent.putExtra("playerObject", playerObject.toString());
-            startActivity(intent);
-        }
+
         try{
-            String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/clan/chat/" + orgName + '/' + username;
+            getOrg(username);
+            String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/clan/chat/" + clanName + '/' + username;
             webSocketManager.connectWebSocket(serverUrl);
         }
         catch(Error e){
@@ -161,7 +159,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
             startActivity(intent);
         }
 
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + orgName + "/users";
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + clanName + "/users";
 
         JsonArrayRequest arrayRequest = new JsonArrayRequest(
                 url,
@@ -380,9 +378,8 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
         webSocketManager.disconnectWebSocket();
     }
 
-    public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
+    public void getOrg(String username){
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
-        String username = player.getString("playerUsername");
         url += username;
 
         StringRequest stringRequest = new StringRequest(
@@ -395,7 +392,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                      */
                     @Override
                     public void onResponse(String response) {
-                        orgName = response;
+                        clanName = response;
                         ((TextView)findViewById(R.id.clansTitle)).setText("Clan: " + response);
                     }
                 },

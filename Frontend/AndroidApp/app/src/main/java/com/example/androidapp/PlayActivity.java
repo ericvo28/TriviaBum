@@ -744,7 +744,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         //update the player object
         AccountSettingsActivity.editUser(requestQueue, playerObject, null);
         // Navigate back to GameMenuActivity
-        Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
+        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
         currentScore =0;
