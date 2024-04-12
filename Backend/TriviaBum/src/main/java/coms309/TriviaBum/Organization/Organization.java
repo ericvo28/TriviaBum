@@ -3,11 +3,8 @@ package coms309.TriviaBum.Organization;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
-import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
-import coms309.TriviaBum.Users.UserRepository;
-import java.util.ArrayList;
-import java.util.Collection;
+
 import java.util.List;
 
 @Entity
@@ -45,7 +42,7 @@ public class Organization {
         this.orgid = id;
     }
 
-    public int getId() {
+    public long getId() {
         return orgid;
     }
 

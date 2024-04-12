@@ -38,11 +38,11 @@ public class LeaderboardController {
         return filledTopPlayers;
     }
     @Operation(summary = "Method to get Top 5 players per organization")
-   @GetMapping(path = "leaderboard/top/{orgId}")
-    List<User> getOrgTopPlayers(@PathVariable Long orgId) {
+   @GetMapping(path = "leaderboard/top/org/{username}")
+    List<User> getOrgTopPlayers(@PathVariable String username) {
 
-        Optional<Organization> organization = organizationRepository.findById(orgId);
-        List<User> topPlayers = userRepository.findByOrganizationIdOrderByCorrectRatioDesc(orgId);
+        User user = userRepository.findByPlayerUsername(username);
+        List<User> topPlayers = userRepository.findByOrganizationIdOrderByCorrectRatioDesc(user.getOrganization().getId());
         List<User> filledTopPlayers = new ArrayList<>();
 
         for (int i = 0; i < 5; i++) {
