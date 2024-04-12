@@ -20,6 +20,7 @@ public class TriviaBumApplication {
 	 * @param MCquestionRepository repository for the Question entity
 	 * Creates a commandLine runner to enter dummy data into the database
 	 * currently messing around with this
+	 * cicd main test 1
 	 */
 
 }
