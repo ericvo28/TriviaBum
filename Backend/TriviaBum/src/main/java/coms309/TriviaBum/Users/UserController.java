@@ -77,7 +77,9 @@ public class UserController {
         if (totalCorrect == 0) {
             request.setCorrectRatio(0);
         }
-        request.setCorrectRatio(totalCorrect / totalQuestions);
+        double ratio = totalCorrect/totalQuestions;
+        double ratioToSet = Double.parseDouble(String.format("%.2f", ratio));
+        request.setCorrectRatio(ratioToSet);
         userRepository.save(request);
         return userRepository.findById(id);
     }
