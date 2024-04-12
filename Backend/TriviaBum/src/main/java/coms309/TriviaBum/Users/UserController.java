@@ -223,7 +223,7 @@ public class UserController {
         return failure;
     }
 
-    //yeet. I yeeted or yote??
+    //yeet. I yeeted or yote?
     @Operation(summary = "Method to add a friend to the friends list of a user {username}")
     @PostMapping(path = "friends/{username}/{usernametoadd}")
     String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
