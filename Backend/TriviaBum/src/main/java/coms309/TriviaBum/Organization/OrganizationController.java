@@ -73,9 +73,9 @@ public class OrganizationController {
     }
 
     @Operation(summary = "Method to get all users in organization")
-    @GetMapping(path = "organizations/{orgId}/users")
-    List<User> getUsersInOrg(@PathVariable Long orgId) {
-        Organization organization = organizationRepository.findById(orgId).orElse(null);
+    @GetMapping(path = "organizations/{orgName}/users")
+    List<User> getUsersInOrg(@PathVariable String orgName) {
+        Organization organization = organizationRepository.findByOrgName(orgName);
         if (organization != null) {
             return organization.getUsers();
         } else {
