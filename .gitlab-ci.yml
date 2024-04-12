@@ -17,7 +17,7 @@ maven-build:
     - Backend/TriviaBum/target/*.jar
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - main           # only to trigger the pipeline when changes are pushed to 'backend'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -30,7 +30,7 @@ maven-test:
      - mvn test         # maven test
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - main            # only to trigger the pipeline when changes are pushed to 'backen'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
