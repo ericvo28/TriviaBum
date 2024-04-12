@@ -72,12 +72,12 @@ public class UserController {
         if (userRepository.findById(id) == null) {
             return null;
         }
-        if (!(request.getTotalQuestions() == 0) || !(request.getTotalCorrect() == 0)) {
-            double totalCorrect = request.getTotalCorrect();
-            double totalQuestions = request.getTotalQuestions();
-
-            request.setCorrectRatio(totalCorrect / totalQuestions);
+        double totalCorrect = request.getTotalCorrect();
+        double totalQuestions = request.getTotalQuestions();
+        if (totalCorrect == 0) {
+            request.setCorrectRatio(0);
         }
+        request.setCorrectRatio(totalCorrect / totalQuestions);
         userRepository.save(request);
         return userRepository.findById(id);
     }
@@ -233,26 +233,19 @@ public class UserController {
     @Operation(summary = "Method to add a friend to the friends list of a user {username}")
     @PostMapping(path = "friends/{username}/{usernametoadd}")
     String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
-        List<User> userList = userRepository.findAll();
-        for (int i = 0; i < userList.size(); i++) {
-            if (userList.get(i).getPlayerUsername().equals(username)) {
-                User user = userList.get(i);
-                if (user.getFriendlist().contains(usernametoadd)) {
-                    return "User is already friends with this player";
-                }
-                for (int j = 0; j < userList.size(); j++) {
-                    if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
-                        user.addFriend(usernametoadd);
-                        userRepository.save(user); //test
-                        return "success";
-
-                    }
-
-                }
-                return "User to add not found";
-            }
-
+        User temp = userRepository.findByPlayerUsername(username);
+        if (temp.getPlayerUsername().equals(usernametoadd)){
+            return "fail, one cannot be friends with themself";
         }
-        return "fail";
+        List<User> bacon = userRepository.findAll();
+        for (int i = 0; i < bacon.size(); i++){
+            if (bacon.get(i).getPlayerUsername().equals(usernametoadd)){
+                temp.addFriend(usernametoadd);
+                userRepository.save(temp);
+                return "success";
+            }
+        }
+
+        return "username of friend to add not found";
     }
 }
