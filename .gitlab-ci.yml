@@ -17,7 +17,7 @@ maven-build:
     - Backend/TriviaBum/target/*.jar
   only:
     refs:
-      - backend            # only to trigger the pipeline when changes are pushed to 'backend'
+      - main           # only to trigger the pipeline when changes are pushed to 'backend'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -30,7 +30,7 @@ maven-test:
      - mvn test         # maven test
   only:
     refs:
-      - backend            # only to trigger the pipeline when changes are pushed to 'backen'
+      - main            # only to trigger the pipeline when changes are pushed to 'backen'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -45,7 +45,7 @@ auto-deploy:
     - sudo systemctl start system-web-demo
   only:
     refs:
-      - backend            # only to trigger the pipeline when changes are pushed to 'main'
+      - main            # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -62,7 +62,7 @@ android-build:
     - ./gradlew build               # gradle build
   only:
     refs:
-      - frontend                        # only to trigger the pipeline when changes are pushed to 'main'
+      - main                        # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
 
@@ -79,6 +79,6 @@ android-test:
      - ./gradlew test               # gradle test
   only:
     refs:
-      - frontend          # only to trigger the pipeline when changes are pushed to 'main'
+      - main          # only to trigger the pipeline when changes are pushed to 'main'
     changes:
       - Frontend/**/*               # more specifically - only when changes are made inside the 'Frontend' folder
