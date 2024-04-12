@@ -231,6 +231,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
             public void onClick(View v) {
                 Intent intent = new Intent(ClansActivity.this, GameMenuActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                onWebSocketClose(1, "Exiting Clan page", true);
                 startActivity(intent);
             }
         });
