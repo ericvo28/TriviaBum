@@ -8,7 +8,7 @@ stages:             # these stages (jobs) forms the CICD pipeline
 maven-build:            
   stage: mavenbuild     # one of the stages listed above
   tags:                 # to specify which runner to execute this job
-    - springboot_tag    # change to your runner's tag
+    - eric_tag    # change to your runner's tag
   script:               # what to execute for this job
     - cd Backend/TriviaBum        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
     - mvn package       # maven package
@@ -17,20 +17,20 @@ maven-build:
     - Backend/TriviaBum/target/*.jar
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - ERIC_CICD           # only to trigger the pipeline when changes are pushed to 'backend'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
 maven-test:             
   stage: maventest     # one of the stages listed above
   tags:
-     - springboot_tag   # change to your runner's tag
+     - eric_tag  # change to your runner's tag
   script:
-     - cd Backend/TrivaBum       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+     - cd Backend/TriviaBum       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
      - mvn test         # maven test
   only:
     refs:
-      - main            # only to trigger the pipeline when changes are pushed to 'main'
+      - ERIC_CICD            # only to trigger the pipeline when changes are pushed to 'backen'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
@@ -56,7 +56,7 @@ android-build:
    - android_tag                    # change to your runner's tag
   before_script:                    # enable gradlew, change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
-    - chmod +x ./Frontend/gradlew
+    - chmod +x ./Frontend/AndroidApp/gradlew
   script:
     - cd Frontend/AndroidApp                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew build               # gradle build
@@ -70,10 +70,10 @@ android-test:
   image: afirefly/android-ci:java17
   stage: androidtest               # one of the stages listed above
   tags:
-    - android_tag                   # change to your runner's tag
+    - android_tag                  # change to your runner's tag
   before_script:                   # enable gradlew, change 'Frontend' to where you have 'gradlew'
      - export GRADLE_USER_HOME=`pwd`/.gradle
-     - chmod +x ./Frontend/gradlew
+     - chmod +x ./Frontend/AndroidApp/gradlew
   script:
      - cd Frontend/AndroidApp                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
      - ./gradlew test               # gradle test
