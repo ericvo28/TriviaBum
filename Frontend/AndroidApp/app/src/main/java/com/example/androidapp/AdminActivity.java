@@ -258,7 +258,7 @@ public class AdminActivity extends AppCompatActivity {
             });
             deleteUserButton.setOnClickListener(new View.OnClickListener() {
                 /**
-                 * Deletes the selected user
+                 * Deletes the selected user.
                  * @param v The view that was clicked.
                  */
                 @Override
