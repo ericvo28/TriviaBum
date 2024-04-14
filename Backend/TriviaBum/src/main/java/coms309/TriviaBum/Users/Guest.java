@@ -4,6 +4,7 @@ import java.util.Random;
 
 public class Guest {
 
+    //guest variables
     String username;
     Boolean admin = false;
     Random rand = new Random();

@@ -139,6 +139,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                 };
             }
         });
+        //default by getting the top players out of total pool of players
         getTopPlayers();
     }
 
