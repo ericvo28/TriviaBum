@@ -143,7 +143,7 @@ public class LeaderboardActivity extends AppCompatActivity{
     }
 
     /**
-     * Places a list of data from the topPlayer's instance variable into the leaderboard
+     * Places a list of data from the topPlayer's instance variable into the leaderboard display
      */
     public void placeInData(boolean players){
 
