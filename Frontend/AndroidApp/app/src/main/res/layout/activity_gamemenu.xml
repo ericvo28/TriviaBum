@@ -17,10 +17,9 @@
         android:id="@+id/creatorButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAlignment="center"
-        android:layout_alignStart="@id/backButton"
+        android:layout_below="@id/genreSpinner"
+        android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
-        android:layout_below="@id/helpButton"
         android:text="Create" />
 
     <Button
@@ -54,11 +53,19 @@
         android:text="Game Menu"
         android:textSize="24sp" />
 
+    <View
+        android:id="@+id/divider2"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:paddingBottom="4dp"
+        android:layout_below="@id/menuTitle"
+        android:background="?android:attr/listDivider" />
+
     <TextView
         android:id="@+id/genreTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/menuTitle"
+        android:layout_below="@id/divider2"
         android:layout_marginTop="20dp"
         android:layout_marginStart="20dp"
         android:text="Select Type"
@@ -72,15 +79,24 @@
         android:layout_marginTop="10dp"
         android:padding="10dp"
         android:entries="@array/genre_array" />
+    <View
+        android:id="@+id/divider1"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:paddingBottom="4dp"
+        android:layout_below="@id/genreSpinner"
+        android:background="?android:attr/listDivider" />
+
 
     <Button
         android:id="@+id/startButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/genreSpinner"
+        android:layout_below="@id/divider1"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:text="Start" />
+
 
     <Button
         android:id="@+id/leaderboardButton"
@@ -97,8 +113,8 @@
         android:id="@+id/chatButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/startButton"
-        android:layout_centerHorizontal="true"
+        android:layout_below="@id/helpButton"
+        android:layout_alignStart="@id/backButton"
         android:layout_marginTop="30dp"
         android:text="Chat" />
 
@@ -120,12 +136,40 @@
         android:layout_toRightOf="@id/chatButton"
         android:layout_marginTop="30dp"
         android:text="Admin" />
+    <Button
+        android:id="@+id/clansButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/startButton"
+        android:layout_alignStart="@id/startButton"
+        android:layout_toRightOf="@id/chatButton"
+        android:layout_marginTop="30dp"
+        android:text="Clan" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:paddingBottom="4dp"
+        android:layout_below="@id/clansButton"
+        android:background="?android:attr/listDivider" />
+
+    <TextView
+        android:id="@+id/friendsTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/divider"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="20dp"
+        android:text="Friends"
+        android:textSize="23sp" />
 
     <ScrollView
         android:layout_width="360dp"
         android:layout_height="320dp"
         android:layout_centerHorizontal="true"
-        android:layout_below="@id/chatButton">
+        android:layout_below="@id/friendsTitle">
+
 
         <RelativeLayout
             android:layout_width="360dp"

@@ -12,6 +12,8 @@ import android.widget.Button;
  */
 public class MainActivity extends AppCompatActivity {
 
+    //yeet
+
     /**
      * button that loads the game menu activity
      */

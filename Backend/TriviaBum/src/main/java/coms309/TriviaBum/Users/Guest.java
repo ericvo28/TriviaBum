@@ -11,7 +11,7 @@ public class Guest {
 
     Guest(){
         int guestCode = rand.nextInt(1000);
-        //insert some type of code to ensure the username generated is not currently in use by another guest, or another standard account
+        //insert some type of code to ensure the username generated is not currently in use by another guest, or another standard account.
         username = ("Guest-" + guestCode);
     }
 

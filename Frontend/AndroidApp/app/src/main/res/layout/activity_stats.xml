@@ -7,7 +7,15 @@
         android:id="@+id/backButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
         android:text="Back" />
+
+    <Button
+        android:id="@+id/myStats"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="280dp"
+        android:text="My Stats" />
 
     <TextView
         android:id="@+id/statsTitle"
@@ -72,6 +80,31 @@
         android:background="#f52891cc"
         android:text="Correct Ratio: "
         android:textSize='20sp' />
+    <TextView
+        android:id="@+id/friendsMessage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/correctRatio"
+        android:layout_marginStart="50sp"
+        android:layout_marginTop="20sp"
+        android:layout_centerHorizontal="true"
+        android:text="View Friend's Statistics"
+        android:textSize='15sp' />
+
+    <Spinner
+        android:id="@+id/friendSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/friendsMessage"
+        android:entries="@array/friends_user_array"
+        />
+    <Button
+        android:id="@+id/friendButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/friendSpinner"
+        android:text="Load Friend's Stats" />
 
 
 

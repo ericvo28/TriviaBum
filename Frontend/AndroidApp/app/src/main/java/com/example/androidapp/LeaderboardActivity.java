@@ -133,7 +133,7 @@ public class LeaderboardActivity extends AppCompatActivity{
             public void onClick(View v) {
 
                 try {
-                    getTopInOrg(playerObject.getJSONObject("organization").getInt("id"));
+                    getTopInOrg(playerObject.getString("playerUsername"));
                 } catch (JSONException e) {
                     Toast.makeText(LeaderboardActivity.this, "Can't load leaderboard bitch be broke", Toast.LENGTH_SHORT).show();
                 };
@@ -144,7 +144,7 @@ public class LeaderboardActivity extends AppCompatActivity{
     }
 
     /**
-     * Places a list of data from the topPlayer's instance variable into the leaderboard
+     * Places a list of data from the topPlayer's instance variable into the leaderboard display
      */
     public void placeInData(boolean players){
 
@@ -285,10 +285,10 @@ public class LeaderboardActivity extends AppCompatActivity{
     /**
      * Gets the top 5 players within an organization
      */
-    private void getTopInOrg(int id){
+    private void getTopInOrg(String username){
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
-                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/" + id,
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/org/" + username,
                 null,
                 new Response.Listener<JSONArray>() {
                     /**
