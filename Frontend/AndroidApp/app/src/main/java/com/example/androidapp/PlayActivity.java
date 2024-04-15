@@ -54,7 +54,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * Selectable button on screen for question.
      */
 
-    // meo
+    // me
     private Button choice3Button;
 
     /**
