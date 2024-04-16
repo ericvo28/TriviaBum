@@ -5,7 +5,7 @@ stages:             # these stages (jobs) forms the CICD pipeline
   - androidbuild    # this is a JOB to build your Android application
   - androidtest     # this is a JOB to run tests in your Android application (it's okay you don't have any test for now)
 
-maven-build:            
+maven-build:
   stage: mavenbuild     # one of the stages listed above
   tags:                 # to specify which runner to execute this job
     - springboot_tag    # change to your runner's tag
@@ -14,20 +14,20 @@ maven-build:
     - mvn package       # maven package
   artifacts:            # where to output the packaged jar file, change 'Backend' to to where you have the pom.xml
     paths:
-    - Backend/TriviaBum/target/*.jar
+      - Backend/TriviaBum/target/*.jar
   only:
     refs:
-      - main           # only to trigger the pipeline when changes are pushed to 'backend'
+      - main          # only to trigger the pipeline when changes are pushed to 'backend'
     changes:
       - Backend/**/*    # more specifically - only when changes are made inside the 'Backend' folder
 
-maven-test:             
+maven-test:
   stage: maventest     # one of the stages listed above
   tags:
-     - springboot_tag  # change to your runner's tag
+    - springboot_tag  # change to your runner's tag
   script:
-     - cd Backend/TriviaBum       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
-     - mvn test         # maven test
+    - cd Backend/TriviaBum       # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
+    - mvn test         # maven test
   only:
     refs:
       - main            # only to trigger the pipeline when changes are pushed to 'backen'
@@ -37,10 +37,10 @@ maven-test:
 auto-deploy:
   stage: mavendeploy    # one of the stages listed above
   tags:
-  - springboot_tag      # change to your runner's tag
+    - springboot_tag      # change to your runner's tag
   script:               # script to run the deployment service you created
     - cd Backend/TriviaBum        # change 'Backend' to to where you have the pom.xml (do not add / in the beginning)
-    - sudo mv target/*.jar /target/web-demo.jar 
+    - sudo mv target/*.jar /target/web-demo.jar
     - sudo systemctl stop system-web-demo
     - sudo systemctl start system-web-demo
   only:
@@ -53,12 +53,12 @@ android-build:
   image: afirefly/android-ci:java17 # Docker image that has Android environments installed     gjandres/android-ci:latest
   stage: androidbuild               # one of the stages listed above
   tags:
-   - android_tag                    # change to your runner's tag
+    - android_tag                    # change to your runner's tag
   before_script:                    # enable gradlew, change 'Frontend' to where you have 'gradlew'
     - export GRADLE_USER_HOME=`pwd`/.gradle
     - chmod +x ./Frontend/AndroidApp/gradlew
   script:
-    - cd ./Frontend/AndroidApp                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+    - cd Frontend/AndroidApp                   # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
     - ./gradlew build               # gradle build
   only:
     refs:
@@ -72,11 +72,11 @@ android-test:
   tags:
     - android_tag                  # change to your runner's tag
   before_script:                   # enable gradlew, change 'Frontend' to where you have 'gradlew'
-     - export GRADLE_USER_HOME=`pwd`/.gradle
-     - chmod +x ./Frontend/AndroidApp/gradlew
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+    - chmod +x ./Frontend/AndroidApp/gradlew
   script:
-     - cd Frontend/AndroidApp                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
-     - ./gradlew test               # gradle test
+    - cd Frontend/AndroidApp                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+    - ./gradlew test               # gradle test
   only:
     refs:
       - main          # only to trigger the pipeline when changes are pushed to 'main'
