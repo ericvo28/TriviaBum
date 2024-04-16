@@ -75,7 +75,7 @@ android-test:
      - export GRADLE_USER_HOME=`pwd`/.gradle
      - chmod +x ./Frontend/AndroidApp/gradlew
   script:
-     - cd ./Frontend/AndroidApp                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
+     - cd Frontend/AndroidApp                  # change 'Frontend' to where you have 'gradlew' (do not add / in the beginning)
      - ./gradlew test               # gradle test
   only:
     refs:
