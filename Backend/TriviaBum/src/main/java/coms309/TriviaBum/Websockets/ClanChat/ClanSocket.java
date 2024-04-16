@@ -53,7 +53,7 @@ public class ClanSocket {
         sendMessageToPArticularUser(username, "Welcome to your clan's chat! " + '"' + orgName + '"');
         broadcast(username + " has entered the chat.");
     }
-//co
+//com
     @OnMessage
     public void OnMessage(Session session, String message) throws IOException {
         logger.info("Entered into message: Got Message: " + message);
