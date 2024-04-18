@@ -199,7 +199,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorText.setText(error.toString());
+                        errorText.setText("Could not login user");
                     }
                 }
         );
@@ -244,7 +244,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorText.setText(error.toString());
+                        errorText.setText("Could not sign up user");
                     }
                 }
         );

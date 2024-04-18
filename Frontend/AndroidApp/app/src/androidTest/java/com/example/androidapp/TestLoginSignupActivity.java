@@ -11,13 +11,12 @@ import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
 
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 import androidx.test.espresso.intent.Intents;
-import androidx.test.espresso.intent.matcher.IntentMatchers;
+
 import static androidx.test.espresso.intent.Intents.intended;
 
 /**
@@ -31,20 +30,42 @@ import static androidx.test.espresso.intent.Intents.intended;
 @LargeTest
 public class TestLoginSignupActivity {
 
-        @Rule
-        public ActivityScenarioRule<LoginSignupActivity> activityScenarioRule
+    /**
+     * Holds the integer of milliseconds to wait in between each volley request
+     */
+    private static int SIMULATION_DELAY_MS = 2000;
+
+    /**
+     * Sets the activity scenario for each of the tests
+     */
+    @Rule
+    public ActivityScenarioRule<LoginSignupActivity> activityScenarioRule
                 = new ActivityScenarioRule<>(LoginSignupActivity.class);
-        @Test
-        public void testSuccessfulLogin() {
+
+    /**
+     * Tests a successful login with the correct username and password to bring the user to the game menu
+     */
+    @Test
+    public void testSuccessfulLogin() {
             Intents.init();
             // Find the EditText and perform type text action
             Espresso.onView(withId(R.id.Username_Entry)).perform(ViewActions.typeText("testCase"));
+            Espresso.closeSoftKeyboard();
 
-            // Find the EditText and perform type text action
+
+        // Find the EditText and perform type text action
             Espresso.onView(withId(R.id.Password_Entry)).perform(ViewActions.typeText("testCase"));
+            Espresso.closeSoftKeyboard();
 
-            // Click on the login button
+
+        // Click on the login button
             Espresso.onView(withId(R.id.Login_Button)).perform(ViewActions.click());
+
+            // Put thread to sleep to allow volley to handle the request
+            try {
+                Thread.sleep(SIMULATION_DELAY_MS);
+            } catch (InterruptedException ignored) {}
+
 
             // Check if its taking you to the game menu
             // Use Espresso Intents to verify that the correct intent has been sent
@@ -52,34 +73,85 @@ public class TestLoginSignupActivity {
             Intents.release();
         }
 
-        @Test
-        public void testUnsuccessfulLogin() {
+    /**
+     * Tests an unsuccessful login with the incorrect password, showing the corresponding error message
+     */
+    @Test
+        public void testUnsuccessfulLoginPassword() {
             // Find the EditText and perform type text action
             Espresso.onView(withId(R.id.Username_Entry)).perform(ViewActions.typeText("testCase"));
+            Espresso.closeSoftKeyboard();
 
-            // Find the EditText and perform type text action
+
+        // Find the EditText and perform type text action
             Espresso.onView(withId(R.id.Password_Entry)).perform(ViewActions.typeText("WrongPassword"));
+            Espresso.closeSoftKeyboard();
 
-            // Click on the login button
+
+        // Click on the login button
             Espresso.onView(withId(R.id.Login_Button)).perform(ViewActions.click());
+
+            // Put thread to sleep to allow volley to handle the request
+            try {
+                Thread.sleep(SIMULATION_DELAY_MS);
+            } catch (InterruptedException ignored) {}
 
             // Check if the TextView displays the correct text after button click
             Espresso.onView(withId(R.id.Error_Text))
                     .check(ViewAssertions.matches(ViewMatchers.withText("Incorrect Password")));
-        }
+    }
 
-        @Test
-        public void testSuccessSignup(){
+    /**
+     * Testing the unsuccessful login where a user is not found and the corresponding error message is shown
+     */
+    @Test
+    public void testUnsuccessfulLoginUsername() {
+        // Find the EditText and perform type text action
+        Espresso.onView(withId(R.id.Username_Entry)).perform(ViewActions.typeText("testCaseFake"));
+        Espresso.closeSoftKeyboard();
+
+
+        // Find the EditText and perform type text action
+        Espresso.onView(withId(R.id.Password_Entry)).perform(ViewActions.typeText("testCase"));
+        Espresso.closeSoftKeyboard();
+
+
+        // Click on the login button
+        Espresso.onView(withId(R.id.Login_Button)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
+
+        // Check if the TextView displays the correct text after button click
+        Espresso.onView(withId(R.id.Error_Text))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Could not login user")));
+    }
+
+    /**
+     * Tests a successful signup of creating a new user and sending them to the game menu
+     */
+    @Test
+    public void testSuccessSignup(){
             Intents.init();
             // Find the EditText and perform type text action
             Espresso.onView(withId(R.id.Username_Entry)).perform(ViewActions.typeText("testCaseSignup"));
+            Espresso.closeSoftKeyboard();
 
-            // Find the EditText and perform type text action
+
+        // Find the EditText and perform type text action
             Espresso.onView(withId(R.id.Password_Entry)).perform(ViewActions.typeText("testCaseSignup"));
+            Espresso.closeSoftKeyboard();
 
-            // Click on the signup button
+
+        // Click on the signup button
             Espresso.onView(withId(R.id.Signup_Button)).perform(ViewActions.click());
 
+            // Put thread to sleep to allow volley to handle the request
+            try {
+                Thread.sleep(SIMULATION_DELAY_MS);
+            } catch (InterruptedException ignored) {}
             // Check if its taking you to the game menu
             // Use Espresso Intents to verify that the correct intent has been sent
             intended(hasComponent(GameMenuActivity.class.getName()));
@@ -87,7 +159,10 @@ public class TestLoginSignupActivity {
 
         }
 
-        @Test
+    /**
+     * Testing the back button to send the user back to the main menu
+     */
+    @Test
         public void testBackButton(){
             Intents.init();
             //Find the back button and click it

@@ -274,9 +274,6 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 String orgId = orgTextEntry.getText().toString();
                 try {
                     setOrg(requestQueue, playerObject, orgId);
-                    Intent intent = new Intent(AccountSettingsActivity.this, AccountSettingsActivity.class);
-                    intent.putExtra("playerObject", playerObject.toString());
-                    startActivity(intent);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -511,7 +508,15 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(JSONObject response) {
                         playerObject = response;
-                    }
+                        try {
+                            String newOrgName = response.getJSONObject("organization").getString("orgName");
+                            orgTitle.setText("Clan: " + newOrgName);
+
+
+                        } catch (JSONException e) {
+                            orgError.setText("Could not change clan");
+                        }
+                }
                 },
                 new Response.ErrorListener() {
                     /**
@@ -521,7 +526,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        orgError.setText(error.toString() + newUserOrg);
+                        orgError.setText("Could not change clan");
                     }
                 }
         );
