@@ -292,7 +292,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
                     @Override
                     public void onSuccess(JSONObject result) {
-                        String text = "Success! Changed to default organization";
+                        String text = "Success! Changed to default clan";
                         orgError.setText(text);
                     }
 
@@ -308,7 +308,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
-                orgTitle.setText("Organization: default");
+                orgTitle.setText("Clan: default");
 
             }
         });
@@ -467,7 +467,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                      */
                     @Override
                     public void onResponse(String response) {
-                        orgTitle.setText("Organization: " + response);
+                        orgTitle.setText("Clan: " + response);
                     }
                 },
                 new Response.ErrorListener() {
