@@ -579,6 +579,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
+    /**
+     * updates buttons for true or false questions
+     * @param question
+     */
     private void updateUIWithTrueFalseQuestion(JSONObject question) {
         try {
             String questionText = question.getString("question");
@@ -611,6 +615,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
+    /**
+     * updates ui with fill in the blank questions.
+     * @param question
+     */
     private void updateUIWithfillBlankQuestion(JSONObject question){
         try {
             String questionText = question.getString("question");
@@ -639,6 +647,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
+
+    /**
+     * updates ui with select checkbox questions.
+     * @param question
+     */
     private void updateUIWithSelectQuestion(JSONObject question){
 
         choice1Button.setVisibility(View.INVISIBLE);
@@ -707,7 +720,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         String lowercaseCorrectAnswer = correctAnswer.toLowerCase();
 
         // Increment total question counter
-        playerObject.put("totalQuestions", (int) playerObject.get("totalQuestions"));
+        int newTotalQuestions = (int) playerObject.get("totalQuestions");
+        newTotalQuestions += 1;
 
         if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer)) {
             // Correct answer, proceed to the next question with incrementation
@@ -722,11 +736,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 playerObject.put("longestStreak", (int) playerObject.get("currentStreak"));
             }
 
+            playerObject.put("totalQuestions", newTotalQuestions);
+
             timeTook();
             fetchQuestion();
         } else {
             // Wrong answer, end the game
             playerObject.put("currentStreak", 0);
+            playerObject.put("totalQuestions", newTotalQuestions);
             try {
                 endActivity();
             } catch (JSONException e) {
@@ -782,25 +799,47 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }.start();
     }
 
+    /**
+     * gets the time it took for the player to answer
+     */
     private void timeTook(){
         webSocketScoreManager.sendScore(String.valueOf(timerProgressBar.getProgress()));
     }
 
+    /**
+     * connects score websocket
+     * @param handshakedata
+     */
     @Override
     public void onWebSocketScoreOpen(ServerHandshake handshakedata) {
         Log.d("WebSocket", "Connected");
     }
 
+    /**
+     * closes the score websocket
+     * @param code
+     * @param reason
+     * @param remote
+     */
     @Override
     public void onWebSocketScoreClose(int code, String reason, boolean remote) {
         Log.d("WebSocket", "Closed");
     }
 
+
+    /**
+     * for error handling with the score websocket
+     * @param ex - example error
+     */
     @Override
     public void onWebSocketScoreError(Exception ex) {
         Log.e("WebSocket", "Error: " + ex.getMessage());
     }
 
+    /**
+     * When a player scores
+     * @param score - appends to the total score.
+     */
     @Override
     public void onWebSocketScore(int score) {
 
