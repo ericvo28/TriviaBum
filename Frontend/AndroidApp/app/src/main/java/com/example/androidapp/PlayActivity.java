@@ -758,14 +758,15 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * @throws JSONException
      */
     private void endActivity() throws JSONException {
+        currentScore = 0;
+        webSocketScoreManager.disconnectScoreWebSocket();
         //update the player object
-        AccountSettingsActivity.editUser(requestQueue, playerObject, null);
+        //the commented line below messes up the sending of the data to leaderboard
+        //AccountSettingsActivity.editUser(requestQueue, playerObject, null);
         // Navigate back to GameMenuActivity
-        Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
+        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
-        currentScore =0;
-        webSocketScoreManager.disconnectScoreWebSocket();
     }
 
     /**
