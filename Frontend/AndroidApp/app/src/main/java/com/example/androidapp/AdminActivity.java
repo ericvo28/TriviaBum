@@ -551,7 +551,7 @@ public class AdminActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(AdminActivity.this, GameMenuActivity.class);
-                intent.putExtra("jsonObject", playerObject.toString());
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });
