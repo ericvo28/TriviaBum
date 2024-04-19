@@ -139,6 +139,16 @@
         android:layout_height="wrap_content"
         android:text="Delete Clan" />
 
+    <TextView
+        android:id="@+id/responseText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/clanDeleteButton"
+        android:layout_centerHorizontal="true"
+        android:text=""
+        android:textColor="#FF0000"
+        android:textSize="20sp" />
+
 
 
 

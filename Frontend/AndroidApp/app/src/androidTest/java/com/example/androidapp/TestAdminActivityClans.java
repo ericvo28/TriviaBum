@@ -1,4 +1,6 @@
 package com.example.androidapp;
+import static android.app.PendingIntent.getActivity;
+
 import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -7,8 +9,14 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import static org.hamcrest.CoreMatchers.equalTo;
+import static org.hamcrest.CoreMatchers.instanceOf;
+import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.not;
+import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.scrollTo;
+import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
 import static androidx.test.espresso.matcher.RootMatchers.isSystemAlertWindow;
 import static androidx.test.espresso.matcher.RootMatchers.withDecorView;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
@@ -19,6 +27,8 @@ import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.ViewInteraction;
+import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.matcher.RootMatchers;
@@ -42,8 +52,17 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 
 import static org.junit.Assert.fail;
 
+import static org.hamcrest.Matchers.allOf;
+
 import android.content.Intent;
 import android.view.View;
+import android.widget.Spinner;
+
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
+
 
 
 /**
@@ -88,7 +107,7 @@ public class TestAdminActivityClans {
                     "        \"orgName\": \"default\",\n" +
                     "        \"id\": 6\n" +
                     "    },\n" +
-                    "    \"playerId\": 1255,\n" +
+                    "    \"playerId\": 500,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"testCase\",\n" +
                     "    \"totalQuestions\": 0,\n" +
@@ -98,7 +117,7 @@ public class TestAdminActivityClans {
                     "    \"correctRatio\": 0.0,\n" +
                     "    \"friendlist\": null,\n" +
                     "    \"admin\": true,\n" +
-                    "    \"questionMaster\": false\n" +
+                    "    \"questionMaster\": true\n" +
                     "}");
         } catch (JSONException e) {
             return new Intent();
@@ -129,8 +148,8 @@ public class TestAdminActivityClans {
     @Test
     public void testClanCreation(){
 
-        // Perform actions to trigger the toast message
-        onView(withId(R.id.clanTextEntry)).perform(typeText("TestCreateClan"));
+        // Perform actions to trigger the post method
+        onView(withId(R.id.clanTextEntry)).perform(typeText("TestClan"));
         Espresso.closeSoftKeyboard();
         onView(withId(R.id.newClanButton)).perform(click());
 
@@ -140,18 +159,77 @@ public class TestAdminActivityClans {
         } catch (InterruptedException ignored) {
         }
 
-        //test the toast
-
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan added")));
     }
 
     @Test
     public void testClanUpdate(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.clanChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.clanChangeTextEntry)).perform(typeText("TestClanUpdate2"));
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.clanChangeButton)).perform(click());
 
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan name changed")));
+
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.clanChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.clanChangeTextEntry)).perform(typeText("TestClanUpdate"));
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.clanChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan name changed")));
     }
 
-    @Test
+    /**
+     * Deletes the clan with the lowest ID, disabled by defualt to avoid deleting a wanted clan
+     */
+    //@Test
     public void testClanDeletion(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
 
+
+        onView(withId(R.id.clanDeleteButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan deleted")));
     }
 
     @Test

@@ -77,17 +77,17 @@ public class TestAccountSettingsActivity {
                     "        \"orgName\": \"default\",\n" +
                     "        \"id\": 6\n" +
                     "    },\n" +
-                    "    \"playerId\": 1255,\n" +
+                    "    \"playerId\": 500,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
-                    "    \"playerHashedPassword\": \"testCase\",\n" +
+                    "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 0,\n" +
                     "    \"totalCorrect\": 0,\n" +
                     "    \"currentStreak\": 0,\n" +
                     "    \"longestStreak\": 0,\n" +
                     "    \"correctRatio\": 0.0,\n" +
                     "    \"friendlist\": null,\n" +
-                    "    \"admin\": false,\n" +
-                    "    \"questionMaster\": false\n" +
+                    "    \"admin\": true,\n" +
+                    "    \"questionMaster\": true\n" +
                     "}");
         } catch (JSONException e) {
             return new Intent();
@@ -269,7 +269,7 @@ public class TestAccountSettingsActivity {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
         // Enter the ID of the test clan and check if its updated the text
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("252"));
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
         Espresso.closeSoftKeyboard();
 
 
@@ -305,7 +305,7 @@ public class TestAccountSettingsActivity {
     @Test
     public void testLeaveClan(){
         // Enter the ID of the test clan and check if its updated the text
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("252"));
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
         Espresso.closeSoftKeyboard();
 
 
@@ -343,6 +343,23 @@ public class TestAccountSettingsActivity {
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
         intended(hasComponent(GameMenuActivity.class.getName()));
+        Intents.release();
+
+    }
+
+    /**
+     * Tests the deletion of a user. Disabled by default to not allow the test user to be deleted
+     */
+    //@Test
+    public void testDeleteUser(){
+
+        Intents.init();
+        //Find the back button and click it
+        Espresso.onView(withId(R.id.deleteButton)).perform(click());
+
+        // Check if its taking you back to the game menu
+        // Use Espresso Intents to verify that the correct intent has been sent
+        intended(hasComponent(LoginSignupActivity.class.getName()));
         Intents.release();
 
     }

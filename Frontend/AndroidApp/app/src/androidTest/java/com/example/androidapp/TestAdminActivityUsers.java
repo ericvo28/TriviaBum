@@ -8,6 +8,7 @@ import org.junit.runner.RunWith;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.matcher.ViewMatchers;
@@ -15,13 +16,19 @@ import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
+import static androidx.test.espresso.Espresso.onData;
+import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasExtra;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 import static androidx.test.espresso.intent.Intents.intended;
 
+import static org.hamcrest.CoreMatchers.instanceOf;
+import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.Matchers.allOf;
 import static org.junit.Assert.fail;
 
 import android.content.Intent;
@@ -67,9 +74,9 @@ public class TestAdminActivityUsers {
                     "        \"orgName\": \"default\",\n" +
                     "        \"id\": 6\n" +
                     "    },\n" +
-                    "    \"playerId\": 1255,\n" +
+                    "    \"playerId\": 500,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
-                    "    \"playerHashedPassword\": \"testCase\",\n" +
+                    "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 0,\n" +
                     "    \"totalCorrect\": 0,\n" +
                     "    \"currentStreak\": 0,\n" +
@@ -77,7 +84,7 @@ public class TestAdminActivityUsers {
                     "    \"correctRatio\": 0.0,\n" +
                     "    \"friendlist\": null,\n" +
                     "    \"admin\": true,\n" +
-                    "    \"questionMaster\": false\n" +
+                    "    \"questionMaster\": true\n" +
                     "}");
         } catch (JSONException e) {
             return new Intent();
@@ -92,24 +99,273 @@ public class TestAdminActivityUsers {
 
     @Test
     public void testUserCreation(){
+        // Perform actions to trigger the post method
+        onView(withId(R.id.usernameTextEntry)).perform(typeText("TestUser"));
+        Espresso.closeSoftKeyboard();
 
+        onView(withId(R.id.passwordTextEntry)).perform(typeText("TestUser"));
+        Espresso.closeSoftKeyboard();
+
+
+        onView(withId(R.id.newUserButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Success: New user added")));
 
     }
-    @Test
+
+    /**
+     * Deletes the user with the lowest ID, disabled by default to avoid deleting users
+     */
+    //@Test
     public void testUserDeletion(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
 
+
+        onView(withId(R.id.deleteUserButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Successfully deleted user")));
     }
+
+    /**
+     * Tests that the user with the lowest ID (first selected in the spinner) can have their username successfully updated by an admin
+     */
     @Test
-    public void testUserUpdate(){
+    public void testUserUpdateUsername(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.usernameChangeTextEntry)).perform(typeText("testCase2"));
 
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.usernameChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
+
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.usernameChangeTextEntry)).perform(typeText("testCase"));
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.usernameChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
     }
+
+
+    /**
+     * Tests that the user with the lowest ID (first selected in the spinner) can have their password successfully updated by an admin
+     */
+    @Test
+    public void testUserUpdatePassword(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase2"));
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.passwordChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
+
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase"));
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.passwordChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
+    }
+
+    /**
+     * Tests that the user with the lowest ID (first selected in the spinner) can have their privileges successfully updated by an admin
+     */
+    @Test
+    public void testUserUpdatePrivileges(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Perform actions to trigger the change
+        onView(withId(R.id.changeIsAdminCheckbox)).perform(click());
+        onView(withId(R.id.changeIsQuestionMasterCheckbox)).perform(click());
+
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.updatePriviledgesButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
+
+        // Perform actions to trigger the change
+        onView(withId(R.id.changeIsAdminCheckbox)).perform(click());
+        onView(withId(R.id.changeIsQuestionMasterCheckbox)).perform(click());
+
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.updatePriviledgesButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
+    }
+
+
     @Test
     public void testUserClanChange(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.orgChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        //test response
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Successfully edited user's organization")));
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.orgLeaveButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
 
     }
     @Test
     public void testUserClanLeave(){
+        onView(withId(R.id.configurations)).perform(click());
+        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Perform actions to trigger the change
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
 
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.orgChangeButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        Espresso.closeSoftKeyboard();
+        onView(withId(R.id.orgLeaveButton)).perform(click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+        // Check if the TextView displays the correct clan name set by default
+        Espresso.onView(withId(R.id.responseText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("User successfully left clan")));
     }
     @Test
     public void testUserClanNavigation(){
