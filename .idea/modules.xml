@@ -2,7 +2,6 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/Backend/TriviaBum/TriviaBum.iml" filepath="$PROJECT_DIR$/Backend/TriviaBum/TriviaBum.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/mu3_2.iml" filepath="$PROJECT_DIR$/.idea/mu3_2.iml" />
     </modules>
   </component>

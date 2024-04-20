@@ -64,6 +64,10 @@ public class StatsActivity extends AppCompatActivity{
      * Where to route to when pressing the back button. 0 = GameMenu, 1 = Clan Page
      */
     private int backRouter;
+    /**
+     * Holds the error or success messages during volley requests
+     */
+    private TextView errorBox;
 
     /**
      * The Volley request queue to help perform CRUDL operations
@@ -82,6 +86,7 @@ public class StatsActivity extends AppCompatActivity{
         String corrRatio = null;
         String username = null;
         requestQueue = Volley.newRequestQueue(this);
+        errorBox = (TextView)findViewById(R.id.errorBox);
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
@@ -107,8 +112,9 @@ public class StatsActivity extends AppCompatActivity{
                 totQuestions="Total Questions: " + statsObject.getInt("totalQuestions");
                 totCorr =    "Total Correct: " + statsObject.getInt("totalCorrect");
                 corrRatio =  "Correct Ratio: " + statsObject.getDouble("correctRatio");
+                errorBox.setText("Retrieved Stats Successfully");
             } catch (JSONException e) {
-                e.printStackTrace();
+                errorBox.setText("Unable to retrieve stats");
             }
         }
         Button backButton = (Button) findViewById(R.id.backButton);
@@ -135,8 +141,7 @@ public class StatsActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(String response) {
                         // Split the string response into an array of friend usernames
-                        String shouldBeResponse = "carter eric admin barfer";
-                        friendsArray = shouldBeResponse.split(" ");
+                        friendsArray = response.split(" ");
                         ArrayAdapter<String> adapter = new ArrayAdapter<>(StatsActivity.this, android.R.layout.simple_spinner_item, friendsArray);
                         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
 
@@ -150,8 +155,7 @@ public class StatsActivity extends AppCompatActivity{
                      */
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(StatsActivity.this, "Error fetching friends", Toast.LENGTH_SHORT).show();
-                        error.printStackTrace();
+                        errorBox.setText("Unable to retrieve friend's stats");
                     }
                 }
         );
@@ -247,7 +251,7 @@ public class StatsActivity extends AppCompatActivity{
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(StatsActivity.this, "Could not update user's statistical data", Toast.LENGTH_SHORT).show();
+                        errorBox.setText("Unable to retrieve user's data");
                     }
                 }
                 );
@@ -284,7 +288,7 @@ public class StatsActivity extends AppCompatActivity{
                 new Response.ErrorListener() {
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(StatsActivity.this, "Could not update user's statistical data", Toast.LENGTH_SHORT).show();
+                        errorBox.setText("Unable to retrieve user's stats");
                     }
                 }
         );

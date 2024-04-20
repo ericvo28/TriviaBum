@@ -92,6 +92,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
      */
     private RequestQueue requestQueue;
 
+
     /**
      * The function that creates and binds xml objects with functionalities for the account
      * settings page
@@ -273,9 +274,6 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 String orgId = orgTextEntry.getText().toString();
                 try {
                     setOrg(requestQueue, playerObject, orgId);
-                    Intent intent = new Intent(AccountSettingsActivity.this, AccountSettingsActivity.class);
-                    intent.putExtra("playerObject", playerObject.toString());
-                    startActivity(intent);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -291,7 +289,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
                     @Override
                     public void onSuccess(JSONObject result) {
-                        String text = "Success! Changed to default organization";
+                        String text = "Success! Changed to default clan";
                         orgError.setText(text);
                     }
 
@@ -307,7 +305,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
-                orgTitle.setText("Organization: default");
+                orgTitle.setText("Clan: default");
 
             }
         });
@@ -466,7 +464,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                      */
                     @Override
                     public void onResponse(String response) {
-                        orgTitle.setText("Organization: " + response);
+                        orgTitle.setText("Clan: " + response);
                     }
                 },
                 new Response.ErrorListener() {
@@ -510,7 +508,15 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(JSONObject response) {
                         playerObject = response;
-                    }
+                        try {
+                            String newOrgName = response.getJSONObject("organization").getString("orgName");
+                            orgTitle.setText("Clan: " + newOrgName);
+
+
+                        } catch (JSONException e) {
+                            orgError.setText("Could not change clan");
+                        }
+                }
                 },
                 new Response.ErrorListener() {
                     /**
@@ -520,7 +526,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        orgError.setText(error.toString() + newUserOrg);
+                        orgError.setText("Could not change clan");
                     }
                 }
         );
