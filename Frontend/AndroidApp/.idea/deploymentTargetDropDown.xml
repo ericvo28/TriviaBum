@@ -11,13 +11,10 @@
       <entry key="app">
         <State />
       </entry>
-      <entry key="testBackButton()">
-        <State />
-      </entry>
       <entry key="testUpdateUsername()">
         <State />
       </entry>
-      <entry key="testUserClanLeave()">
+      <entry key="testUserCreation()">
         <State />
       </entry>
     </value>

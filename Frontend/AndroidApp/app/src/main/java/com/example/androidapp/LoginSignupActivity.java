@@ -22,6 +22,7 @@ import org.json.JSONObject;
 import androidx.appcompat.app.AppCompatActivity;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Random;
 
 /**
  * The class that binds and dictates the fucntionality of xml design elements
@@ -140,10 +141,20 @@ public class LoginSignupActivity extends AppCompatActivity {
                         "    \"longestStreak\": 0,\n" +
                         "    \"correctRatio\": 0.0,\n" +
                         "    \"friendlist\": null,\n" +
-                        "    \"admin\": false,\n" +
-                        "    \"questionMaster\": false\n" +
+                        "    \"admin\": 0,\n" +
+                        "    \"questionMaster\": 0\n" +
                         "}";
-                intent.putExtra("playerObject", guestObject);
+                JSONObject guestJSON;
+                try {
+                    guestJSON = new JSONObject(guestObject);
+                    Random random = new Random();
+                    String randomusername = "Guest-" + (random.nextInt(90000) + 10000);
+                    guestJSON.put("playerUsername",randomusername);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+
+                intent.putExtra("playerObject", guestJSON.toString());
                 intent.putExtra("isGuest", true);
                 startActivity(intent);
             }
