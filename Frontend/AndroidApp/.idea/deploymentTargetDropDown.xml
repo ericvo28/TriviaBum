@@ -2,7 +2,19 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
+      <entry key="MainActivity">
+        <State />
+      </entry>
+      <entry key="TestStatsActivity">
+        <State />
+      </entry>
       <entry key="app">
+        <State />
+      </entry>
+      <entry key="testUpdateUsername()">
+        <State />
+      </entry>
+      <entry key="testUserCreation()">
         <State />
       </entry>
     </value>

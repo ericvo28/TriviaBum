@@ -54,7 +54,7 @@
         android:text="View Stats" />
 
 
-    <androidx.core.widget.NestedScrollView
+    <ScrollView
         android:layout_width="310dp"
         android:layout_height="450dp"
         android:fillViewport="true"
@@ -67,7 +67,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:id="@+id/chatText"/>
-    </androidx.core.widget.NestedScrollView>
+    </ScrollView>
 
     <EditText
         android:layout_width="match_parent"
