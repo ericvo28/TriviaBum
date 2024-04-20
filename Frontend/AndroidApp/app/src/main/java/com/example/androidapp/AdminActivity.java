@@ -261,7 +261,6 @@ public class AdminActivity extends AppCompatActivity {
                     //default organization
                     String newOrg = "6";
                     changeOrg(player, newOrg);
-                    responseText.setText("User successfully left clan");
 
                 }
             });
@@ -386,8 +385,19 @@ public class AdminActivity extends AppCompatActivity {
                 public void onClick(View v) {
                     try {
                         JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());
-                        player.put("admin", isAdminCheck.isChecked());
-                        player.put("questionmaster", isQuestionCreatorCheck.isChecked());
+                        if(isAdminCheck.isChecked()){
+                            player.put("admin", 1);
+                        }
+                        else{
+                            player.put("admin", 0);
+                        }
+                        if(isQuestionCreatorCheck.isChecked()){
+                            player.put("questionmaster", 1);
+                        }
+                        else{
+                            player.put("questionmaster", 0);
+
+                        }
                         editUser(requestQueue, player);
                     }
                     catch(JSONException e){

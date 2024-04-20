@@ -1,13 +1,9 @@
 package com.example.androidapp;
-import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-
-
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
@@ -16,22 +12,12 @@ import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import androidx.test.ext.junit.runners.AndroidJUnit4;
-
-import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasExtra;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-
 import androidx.test.espresso.intent.Intents;
-import androidx.test.espresso.intent.matcher.IntentMatchers;
 import static androidx.test.espresso.intent.Intents.intended;
-
-import static org.junit.Assert.fail;
-
-import android.accounts.Account;
 import android.content.Intent;
 
 
@@ -54,7 +40,7 @@ public class TestAccountSettingsActivity {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 500;
 
     /**
      * Sets up scenario for testing
@@ -85,9 +71,9 @@ public class TestAccountSettingsActivity {
                     "    \"currentStreak\": 0,\n" +
                     "    \"longestStreak\": 0,\n" +
                     "    \"correctRatio\": 0.0,\n" +
-                    "    \"friendlist\": null,\n" +
-                    "    \"admin\": true,\n" +
-                    "    \"questionMaster\": true\n" +
+                    "    \"friendlist\": \"testCaseFriend\",\n" +
+                    "    \"admin\": 0,\n" +
+                    "    \"questionMaster\": 0\n" +
                     "}");
         } catch (JSONException e) {
             return new Intent();
@@ -269,7 +255,7 @@ public class TestAccountSettingsActivity {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
         // Enter the ID of the test clan and check if its updated the text
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
         Espresso.closeSoftKeyboard();
 
 
@@ -284,7 +270,7 @@ public class TestAccountSettingsActivity {
 
         // Check if the TextView displays the correct clan name set by default
         Espresso.onView(withId(R.id.orgChangeText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Clan: TestClan")));
+                .check(ViewAssertions.matches(ViewMatchers.withText("Clan: TestClanUpdate")));
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
@@ -305,7 +291,7 @@ public class TestAccountSettingsActivity {
     @Test
     public void testLeaveClan(){
         // Enter the ID of the test clan and check if its updated the text
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
         Espresso.closeSoftKeyboard();
 
 
@@ -346,6 +332,7 @@ public class TestAccountSettingsActivity {
         Intents.release();
 
     }
+
 
     /**
      * Tests the deletion of a user. Disabled by default to not allow the test user to be deleted

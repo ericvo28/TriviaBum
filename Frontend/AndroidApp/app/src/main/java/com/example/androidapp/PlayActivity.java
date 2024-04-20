@@ -141,6 +141,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     private EditText scoreBox;
 
     /**
+     * Holds true if the user is a guest, false otherwise
+     */
+    private boolean isGuest;
+
+    /**
      * loads the activity xml and view on creation.
      * @param savedInstanceState If the activity is being re-initialized after
      *     previously being shut down then this Bundle contains the data it most
@@ -154,6 +159,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
         //get the player object
         Intent intent = getIntent();
+        isGuest = intent.getBooleanExtra("isGuest", false);
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
@@ -739,12 +745,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     }
 
     /**
-     * ends the activity if the wrong answer is selected or the timer runs out.
+     * ends the activity if the wrong answer is selected or the timer runs out. Does not edit if the user is a guest
      * @throws JSONException
      */
     private void endActivity() throws JSONException {
-        //update the player object
-        AccountSettingsActivity.editUser(requestQueue, playerObject, null);
+        if(isGuest) {
+            //update the player object
+            AccountSettingsActivity.editUser(requestQueue, playerObject, null);
+        }
         // Navigate back to GameMenuActivity
         Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
         intent.putExtra("playerObject", playerObject.toString());

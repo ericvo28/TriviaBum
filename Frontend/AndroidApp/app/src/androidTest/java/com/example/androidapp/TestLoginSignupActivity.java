@@ -12,6 +12,7 @@ import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
+import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
@@ -33,7 +34,7 @@ public class TestLoginSignupActivity {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 500;
 
     /**
      * Sets the activity scenario for each of the tests
@@ -157,7 +158,24 @@ public class TestLoginSignupActivity {
             intended(hasComponent(GameMenuActivity.class.getName()));
             Intents.release();
 
-        }
+    }
+
+    /**
+     * Tests that clicking to continue as a guest sends you to the game menu
+     */
+    @Test
+    public void testGuestButton(){
+
+        Intents.init();
+        //Find the back button and click it
+        Espresso.onView(withId(R.id.guestButton)).perform(click());
+
+        // Check if its taking you back to the game menu
+        // Use Espresso Intents to verify that the correct intent has been sent
+        intended(hasComponent(GameMenuActivity.class.getName()));
+        Intents.release();
+
+    }
 
     /**
      * Testing the back button to send the user back to the main menu

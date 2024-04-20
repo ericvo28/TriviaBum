@@ -1,67 +1,32 @@
 package com.example.androidapp;
-import static android.app.PendingIntent.getActivity;
-
-import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-
-import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.not;
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.scrollTo;
-import static androidx.test.espresso.matcher.RootMatchers.isPlatformPopup;
-import static androidx.test.espresso.matcher.RootMatchers.isSystemAlertWindow;
-import static androidx.test.espresso.matcher.RootMatchers.withDecorView;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-
-
-import androidx.test.core.app.ActivityScenario;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
-import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
-import androidx.test.espresso.matcher.RootMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-
-import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasExtra;
-import static androidx.test.espresso.matcher.RootMatchers.withDecorView;
-import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-
 import static androidx.test.espresso.intent.Intents.intended;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
-
-import static org.junit.Assert.fail;
-
 import static org.hamcrest.Matchers.allOf;
-
 import android.content.Intent;
 import android.view.View;
-import android.widget.Spinner;
-
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.matcher.ViewMatchers.isAssignableFrom;
-import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 
 
@@ -81,7 +46,7 @@ public class TestAdminActivityClans {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 500;
 
     /**
      * Sets up scenario for testing
@@ -115,9 +80,9 @@ public class TestAdminActivityClans {
                     "    \"currentStreak\": 0,\n" +
                     "    \"longestStreak\": 0,\n" +
                     "    \"correctRatio\": 0.0,\n" +
-                    "    \"friendlist\": null,\n" +
-                    "    \"admin\": true,\n" +
-                    "    \"questionMaster\": true\n" +
+                    "    \"friendlist\": \"testCaseFriend\",\n" +
+                    "    \"admin\": 1,\n" +
+                    "    \"questionMaster\": 1\n" +
                     "}");
         } catch (JSONException e) {
             return new Intent();
@@ -130,6 +95,9 @@ public class TestAdminActivityClans {
         return intent;
     }
 
+    /**
+     * Test case for an admin to navigate between clan and user settings on the AdminActivity
+     */
     @Test
     public void testUserClanNavigation(){
         Intents.init();
@@ -145,6 +113,10 @@ public class TestAdminActivityClans {
         onView(ViewMatchers.withId(R.id.usernameTextEntry)).check(matches(isDisplayed()));
 
     }
+
+    /**
+     * Tests the creation of a new clan by the admin and checks for a successful response
+     */
     @Test
     public void testClanCreation(){
 
@@ -165,6 +137,9 @@ public class TestAdminActivityClans {
                 .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan added")));
     }
 
+    /**
+     * Tests the updating of a clan's name by an admin and checking for a correct response
+     */
     @Test
     public void testClanUpdate(){
         onView(withId(R.id.configurations)).perform(click());
@@ -232,6 +207,9 @@ public class TestAdminActivityClans {
                 .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan deleted")));
     }
 
+    /**
+     * Tests the navigational back button to return the user to the game menu
+     */
     @Test
     public void testBackButton(){
         Intents.init();

@@ -73,6 +73,7 @@ public class LoginSignupActivity extends AppCompatActivity {
         usernameEntry = (EditText) findViewById(R.id.Username_Entry);
         passwordEntry = (EditText) findViewById(R.id.Password_Entry);
         Button backButton = (Button) findViewById(R.id.Back_Button1);
+        Button guestButton = (Button) findViewById(R.id.guestButton);
         errorText = (TextView) findViewById(R.id.Error_Text);
         requestQueue = Volley.newRequestQueue(this);
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -112,6 +113,38 @@ public class LoginSignupActivity extends AppCompatActivity {
             @Override
             public void onClick(View v){
                 Intent intent = new Intent(LoginSignupActivity.this, MainActivity.class);
+                startActivity(intent);
+            }
+
+        });
+        guestButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * Sends user to the game menu with a temporary guest account
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v){
+                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                String guestObject = "{\n" +
+                        "    \"organization\": {\n" +
+                        "        \"user\": [],\n" +
+                        "        \"orgName\": \"default\",\n" +
+                        "        \"id\": 6\n" +
+                        "    },\n" +
+                        "    \"playerId\": 0,\n" +
+                        "    \"playerUsername\": \"Guest\",\n" +
+                        "    \"playerHashedPassword\": \"null\",\n" +
+                        "    \"totalQuestions\": 0,\n" +
+                        "    \"totalCorrect\": 0,\n" +
+                        "    \"currentStreak\": 0,\n" +
+                        "    \"longestStreak\": 0,\n" +
+                        "    \"correctRatio\": 0.0,\n" +
+                        "    \"friendlist\": null,\n" +
+                        "    \"admin\": false,\n" +
+                        "    \"questionMaster\": false\n" +
+                        "}";
+                intent.putExtra("playerObject", guestObject);
+                intent.putExtra("isGuest", true);
                 startActivity(intent);
             }
 

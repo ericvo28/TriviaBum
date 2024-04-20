@@ -4,8 +4,6 @@ import org.json.JSONObject;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-
-
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
@@ -15,25 +13,17 @@ import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-
 import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasExtra;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
-
 import static androidx.test.espresso.intent.Intents.intended;
-
 import static org.hamcrest.CoreMatchers.instanceOf;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
-import static org.junit.Assert.fail;
-
 import android.content.Intent;
-
-
 
 /**
  * Test file containing test cases for the AdminActivity, which include
@@ -50,7 +40,7 @@ public class TestAdminActivityUsers {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 500;
 
     /**
      * Sets up scenario for testing
@@ -82,9 +72,9 @@ public class TestAdminActivityUsers {
                     "    \"currentStreak\": 0,\n" +
                     "    \"longestStreak\": 0,\n" +
                     "    \"correctRatio\": 0.0,\n" +
-                    "    \"friendlist\": null,\n" +
-                    "    \"admin\": true,\n" +
-                    "    \"questionMaster\": true\n" +
+                    "    \"friendlist\": \"testCaseFriend\",\n" +
+                    "    \"admin\": 1,\n" +
+                    "    \"questionMaster\": 1\n" +
                     "}");
         } catch (JSONException e) {
             return new Intent();
@@ -97,6 +87,9 @@ public class TestAdminActivityUsers {
         return intent;
     }
 
+    /**
+     * Tests the creation of a new user by an admin and checking for a successful response
+     */
     @Test
     public void testUserCreation(){
         // Perform actions to trigger the post method
@@ -296,6 +289,9 @@ public class TestAdminActivityUsers {
     }
 
 
+    /**
+     * Tests that an admin can change a user's clan and checks for a successful response
+     */
     @Test
     public void testUserClanChange(){
         onView(withId(R.id.configurations)).perform(click());
@@ -333,6 +329,10 @@ public class TestAdminActivityUsers {
         }
 
     }
+
+    /**
+     * Test function that an admin can make a user leave their clan and checks for a successful response
+     */
     @Test
     public void testUserClanLeave(){
         onView(withId(R.id.configurations)).perform(click());
@@ -344,7 +344,7 @@ public class TestAdminActivityUsers {
         }
         // Perform actions to trigger the change
         Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
-        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
+        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
 
         Espresso.closeSoftKeyboard();
         onView(withId(R.id.orgChangeButton)).perform(click());
@@ -365,8 +365,12 @@ public class TestAdminActivityUsers {
         }
         // Check if the TextView displays the correct clan name set by default
         Espresso.onView(withId(R.id.responseText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("User successfully left clan")));
+                .check(ViewAssertions.matches(ViewMatchers.withText("Successfully edited user's organization")));
     }
+
+    /**
+     * Checks that an admin user can navigate through the clans and users admin settings within the AdminActivity
+     */
     @Test
     public void testUserClanNavigation(){
         Intents.init();
@@ -382,6 +386,10 @@ public class TestAdminActivityUsers {
         Espresso.onView(ViewMatchers.withId(R.id.clanTextEntry)).check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
     }
+
+    /**
+     * Tests the navigational component of the back button returning the user to the game menu
+     */
     @Test
     public void testBackButton(){
         Intents.init();
