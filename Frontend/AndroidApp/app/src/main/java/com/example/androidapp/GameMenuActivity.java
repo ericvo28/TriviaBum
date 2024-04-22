@@ -35,7 +35,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-//yo was poppin 13
+//yo was poppin4
 
 /**
  * loads the trivia games main menu, allowing the user to edit settings use chats edit questions and play the game.
@@ -94,7 +94,8 @@ public class GameMenuActivity extends AppCompatActivity {
     /**
      * bool to check is the user is an admin, player, or question creator.
      */
-    private Boolean isAdmin, isQuestionCreator;
+    private int isAdmin;
+    private int isQuestionCreator;
     /**
      * Holds the username of the player
      */
@@ -132,6 +133,11 @@ public class GameMenuActivity extends AppCompatActivity {
     private int spinner_position = 0;
 
     /**
+     * Holds true if the user is playing as a guest, false otherwise
+     */
+    private boolean isGuest;
+
+    /**
      * loads the activity and view from the xml file and manifest.
      *
      * @param savedInstanceState If the activity is being re-initialized after
@@ -143,14 +149,16 @@ public class GameMenuActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamemenu);
         Intent intent = getIntent();
+        isGuest = intent.getBooleanExtra("isGuest", false);
+
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
             try {
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
-                isAdmin = playerObject.getBoolean("admin");
-                isQuestionCreator = playerObject.getBoolean("questionMaster");
+                isAdmin = playerObject.getInt("admin");
+                isQuestionCreator = playerObject.getInt("questionMaster");
                 username = playerObject.getString("playerUsername");
 
             } catch (JSONException e) {
@@ -173,14 +181,14 @@ public class GameMenuActivity extends AppCompatActivity {
         friendsDropdown = (Spinner) findViewById(R.id.playerListView);
         clansButton = (Button) findViewById(R.id.clansButton);
 
-        if (isAdmin) {
+        if (isAdmin == 1) {
             startButton.setVisibility(View.INVISIBLE);
             startButton.setClickable(false);
 
             statsButton.setVisibility(View.INVISIBLE);
             statsButton.setClickable(false);
 
-        } else if (isQuestionCreator) {
+        } else if (isQuestionCreator == 1) {
             startButton.setVisibility(View.INVISIBLE);
             startButton.setClickable(false);
 
@@ -197,7 +205,54 @@ public class GameMenuActivity extends AppCompatActivity {
             adminButton.setClickable(false);
         }
 
-        getFriends(username);
+        if(isGuest){
+            statsButton.setVisibility(View.INVISIBLE);
+            statsButton.setClickable(false);
+
+            adminButton.setVisibility(View.INVISIBLE);
+            adminButton.setClickable(false);
+
+            clansButton.setVisibility(View.INVISIBLE);
+            clansButton.setClickable(false);
+
+            creatorButton.setVisibility(View.INVISIBLE);
+            creatorButton.setClickable(false);
+
+            leaderboardButton.setVisibility(View.INVISIBLE);
+            leaderboardButton.setClickable(false);
+
+            helpButton.setVisibility(View.INVISIBLE);
+            helpButton.setClickable(false);
+
+            globalchatButton.setVisibility(View.INVISIBLE);
+            globalchatButton.setClickable(false);
+
+            friendsDropdown.setVisibility(View.INVISIBLE);
+            friendsDropdown.setClickable(false);
+
+            addButton.setVisibility(View.INVISIBLE);
+            addButton.setClickable(false);
+
+            removeButton.setVisibility(View.INVISIBLE);
+            removeButton.setClickable(false);
+
+            leaderboardButton.setVisibility(View.INVISIBLE);
+            leaderboardButton.setClickable(false);
+
+            accountButton.setVisibility(View.INVISIBLE);
+            accountButton.setClickable(false);
+
+            usertoAdd.setVisibility(View.INVISIBLE);
+            usertoAdd.setClickable(false);
+
+            findViewById(R.id.friendsTitle).setVisibility(View.INVISIBLE);
+            findViewById(R.id.friendsTitle).setClickable(false);
+
+
+        }
+        else {
+            getFriends(username);
+        }
 
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
@@ -219,6 +274,7 @@ public class GameMenuActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("isGuest", isGuest);
                 startActivity(intent);
             }
         });

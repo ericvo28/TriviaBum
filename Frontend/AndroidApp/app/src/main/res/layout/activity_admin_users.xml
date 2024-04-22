@@ -193,7 +193,7 @@
         android:layout_below="@id/passwordChangeResponseText"
         android:layout_width="wrap_content"
         android:layout_height="40dp"
-        android:hint="Enter new Org Code"
+        android:hint="Enter new Clan Code"
         android:inputType="text"
         android:autofillHints="false" />
     <Button
@@ -201,7 +201,7 @@
         android:layout_below="@id/orgChangeTextEntry"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Change Org" />
+        android:text="Change Clan" />
     <Button
         android:id="@+id/orgLeaveButton"
         android:layout_below="@id/orgChangeTextEntry"
@@ -209,7 +209,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="20sp"
         android:layout_toRightOf="@id/orgChangeButton"
-        android:text="Leave Org" />
+        android:text="Leave Clan" />
     <TextView
         android:id="@+id/orgChangeResponseText"
         android:layout_width="wrap_content"
@@ -251,9 +251,14 @@
         android:layout_height="wrap_content"
         android:text="Delete User" />
 
-
-
-
-
+    <TextView
+        android:id="@+id/responseText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/orgLeaveButton"
+        android:layout_toEndOf="@id/deleteUserButton"
+        android:text=""
+        android:textColor="#FF0000"
+        android:textSize="20sp" />
 
 </RelativeLayout>

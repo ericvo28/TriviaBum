@@ -41,22 +41,20 @@
         android:id="@+id/friendButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
         android:text="Add Friend" />
 
     <Button
         android:id="@+id/friendStatsButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_marginStart="100sp"
+        android:layout_marginStart="150sp"
         android:layout_marginTop="-50sp"
         android:text="View Stats" />
 
 
     <ScrollView
-        android:layout_width="310dp"
-        android:layout_height="450dp"
+        android:layout_width="380dp"
+        android:layout_height="400dp"
         android:fillViewport="true"
         android:layout_gravity="center_horizontal"
         android:id="@+id/scrollView">
@@ -66,6 +64,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:textSize="25dp"
             android:id="@+id/chatText"/>
     </ScrollView>
 
@@ -80,6 +79,15 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:text="Send" />
+    <TextView
+        android:layout_width="280dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:text=""
+        android:textSize="25dp"
+        android:layout_marginTop="-38dp"
+        android:layout_marginStart="115dp"
+        android:id="@+id/errorText"/>
 
 
 
