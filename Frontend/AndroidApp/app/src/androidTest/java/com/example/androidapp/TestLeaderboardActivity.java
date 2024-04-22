@@ -28,7 +28,7 @@ public class TestLeaderboardActivity {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 5000;
 
     /**
      * Sets up scenario for testing

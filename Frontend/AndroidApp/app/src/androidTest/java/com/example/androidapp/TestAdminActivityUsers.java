@@ -46,7 +46,7 @@ public class TestAdminActivityUsers {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 5000;
 
     /**
      * Sets up scenario for testing
@@ -150,6 +150,10 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserUpdateUsername(){
         onView(withId(R.id.configurations)).perform(click());
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
         onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {

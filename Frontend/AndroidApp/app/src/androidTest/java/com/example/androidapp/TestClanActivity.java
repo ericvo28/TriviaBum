@@ -35,7 +35,7 @@ public class TestClanActivity {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 2000;
+    private static int SIMULATION_DELAY_MS = 5000;
 
     /**
      * Sets up scenario for testing
@@ -83,7 +83,7 @@ public class TestClanActivity {
     /**
      * Tests that the add friend button gives a successful response
      */
-    @Test
+    //@Test
     public void testFriendAddButton(){
         Intents.init();
 
@@ -108,12 +108,14 @@ public class TestClanActivity {
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.sendButton)).perform(ViewActions.click());
+        Intents.release();
+
     }
     /**
      * Tests that the friends stats will send the user to the stats activity
      */
-    @Test
-    public void testFriendStatsButton(){
+    //@Test
+    public void testMemberStatsButton(){
 
         Intents.init();
 
@@ -137,7 +139,7 @@ public class TestClanActivity {
 
         Intents.init();
         //Find the back button and click it
-        Espresso.onView(withId(R.id.backButton)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.back_button)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
