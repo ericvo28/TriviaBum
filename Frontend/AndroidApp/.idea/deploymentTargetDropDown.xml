@@ -5,28 +5,16 @@
       <entry key="CarterSystemTest">
         <State />
       </entry>
-      <entry key="TestQuestionCreator">
-        <State />
-        </entry>
-      <entry key="TestClanActivity">
+      <entry key="TestPlay">
         <State />
       </entry>
-      <entry key="TestHelpChatActivity">
+      <entry key="TestWebsockets()">
+        <State />
+      </entry>
+      <entry key="Testfetchquestion()">
         <State />
       </entry>
       <entry key="app">
-        <State />
-      </entry>
-      <entry key="testLoadingActivities()">
-        <State />
-      </entry>
-      <entry key="testWebSocketConnection()">
-        <State />
-        </entry>
-      <entry key="testFriendStatsButton()">
-        <State />
-      </entry>
-      <entry key="testSendButton()">
         <State />
       </entry>
     </value>
