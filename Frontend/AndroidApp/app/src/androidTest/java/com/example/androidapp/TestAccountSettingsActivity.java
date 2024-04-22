@@ -5,6 +5,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import androidx.test.core.app.ApplicationProvider;
+import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.espresso.Espresso;
@@ -20,6 +21,10 @@ import androidx.test.espresso.intent.Intents;
 import static androidx.test.espresso.intent.Intents.intended;
 import android.content.Intent;
 
+import com.example.androidapp.AccountSettingsActivity;
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.LoginSignupActivity;
+import com.example.androidapp.R;
 
 
 /**
@@ -33,14 +38,14 @@ import android.content.Intent;
  * An error is shown when attempting to add a unknown clan
  * Tests that the back button returns you to the game menu
  */
-@RunWith(AndroidJUnit4ClassRunner.class)
+//@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
 public class TestAccountSettingsActivity {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 1500;
+    private static int SIMULATION_DELAY_MS = 2000;
 
     /**
      * Sets up scenario for testing
@@ -91,12 +96,12 @@ public class TestAccountSettingsActivity {
     @Test
     public void testUpdateUsername() {
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.typeText("testCase2"));
+        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(typeText("testCase2"));
         Espresso.closeSoftKeyboard();
 
 
         // Click on the change button
-        Espresso.onView(withId(R.id.usernameChangeButton)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.usernameChangeButton)).perform(click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -116,12 +121,12 @@ public class TestAccountSettingsActivity {
 
         // Find the EditText and perform type text action
         Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
-        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.typeText("testCase"));
+        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(typeText("testCase"));
         Espresso.closeSoftKeyboard();
 
 
         // Click on the change button
-        Espresso.onView(withId(R.id.usernameChangeButton)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.usernameChangeButton)).perform(click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -136,15 +141,15 @@ public class TestAccountSettingsActivity {
     @Test
     public void testUnsuccessfulUpdatePassword() {
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.typeText("testCase2"));
+        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase2"));
         Espresso.closeSoftKeyboard();
 
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(ViewActions.typeText("testCase3"));
+        Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(typeText("testCase3"));
         Espresso.closeSoftKeyboard();
 
         // Click on the change button
-        Espresso.onView(withId(R.id.passwordChangeButton)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.passwordChangeButton)).perform(click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -162,15 +167,15 @@ public class TestAccountSettingsActivity {
     @Test
     public void testSuccessfulUpdatePassword(){
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.typeText("testCase2"));
+        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase2"));
         Espresso.closeSoftKeyboard();
 
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(ViewActions.typeText("testCase2"));
+        Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(typeText("testCase2"));
         Espresso.closeSoftKeyboard();
 
         // Click on the change button
-        Espresso.onView(withId(R.id.passwordChangeButton)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.passwordChangeButton)).perform(click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -183,17 +188,17 @@ public class TestAccountSettingsActivity {
 
         // Find the EditText and perform type text action
         Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
-        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.typeText("testCase"));
+        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase"));
         Espresso.closeSoftKeyboard();
 
         // Find the EditText and perform type text action
         Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(ViewActions.clearText());
 
-        Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(ViewActions.typeText("testCase"));
+        Espresso.onView(withId(R.id.passwordChangeTextEntry2)).perform(typeText("testCase"));
         Espresso.closeSoftKeyboard();
 
         // Click on the change button
-        Espresso.onView(withId(R.id.passwordChangeButton)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.passwordChangeButton)).perform(click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -328,7 +333,7 @@ public class TestAccountSettingsActivity {
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
     }
@@ -346,7 +351,7 @@ public class TestAccountSettingsActivity {
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(LoginSignupActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(LoginSignupActivity.class.getName()));
         Intents.release();
 
     }

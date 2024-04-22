@@ -3,35 +3,32 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
-import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.intent.Intents.intended;
 import android.content.Intent;
-
 
 
 /**
  * Tests cases for the LeaderboardActivity
  * Tests that leaderboard values are shown when a user clicks all options to view each category of leaderboards
  */
-@RunWith(AndroidJUnit4ClassRunner.class)
+//@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
 public class TestLeaderboardActivity {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 1500;
+    private static int SIMULATION_DELAY_MS = 2000;
 
     /**
      * Sets up scenario for testing
@@ -83,7 +80,7 @@ public class TestLeaderboardActivity {
     public void testLeaderboardDisplay(){
 
         //Test All Players
-        Espresso.onView(withId(R.id.allPlayersButton)).perform(click());
+        Espresso.onView(withId(R.id.allPlayersButton)).perform(ViewActions.click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -95,7 +92,7 @@ public class TestLeaderboardActivity {
                 .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: All Players")));
 
         //Test Top Organizations
-        Espresso.onView(withId(R.id.orgsButton)).perform(click());
+        Espresso.onView(withId(R.id.orgsButton)).perform(ViewActions.click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -107,7 +104,7 @@ public class TestLeaderboardActivity {
                 .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: Top Clans")));
 
         //Test Top Players in clans
-        Espresso.onView(withId(R.id.myOrgButton)).perform(click());
+        Espresso.onView(withId(R.id.myOrgButton)).perform(ViewActions.click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -119,7 +116,7 @@ public class TestLeaderboardActivity {
                 .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: My Clan")));
 
         //Test Top in Friends list
-        Espresso.onView(withId(R.id.myFriendsButton)).perform(click());
+        Espresso.onView(withId(R.id.myFriendsButton)).perform(ViewActions.click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -140,11 +137,11 @@ public class TestLeaderboardActivity {
 
         Intents.init();
         //Find the back button and click it
-        Espresso.onView(withId(R.id.backButton)).perform(click());
+        Espresso.onView(withId(R.id.backButton)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
     }
