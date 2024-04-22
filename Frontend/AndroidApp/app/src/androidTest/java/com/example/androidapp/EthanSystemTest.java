@@ -13,6 +13,7 @@ import org.junit.runners.Suite;
         TestLoginSignupActivity.class,
         TestStatsActivity.class
 })
+
 public class EthanSystemTest {
     //Runs the individual page test files
 }
