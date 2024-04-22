@@ -1,4 +1,5 @@
 package com.example.androidapp;
+import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
@@ -9,6 +10,7 @@ import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
@@ -25,6 +27,10 @@ import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.allOf;
 import android.content.Intent;
 
+import com.example.androidapp.AdminActivity;
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.R;
+
 /**
  * Test file containing test cases for the AdminActivity, which include
  * Tests the user creation functionality
@@ -33,14 +39,14 @@ import android.content.Intent;
  * Tests the back button returns to the game menu
 
  */
-@RunWith(AndroidJUnit4ClassRunner.class)
+//@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
 public class TestAdminActivityUsers {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 1500;
+    private static int SIMULATION_DELAY_MS = 2000;
 
     /**
      * Sets up scenario for testing
@@ -110,7 +116,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Success: New user added")));
 
     }
@@ -121,7 +127,7 @@ public class TestAdminActivityUsers {
     //@Test
     public void testUserDeletion(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
 
 
         onView(withId(R.id.deleteUserButton)).perform(click());
@@ -134,7 +140,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Successfully deleted user")));
     }
 
@@ -144,14 +150,14 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserUpdateUsername(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {
         }
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.usernameChangeTextEntry)).perform(typeText("testCase2"));
 
         Espresso.closeSoftKeyboard();
@@ -165,11 +171,11 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
 
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.usernameChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.usernameChangeTextEntry)).perform(typeText("testCase"));
 
         Espresso.closeSoftKeyboard();
@@ -183,7 +189,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
     }
 
@@ -194,14 +200,14 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserUpdatePassword(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {
         }
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase2"));
 
         Espresso.closeSoftKeyboard();
@@ -215,11 +221,11 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
 
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.passwordChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.passwordChangeTextEntry)).perform(typeText("testCase"));
 
         Espresso.closeSoftKeyboard();
@@ -233,7 +239,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
     }
 
@@ -243,7 +249,7 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserUpdatePrivileges(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
@@ -265,7 +271,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
 
         // Perform actions to trigger the change
@@ -284,7 +290,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("User Successfully edited")));
     }
 
@@ -295,14 +301,14 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserClanChange(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {
         }
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
 
         Espresso.closeSoftKeyboard();
@@ -316,7 +322,7 @@ public class TestAdminActivityUsers {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Successfully edited user's organization")));
 
         Espresso.closeSoftKeyboard();
@@ -336,14 +342,14 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserClanLeave(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {
         }
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
 
         Espresso.closeSoftKeyboard();
@@ -364,7 +370,7 @@ public class TestAdminActivityUsers {
         } catch (InterruptedException ignored) {
         }
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
+        onView(withId(R.id.responseText))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Successfully edited user's organization")));
     }
 
@@ -375,15 +381,15 @@ public class TestAdminActivityUsers {
     public void testUserClanNavigation(){
         Intents.init();
         //Find the clans button and click it
-        Espresso.onView(withId(R.id.orgsButton)).perform(click());
+        onView(withId(R.id.orgsButton)).perform(click());
 
         // Check if its refreshing the admin activity
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(AdminActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(AdminActivity.class.getName()));
         Intents.release();
 
         //Check if a clan specific element is shown
-        Espresso.onView(ViewMatchers.withId(R.id.clanTextEntry)).check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
+        onView(withId(R.id.clanTextEntry)).check(ViewAssertions.matches(ViewMatchers.isDisplayed()));
 
     }
 
@@ -394,11 +400,11 @@ public class TestAdminActivityUsers {
     public void testBackButton(){
         Intents.init();
         //Find the back button and click it
-        Espresso.onView(withId(R.id.backButton)).perform(click());
+        onView(withId(R.id.backButton)).perform(click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
     }
 

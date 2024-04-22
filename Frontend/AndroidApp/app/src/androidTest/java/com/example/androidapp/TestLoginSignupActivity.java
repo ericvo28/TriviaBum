@@ -4,6 +4,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 
+import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.espresso.Espresso;
@@ -20,6 +21,11 @@ import androidx.test.espresso.intent.Intents;
 
 import static androidx.test.espresso.intent.Intents.intended;
 
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.LoginSignupActivity;
+import com.example.androidapp.MainActivity;
+import com.example.androidapp.R;
+
 /**
  * Tests cases for the LoginSignupActivity
  * Tests that the test user with correct credentials can be logged in and transfered to the game menu
@@ -27,7 +33,7 @@ import static androidx.test.espresso.intent.Intents.intended;
  * Tests that signing up as a new user will put you through to the game menu
  * Tests that the back button will bring you back to the main activity.
  */
-@RunWith(AndroidJUnit4ClassRunner.class)
+//@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
 public class TestLoginSignupActivity {
 
@@ -60,7 +66,7 @@ public class TestLoginSignupActivity {
 
 
         // Click on the login button
-            Espresso.onView(withId(R.id.Login_Button)).perform(ViewActions.click());
+            Espresso.onView(withId(R.id.Login_Button)).perform(click());
 
             // Put thread to sleep to allow volley to handle the request
             try {
@@ -70,7 +76,7 @@ public class TestLoginSignupActivity {
 
             // Check if its taking you to the game menu
             // Use Espresso Intents to verify that the correct intent has been sent
-            intended(hasComponent(GameMenuActivity.class.getName()));
+            intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
             Intents.release();
         }
 
@@ -90,7 +96,7 @@ public class TestLoginSignupActivity {
 
 
         // Click on the login button
-            Espresso.onView(withId(R.id.Login_Button)).perform(ViewActions.click());
+            Espresso.onView(withId(R.id.Login_Button)).perform(click());
 
             // Put thread to sleep to allow volley to handle the request
             try {
@@ -118,7 +124,7 @@ public class TestLoginSignupActivity {
 
 
         // Click on the login button
-        Espresso.onView(withId(R.id.Login_Button)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.Login_Button)).perform(click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -147,7 +153,7 @@ public class TestLoginSignupActivity {
 
 
         // Click on the signup button
-            Espresso.onView(withId(R.id.Signup_Button)).perform(ViewActions.click());
+            Espresso.onView(withId(R.id.Signup_Button)).perform(click());
 
             // Put thread to sleep to allow volley to handle the request
             try {
@@ -155,7 +161,7 @@ public class TestLoginSignupActivity {
             } catch (InterruptedException ignored) {}
             // Check if its taking you to the game menu
             // Use Espresso Intents to verify that the correct intent has been sent
-            intended(hasComponent(GameMenuActivity.class.getName()));
+            intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
             Intents.release();
 
     }
@@ -172,7 +178,7 @@ public class TestLoginSignupActivity {
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
     }
@@ -184,11 +190,11 @@ public class TestLoginSignupActivity {
         public void testBackButton(){
             Intents.init();
             //Find the back button and click it
-            Espresso.onView(withId(R.id.Back_Button1)).perform(ViewActions.click());
+            Espresso.onView(withId(R.id.Back_Button1)).perform(click());
 
             // Check if its taking you back to the game menu
             // Use Espresso Intents to verify that the correct intent has been sent
-            intended(hasComponent(MainActivity.class.getName()));
+            intended(IntentMatchers.hasComponent(MainActivity.class.getName()));
             Intents.release();
 
         }

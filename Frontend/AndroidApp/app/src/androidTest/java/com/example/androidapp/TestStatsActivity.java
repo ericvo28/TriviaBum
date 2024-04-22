@@ -3,21 +3,18 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
-import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.intent.Intents.intended;
 import android.content.Intent;
-
 
 
 /**
@@ -25,14 +22,14 @@ import android.content.Intent;
  * Tests that the user's stats are displayed and they can view the stats of their friends
  * Tests that the user is routed back to the game menu activity
  */
-@RunWith(AndroidJUnit4ClassRunner.class)
+//@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
 public class TestStatsActivity {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 1500;
+    private static int SIMULATION_DELAY_MS = 2000;
 
     /**
      * Sets up scenario for testing
@@ -86,7 +83,7 @@ public class TestStatsActivity {
     public void testStatsDisplay() {
 
         //Test All Players
-        Espresso.onView(withId(R.id.myStats)).perform(click());
+        Espresso.onView(withId(R.id.myStats)).perform(ViewActions.click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -106,7 +103,7 @@ public class TestStatsActivity {
     public void testFriendsStatsDisplay() {
 
         //Test All Players
-        Espresso.onView(withId(R.id.friendButton)).perform(click());
+        Espresso.onView(withId(R.id.friendButton)).perform(ViewActions.click());
 
         // Put thread to sleep to allow volley to handle the request
         try {
@@ -127,11 +124,11 @@ public class TestStatsActivity {
 
         Intents.init();
         //Find the back button and click it
-        Espresso.onView(withId(R.id.backButton)).perform(click());
+        Espresso.onView(withId(R.id.backButton)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
     }

@@ -1,4 +1,5 @@
 package com.example.androidapp;
+import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
@@ -15,6 +16,7 @@ import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
@@ -28,6 +30,9 @@ import static org.hamcrest.Matchers.allOf;
 import android.content.Intent;
 import android.view.View;
 
+import com.example.androidapp.AdminActivity;
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.R;
 
 
 /**
@@ -39,14 +44,14 @@ import android.view.View;
  * Tests editing a clan's name
  * Tests deleting a clan
  */
-@RunWith(AndroidJUnit4ClassRunner.class)
+//@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
 public class TestAdminActivityClans {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 1500;
+    private static int SIMULATION_DELAY_MS = 2000;
 
     /**
      * Sets up scenario for testing
@@ -106,11 +111,11 @@ public class TestAdminActivityClans {
 
         // Check if its refreshing the admin activity
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(AdminActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(AdminActivity.class.getName()));
         Intents.release();
 
         //Check if a clan specific element is shown
-        onView(ViewMatchers.withId(R.id.usernameTextEntry)).check(matches(isDisplayed()));
+        onView(withId(R.id.usernameTextEntry)).check(matches(isDisplayed()));
 
     }
 
@@ -133,8 +138,8 @@ public class TestAdminActivityClans {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan added")));
+        onView(withId(R.id.responseText))
+                .check(matches(ViewMatchers.withText("Success: Clan added")));
     }
 
     /**
@@ -143,14 +148,14 @@ public class TestAdminActivityClans {
     @Test
     public void testClanUpdate(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {
         }
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.clanChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.clanChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.clanChangeTextEntry)).perform(typeText("TestClanUpdate2"));
         Espresso.closeSoftKeyboard();
         onView(withId(R.id.clanChangeButton)).perform(click());
@@ -163,11 +168,11 @@ public class TestAdminActivityClans {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan name changed")));
+        onView(withId(R.id.responseText))
+                .check(matches(ViewMatchers.withText("Success: Clan name changed")));
 
         // Perform actions to trigger the change
-        Espresso.onView(withId(R.id.clanChangeTextEntry)).perform(ViewActions.clearText());
+        onView(withId(R.id.clanChangeTextEntry)).perform(ViewActions.clearText());
         onView(withId(R.id.clanChangeTextEntry)).perform(typeText("TestClanUpdate"));
         Espresso.closeSoftKeyboard();
         onView(withId(R.id.clanChangeButton)).perform(click());
@@ -180,8 +185,8 @@ public class TestAdminActivityClans {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan name changed")));
+        onView(withId(R.id.responseText))
+                .check(matches(ViewMatchers.withText("Success: Clan name changed")));
     }
 
     /**
@@ -190,7 +195,7 @@ public class TestAdminActivityClans {
     //@Test
     public void testClanDeletion(){
         onView(withId(R.id.configurations)).perform(click());
-        onData(allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
 
 
         onView(withId(R.id.clanDeleteButton)).perform(click());
@@ -203,8 +208,8 @@ public class TestAdminActivityClans {
 
         //test response
         // Check if the TextView displays the correct clan name set by default
-        Espresso.onView(withId(R.id.responseText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Success: Clan deleted")));
+        onView(withId(R.id.responseText))
+                .check(matches(ViewMatchers.withText("Success: Clan deleted")));
     }
 
     /**
@@ -218,7 +223,7 @@ public class TestAdminActivityClans {
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
     }
 
