@@ -130,7 +130,6 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
             }
         });
 
-
         btnSend.setOnClickListener(new View.OnClickListener() {
             /**
              * sends the message to the chat that the user sends.

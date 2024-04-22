@@ -2,9 +2,12 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="MainActivity">
+      <entry key="CarterSystemTest">
         <State />
       </entry>
+      <entry key="TestQuestionCreator">
+        <State />
+        </entry>
       <entry key="TestClanActivity">
         <State />
       </entry>
@@ -14,6 +17,12 @@
       <entry key="app">
         <State />
       </entry>
+      <entry key="testLoadingActivities()">
+        <State />
+      </entry>
+      <entry key="testWebSocketConnection()">
+        <State />
+        </entry>
       <entry key="testFriendStatsButton()">
         <State />
       </entry>

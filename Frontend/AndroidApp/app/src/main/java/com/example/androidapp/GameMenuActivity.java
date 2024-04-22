@@ -441,7 +441,7 @@ public class GameMenuActivity extends AppCompatActivity {
     /**
      * Method used to remove a friend from the friends list, using the search bar
      */
-    private void removeFriend(){
+    public void removeFriend(){
         String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/friends/" + username + "/" + usertoAdd.getText().toString();
 
         // Make a DELETE request using Volley to delete the question
@@ -479,7 +479,7 @@ public class GameMenuActivity extends AppCompatActivity {
     /**
      * Method for adding a friend to your friends list using the search bar.
      */
-    private void addFriend(){
+    public void addFriend(){
         String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/friends/" + username + "/" + usertoAdd.getText().toString();
 
         // Make a DELETE request using Volley to delete the question
@@ -518,7 +518,7 @@ public class GameMenuActivity extends AppCompatActivity {
      * Method used to load the friends list into a dropdown.
      * @param username - your username sent to the server using volley.
      */
-    private void getFriends(String username) {
+    public void getFriends(String username) {
 
         String apiUrl = "http://coms-309-041.class.las.iastate.edu:8080/friends/" + username;
 
@@ -550,7 +550,7 @@ public class GameMenuActivity extends AppCompatActivity {
                      */
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        Toast.makeText(GameMenuActivity.this, "Error fetching friends", Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(GameMenuActivity.this, "Error fetching friends", Toast.LENGTH_SHORT).show();
                         error.printStackTrace();
                     }
                 }
