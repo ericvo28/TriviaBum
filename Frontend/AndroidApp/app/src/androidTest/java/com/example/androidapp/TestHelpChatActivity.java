@@ -1,9 +1,9 @@
 package com.example.androidapp;
+import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
 import org.junit.Test;
-import org.junit.runner.RunWith;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
@@ -12,18 +12,23 @@ import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
-import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
+import static androidx.test.espresso.Espresso.onData;
+import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.intent.Intents.intended;
+import static org.hamcrest.CoreMatchers.instanceOf;
+import static org.hamcrest.CoreMatchers.is;
+
 import android.content.Intent;
 
 
-
 /**
- * Tests cases for the HelpChat Activity
+ * Tests cases for the HelpChatActivity
+ * Tests that the user can connect to a websocket, send, disconnect, and route back to main menu
  */
 //@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
@@ -38,7 +43,7 @@ public class TestHelpChatActivity {
      * Sets up scenario for testing
      */
     @Rule
-    public ActivityScenarioRule<StatsActivity> activityScenarioRule
+    public ActivityScenarioRule<HelpChatActivity> activityScenarioRule
             = new ActivityScenarioRule<>(intentStarter());
 
     /**
@@ -72,29 +77,46 @@ public class TestHelpChatActivity {
         }
         // Create an intent with the extra "playerObject"
         Intent intent = null;
-        intent = new Intent(ApplicationProvider.getApplicationContext(), StatsActivity.class);
+        intent = new Intent(ApplicationProvider.getApplicationContext(), HelpChatActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
-        intent.putExtra("statsObject", playerObject.toString());
-        intent.putExtra("routeTo", 0);
         return intent;
     }
 
+
     /**
-     * Tests that the back button will return you to the game menu
+     * Tests that the connect button has no errors when connecting over a websocket
+     * Tests that you can send a message over the websocket with no errors
+     * Tests that you can disconnect the web socket and return back to the game menu
      */
     @Test
-    public void testBackButton(){
-
+    public void testConnectSendDisconnectButton() {
         Intents.init();
-        //Find the back button and click it
+
+        Espresso.onView(withId(R.id.connectButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        onView(withId(R.id.socketMessage)).perform(typeText("Testing Message"));
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.sendButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
         Espresso.onView(withId(R.id.backButton)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
         intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
-
     }
-
 
 }

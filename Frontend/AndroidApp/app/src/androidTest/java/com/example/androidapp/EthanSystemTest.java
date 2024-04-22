@@ -7,6 +7,8 @@ import org.junit.runners.Suite;
         TestAccountSettingsActivity.class,
         TestAdminActivityClans.class,
         TestAdminActivityUsers.class,
+        TestClanActivity.class,
+        TestHelpChatActivity.class,
         TestLeaderboardActivity.class,
         TestLoginSignupActivity.class,
         TestStatsActivity.class
