@@ -69,12 +69,19 @@ public class TestGlobalChat {
 
     @Test
     public void testWebSocketConnection() {
-        // Assuming 'username' is set and visible on UI, and there's a TextView showing the WebSocket URI after connection attempt
-        String expectedUsername = "testUser"; // Ensure this is set in your Activity or through the UI before this test runs
+        String expectedUsername = "testUser";
         String expectedUri = "ws://coms-309-041.class.las.iastate.edu:8080/chat/" + expectedUsername;
 
-        // Perform a click on the connect button
         Espresso.onView(withId(R.id.bt1)).perform(click());
+        Espresso.onView(withId(R.id.scrollView));
+    }
+
+    @Test
+    public void testWebSocketDisconnect() {
+        String expectedUsername = "testUser";
+        String expectedUri = "ws://coms-309-041.class.las.iastate.edu:8080/chat/" + expectedUsername;
+
+        Espresso.onView(withId(R.id.bt3)).perform(click());
         Espresso.onView(withId(R.id.scrollView));
     }
 }

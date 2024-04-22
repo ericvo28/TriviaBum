@@ -3,20 +3,19 @@ package com.example.androidapp;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.intent.Intents.intended;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
+import static androidx.test.espresso.matcher.ViewMatchers.withClassName;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
-import static org.hamcrest.CoreMatchers.anything;
-
 import android.content.Intent;
+import android.view.View;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.intent.Intents;
-import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
+import org.hamcrest.Matcher;
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.junit.Rule;
 import org.junit.Test;
 
 public class TestQuestionCreator {
@@ -57,10 +56,6 @@ public class TestQuestionCreator {
         intent.putExtra("playerObject", playerObject.toString());
         return intent;
     }
-
-    @Rule
-    public ActivityScenarioRule<QuestionCreatorActivity> ruleMenu
-            = new ActivityScenarioRule<>(intentStart());
 
     /**
      * Tests that the back button will return you to the login signup

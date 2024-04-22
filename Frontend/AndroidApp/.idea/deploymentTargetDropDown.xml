@@ -2,10 +2,7 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="TestGameMenu">
-        <State />
-      </entry>
-      <entry key="TestMain">
+      <entry key="CarterSystemTest">
         <State />
       </entry>
       <entry key="TestQuestionCreator">
@@ -14,7 +11,7 @@
       <entry key="app">
         <State />
       </entry>
-      <entry key="testClansButton()">
+      <entry key="testLoadingActivities()">
         <State />
       </entry>
       <entry key="testWebSocketConnection()">

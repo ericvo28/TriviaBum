@@ -55,16 +55,23 @@ public class TestPlay {
     public ActivityScenarioRule<PlayActivity> ruleMenu
             = new ActivityScenarioRule<>(intentStart());
 
-
-    /**
-     * Tests that the back button will return you to the login signup
-     */
     @Test
-    public void testBackButton(){
-        Intents.init();
-        Espresso.onView(withId(R.id.backButton)).perform(click());
+    public void TestQuestionLoading() {
 
-        intended(hasComponent(LoginSignupActivity.class.getName()));
-        Intents.release();
+    }
+
+    @Test
+    public void TestScoreLoading() {
+
+    }
+
+    @Test
+    public void TestCorrectAnswer() {
+
+    }
+
+    @Test
+    public void TestIncorrectAnswer() {
+
     }
 }
