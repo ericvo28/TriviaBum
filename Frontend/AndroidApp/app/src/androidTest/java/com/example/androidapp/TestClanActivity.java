@@ -108,6 +108,8 @@ public class TestClanActivity {
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.sendButton)).perform(ViewActions.click());
+        Intents.release();
+
     }
     /**
      * Tests that the friends stats will send the user to the stats activity

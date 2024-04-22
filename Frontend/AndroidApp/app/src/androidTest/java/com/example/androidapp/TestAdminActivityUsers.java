@@ -150,6 +150,10 @@ public class TestAdminActivityUsers {
     @Test
     public void testUserUpdateUsername(){
         onView(withId(R.id.configurations)).perform(click());
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
         onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
         // Put thread to sleep to allow volley to handle the request
         try {
