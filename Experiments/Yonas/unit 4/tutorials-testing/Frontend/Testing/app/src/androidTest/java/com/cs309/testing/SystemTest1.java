@@ -2,7 +2,6 @@ package com.cs309.testing;
 
 import com.cs309.testing.View.MainActivity;
 
-import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;

@@ -16,4 +16,6 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
             "LIMIT 5")
     List<Organization> findTop5ByOrderByTotalCorrectDesc();
 
+    Organization findByOrgName(String orgName);
+
 }

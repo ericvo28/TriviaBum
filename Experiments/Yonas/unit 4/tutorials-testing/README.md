@@ -1,27 +1,72 @@
-SpringBoot version 3.1.4
-JAVA JDK version 11
-Android compileSdkVersion 31
-
-# Which files for system tests
+# Which files are system tests:
 
 #### Backend: `Backend->testing->src->test->java->myapp->TestingSystemTest.java`
 
 #### Frontend: `Testing->app->src->androidTest->java->com->cs309->testing->SystemTest.java`
 
-## Note
+**Note: in the example, the backend must be running for frontend tests to pass.**
 
-In the above example, the backend must be running for frontend tests to pass.
+[View the demos](./demo)
+
+----
+
+# Example Versions:
+```json:table
+{
+    "fields" : ["Android-Gradle", "Android-Gradle-Plugin", "Springboot"],
+    "items" : [
+        {
+            "Android-Gradle": "8.0", 
+            "Android-Gradle-Plugin": "8.0", 
+            "Springboot": "3.1.4"
+        }
+    ]
+}
+```
+
+----
+
+# Relevent Dependencies:
+```groovy
+// for Android
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'com.android.support.test:rules:1.0.2'
+    androidTestImplementation 'com.android.support.test:runner:1.0.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+```
+
+```xml
+// for Springboot
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured</artifactId>
+        <scope>test</scope>
+    </dependency>
+    <dependency>
+        <groupId>junit</groupId>
+        <artifactId>junit</artifactId>
+        <version>4.13.2</version>
+        <scope>test</scope>
+    </dependency>
+```
+
+----
 
 # Frontend Coverage Report
 
 1. add to your `build.gradle(Module: app)` (inside buildTypes)
-```
+```groovy
 debug{
     testCoverageEnabled true
 }
 ```
 so that it looks like this 
-```
+```groovy
  buildTypes {
     debug{
         testCoverageEnabled true
