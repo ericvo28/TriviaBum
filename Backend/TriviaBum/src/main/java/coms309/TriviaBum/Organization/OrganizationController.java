@@ -79,7 +79,7 @@ public class OrganizationController {
         if (organization != null) {
             return organization.getUsers();
         } else {
-            return null; // Handle the case where the organization with the given ID does not exist
+            return null;
         }
     }
 
