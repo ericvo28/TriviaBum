@@ -2,19 +2,22 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="TestCredits">
+      <entry key="CarterSystemTest">
         <State />
       </entry>
-      <entry key="TestPlay">
+      <entry key="TestGlobalChat">
         <State />
       </entry>
-      <entry key="TestWebsockets()">
-        <State />
-      </entry>
-      <entry key="Testfetchquestion()">
+      <entry key="TestQuestionCreator">
         <State />
       </entry>
       <entry key="app">
+        <State />
+      </entry>
+      <entry key="testSaveQuestion()">
+        <State />
+      </entry>
+      <entry key="testWebSocketConnection()">
         <State />
       </entry>
     </value>

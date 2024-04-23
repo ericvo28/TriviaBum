@@ -550,7 +550,7 @@ public class GameMenuActivity extends AppCompatActivity {
                      */
                     @Override
                     public void onErrorResponse(VolleyError error) {
-                        //Toast.makeText(GameMenuActivity.this, "Error fetching friends", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(GameMenuActivity.this, "Error fetching friends", Toast.LENGTH_SHORT).show();
                         error.printStackTrace();
                     }
                 }

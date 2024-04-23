@@ -1,5 +1,6 @@
 package com.example.androidapp;
 
+import static android.widget.Toast.makeText;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.intent.Intents.intended;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
@@ -8,14 +9,19 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
 import android.content.Intent;
 import android.view.View;
+import android.widget.Toast.*;
+import android.widget.Toast;
 
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
+import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.intent.Intents;
+import androidx.test.espresso.intent.rule.IntentsTestRule;
 
 import org.hamcrest.Matcher;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.junit.Rule;
 import org.junit.Test;
 
 public class TestQuestionCreator {
@@ -25,44 +31,54 @@ public class TestQuestionCreator {
      */
     private static int SIMULATION_DELAY_MS = 1500;
 
-    private Intent intentStart() {
+    @Rule
+    public IntentsTestRule<QuestionCreatorActivity> intentsTestRule = new IntentsTestRule<>(QuestionCreatorActivity.class, true, false);
 
-        JSONObject playerObject;
-        try {
-            playerObject = new JSONObject("{\n" +
-                    "    \"organization\": {\n" +
-                    "        \"user\": [],\n" +
-                    "        \"orgName\": \"default\",\n" +
-                    "        \"id\": 8\n" +
-                    "    },\n" +
-                    "    \"playerId\": 501,\n" +
-                    "    \"playerUsername\": \"testCaseCreator\",\n" +
-                    "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
-                    "    \"totalQuestions\": 0,\n" +
-                    "    \"totalCorrect\": 0,\n" +
-                    "    \"currentStreak\": 0,\n" +
-                    "    \"longestStreak\": 0,\n" +
-                    "    \"correctRatio\": 0.0,\n" +
-                    "    \"friendlist\": \"testCaseFriend\",\n" +
-                    "    \"admin\": 0,\n" +
-                    "    \"questionMaster\": 1\n" +
-                    "}");
-        } catch (JSONException e) {
-            return new Intent();
+    @Rule
+    public IntentsTestRule<MultipleChoiceActivity> multipleChoiceIntentsTestRule = new IntentsTestRule<>(MultipleChoiceActivity.class, true, false);
+
+    @Rule
+    public IntentsTestRule<SelectQuestionsActivity> selectQuestionsIntentsTestRule = new IntentsTestRule<>(SelectQuestionsActivity.class, true, false);
+
+    @Rule
+    public IntentsTestRule<TrueFalseActivity> trueFalseIntentsTestRule = new IntentsTestRule<>(TrueFalseActivity.class, true, false);
+
+    @Rule
+    public IntentsTestRule<FillBlankActivity> fillBlankIntentsTestRule = new IntentsTestRule<>(FillBlankActivity.class, true, false);
+
+    private void launchWithFakePlayer(Class activityClass) throws Exception {
+        JSONObject fakePlayer = new JSONObject();
+        fakePlayer.put("playerUsername", "testUser");
+        fakePlayer.put("totalQuestions", 0);
+        fakePlayer.put("totalCorrect", 0);
+        fakePlayer.put("currentStreak", 0);
+        fakePlayer.put("longestStreak", 0);
+        fakePlayer.put("questionMaster", 1);
+
+        Intent intent = new Intent();
+        intent.putExtra("isGuest", false);
+        intent.putExtra("playerObject", fakePlayer.toString());
+
+        if (activityClass == QuestionCreatorActivity.class) {
+            intentsTestRule.launchActivity(intent);
+        } else if (activityClass == MultipleChoiceActivity.class) {
+            multipleChoiceIntentsTestRule.launchActivity(intent);
+        }  else if (activityClass == SelectQuestionsActivity.class) {
+            selectQuestionsIntentsTestRule.launchActivity(intent);
+        } else if (activityClass == TrueFalseActivity.class) {
+            trueFalseIntentsTestRule.launchActivity(intent);
+        } else if (activityClass == FillBlankActivity.class) {
+            fillBlankIntentsTestRule.launchActivity(intent);
         }
-        // Create an intent with the extra "playerObject"
-        Intent intent = null;
-        intent = new Intent(ApplicationProvider.getApplicationContext(), QuestionCreatorActivity.class);
-        intent.putExtra("playerObject", playerObject.toString());
-        return intent;
     }
 
     /**
      * Tests that the back button will return you to the login signup
      */
     @Test
-    public void testBackButton(){
-        Intents.init();
+    public void testBackButton() throws Exception {
+        launchWithFakePlayer(QuestionCreatorActivity.class);
+
         Espresso.onView(withId(R.id.backButton)).perform(click());
 
         try {
@@ -70,6 +86,160 @@ public class TestQuestionCreator {
         } catch (InterruptedException ignored) {}
 
         intended(hasComponent(GameMenuActivity.class.getName()));
-        Intents.release();
+    }
+
+    @Test
+    public void testSaveMultiQuestion() throws Exception {
+        launchWithFakePlayer(MultipleChoiceActivity.class);
+
+        // Input some data into the EditTexts
+        Espresso.onView(withId(R.id.editTextQuestion))
+                .perform(ViewActions.typeText("What is the capital of France?"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("Paris"), ViewActions.closeSoftKeyboard());
+
+        Espresso.onView(withId(R.id.editButton)).perform(click());
+
+    }
+
+    @Test
+    public void testEditMultiQuestion() throws Exception {
+        launchWithFakePlayer(MultipleChoiceActivity.class);
+
+        Espresso.onView(withId(R.id.editquestionid))
+                .perform(ViewActions.typeText("123"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("Sun"), ViewActions.closeSoftKeyboard());
+
+        // Click the edit button
+        Espresso.onView(withId(R.id.editButton)).perform(click());
+    }
+
+    @Test
+    public void testNavigateBackFromMultipleChoice() throws Exception {
+        launchWithFakePlayer(MultipleChoiceActivity.class);
+
+        Espresso.onView(withId(R.id.backButton)).perform(click());
+        intended(hasComponent(QuestionCreatorActivity.class.getName()));
+    }
+
+    @Test
+    public void testNavigateBackFromSelect() throws Exception {
+        launchWithFakePlayer(SelectQuestionsActivity.class);
+
+        Espresso.onView(withId(R.id.backButton)).perform(click());
+        intended(hasComponent(QuestionCreatorActivity.class.getName()));
+    }
+
+    @Test
+    public void testNavigateBackFromTrueFalse() throws Exception {
+        launchWithFakePlayer(TrueFalseActivity.class);
+
+        Espresso.onView(withId(R.id.backButton)).perform(click());
+        intended(hasComponent(QuestionCreatorActivity.class.getName()));
+    }
+
+    @Test
+    public void testNavigateBackFromFillBlank() throws Exception {
+        launchWithFakePlayer(FillBlankActivity.class);
+
+        Espresso.onView(withId(R.id.backButton)).perform(click());
+        intended(hasComponent(QuestionCreatorActivity.class.getName()));
+    }
+
+    @Test
+    public void testSaveQuestionWithCheckboxes() throws Exception {
+        launchWithFakePlayer(SelectQuestionsActivity.class);
+
+        // Input data into the EditTexts
+        Espresso.onView(withId(R.id.editTextQuestion))
+                .perform(ViewActions.typeText("What is the largest planet?"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("Jupiter"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextIncorrect1))
+                .perform(ViewActions.typeText("Mars"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextIncorrect2))
+                .perform(ViewActions.typeText("Earth"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextIncorrect3))
+                .perform(ViewActions.typeText("Venus"), ViewActions.closeSoftKeyboard());
+
+        // Interact with checkboxes
+        Espresso.onView(withId(R.id.checkboxOption1)).perform(click());
+        Espresso.onView(withId(R.id.checkboxOption3)).perform(click());
+
+        // Click the save button
+        Espresso.onView(withId(R.id.buttonSave)).perform(click());
+
+    }
+
+    @Test
+    public void testEditSelectQuestion() throws Exception {
+        launchWithFakePlayer(SelectQuestionsActivity.class);
+
+        Espresso.onView(withId(R.id.editquestionid))
+                .perform(ViewActions.typeText("123"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("Sun"), ViewActions.closeSoftKeyboard());
+
+        // Click the edit button
+        Espresso.onView(withId(R.id.editButton)).perform(click());
+    }
+
+    @Test
+    public void testSaveTrueFalseQuestion() throws Exception {
+        launchWithFakePlayer(TrueFalseActivity.class);
+
+        // Input data into the EditTexts
+        Espresso.onView(withId(R.id.editTextQuestion))
+                .perform(ViewActions.typeText("Is the Earth flat?"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("No"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextIncorrect1))
+                .perform(ViewActions.typeText("Yes"), ViewActions.closeSoftKeyboard());
+
+        // Click the save button
+        Espresso.onView(withId(R.id.buttonSave)).perform(click());
+    }
+
+    @Test
+    public void testEditTrueFalseQuestion() throws Exception {
+        launchWithFakePlayer(TrueFalseActivity.class);
+
+        // Assume a question ID is already loaded for editing
+        Espresso.onView(withId(R.id.editquestionid))
+                .perform(ViewActions.typeText("123"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("Yes"), ViewActions.closeSoftKeyboard());
+
+        // Click the edit button
+        Espresso.onView(withId(R.id.editButton)).perform(click());
+    }
+
+    @Test
+    public void testSaveFillBlankQuestion() throws Exception {
+        launchWithFakePlayer(FillBlankActivity.class);
+
+        // Input data into the EditTexts
+        Espresso.onView(withId(R.id.editTextQuestion))
+                .perform(ViewActions.typeText("Complete the phrase: Better late than ___."), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("never"), ViewActions.closeSoftKeyboard());
+
+        // Click the save button
+        Espresso.onView(withId(R.id.buttonSave)).perform(click());
+    }
+
+    @Test
+    public void testEditFillBlankQuestion() throws Exception {
+        launchWithFakePlayer(FillBlankActivity.class);
+
+        // Assume an ID is preloaded for editing
+        Espresso.onView(withId(R.id.editquestionid))
+                .perform(ViewActions.typeText("321"), ViewActions.closeSoftKeyboard());
+        Espresso.onView(withId(R.id.editTextCorrect))
+                .perform(ViewActions.typeText("always"), ViewActions.closeSoftKeyboard());
+
+        // Click the edit button
+        Espresso.onView(withId(R.id.editButton)).perform(click());
     }
 }
