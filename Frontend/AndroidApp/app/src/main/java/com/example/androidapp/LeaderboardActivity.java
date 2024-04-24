@@ -110,7 +110,7 @@ public class LeaderboardActivity extends AppCompatActivity{
             }
         });
 
-        allPlayersButton.setOnClickListener(new View.OnClickListener() {
+        friendsButton.setOnClickListener(new View.OnClickListener() {
             /**
              * Updates the leaderboard to display the top scoring players of the user and their friends
              *
@@ -119,7 +119,7 @@ public class LeaderboardActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 try {
-                    getTopFriends(playerObject.getInt("playerId"));
+                    getTopFriends(playerObject.getString("playerUsername"));
                 } catch (JSONException e) {
                     errorBox.setText("Could not load leaderboard");
                 }
@@ -338,10 +338,10 @@ public class LeaderboardActivity extends AppCompatActivity{
     /**
      * The Get request to get a JSON Array of the top scoring 5 players of a user's friends and themself
      */
-    private void getTopFriends(int id){
+    private void getTopFriends(String username) throws JSONException {
         JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(
                 Request.Method.GET,
-                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/friends" + id,
+                "http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/friends/" + username,
                 null,
                 new Response.Listener<JSONArray>() {
                     /**

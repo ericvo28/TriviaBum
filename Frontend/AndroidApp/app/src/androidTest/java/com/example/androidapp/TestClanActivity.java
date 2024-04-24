@@ -114,7 +114,7 @@ public class TestClanActivity {
     /**
      * Tests that the friends stats will send the user to the stats activity
      */
-    //@Test
+    @Test
     public void testMemberStatsButton(){
 
         Intents.init();
