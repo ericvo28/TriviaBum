@@ -14,13 +14,23 @@ import androidx.test.espresso.Espresso;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.intent.rule.IntentsTestRule;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.LargeTest;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
 import org.junit.Test;
+import org.junit.runner.RunWith;
 
+@RunWith(AndroidJUnit4.class)
+@LargeTest
 public class TestCredits {
+
+    /**
+     * Holds the integer of milliseconds to wait in between each volley request
+     */
+    private static int SIMULATION_DELAY_MS = 1500;
 
     @Rule
     public ActivityScenarioRule<CreditsActivity> ruleMenu = new ActivityScenarioRule<>(CreditsActivity.class);
@@ -32,6 +42,11 @@ public class TestCredits {
     public void testCreditsButton(){
         Intents.init();
       Espresso.onView(withId(R.id.credits_back_button)).perform(click());
+
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
+
       intended(hasComponent(MainActivity.class.getName()));
       Intents.release();
     }

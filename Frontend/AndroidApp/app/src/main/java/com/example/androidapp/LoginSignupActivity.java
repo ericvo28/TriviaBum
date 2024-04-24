@@ -55,6 +55,8 @@ public class LoginSignupActivity extends AppCompatActivity {
      */
     private RequestQueue requestQueue;
 
+    private static TextView Title;
+
 
     /**
      * The creation and binding of xml design elements to manage buttons and text boxes
@@ -68,6 +70,11 @@ public class LoginSignupActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_loginsignup);
+
+        Title = (TextView) findViewById(R.id.Title_Text);
+
+        int backgroundColor = uiDesign.applyRandomBackgroundColor(this);
+        uiDesign.loadTitleAnimation(Title, backgroundColor);
 
         Button loginButton = (Button) findViewById(R.id.Login_Button);
         Button signupButton = (Button) findViewById(R.id.Signup_Button);

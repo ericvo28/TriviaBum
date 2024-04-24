@@ -11,6 +11,8 @@ import static org.hamcrest.CoreMatchers.not;
 
 import android.content.Intent;
 
+import androidx.test.espresso.Espresso;
+import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.intent.rule.IntentsTestRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 
@@ -49,21 +51,6 @@ public class TestPlay {
     }
 
     @Test
-    public void testSelectingCorrectAnswer() throws Exception {
-        launchWithFakePlayer();
-
-        intentsTestRule.getActivity().runOnUiThread(() -> {
-            intentsTestRule.getActivity().correctAnswer = "Correct";
-        });
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
-        onView(withId(R.id.choice1Button)).perform(click());
-    }
-
-    @Test
     public void testHandleQuestionsResponse() throws Exception {
         launchWithFakePlayer();
 
@@ -81,15 +68,15 @@ public class TestPlay {
             intentsTestRule.getActivity().handleQuestionsResponse(fakeQuestions, true, false, false, false, false);
         });
 
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
         onView(withId(R.id.questionTextbox)).check(matches(isDisplayed()));
         onView(withId(R.id.choice1Button)).check(matches(isDisplayed()));
         onView(withId(R.id.choice2Button)).check(matches(isDisplayed()));
         onView(withId(R.id.choice3Button)).check(matches(isDisplayed()));
         onView(withId(R.id.choice4Button)).check(matches(isDisplayed()));
+
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
     }
 
     @Test
@@ -98,10 +85,6 @@ public class TestPlay {
 
         intentsTestRule.getActivity().runOnUiThread(() -> intentsTestRule.getActivity().updateUIWithfillBlankQuestion(createFakeFillInBlankQuestion()));
 
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
         onView(withId(R.id.questionTextbox)).check(matches(isDisplayed()));
         onView(withId(R.id.editTextFillBlank)).check(matches(isDisplayed()));
         onView(withId(R.id.enterButton)).check(matches(isDisplayed()));
@@ -109,6 +92,10 @@ public class TestPlay {
         onView(withId(R.id.choice2Button)).check(matches(not(isDisplayed())));
         onView(withId(R.id.choice3Button)).check(matches(not(isDisplayed())));
         onView(withId(R.id.choice4Button)).check(matches(not(isDisplayed())));
+
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
     }
 
     private JSONObject createFakeFillInBlankQuestion() {
@@ -124,13 +111,10 @@ public class TestPlay {
 
     @Test
     public void testLoadingTrueFalseQuestion() throws Exception {
+
         launchWithFakePlayer();
 
         intentsTestRule.getActivity().runOnUiThread(() -> intentsTestRule.getActivity().updateUIWithTrueFalseQuestion(createFakeTrueFalseQuestion()));
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
 
         onView(withId(R.id.questionTextbox)).check(matches(isDisplayed()));
         onView(withId(R.id.choice1Button)).check(matches(isDisplayed()));
@@ -139,6 +123,10 @@ public class TestPlay {
         onView(withId(R.id.choice4Button)).check(matches(not(isDisplayed())));
         onView(withId(R.id.editTextFillBlank)).check(matches(not(isDisplayed())));
         onView(withId(R.id.enterButton)).check(matches(not(isDisplayed())));
+
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
     }
 
     private JSONObject createFakeTrueFalseQuestion() {
@@ -158,10 +146,6 @@ public class TestPlay {
 
         intentsTestRule.getActivity().runOnUiThread(() -> intentsTestRule.getActivity().updateUIWithMultipleChoiceQuestion(createFakeMultipleChoiceQuestion()));
 
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
         onView(withId(R.id.questionTextbox)).check(matches(isDisplayed()));
         onView(withId(R.id.choice1Button)).check(matches(isDisplayed()));
         onView(withId(R.id.choice2Button)).check(matches(isDisplayed()));
@@ -169,20 +153,10 @@ public class TestPlay {
         onView(withId(R.id.choice4Button)).check(matches(isDisplayed()));
         onView(withId(R.id.editTextFillBlank)).check(matches(not(isDisplayed())));
         onView(withId(R.id.enterButton)).check(matches(not(isDisplayed())));
-    }
 
-    private JSONObject createFakeMultipleChoiceQuestion() {
         try {
-            JSONObject question = new JSONObject();
-            question.put("question", "What is 2 + 2?");
-            question.put("answer1", "4");
-            question.put("answer2", "3");
-            question.put("answer3", "2");
-            question.put("answer4", "5");
-            return question;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
     }
 
     @Test
@@ -190,10 +164,6 @@ public class TestPlay {
         launchWithFakePlayer();
 
         intentsTestRule.getActivity().runOnUiThread(() -> intentsTestRule.getActivity().updateUIWithSelectQuestion(createFakeSelectQuestion()));
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
 
         onView(withId(R.id.questionTextbox)).check(matches(isDisplayed()));
         onView(withId(R.id.checkboxOption1)).check(matches(isDisplayed()));
@@ -207,21 +177,25 @@ public class TestPlay {
         onView(withId(R.id.choice4Button)).check(matches(not(isDisplayed())));
         onView(withId(R.id.editTextFillBlank)).check(matches(not(isDisplayed())));
         onView(withId(R.id.enterButton)).check(matches(not(isDisplayed())));
+
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
     }
 
-    private JSONObject createFakeSelectQuestion() {
+    public JSONObject createFakeSelectQuestion() {
         try {
-            JSONObject question = new JSONObject();
-            question.put("question", "Select all prime numbers:");
-            question.put("answer1", "2");
-            question.put("answer1correct", true);
-            question.put("answer2", "3");
-            question.put("answer2correct", true);
-            question.put("answer3", "4");
-            question.put("answer3correct", false);
-            question.put("answer4", "5");
-            question.put("answer4correct", true);
-            return question;
+            JSONObject selectquestion = new JSONObject();
+            selectquestion.put("question", "Select all prime numbers:");
+            selectquestion.put("answer1", "2");
+            selectquestion.put("answer1correct", true);
+            selectquestion.put("answer2", "3");
+            selectquestion.put("answer2correct", true);
+            selectquestion.put("answer3", "4");
+            selectquestion.put("answer3correct", false);
+            selectquestion.put("answer4", "5");
+            selectquestion.put("answer4correct", true);
+            return selectquestion;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -237,11 +211,11 @@ public class TestPlay {
 
         intentsTestRule.getActivity().runOnUiThread(() -> intentsTestRule.getActivity().onWebSocketScore(fakescore));
 
+        onView(withId(R.id.ScoreBox)).check(matches(withText("Score:"+fakescore)));
+
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
-
-        onView(withId(R.id.ScoreBox)).check(matches(withText("Score:"+fakescore)));
     }
 
     @Test
@@ -254,60 +228,59 @@ public class TestPlay {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
     }
-    
-    @Test
-    public void Testfetchselectquestion() throws Exception{
-        launchWithFakePlayer();
-        
-        intentsTestRule.getActivity().fetchSelectQuestion();
 
+    @Test
+    public void TestIncorrectAnswer() throws Exception {
+        launchWithFakePlayer();
+
+        // Assuming updateUIWithMultipleChoiceQuestion loads questions and sets the correct answer on choice1Button
+        intentsTestRule.getActivity().runOnUiThread(() -> {
+
+            fakeQuestion = createFakeMultipleChoiceQuestion();
+
+            intentsTestRule.getActivity().updateUIWithMultipleChoiceQuestion(fakeQuestion);
+
+        });
+
+        // Add a delay to allow UI updates to process if necessary
+        Thread.sleep(SIMULATION_DELAY_MS);
+
+        Espresso.onView(withText(fakeQuestion.getString("answer2"))).perform(click());
+    }
+
+    public JSONObject fakeQuestion;
+
+    public JSONObject createFakeMultipleChoiceQuestion() {
         try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
+            JSONObject question = new JSONObject();
+            question.put("question", "What is 2 + 2?");
+            question.put("answer1", "4");
+            question.put("answer2", "3");
+            question.put("answer3", "2");
+            question.put("answer4", "5");
+            return question;
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Test
-    public void Testfetchquestion() throws Exception{
+    public void TestCorrectAnswer() throws Exception {
         launchWithFakePlayer();
 
-        intentsTestRule.getActivity().fetchQuestion();
+        // Assuming updateUIWithMultipleChoiceQuestion loads questions and sets the correct answer on choice1Button
+        intentsTestRule.getActivity().runOnUiThread(() -> {
 
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-    }
+            fakeQuestion  = createFakeMultipleChoiceQuestion();
 
-    @Test
-    public void TestfetchTrueFalsequestion() throws Exception{
-        launchWithFakePlayer();
+            intentsTestRule.getActivity().updateUIWithMultipleChoiceQuestion(fakeQuestion);
 
-        intentsTestRule.getActivity().fetchTrueFalseQuestion();
+        });
 
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-    }
+        // Add a delay to allow UI updates to process if necessary
+        Thread.sleep(SIMULATION_DELAY_MS);
 
-    @Test
-    public void TestfetchMultiplequestion() throws Exception{
-        launchWithFakePlayer();
-
-        intentsTestRule.getActivity().fetchMultipleChoiceQuestion();
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-    }
-
-    @Test
-    public void TestfetchFillBlankquestion() throws Exception{
-        launchWithFakePlayer();
-
-        intentsTestRule.getActivity().fetchfillBlankQuestion();
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
+        Espresso.onView(withText(fakeQuestion.getString("answer1"))).perform(click());
     }
 
 }

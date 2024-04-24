@@ -60,6 +60,7 @@ public class LeaderboardActivity extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_leaderboard);
+        uiDesign.applyRandomBackgroundColor(this);
         requestQueue = Volley.newRequestQueue(this);
         Button backButton = (Button) findViewById(R.id.backButton);
         Button orgsButton = (Button) findViewById(R.id.orgsButton);

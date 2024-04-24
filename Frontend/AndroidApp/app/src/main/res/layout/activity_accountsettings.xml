@@ -147,6 +147,4 @@
         android:text=""
         android:textSize="15sp" />
 
-
-
 </RelativeLayout>

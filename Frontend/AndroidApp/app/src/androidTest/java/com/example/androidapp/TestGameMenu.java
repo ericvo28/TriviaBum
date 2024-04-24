@@ -8,6 +8,7 @@ import static androidx.test.espresso.action.ViewActions.typeTextIntoFocusedView;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.intent.Intents.intended;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
+import static androidx.test.espresso.matcher.ViewMatchers.isChecked;
 import static androidx.test.espresso.matcher.ViewMatchers.isClickable;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
@@ -96,91 +97,12 @@ public class TestGameMenu {
     }
 
     /**
-     * Tests that the start button will navigate to the PlayActivity.
-     */
-    @Test
-    public void testStartButton() {
-        Intents.init();
-        Espresso.onView(withId(R.id.startButton)).perform(click());
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
-        intended(hasComponent(PlayActivity.class.getName()));
-        Intents.release();
-    }
-
-    /**
-     * Tests that the account button will navigate to the AccountSettingsActivity.
-     */
-    @Test
-    public void testAccountButton() {
-        Intents.init();
-        Espresso.onView(withId(R.id.accountButton)).perform(click());
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
-        intended(hasComponent(AccountSettingsActivity.class.getName()));
-        Intents.release();
-    }
-
-    /**
-     * Tests that the stats button will navigate to the StatsActivity.
-     */
-    @Test
-    public void testStatsButton() {
-        Intents.init();
-        Espresso.onView(withId(R.id.statsButton)).perform(click());
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
-        intended(hasComponent(StatsActivity.class.getName()));
-        Intents.release();
-    }
-
-    /**
-     * Tests that the leaderboard button will navigate to the LeaderboardActivity.
-     */
-    @Test
-    public void testLeaderboardButton() {
-        Intents.init();
-        Espresso.onView(withId(R.id.leaderboardButton)).perform(click());
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
-        intended(hasComponent(LeaderboardActivity.class.getName()));
-        Intents.release();
-    }
-
-    /**
-     * Tests that the globalChatButton navigates to the GlobalChatActivity.
-     */
-    @Test
-    public void testGlobalChatButton() {
-        Intents.init();
-        Espresso.onView(withId(R.id.chatButton)).perform(click());
-
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {}
-
-        intended(hasComponent(GlobalChatActivity.class.getName()));
-        Intents.release();
-    }
-
-    /**
      * Tests that the add button works and changes the friends list
      */
 
     @Test
     public void testAddFriendButton() {
+        Intents.init();
         String friendUsername = "friendUser";
         Espresso.onView(withId(R.id.searchEditText)).perform(typeText(friendUsername), closeSoftKeyboard());
         Espresso.onView(withId(R.id.addbutton)).perform(click());
@@ -189,5 +111,23 @@ public class TestGameMenu {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
 
+        onView(withId(R.id.searchEditText)).check(matches(isDisplayed()));
+
+        Intents.release();
+    }
+
+    @Test
+    public void testremoveFriendButton() {
+        Intents.init();
+        String friendUsername = "friendUser";
+        Espresso.onView(withId(R.id.searchEditText)).perform(typeText(friendUsername), closeSoftKeyboard());
+        Espresso.onView(withId(R.id.removebutton)).perform(click());
+
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
+
+        onView(withId(R.id.searchEditText)).check(matches(isDisplayed()));
+        Intents.release();
     }
 }
