@@ -46,12 +46,14 @@ public class LeaderboardController {
         User user = userRepository.findByPlayerUsername(username);
         List<User> topPlayers = userRepository.findByOrganizationIdOrderByCorrectRatioDesc((long) user.getOrganization().getId());
         List<User> filledTopPlayers = new ArrayList<>();
+        User nullUser = new User();
+        nullUser.setPlayerUsername("Not enough data");
 
         for (int i = 0; i < 5; i++) {
             if (i < topPlayers.size()) {
                 filledTopPlayers.add(topPlayers.get(i));
             } else {
-                filledTopPlayers.add(null); // Add null for remaining positions
+                filledTopPlayers.add(nullUser); // Add null for remaining positions
             }
         }
         return filledTopPlayers;
@@ -63,12 +65,13 @@ public class LeaderboardController {
 
         List<Organization> organizations = organizationRepository.findTop5ByOrderByTotalCorrectDesc();
         List<Organization> filledTopOrgs = new ArrayList<>();
-
+        Organization nullOrg = new Organization();
+        nullOrg.setOrgName("Not enough data");
         for (int i = 0; i < 5; i++) {
             if (i < organizations.size()) {
                 filledTopOrgs.add(organizations.get(i));
             } else {
-                filledTopOrgs.add(null); // Add null for remaining positions
+                filledTopOrgs.add(nullOrg); // Add null for remaining positions
             }
         }
         return filledTopOrgs;
@@ -78,6 +81,8 @@ public class LeaderboardController {
     @GetMapping(path = "leaderboard/top/friends/{username}")
     List<User> getTop5Friends(@PathVariable String username) {
         User user = userRepository.findByPlayerUsername(username);
+        User nullUser = new User();
+        nullUser.setPlayerUsername("Not enough data");
         if (user == null) {
             // Handle case where user doesn't exist
             return Collections.emptyList();
@@ -100,7 +105,7 @@ public class LeaderboardController {
         // Add null elements if needed
         int missingFriends = Math.max(0, 5 - userFriendsList.size());
         for (int i = 0; i < missingFriends; i++) {
-            userFriendsList.add(null);
+            userFriendsList.add(nullUser);
         }
 
         return userFriendsList;

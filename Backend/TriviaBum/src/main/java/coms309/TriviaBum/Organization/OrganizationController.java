@@ -2,6 +2,7 @@ package coms309.TriviaBum.Organization;
 
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Users.User;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -47,13 +48,16 @@ public class OrganizationController {
 
 
     @Operation(summary = "Method to update organization by orgId and org json object")
-    @PutMapping("organizations/{id}")
-    Optional<Organization> updateOrganization(@PathVariable Long id, @RequestBody Organization request){
-        if(organizationRepository.findById(id) == null){
+    @PutMapping("organizations/{id}/{newOrgName}")
+    Optional<Organization> updateOrganization(@PathVariable int id, @RequestBody Organization request, @PathVariable String newOrgName){
+        if(organizationRepository.findById((long)id) == null){
             return null;
         }
         organizationRepository.save(request);
-        return organizationRepository.findById(id);
+        Organization org = organizationRepository.findByOrgId(id);
+
+
+        return organizationRepository.findById((long) id);
     }
 
     @Operation(summary = "Method to delete organization by ID")
@@ -66,6 +70,17 @@ public class OrganizationController {
         organizationRepository.deleteById(id);
 
         return success;
+    }
+
+    @Operation(summary = "Method to get all users in organization")
+    @GetMapping(path = "organizations/{orgName}/users")
+    List<User> getUsersInOrg(@PathVariable String orgName) {
+        Organization organization = organizationRepository.findByOrgName(orgName);
+        if (organization != null) {
+            return organization.getUsers();
+        } else {
+            return null; // Handle the case where the organization with the given ID does not exist
+        }
     }
 
 
