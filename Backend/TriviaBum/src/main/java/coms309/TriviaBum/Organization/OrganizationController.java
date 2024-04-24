@@ -53,7 +53,7 @@ public class OrganizationController {
         if(organizationRepository.findById((long)id) == null){
             return null;
         }
-        Organization org = organizationRepository.findByOrgId(id);
+        Organization org = organizationRepository.findByOrgid(id);
         org.setOrgName(newOrgName);
 
 

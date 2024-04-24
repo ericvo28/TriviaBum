@@ -52,6 +52,10 @@ public class User {
 
     private String friendlist;
 
+    private String profilePictureURL;
+
+    private String userBio;
+
 
     public User(String username, String password) {
 
@@ -65,6 +69,7 @@ public class User {
         this.isAdmin = false;
         this.isQuestionMaster = false;
         this.friendlist = "";
+        this.userBio = "Edit your bio to share your status with your friends!";
 
 
 
