@@ -1,0 +1,193 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > TrueFalse</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Questions.TrueFalse</a>
+</div>
+
+<h1>Coverage Summary for Class: TrueFalse (coms309.TriviaBum.Questions.TrueFalse)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TrueFalse</td>
+<td class="coverageStat">
+  <span class="percent">
+    60%
+  </span>
+  <span class="absValue">
+    (6/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71.4%
+  </span>
+  <span class="absValue">
+    (10/14)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">TrueFalse$HibernateAccessOptimizer$t592irIw</td>
+  </tr>
+  <tr>
+    <td class="name">TrueFalse$HibernateInstantiator$DeMjHf9V</td>
+  </tr>
+  <tr>
+    <td class="name">TrueFalse$HibernateProxy$As6GbSPv</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    60%
+  </span>
+  <span class="absValue">
+    (6/10)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    71.4%
+  </span>
+  <span class="absValue">
+    (10/14)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Questions.TrueFalse;
+&nbsp;import coms309.TriviaBum.Questions.QuestionType;
+&nbsp;import jakarta.persistence.Entity;
+&nbsp;import jakarta.persistence.GeneratedValue;
+&nbsp;import jakarta.persistence.GenerationType;
+&nbsp;import jakarta.persistence.Id;
+&nbsp;
+&nbsp;
+&nbsp;@Entity
+&nbsp;public class TrueFalse{
+&nbsp;
+&nbsp;    @Id
+&nbsp;    @GeneratedValue(strategy = GenerationType.IDENTITY)
+&nbsp;    private int id;
+&nbsp;    QuestionType questionType;
+&nbsp;    String correctAnswer;
+&nbsp;    String incorrectAnswer;
+&nbsp;    String question;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor for the TrueFalse question object
+&nbsp;     * @param correctAnswer String containing the correct answer
+&nbsp;     * @param incorrectAnswer String containing the incorrect answer
+&nbsp;     * @param question String containing the question
+&nbsp;     */
+<b class="fc">&nbsp;    public TrueFalse(String correctAnswer, String incorrectAnswer, String question){</b>
+<b class="fc">&nbsp;        this.correctAnswer = correctAnswer;</b>
+<b class="fc">&nbsp;        this.incorrectAnswer = incorrectAnswer;</b>
+<b class="fc">&nbsp;        this.question = question;</b>
+<b class="fc">&nbsp;        this.questionType = QuestionType.TRUEFALSE;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+<b class="fc">&nbsp;    public TrueFalse() {</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    //GETTERS AND SETTERS BELOW
+&nbsp;
+&nbsp;    public void setId(int id) {
+<b class="nc">&nbsp;        this.id = id;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getId() {
+<b class="fc">&nbsp;        return id;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getCorrectAnswer() {
+<b class="fc">&nbsp;        return correctAnswer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setCorrectAnswer(String correctAnswer) {
+<b class="nc">&nbsp;        this.correctAnswer = correctAnswer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getIncorrectAnswer() {
+<b class="fc">&nbsp;        return incorrectAnswer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setIncorrectAnswer(String incorrectAnswer) {
+<b class="nc">&nbsp;        this.incorrectAnswer = incorrectAnswer;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getQuestion(){
+<b class="fc">&nbsp;        return question;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public void setQuestion(String question){
+<b class="nc">&nbsp;        this.question = question;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>

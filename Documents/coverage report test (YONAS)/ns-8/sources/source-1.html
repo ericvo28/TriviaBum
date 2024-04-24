@@ -1,0 +1,343 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > SelectController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Questions.Select</a>
+</div>
+
+<h1>Coverage Summary for Class: SelectController (coms309.TriviaBum.Questions.Select)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SelectController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (15/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65.5%
+  </span>
+  <span class="absValue">
+    (36/55)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">SelectController$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (15/15)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65.5%
+  </span>
+  <span class="absValue">
+    (36/55)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Questions.Select;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.SelectParser;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.SelectParserID;
+&nbsp;import io.swagger.v3.oas.annotations.Parameter;
+&nbsp;import jakarta.transaction.Transactional;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;
+&nbsp;@RestController
+&nbsp;//@Api(tags = &quot;Select Controller&quot;, description = &quot;Controller for multiple choice question objects&quot;)
+<b class="fc">&nbsp;public class SelectController{</b>
+&nbsp;    @Autowired
+&nbsp;    SelectRepository selectRepository;
+<b class="fc">&nbsp;    private final String success = &quot;{\&quot;message\&quot;:\&quot;success\&quot;}&quot;;</b>
+<b class="fc">&nbsp;    private final String failure = &quot;{\&quot;message\&quot;:\&quot;failure\&quot;}&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get all questions
+&nbsp;     * @return an array of all of the Select question objects
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method to get all questions&quot;)
+&nbsp;    @GetMapping(path = &quot;/select&quot;)
+&nbsp;    List&lt;SelectQ&gt; getAllQuestions(){
+<b class="fc">&nbsp;        return selectRepository.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get a certain Select question object
+&nbsp;     * @param id The ID of the question you are trying to find
+&nbsp;     * @return the Select object associated with the ID given
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method to get a certain Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/{id}&quot;)
+&nbsp;    SelectQ findById(@PathVariable Long id){
+<b class="fc">&nbsp;        return selectRepository.getReferenceById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the correct answer of a Select question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the correct answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the correct answer of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/getanswer1/{id}&quot;)
+&nbsp;    String getAnswer1(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the first incorrect answer of a Select question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the first incorrect answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the first incorrect answer of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/getanswer2/{id}&quot;)
+&nbsp;    String getAnswer2(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer2;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the second incorrect answer of a Select question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the second answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the second incorrect answer of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/getanswer3/{id}&quot;)
+&nbsp;    String getAnswer3(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer3;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the first third answer of a Select question object
+&nbsp;     * @param id the ID of the question you are trying to find
+&nbsp;     * @return returns the string of the third incorrect answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the third incorrect answer of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/getanswer4/{id}&quot;)
+&nbsp;    String getAnswer4(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer4;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this is a method used to get the question of a Select question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the question
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method to get the question of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/getquestion/{id}&quot;)
+&nbsp;    String getQuestion(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.question;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get the question of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/answer1boolean/{id}&quot;)
+&nbsp;    String getAnswer1Boolean(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.getAnswer1correct();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get the question of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/answer2boolean/{id}&quot;)
+&nbsp;    String getAnswer2Boolean(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.getAnswer2correct();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get the question of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/answer3boolean/{id}&quot;)
+&nbsp;    String getAnswer3Boolean(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.getAnswer3correct();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get the question of a Select question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/select/answer4boolean/{id}&quot;)
+&nbsp;    String getAnswer4Boolean(@PathVariable Long id){
+<b class="fc">&nbsp;        SelectQ temp = selectRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.getAnswer4correct();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this is a method used to delete a Select question object from its respective repository
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return a string based that reads either success or failure depending on if the delete task worked
+&nbsp;     */
+&nbsp;
+&nbsp;    @Transactional
+&nbsp;    @Operation(summary = &quot;Method used to delete a Select question object from its respective repository&quot;)
+&nbsp;    @DeleteMapping(path = &quot;/select/{id}&quot;)
+&nbsp;    String deleteSelect(@PathVariable Long id){
+<b class="fc">&nbsp;        selectRepository.deleteById(id);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to create a new Select question object
+&nbsp;     * @param question requests a parsed string that contains the question, correct answer, and 3 incorrect answers
+&nbsp;     *                 this is used with the SelectParser get the separate strings
+&nbsp;     * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
+&nbsp;     */
+&nbsp;    @Parameter(description = &quot;The field must contain an answer, followed by either &#39;true&#39; or &#39;false&#39; for 4 answers, &quot; +
+&nbsp;            &quot;then the question needs to follow. All of these must be seperated by &#39;%3A&#39;&quot;)
+&nbsp;    @Operation(summary = &quot;Method used to create a new Select question object&quot;)
+&nbsp;    @PostMapping(path = &quot;/select/create&quot;)
+&nbsp;    String createSelectRB(@RequestBody String question){
+<b class="fc">&nbsp;        SelectParser temp = new SelectParser(question);</b>
+<b class="fc">&nbsp;        SelectQ Select = new SelectQ(temp.getAnswer1(), temp.getAnswer2(), temp.getAnswer3(), temp.getAnswer4(),</b>
+<b class="fc">&nbsp;                 temp.getQuestion(), temp.getAnswer1correct(), temp.getAnswer2correct(), temp.getAnswer3correct(), temp.getAnswer4correct());</b>
+<b class="fc">&nbsp;        selectRepository.save(Select);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to edit an already existing Select question object
+&nbsp;     * @param question requests a parsed string that contains the question, correct answer, and 3 incorrect answers
+&nbsp;     *      *                 this is used with the SelectParser get the separate strings
+&nbsp;     * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
+&nbsp;     */
+&nbsp;
+&nbsp;    @Parameter(description = &quot;The field must contain the question id, correct answer, 3 inncorrect answers and the question in that order seperated by &#39;%3A&#39;&quot;)
+&nbsp;    @Operation(summary = &quot;Method used to edit an already existing Select question object&quot;)
+&nbsp;    @PutMapping(path = &quot;select/edit&quot;)
+&nbsp;    String editSelect(@RequestBody String question){
+&nbsp;        try {
+<b class="fc">&nbsp;            SelectParserID temp = new SelectParserID(question);</b>
+<b class="fc">&nbsp;            SelectQ old = selectRepository.getReferenceById((long)temp.getID());</b>
+<b class="fc">&nbsp;            if(temp.getAnswer1() != null){</b>
+<b class="fc">&nbsp;                old.setAnswer1(temp.getAnswer1());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer2().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setAnswer2(temp.getAnswer2());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer3().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setAnswer3(temp.getAnswer4());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer4().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setAnswer4(temp.getAnswer4());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getQuestion().isEmpty())) {</b>
+<b class="nc">&nbsp;                old.setQuestion(temp.getQuestion());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(temp.getAnswer1correct() != null) {</b>
+<b class="nc">&nbsp;                old.setAnswer1correct(temp.getAnswer1correct());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(temp.getAnswer2correct() != null) {</b>
+<b class="nc">&nbsp;                old.setAnswer2correct(temp.getAnswer2correct());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(temp.getAnswer3correct() != null) {</b>
+<b class="nc">&nbsp;                old.setAnswer3correct(temp.getAnswer3correct());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(temp.getAnswer4correct() != null) {</b>
+<b class="nc">&nbsp;                old.setAnswer4correct(temp.getAnswer4correct());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            selectRepository.save(old);</b>
+<b class="fc">&nbsp;        }catch(Exception e){</b>
+<b class="fc">&nbsp;            return failure;</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>
