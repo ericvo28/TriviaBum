@@ -1,0 +1,177 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > SelectParserID</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Helpers.Parsers</a>
+</div>
+
+<h1>Coverage Summary for Class: SelectParserID (coms309.TriviaBum.Helpers.Parsers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">SelectParserID</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    27.3%
+  </span>
+  <span class="absValue">
+    (3/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    65.2%
+  </span>
+  <span class="absValue">
+    (15/23)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Helpers.Parsers;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Questions.QuestionType;
+&nbsp;
+&nbsp;public class SelectParserID {
+&nbsp;
+&nbsp;    QuestionType questionType;
+&nbsp;    String ID;
+&nbsp;    String answer1;
+&nbsp;    String answer2;
+&nbsp;    String answer3;
+&nbsp;    String answer4;
+&nbsp;    String answer1correct;
+&nbsp;    String answer2correct;
+&nbsp;    String answer3correct;
+&nbsp;    String answer4correct;
+&nbsp;    String question;
+&nbsp;
+<b class="fc">&nbsp;    private String plus = &quot;+&quot;;</b>
+&nbsp;
+<b class="fc">&nbsp;    public SelectParserID(String s){</b>
+<b class="fc">&nbsp;        String[] tokens = s.split(&quot;%3A&quot;);</b>
+<b class="fc">&nbsp;        ID = tokens[0].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer1 = tokens[1].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer1correct = (tokens[2].replace(plus,&quot; &quot;));</b>
+<b class="fc">&nbsp;        answer2 = tokens[3].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer2correct = (tokens[4].replace(plus,&quot; &quot;));</b>
+<b class="fc">&nbsp;        answer3 = tokens[5].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer3correct = (tokens[6].replace(plus,&quot; &quot;));</b>
+<b class="fc">&nbsp;        answer4 = tokens[7].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer4correct = (tokens[8].replace(plus,&quot; &quot;));</b>
+<b class="fc">&nbsp;        question = tokens[9].replace(plus,&quot; &quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getID() {
+<b class="fc">&nbsp;        return Integer.parseInt(ID);</b>
+&nbsp;    }
+&nbsp;    public String getAnswer1() {
+<b class="fc">&nbsp;        return answer1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer2() {
+<b class="nc">&nbsp;        return answer2;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer3() {
+<b class="nc">&nbsp;        return answer3;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer4() {
+<b class="nc">&nbsp;        return answer4;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer1correct() {
+<b class="nc">&nbsp;        return answer1correct;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer2correct() {
+<b class="nc">&nbsp;        return answer2correct;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer3correct() {
+<b class="nc">&nbsp;        return answer3correct;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getAnswer4correct() {
+<b class="nc">&nbsp;        return answer4correct;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public String getQuestion() {
+<b class="nc">&nbsp;        return question;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>

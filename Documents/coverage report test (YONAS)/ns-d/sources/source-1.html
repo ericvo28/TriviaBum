@@ -1,0 +1,201 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > ClanSocket</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Websockets.ClanChat</a>
+</div>
+
+<h1>Coverage Summary for Class: ClanSocket (coms309.TriviaBum.Websockets.ClanChat)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ClanSocket</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    25%
+  </span>
+  <span class="absValue">
+    (2/8)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    14.3%
+  </span>
+  <span class="absValue">
+    (4/28)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Websockets.ClanChat;
+&nbsp;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Users.UserRepository;
+&nbsp;import jakarta.websocket.*;
+&nbsp;import jakarta.websocket.server.PathParam;
+&nbsp;import jakarta.websocket.server.ServerEndpoint;
+&nbsp;
+&nbsp;import org.slf4j.Logger;
+&nbsp;import org.slf4j.LoggerFactory;
+&nbsp;
+&nbsp;import java.io.IOException;
+&nbsp;import java.util.Hashtable;
+&nbsp;import java.util.Map;
+&nbsp;import java.util.LinkedList;
+&nbsp;import java.util.Queue;
+&nbsp;import java.util.concurrent.ConcurrentLinkedQueue;
+&nbsp;
+&nbsp;
+&nbsp;import jakarta.websocket.OnOpen;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.boot.autoconfigure.graphql.GraphQlProperties;
+&nbsp;import org.springframework.messaging.handler.annotation.MessageMapping;
+&nbsp;import org.springframework.messaging.handler.annotation.SendTo;
+&nbsp;import org.springframework.stereotype.Component;
+&nbsp;import org.springframework.web.socket.WebSocketSession;
+&nbsp;
+&nbsp;@ServerEndpoint(&quot;/clan/chat/{orgName}/{username}&quot;)
+&nbsp;@Component
+<b class="fc">&nbsp;public class ClanSocket {</b>
+&nbsp;
+<b class="fc">&nbsp;    private static Map&lt;Session, String&gt; sessionUsernameMap = new Hashtable&lt;&gt;();</b>
+&nbsp;
+<b class="fc">&nbsp;    private static Map&lt;String, Session&gt; usernameSessionMap = new Hashtable&lt;&gt;();</b>
+&nbsp;
+&nbsp;    private String orgName;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    // server side logger
+<b class="fc">&nbsp;    private static Logger logger = LoggerFactory.getLogger(ClanSocket.class);</b>
+&nbsp;
+&nbsp;
+&nbsp;    @OnOpen
+&nbsp;    public void OnOpen(Session session,@PathParam(&quot;orgName&quot;) String orgName, @PathParam(&quot;username&quot;) String username) throws IOException {
+&nbsp;
+<b class="nc">&nbsp;        logger.info(&quot;Entered into Open&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        sessionUsernameMap.put(session, username);</b>
+<b class="nc">&nbsp;        usernameSessionMap.put(username, session);</b>
+&nbsp;
+<b class="nc">&nbsp;        sendMessageToPArticularUser(username, &quot;Welcome to your clan&#39;s chat! &quot; + &#39;&quot;&#39; + orgName + &#39;&quot;&#39;);</b>
+<b class="nc">&nbsp;        broadcast(username + &quot; has entered the chat.&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @OnMessage
+&nbsp;    public void OnMessage(Session session, String message) throws IOException {
+<b class="nc">&nbsp;        logger.info(&quot;Entered into message: Got Message: &quot; + message);</b>
+<b class="nc">&nbsp;        String username = sessionUsernameMap.get(session);</b>
+<b class="nc">&nbsp;        broadcast(username + &quot;: &quot; + message);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @OnClose
+&nbsp;    public void OnClose(Session session) throws IOException {
+&nbsp;
+<b class="nc">&nbsp;        logger.info(&quot;Entered into Close&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        String username = sessionUsernameMap.get(session);</b>
+<b class="nc">&nbsp;        sessionUsernameMap.remove(session);</b>
+<b class="nc">&nbsp;        usernameSessionMap.remove(username);</b>
+&nbsp;
+<b class="nc">&nbsp;        String message = username + &quot; has left the chat.&quot;;</b>
+&nbsp;
+<b class="nc">&nbsp;        broadcast(message);</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    private void sendMessageToPArticularUser(String username, String message) {
+&nbsp;        try {
+<b class="nc">&nbsp;            usernameSessionMap.get(username).getBasicRemote().sendText(message);</b>
+<b class="nc">&nbsp;        } catch (IOException e) {</b>
+<b class="nc">&nbsp;            logger.info(&quot;Exception: &quot; + e.getMessage().toString());</b>
+<b class="nc">&nbsp;            e.printStackTrace();</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private static void broadcast(String message) {
+<b class="nc">&nbsp;        sessionUsernameMap.forEach((session, username) -&gt; {</b>
+&nbsp;            try {
+<b class="nc">&nbsp;                session.getBasicRemote().sendText(message);</b>
+<b class="nc">&nbsp;            } catch (IOException e) {</b>
+<b class="nc">&nbsp;                logger.info(&quot;[Broadcast Exception] &quot; + e.getMessage());</b>
+<b class="nc">&nbsp;            }</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>

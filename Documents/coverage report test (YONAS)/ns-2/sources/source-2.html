@@ -1,0 +1,148 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > Q1RequestParserID</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Helpers.Parsers</a>
+</div>
+
+<h1>Coverage Summary for Class: Q1RequestParserID (coms309.TriviaBum.Helpers.Parsers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Q1RequestParserID</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    75%
+  </span>
+  <span class="absValue">
+    (3/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    88.9%
+  </span>
+  <span class="absValue">
+    (8/9)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Helpers.Parsers;
+&nbsp;
+&nbsp;public class Q1RequestParserID {
+&nbsp;
+&nbsp;    private String answer1;
+&nbsp;    private String question;
+&nbsp;    private String ID;
+&nbsp;
+<b class="fc">&nbsp;    private String plus = &quot;+&quot;;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor for parser that works with questions with only 2 answers (DOES NOT HANDLE ID)
+&nbsp;     * @param s string parsed in specific format containing the correct answer, incorrect answer and question string
+&nbsp;     *          in that order. The different answers/questions need to be seperated with &quot;%3A&quot;
+&nbsp;     */
+<b class="fc">&nbsp;    public Q1RequestParserID(String s){</b>
+<b class="fc">&nbsp;        String[] tokens = s.split(&quot;%3A&quot;);</b>
+<b class="fc">&nbsp;        ID = tokens[0].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer1 = tokens[1].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        question = tokens[2].replace(plus,&quot; &quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the correct answer
+&nbsp;     * @return A string containing the correct answer
+&nbsp;     */
+&nbsp;    public String getAnswer1() {
+<b class="fc">&nbsp;        return answer1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the question
+&nbsp;     * @return A string that contains the question
+&nbsp;     */
+&nbsp;    public String getQuestion() {
+<b class="nc">&nbsp;        return question;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    public int getID() {
+<b class="fc">&nbsp;        return Integer.parseInt(ID);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>
