@@ -72,7 +72,7 @@ public class UserController {
         if (userRepository.findById(id) == null) {
             return null;
         }
-        if (request.getTotalCorrect() != 0) {
+        if (request.getTotalQuestions() != 0) {
             double totalCorrect = request.getTotalCorrect();
             double totalQuestions = request.getTotalQuestions();
 
