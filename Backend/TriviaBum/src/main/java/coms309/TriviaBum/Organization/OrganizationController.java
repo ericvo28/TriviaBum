@@ -49,12 +49,12 @@ public class OrganizationController {
 
     @Operation(summary = "Method to update organization by orgId and org json object")
     @PutMapping("organizations/{id}/{newOrgName}")
-    Optional<Organization> updateOrganization(@PathVariable int id, @RequestBody Organization request, @PathVariable String newOrgName){
+    Optional<Organization> updateOrganization(@PathVariable int id, @PathVariable String newOrgName){
         if(organizationRepository.findById((long)id) == null){
             return null;
         }
-        organizationRepository.save(request);
         Organization org = organizationRepository.findByOrgId(id);
+        org.setOrgName(newOrgName);
 
 
         return organizationRepository.findById((long) id);
