@@ -45,7 +45,7 @@ public class TestAccountSettingsActivity {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 5000;
+    private static int SIMULATION_DELAY_MS = 3500;
 
     /**
      * Sets up scenario for testing
@@ -63,19 +63,14 @@ public class TestAccountSettingsActivity {
         JSONObject playerObject;
         try {
             playerObject = new JSONObject("{\n" +
-                    "    \"organization\": {\n" +
-                    "        \"user\": [],\n" +
-                    "        \"orgName\": \"default\",\n" +
-                    "        \"id\": 6\n" +
-                    "    },\n" +
                     "    \"playerId\": 500,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
-                    "    \"totalQuestions\": 0,\n" +
-                    "    \"totalCorrect\": 0,\n" +
+                    "    \"totalQuestions\": 25,\n" +
+                    "    \"totalCorrect\": 50,\n" +
                     "    \"currentStreak\": 0,\n" +
-                    "    \"longestStreak\": 0,\n" +
-                    "    \"correctRatio\": 0.0,\n" +
+                    "    \"longestStreak\": 5,\n" +
+                    "    \"correctRatio\": 0.5,\n" +
                     "    \"friendlist\": \"testCaseFriend\",\n" +
                     "    \"admin\": 0,\n" +
                     "    \"questionMaster\": 0\n" +
@@ -216,6 +211,10 @@ public class TestAccountSettingsActivity {
      */
     @Test
     public void testClanMessage(){
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
 
         // Check if the TextView displays the correct clan name set by default
         Espresso.onView(withId(R.id.orgChangeText))

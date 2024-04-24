@@ -146,7 +146,6 @@
         android:layout_below="@id/clanDeleteButton"
         android:layout_centerHorizontal="true"
         android:text=""
-        android:textColor="#FF0000"
         android:textSize="20sp" />
 
 

@@ -258,7 +258,6 @@
         android:layout_below="@id/orgLeaveButton"
         android:layout_toEndOf="@id/deleteUserButton"
         android:text=""
-        android:textColor="#FF0000"
         android:textSize="20sp" />
 
 </RelativeLayout>

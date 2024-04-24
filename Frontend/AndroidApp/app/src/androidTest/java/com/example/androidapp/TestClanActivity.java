@@ -7,8 +7,10 @@ import org.junit.Test;
 import androidx.test.core.app.ApplicationProvider;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
+import androidx.test.espresso.assertion.ViewAssertions;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.intent.matcher.IntentMatchers;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
@@ -16,6 +18,7 @@ import static androidx.test.espresso.Espresso.onData;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.intent.Intents.intended;
 import static org.hamcrest.CoreMatchers.instanceOf;
@@ -53,19 +56,14 @@ public class TestClanActivity {
         JSONObject playerObject;
         try {
             playerObject = new JSONObject("{\n" +
-                    "    \"organization\": {\n" +
-                    "        \"user\": [],\n" +
-                    "        \"orgName\": \"default\",\n" +
-                    "        \"id\": 6\n" +
-                    "    },\n" +
                     "    \"playerId\": 500,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
-                    "    \"totalQuestions\": 0,\n" +
-                    "    \"totalCorrect\": 0,\n" +
+                    "    \"totalQuestions\": 25,\n" +
+                    "    \"totalCorrect\": 50,\n" +
                     "    \"currentStreak\": 0,\n" +
-                    "    \"longestStreak\": 0,\n" +
-                    "    \"correctRatio\": 0.0,\n" +
+                    "    \"longestStreak\": 5,\n" +
+                    "    \"correctRatio\": 0.5,\n" +
                     "    \"friendlist\": \"testCaseFriend\",\n" +
                     "    \"admin\": 0,\n" +
                     "    \"questionMaster\": 0\n" +
@@ -83,9 +81,8 @@ public class TestClanActivity {
     /**
      * Tests that the add friend button gives a successful response
      */
-    //@Test
+    @Test
     public void testFriendAddButton(){
-        Intents.init();
 
         onView(withId(R.id.usernameSpinner)).perform(click());
         onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
@@ -93,9 +90,10 @@ public class TestClanActivity {
         Espresso.onView(withId(R.id.friendButton)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
-        // Use Espresso Intents to verify that the correct intent has been sent
-        intended(IntentMatchers.hasComponent(StatsActivity.class.getName()));
-        Intents.release();
+        // Check if the TextView displays the correct clan name set by default
+        onView(withId(R.id.errorText))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Friend added")));
+
     }
 
     /**
@@ -103,12 +101,10 @@ public class TestClanActivity {
      */
     @Test
     public void testSendButton(){
-        Intents.init();
         onView(withId(R.id.chatTextEntry)).perform(typeText("Testing Message"));
         Espresso.closeSoftKeyboard();
 
         Espresso.onView(withId(R.id.sendButton)).perform(ViewActions.click());
-        Intents.release();
 
     }
     /**
@@ -126,7 +122,7 @@ public class TestClanActivity {
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(IntentMatchers.hasComponent(StatsActivity.class.getName()));
+        intended(hasComponent(StatsActivity.class.getName()));
         Intents.release();
 
     }
@@ -143,7 +139,7 @@ public class TestClanActivity {
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
+        intended(hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
     }

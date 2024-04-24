@@ -442,11 +442,11 @@ public class AdminActivity extends AppCompatActivity {
                         JSONObject org = objects.getJSONObject(spinner.getSelectedItemPosition());
                         int orgId = 0;
                         orgId = org.getInt("id");
-                        org.put("orgName", orgNameEntry.getText().toString());
+                        String orgName = orgNameEntry.getText().toString();
                         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
                                 Request.Method.PUT,
-                                "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + orgId,
-                                org,
+                                "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + orgId + "/" + orgName,
+                                null,
                                 new Response.Listener<JSONObject>() {
                                     /**
                                      * On a successful response, display the success message
@@ -490,7 +490,7 @@ public class AdminActivity extends AppCompatActivity {
                         id = org.getInt("id");
                     StringRequest request = new StringRequest(
                           Request.Method.DELETE,
-                            "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + id,
+                            "http://coms-309-041.class.las.iastate.edu:8080/organizations/" + id + "/" + objects.getJSONObject(configurationID).getString("orgName"),
                             new Response.Listener<String>() {
                                 /**
                                  * On a successful response, display the success message
