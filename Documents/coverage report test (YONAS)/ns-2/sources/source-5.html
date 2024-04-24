@@ -1,0 +1,170 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > Q4RequestParser</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Helpers.Parsers</a>
+</div>
+
+<h1>Coverage Summary for Class: Q4RequestParser (coms309.TriviaBum.Helpers.Parsers)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">Q4RequestParser</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (13/13)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Helpers.Parsers;
+&nbsp;
+&nbsp;public class Q4RequestParser {
+&nbsp;    private String answer1;
+&nbsp;    private String answer2;
+&nbsp;    private String answer3;
+&nbsp;    private String answer4;
+&nbsp;    private String question;
+&nbsp;
+<b class="fc">&nbsp;    private String plus = &quot;+&quot;;</b>
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Constructor for parser that works with questions with only 4 answers (DOES NOT HANDLE ID)
+&nbsp;     * @param s string parsed in specific format containing the correct answer, incorrect answers and question string
+&nbsp;     *          in that order. The different answers/questions need to be seperated with &quot;%3A&quot;. There should
+&nbsp;     *          be 1 correct answer given, 3 incorrect answers and 1 question in this string.
+&nbsp;     */
+<b class="fc">&nbsp;    public Q4RequestParser(String s){</b>
+<b class="fc">&nbsp;        String[] tokens = s.split(&quot;%3A&quot;);</b>
+<b class="fc">&nbsp;        answer1 = tokens[0].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer2 = tokens[1].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer3 = tokens[2].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        answer4 = tokens[3].replace(plus,&quot; &quot;);</b>
+<b class="fc">&nbsp;        question = tokens[4].replace(plus,&quot; &quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the correct answer
+&nbsp;     * @return A string containing the correct answer
+&nbsp;     */
+&nbsp;    public String getAnswer1() {
+<b class="fc">&nbsp;        return answer1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the first incorrect answer
+&nbsp;     * @return A string containing the first incorrect answer
+&nbsp;     */
+&nbsp;    public String getAnswer2() {
+<b class="fc">&nbsp;        return answer2;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the second incorrect answer
+&nbsp;     * @return A string containing the second incorrect answer
+&nbsp;     */
+&nbsp;    public String getAnswer3() {
+<b class="fc">&nbsp;        return answer3;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the third incorrect answer
+&nbsp;     * @return A string containing the third incorrect answer
+&nbsp;     */
+&nbsp;    public String getAnswer4() {
+<b class="fc">&nbsp;        return answer4;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get the question
+&nbsp;     * @return A string containing the question
+&nbsp;     */
+&nbsp;    public String getQuestion() {
+<b class="fc">&nbsp;        return question;</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>

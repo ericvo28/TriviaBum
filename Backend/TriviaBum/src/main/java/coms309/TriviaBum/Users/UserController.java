@@ -72,14 +72,12 @@ public class UserController {
         if (userRepository.findById(id) == null) {
             return null;
         }
-        double totalCorrect = request.getTotalCorrect();
-        double totalQuestions = request.getTotalQuestions();
-        if (totalCorrect == 0) {
-            request.setCorrectRatio(0);
+        if (request.getTotalQuestions() != 0) {
+            double totalCorrect = request.getTotalCorrect();
+            double totalQuestions = request.getTotalQuestions();
+
+            request.setCorrectRatio(totalCorrect / totalQuestions);
         }
-        double ratio = totalCorrect/totalQuestions;
-        double ratioToSet = Double.parseDouble(String.format("%.2f", ratio));
-        request.setCorrectRatio(ratioToSet);
         userRepository.save(request);
         return userRepository.findById(id);
     }

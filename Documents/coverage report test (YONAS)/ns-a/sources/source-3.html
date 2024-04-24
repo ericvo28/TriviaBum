@@ -1,0 +1,359 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > UserController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Users</a>
+</div>
+
+<h1>Coverage Summary for Class: UserController (coms309.TriviaBum.Users)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">UserController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    93.8%
+  </span>
+  <span class="absValue">
+    (15/16)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    57.3%
+  </span>
+  <span class="absValue">
+    (55/96)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Users;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Organization.Organization;
+&nbsp;import coms309.TriviaBum.Organization.OrganizationRepository;
+&nbsp;import coms309.TriviaBum.Users.User;
+&nbsp;import coms309.TriviaBum.Users.UserRepository;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Optional;
+&nbsp;
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class UserController {</b>
+&nbsp;
+&nbsp;    @Autowired
+&nbsp;    UserRepository userRepository;
+&nbsp;    @Autowired
+&nbsp;    OrganizationRepository organizationRepository;
+&nbsp;
+<b class="fc">&nbsp;    private String success = &quot;{\&quot;message\&quot;:\&quot;success\&quot;}&quot;;</b>
+<b class="fc">&nbsp;    private String failure = &quot;{\&quot;message\&quot;:\&quot;failure\&quot;}&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get all users&quot;)
+&nbsp;    @GetMapping(path = &quot;users&quot;)
+&nbsp;    List&lt;User&gt; getAllUsers() {
+<b class="fc">&nbsp;        return userRepository.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to make a new user&quot;)
+&nbsp;    @PostMapping(path = &quot;users/post/{username}/{password}/{isAdmin}/{isQuestionMaster}&quot;)
+&nbsp;    User PostUserByPath(@PathVariable String username, @PathVariable String password, @PathVariable int isAdmin, @PathVariable int isQuestionMaster) {
+&nbsp;
+<b class="fc">&nbsp;        User newUser = new User(username, password);</b>
+<b class="fc">&nbsp;        if (isAdmin == 1) {</b>
+<b class="nc">&nbsp;            newUser.setAdmin(true);</b>
+&nbsp;        }
+<b class="fc">&nbsp;        if (isQuestionMaster == 1) {</b>
+<b class="fc">&nbsp;            newUser.setQuestionMaster(true);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        Optional&lt;Organization&gt; optionalOrganization = organizationRepository.findById(6L);</b>
+&nbsp;
+<b class="fc">&nbsp;        Organization newOrganization = optionalOrganization.get();</b>
+&nbsp;
+&nbsp;        // Update user&#39;s organization
+<b class="fc">&nbsp;        newUser.setOrganization(newOrganization);</b>
+&nbsp;
+<b class="fc">&nbsp;        return userRepository.save(newUser);</b>
+&nbsp;
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get user&#39;s json object by their username&quot;)
+&nbsp;    @GetMapping(path = &quot;users/{username}&quot;)
+&nbsp;    User GetUserByPath(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i);</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to update user information by ID and user json object&quot;)
+&nbsp;    @PutMapping(&quot;users/{id}&quot;)
+&nbsp;    Optional&lt;User&gt; updateUser(@PathVariable Long id, @RequestBody User request) {
+<b class="nc">&nbsp;        if (userRepository.findById(id) == null) {</b>
+<b class="nc">&nbsp;            return null;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        double totalCorrect = request.getTotalCorrect();</b>
+<b class="nc">&nbsp;        double totalQuestions = request.getTotalQuestions();</b>
+<b class="nc">&nbsp;        if (totalCorrect == 0) {</b>
+<b class="nc">&nbsp;            request.setCorrectRatio(0);</b>
+&nbsp;        }
+<b class="nc">&nbsp;        double ratio = totalCorrect/totalQuestions;</b>
+<b class="nc">&nbsp;        double ratioToSet = Double.parseDouble(String.format(&quot;%.2f&quot;, ratio));</b>
+<b class="nc">&nbsp;        request.setCorrectRatio(ratioToSet);</b>
+<b class="nc">&nbsp;        userRepository.save(request);</b>
+<b class="nc">&nbsp;        return userRepository.findById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to delete a user by ID&quot;)
+&nbsp;    @DeleteMapping(path = &quot;users/{id}&quot;)
+&nbsp;    String deleteUser(@PathVariable Long id) {
+<b class="fc">&nbsp;        userRepository.deleteById(id);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get a user&#39;s total questions answered&quot;)
+&nbsp;    @GetMapping(path = &quot;users/{username}/totalquestions&quot;)
+&nbsp;    int GetTotalQuestions(@PathVariable String username) {
+&nbsp;
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getTotalQuestions();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return 0;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get a user&#39;s total correct questions&quot;)
+&nbsp;    @GetMapping(path = &quot;users/{username}/totalcorrect&quot;)
+&nbsp;    int GetTotalCorrect(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getTotalCorrect();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return 0;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get a user&#39;s current streak&quot;)
+&nbsp;    @GetMapping(path = &quot;users/{username}/currenstreak&quot;)
+&nbsp;    int GetCurrentStreak(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getCurrentStreak();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return 0;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get a user&#39;s longest streak&quot;)
+&nbsp;    @GetMapping(path = &quot;users/{username}/longeststreak&quot;)
+&nbsp;    int GetLongestStreak(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getLongestStreak();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return 0;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get get a user&#39;s correct ratio&quot;)
+&nbsp;    @GetMapping(path = &quot;users/{username}/correctratio&quot;)
+&nbsp;    double GetCorrectRatio(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getCorrectRatio();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return 0;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to assign user to organization&quot;)
+&nbsp;    @PutMapping(path = &quot;userorg/{userId}/{newOrgId}&quot;)
+&nbsp;    public User setUserOrganization(@PathVariable Long userId, @PathVariable Long newOrgId) {
+&nbsp;        // Retrieve the user by ID
+<b class="fc">&nbsp;        Optional&lt;User&gt; optionalUser = userRepository.findById(userId);</b>
+&nbsp;
+<b class="fc">&nbsp;        User user = optionalUser.get();</b>
+&nbsp;
+&nbsp;            // Retrieve the organization by ID
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        Organization organization = user.getOrganization();</b>
+<b class="nc">&nbsp;        if(organization != null) {</b>
+<b class="nc">&nbsp;            organization.removeUser(user);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        Optional&lt;Organization&gt; optionalOrganization = organizationRepository.findById(newOrgId);</b>
+<b class="nc">&nbsp;        Organization newOrganization = optionalOrganization.get();</b>
+&nbsp;
+&nbsp;        // Update user&#39;s organization
+<b class="nc">&nbsp;        user.setOrganization(newOrganization);</b>
+&nbsp;
+&nbsp;
+&nbsp;        // Save the updated user entity
+<b class="nc">&nbsp;        userRepository.save(user);</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        return user;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get organization that user belongs to&quot;)
+&nbsp;    @GetMapping(path = &quot;userorg/{username}&quot;)
+&nbsp;    String getOrganization(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getOrganization().getOrgName();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return null;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get the usernames of the friends of {username}&quot;)
+&nbsp;    @GetMapping(path = &quot;friends/{username}&quot;)
+&nbsp;    String getFriends(@PathVariable String username) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                return userList.get(i).getFriendlist();</b>
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return &quot;&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to delete a specific friend from a user{username}&quot;)
+&nbsp;    @DeleteMapping(path = &quot;friends/{username}/{usernametodelete}&quot;)
+&nbsp;    String deleteFriends(@PathVariable String username, @PathVariable String usernametodelete) {
+<b class="fc">&nbsp;        List&lt;User&gt; userList = userRepository.findAll();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; userList.size(); i++) {</b>
+<b class="fc">&nbsp;            if (userList.get(i).getPlayerUsername().equals(username)) {</b>
+<b class="fc">&nbsp;                User user = userList.get(i);</b>
+<b class="fc">&nbsp;                if (user.getFriendlist().contains(usernametodelete)){</b>
+<b class="nc">&nbsp;                    user.deleteFriend(usernametodelete);</b>
+<b class="nc">&nbsp;                    userRepository.save(user);</b>
+<b class="nc">&nbsp;                    return success;</b>
+&nbsp;                }
+&nbsp;                else{
+<b class="fc">&nbsp;                    return &quot;user is not friends with user you requested to delete&quot;;</b>
+&nbsp;                }
+&nbsp;
+&nbsp;            }
+&nbsp;        }
+<b class="nc">&nbsp;        return failure;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    //mann
+&nbsp;    @Operation(summary = &quot;Method to add a friend to the friends list of a user {username}&quot;)
+&nbsp;    @PostMapping(path = &quot;friends/{username}/{usernametoadd}&quot;)
+&nbsp;    String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
+<b class="fc">&nbsp;        User temp = userRepository.findByPlayerUsername(username);</b>
+<b class="nc">&nbsp;        if (temp.getPlayerUsername().equals(usernametoadd)){</b>
+<b class="nc">&nbsp;            return &quot;fail, one cannot be friends with themself&quot;;</b>
+&nbsp;        }
+<b class="nc">&nbsp;        List&lt;User&gt; bacon = userRepository.findAll();</b>
+<b class="nc">&nbsp;        for (int i = 0; i &lt; bacon.size(); i++){</b>
+<b class="nc">&nbsp;            if (bacon.get(i).getPlayerUsername().equals(usernametoadd)){</b>
+<b class="nc">&nbsp;                temp.addFriend(usernametoadd);</b>
+<b class="nc">&nbsp;                userRepository.save(temp);</b>
+<b class="nc">&nbsp;                return &quot;success&quot;;</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        return &quot;username of friend to add not found&quot;;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>
