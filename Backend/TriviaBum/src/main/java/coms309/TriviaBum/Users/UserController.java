@@ -72,12 +72,14 @@ public class UserController {
         if (userRepository.findById(id) == null) {
             return null;
         }
-        if (!(request.getTotalQuestions() == 0) || !(request.getTotalCorrect() == 0)) {
-            double totalCorrect = request.getTotalCorrect();
-            double totalQuestions = request.getTotalQuestions();
-
-            request.setCorrectRatio(totalCorrect / totalQuestions);
+        double totalCorrect = request.getTotalCorrect();
+        double totalQuestions = request.getTotalQuestions();
+        if (totalCorrect == 0) {
+            request.setCorrectRatio(0);
         }
+        double ratio = totalCorrect/totalQuestions;
+        double ratioToSet = Double.parseDouble(String.format("%.2f", ratio));
+        request.setCorrectRatio(ratioToSet);
         userRepository.save(request);
         return userRepository.findById(id);
     }
@@ -162,20 +164,26 @@ public class UserController {
 
         User user = optionalUser.get();
 
-        // Retrieve the organization by ID
-        Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
+            // Retrieve the organization by ID
 
+
+        Organization organization = user.getOrganization();
+        if(organization != null) {
+            organization.removeUser(user);
+        }
+
+        Optional<Organization> optionalOrganization = organizationRepository.findById(newOrgId);
         Organization newOrganization = optionalOrganization.get();
 
         // Update user's organization
         user.setOrganization(newOrganization);
+
 
         // Save the updated user entity
         userRepository.save(user);
 
 
         return user;
-
     }
 
     @Operation(summary = "Method to get organization that user belongs to")
@@ -223,32 +231,23 @@ public class UserController {
         return failure;
     }
 
-    //yeet. I yeeted or yote??
+    //mann
     @Operation(summary = "Method to add a friend to the friends list of a user {username}")
     @PostMapping(path = "friends/{username}/{usernametoadd}")
     String addFriends(@PathVariable String username, @PathVariable String usernametoadd) {
-        List<User> userList = userRepository.findAll();
-        for (int i = 0; i < userList.size(); i++) {
-            if (userList.get(i).getPlayerUsername().equals(username)) {
-                User user = userList.get(i);
-                if (user.getFriendlist().contains(usernametoadd)) {
-                    return "User is already friends with this player";
-                }
-                for (int j = 0; j < userList.size(); j++) {
-                    if (userList.get(i).getPlayerUsername().equals(usernametoadd)) {
-                        user.addFriend(usernametoadd);
-                        userRepository.save(user);
-                        return "success";
-
-                    }
-
-                }
-                return "User to add not found";
-            }
-
+        User temp = userRepository.findByPlayerUsername(username);
+        if (temp.getPlayerUsername().equals(usernametoadd)){
+            return "fail, one cannot be friends with themself";
         }
-        return "fail";
+        List<User> bacon = userRepository.findAll();
+        for (int i = 0; i < bacon.size(); i++){
+            if (bacon.get(i).getPlayerUsername().equals(usernametoadd)){
+                temp.addFriend(usernametoadd);
+                userRepository.save(temp);
+                return "success";
+            }
+        }
+
+        return "username of friend to add not found";
     }
-
-
 }

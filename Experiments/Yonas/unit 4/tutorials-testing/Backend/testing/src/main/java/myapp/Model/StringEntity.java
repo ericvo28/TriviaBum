@@ -11,13 +11,13 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
-import javax.validation.constraints.NotNull;
+//import javax.validation.constraints.NotNull;
 
-import lombok.Data;
+//import lombok.Data;
 
 @Entity
 @Table(name="reverse")
-@Data
+//@Data
 public class StringEntity {
 
 	@Id
@@ -25,11 +25,11 @@ public class StringEntity {
 	@Column
 	private Long id;
 
-	@NotNull
+//	@NotNull
 	@Column
 	private String data;
 
-	@NotNull
+//	@NotNull
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "posted_at")
     private Date postedAt = new Date();

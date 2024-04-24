@@ -18,7 +18,6 @@ import android.widget.EditText;
 import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -99,6 +98,11 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
      */
     private String clanName;
 
+    /**
+     * The TextView element of the error message for volley responses.
+     */
+    private TextView errorText;
+
 
     /**
      * Binds the back button to route back to the MainActivity page
@@ -124,7 +128,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                 username = playerObject.getString("playerUsername");
 
             } catch (JSONException e) {
-                Toast.makeText(ClansActivity.this, "Could not load Clan Page. Exiting", Toast.LENGTH_SHORT).show();
+                errorText.setText("Could not load Clan Page. Exiting");
                 intent = new Intent(ClansActivity.this, GameMenuActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -140,6 +144,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
         chatEntry = findViewById(R.id.chatTextEntry);
         txChat = (TextView)findViewById(R.id.chatText);
         scrollView = (ScrollView)findViewById(R.id.scrollView);
+        errorText = (TextView)findViewById(R.id.errorText);
 
 
         try{
@@ -147,7 +152,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
 
         }
         catch(Error e){
-            Toast.makeText(ClansActivity.this, "Could not load Clan chat. Exiting", Toast.LENGTH_SHORT).show();
+            errorText.setText("Could not load Clan chat. Exiting");
             intent = new Intent(ClansActivity.this, GameMenuActivity.class);
             intent.putExtra("playerObject", playerObject.toString());
             startActivity(intent);
@@ -223,6 +228,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                                 intent.putExtra("statsObject", response.toString());
                                 intent.putExtra("playerObject", playerObject.toString());
                                 intent.putExtra("routeTo", 1);
+                                onWebSocketClose(1, "Exiting Clan page", true);
                                 startActivity(intent);
                             }
                         },
@@ -232,7 +238,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                         new Response.ErrorListener() {
                             @Override
                             public void onErrorResponse(VolleyError error) {
-                                Toast.makeText(ClansActivity.this, "Could not update user's statistical data", Toast.LENGTH_SHORT).show();
+                                errorText.setText("Could not update user's statistical data");
                             }
                         }
                 );
@@ -257,7 +263,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                              */
                             @Override
                             public void onResponse(String response) {
-                                Toast.makeText(ClansActivity.this, "Friend added", Toast.LENGTH_SHORT).show();
+                                errorText.setText("Friend added");
                             }
                         },
                         new Response.ErrorListener() {
@@ -267,7 +273,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                              */
                             @Override
                             public void onErrorResponse(VolleyError error) {
-                                Toast.makeText(ClansActivity.this, "Error Adding Friend", Toast.LENGTH_SHORT).show();
+                                errorText.setText("Error Adding Friend");
                                 error.printStackTrace();
                             }
                         }
@@ -385,7 +391,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                                 JSONObject object =  new JSONObject(response.getString(i));
                                 clanList[i] =object.getString("playerUsername");
                             } catch (JSONException e) {
-                                Toast.makeText(ClansActivity.this, "Could not load all clan members", Toast.LENGTH_SHORT).show();
+                                errorText.setText("Could not load all clan members");
                             }
                         }
                         adapterSetup(clanList);
@@ -399,7 +405,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        Toast.makeText(ClansActivity.this, error.toString(), Toast.LENGTH_SHORT).show();
+                        errorText.setText("Could not load all clan members");
                     }
                 }
         );

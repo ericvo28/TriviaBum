@@ -26,10 +26,16 @@
       <entry key="AndroidExample.app.unitTest">
         <State />
       </entry>
+      <entry key="Ethan.tutorials-android_unit2_2_volley.AndroidExample.app">
+        <State />
+      </entry>
       <entry key="Frontend.AndroidApp.app">
         <State />
       </entry>
       <entry key="MainActivity">
+        <State />
+      </entry>
+      <entry key="MainActivity (1)">
         <State />
       </entry>
       <entry key="WebSocketAndorid.app">
@@ -38,13 +44,55 @@
       <entry key="ex4.AndroidExample.app">
         <State />
       </entry>
+      <entry key="ex4.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="ex4.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="ex4.AndroidExample.app.unitTest">
+        <State />
+      </entry>
       <entry key="ex5.AndroidExample.app">
         <State />
       </entry>
       <entry key="ex6.AndroidExample.app">
         <State />
       </entry>
+      <entry key="ex6.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="ex6.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="ex6.AndroidExample.app.unitTest">
+        <State />
+      </entry>
+      <entry key="ex7.tutorials-android_unit2_1_volley.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="ex7.tutorials-android_unit2_1_volley.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="ex7.tutorials-android_unit2_1_volley.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="ex7.tutorials-android_unit2_1_volley.AndroidExample.app.unitTest">
+        <State />
+      </entry>
       <entry key="ex7.tutorials-android_unit2_2_volley.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="project-practice.AndroidApp.app">
+        <State />
+      </entry>
+      <entry key="project-practice.AndroidApp.app.androidTest">
+        <State />
+      </entry>
+      <entry key="project-practice.AndroidApp.app.main">
+        <State />
+      </entry>
+      <entry key="project-practice.AndroidApp.app.unitTest">
         <State />
       </entry>
       <entry key="tutorials-android_unit1_1_helloworld.AndroidExample.app">
@@ -53,10 +101,37 @@
       <entry key="tutorials-android_unit1_2_intent.AndroidExample.app">
         <State />
       </entry>
+      <entry key="tutorials-android_unit1_2_intent.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_2_intent.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_2_intent.AndroidExample.app.unitTest">
+        <State />
+      </entry>
       <entry key="tutorials-android_unit1_3_login_signup.AndroidExample.app">
         <State />
       </entry>
+      <entry key="tutorials-android_unit1_3_login_signup.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_3_login_signup.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit1_3_login_signup.AndroidExample.app.unitTest">
+        <State />
+      </entry>
       <entry key="tutorials-android_unit2_1_volley.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit2_1_volley.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit2_1_volley.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="tutorials-android_unit2_1_volley.AndroidExample.app.unitTest">
         <State />
       </entry>
       <entry key="tutorials-android_unit2_2_volley.AndroidExample.app">
@@ -65,7 +140,25 @@
       <entry key="tutorials-unit3_1_websockets.WebSocketAndorid.app">
         <State />
       </entry>
+      <entry key="tutorials-unit3_1_websockets.WebSocketAndorid.app.androidTest">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_1_websockets.WebSocketAndorid.app.main">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_1_websockets.WebSocketAndorid.app.unitTest">
+        <State />
+      </entry>
       <entry key="tutorials-unit3_2_image_handling.AndroidExample.app">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_2_image_handling.AndroidExample.app.androidTest">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_2_image_handling.AndroidExample.app.main">
+        <State />
+      </entry>
+      <entry key="tutorials-unit3_2_image_handling.AndroidExample.app.unitTest">
         <State />
       </entry>
     </value>

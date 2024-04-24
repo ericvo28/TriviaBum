@@ -59,7 +59,7 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
     /**
      * loads the websocket manager.
      */
-    private WebSocketManager webSocketManager;
+    public WebSocketManager webSocketManager;
 
     /**
      * loads the activity and view from the xml file and manifest files.
@@ -129,7 +129,6 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
                 startActivity(intent);
             }
         });
-
 
         btnSend.setOnClickListener(new View.OnClickListener() {
             /**
