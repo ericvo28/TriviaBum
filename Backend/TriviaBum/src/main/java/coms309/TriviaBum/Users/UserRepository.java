@@ -22,4 +22,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     User findByPlayerUsername(String username);
 
     List<User> findAllByPlayerUsername(String playerUsername);
+
+    boolean existsByPlayerUsername(String playerUsername);
 }
