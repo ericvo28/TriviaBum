@@ -155,4 +155,7 @@ public class User {
         friendlist += newFriend + " ";
     }
 
+    public boolean isAdmin() {
+        return isAdmin;
+    }
 }
