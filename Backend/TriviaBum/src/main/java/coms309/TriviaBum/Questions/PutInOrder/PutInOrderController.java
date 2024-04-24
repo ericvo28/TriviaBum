@@ -42,23 +42,6 @@ public class PutInOrderController {
 
 
     /**
-     * This method is for getting the ID number of a putinorder question object
-     * @param question the exact question string of the question ID you are trying to find
-     * @return the associated ID of the question, or returns an error message
-     */
-    @Operation(summary = "Method to get the ID number of a putinorder question object")
-    @GetMapping(path = "/putinorder/{question}")
-    Object getPutInOrderQuestionId(@PathVariable String question){
-        for(int i = 0; i < PutInOrderRepository.count(); i++) {
-            PutInOrder mult = PutInOrderRepository.getReferenceById((long)i);
-            if (Objects.equals(mult.question, question)) {
-                return mult.getId();
-            }
-        }
-        return "Question not found, unable to return ID";
-    }
-
-    /**
      * This is a method used to get the correct answer of a putinorder question object
      * @param id the ID of the question you are trying to search about
      * @return returns the string of the correct answer
