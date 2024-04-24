@@ -148,6 +148,9 @@ public class GameMenuActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamemenu);
+
+        uiDesign.applyRandomBackgroundColor(this);
+
         Intent intent = getIntent();
         isGuest = intent.getBooleanExtra("isGuest", false);
 

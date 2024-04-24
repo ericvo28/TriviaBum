@@ -3,6 +3,7 @@ package com.example.androidapp;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.animation.ValueAnimator;
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
@@ -10,6 +11,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.Random;
 
@@ -49,6 +51,19 @@ public class MainActivity extends AppCompatActivity {
         playButton = findViewById(R.id.play_Button);
         creditsButton = findViewById(R.id.credits_Button);
 
+        TextView floatingTextView = findViewById(R.id.floating_text_view);
+
+        // Example to apply a random background color and get the color
+        int backgroundColor = uiDesign.applyRandomBackgroundColor(this); // This sets the background color
+        uiDesign.loadFloatingTextAnimation(this, floatingTextView, backgroundColor);
+        uiDesign.loadTitleAnimation(titleTextView, backgroundColor);
+
+        // Convert the color to hex string
+        String hexColor = colorToHexString(backgroundColor);
+
+        // Show the color in a toast message
+        Toast.makeText(MainActivity.this, "Background color: " + hexColor, Toast.LENGTH_SHORT).show();
+
         /**
          * loads login signup activity
          */
@@ -64,5 +79,9 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, CreditsActivity.class);
             startActivity(intent);
         });
+    }
+
+    private static String colorToHexString(int color) {
+        return String.format("#%06X", (0xFFFFFF & color));
     }
 }

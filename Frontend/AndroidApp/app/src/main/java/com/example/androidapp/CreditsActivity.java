@@ -30,6 +30,8 @@ public class CreditsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_credits);
 
+        uiDesign.applyRandomBackgroundColor(this);
+
         Button backButton = findViewById(R.id.credits_back_button);
 
         backButton.setOnClickListener(new View.OnClickListener() {

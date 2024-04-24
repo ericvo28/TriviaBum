@@ -17,9 +17,6 @@
       <entry key="testSaveQuestion()">
         <State />
       </entry>
-      <entry key="testWebSocketConnection()">
-        <State />
-      </entry>
     </value>
   </component>
 </project>
