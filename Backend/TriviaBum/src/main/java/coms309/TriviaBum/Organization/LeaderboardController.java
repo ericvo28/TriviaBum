@@ -26,13 +26,15 @@ public class LeaderboardController {
     @Operation(summary = "Method to get Top 5 players over all organizations")
     @GetMapping(path = "leaderboard/top")
     List<User> getTopPlayers() {
-            List<User> topPlayers = userRepository.findTop5ByOrderByCorrectRatioDesc();
-            List<User> filledTopPlayers = new ArrayList<>();
+        List<User> topPlayers = userRepository.findTop5ByOrderByCorrectRatioDesc();
+        List<User> filledTopPlayers = new ArrayList<>();
+        User nullUser = new User();
+        nullUser.setPlayerUsername("Not enough data");
         for (int i = 0; i < 5; i++) {
             if (i < topPlayers.size()) {
                 filledTopPlayers.add(topPlayers.get(i));
             } else {
-                filledTopPlayers.add(null); // Add null for remaining positions
+                filledTopPlayers.add(nullUser); // Add null for remaining positions
             }
         }
         return filledTopPlayers;
@@ -65,6 +67,7 @@ public class LeaderboardController {
         List<Organization> filledTopOrgs = new ArrayList<>();
         Organization nullOrg = new Organization();
         nullOrg.setOrgName("Not enough data");
+
         for (int i = 0; i < 5; i++) {
             if (i < organizations.size()) {
                 filledTopOrgs.add(organizations.get(i));

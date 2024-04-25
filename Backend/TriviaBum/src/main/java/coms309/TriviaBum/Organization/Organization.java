@@ -26,7 +26,7 @@ public class Organization {
     public Organization(String orgName) {
 
         this.orgName = orgName;
-
+        addUser(new User("no","data"));
     }
 
     public Organization() {

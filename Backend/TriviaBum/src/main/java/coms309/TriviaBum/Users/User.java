@@ -76,6 +76,17 @@ public class User {
     }
 
     public User() {
+        this.playerUsername = "username";
+        this.playerHashedPassword = "password";
+        this.totalCorrect = 0;
+        this.totalQuestions = 0;
+        this.currentStreak = 0;
+        this.longestStreak = 0;
+        this.correctRatio = 0;
+        this.isAdmin = false;
+        this.isQuestionMaster = false;
+        this.friendlist = "";
+        this.userBio = "Edit your bio to share your status with your friends!";
     }
 
     // =============================== Getters and Setters for each field ================================== //
