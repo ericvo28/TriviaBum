@@ -14,6 +14,8 @@ import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 
 import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 
@@ -40,7 +42,7 @@ public class TestLoginSignupActivity {
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 5000;
+    private static int SIMULATION_DELAY_MS = 3500;
 
     /**
      * Sets the activity scenario for each of the tests
@@ -56,13 +58,11 @@ public class TestLoginSignupActivity {
     public void testSuccessfulLogin() {
         Intents.init();
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.Username_Entry)).perform(ViewActions.typeText("testCase"));
-        Espresso.closeSoftKeyboard();
+        Espresso.onView(withId(R.id.Username_Entry)).perform(typeText("testCase"), closeSoftKeyboard());
 
 
         // Find the EditText and perform type text action
-        Espresso.onView(withId(R.id.Password_Entry)).perform(ViewActions.typeText("testCase"));
-        Espresso.closeSoftKeyboard();
+        Espresso.onView(withId(R.id.Password_Entry)).perform(typeText("testCase"), closeSoftKeyboard());
 
 
         // Click on the login button

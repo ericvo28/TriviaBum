@@ -2,19 +2,22 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="CarterSystemTest">
-        <State />
-      </entry>
-      <entry key="TestGlobalChat">
-        <State />
-      </entry>
-      <entry key="TestQuestionCreator">
+      <entry key="TestLoginSignupActivity">
         <State />
       </entry>
       <entry key="app">
         <State />
       </entry>
-      <entry key="testSaveQuestion()">
+      <entry key="testAddFriendButton()">
+        <State />
+      </entry>
+      <entry key="testConnectSendDisconnectButton()">
+        <State />
+      </entry>
+      <entry key="testGuestButton()">
+        <State />
+      </entry>
+      <entry key="testSuccessfulLogin()">
         <State />
       </entry>
     </value>

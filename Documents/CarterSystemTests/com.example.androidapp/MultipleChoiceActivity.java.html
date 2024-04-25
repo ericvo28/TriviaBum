@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MultipleChoiceActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">MultipleChoiceActivity.java</span></div><h1>MultipleChoiceActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * Class that implements an activity that is used to control the creation/deletion/editing of questions through the app.
+ */
+<span class="fc" id="L29">public class MultipleChoiceActivity extends AppCompatActivity {</span>
+
+    /**
+     * edits the question being asked on screen.
+     */
+    private EditText editTextQuestion;
+
+    /**
+     * selects the question to delete based on the id entered.
+     */
+    private EditText deleteQuestionId;
+
+    /**
+     * edits the text of the correct answer.
+     */
+    private EditText editTextCorrect;
+
+    /**
+     * edits the second displayed answer on screen.
+     */
+    private EditText editTextAnswer2;
+
+    /**
+     * edits the third answer on screen.
+     */
+    private EditText editTextAnswer3;
+
+    /**
+     * edits the fourth answer on screen.
+     */
+    private EditText editTextAnswer4;
+
+    /**
+     * id of question to be edited.
+     */
+    private EditText editTextEDITid;
+
+    /**
+     * button to send the question edited.
+     */
+    private Button editButton;
+
+    /**
+     * sends new question to be created.
+     */
+    private Button buttonSave;
+
+    /**
+     * sends the question to be deleted.
+     */
+    private Button buttonDelete;
+
+    /**
+     * backs out of the activity.
+     */
+    private Button backButton;
+    /**
+     * Holds the JSON object for the player including its information
+     */
+    private JSONObject playerObject;
+
+    /**
+     * creates the activity and loads the xml view.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *                           previously being shut down then this Bundle contains the data it most
+     *                           recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L99">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L100">        setContentView(R.layout.activity_multichoicecreator);</span>
+
+        // Initialize UI elements
+<span class="fc" id="L103">        editTextQuestion = findViewById(R.id.editTextQuestion);</span>
+<span class="fc" id="L104">        editTextCorrect = findViewById(R.id.editTextCorrect);</span>
+<span class="fc" id="L105">        editTextAnswer2 = findViewById(R.id.editTextIncorrect1);</span>
+<span class="fc" id="L106">        editTextAnswer3 = findViewById(R.id.editTextIncorrect2);</span>
+<span class="fc" id="L107">        editTextAnswer4 = findViewById(R.id.editTextIncorrect3);</span>
+<span class="fc" id="L108">        deleteQuestionId = findViewById(R.id.deleteId);</span>
+<span class="fc" id="L109">        editTextEDITid = findViewById(R.id.editquestionid);</span>
+<span class="fc" id="L110">        editButton = findViewById(R.id.editButton);</span>
+<span class="fc" id="L111">        buttonSave = findViewById(R.id.buttonSave);</span>
+<span class="fc" id="L112">        buttonDelete = findViewById(R.id.buttonDelete);</span>
+<span class="fc" id="L113">        backButton = findViewById(R.id.backButton);</span>
+
+        try {
+<span class="fc" id="L116">            playerObject = new JSONObject(getIntent().getStringExtra(&quot;playerObject&quot;));</span>
+<span class="nc" id="L117">        } catch (JSONException e) {</span>
+<span class="nc" id="L118">            throw new RuntimeException(e);</span>
+<span class="fc" id="L119">        }</span>
+<span class="fc" id="L120">        buttonSave.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * sends the entered question to be created in the database.
+             */
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L126">                saveQuestion();</span>
+<span class="nc" id="L127">            }</span>
+        });
+
+<span class="fc" id="L130">        buttonDelete.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * when clicked sends the entered question by its id to be removed from the database.
+             */
+            @Override
+            public void onClick(View view) {
+<span class="nc" id="L136">                deleteQuestion();</span>
+<span class="nc" id="L137">            }</span>
+        });
+
+<span class="fc" id="L140">        editButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * when clicked sends the edited question to the database.
+             */
+            @Override
+            public void onClick(View view) {
+<span class="fc" id="L146">                editQuestion();</span>
+<span class="fc" id="L147">            }</span>
+        });
+
+<span class="fc" id="L150">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the previous activity
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L157">                Intent intent = new Intent(MultipleChoiceActivity.this, QuestionCreatorActivity.class);</span>
+<span class="fc" id="L158">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L159">                startActivity(intent);</span>
+<span class="fc" id="L160">            }</span>
+        });
+<span class="fc" id="L162">    }</span>
+
+    /**
+     * loads the entered text from the entry boxes to be sent to the database as a new question.
+     */
+    private void saveQuestion() {
+        // Get the text from the EditText views
+<span class="nc" id="L169">        String answer1 = editTextCorrect.getText().toString();</span>
+<span class="nc" id="L170">        String answer2 = editTextAnswer2.getText().toString();</span>
+<span class="nc" id="L171">        String answer3 = editTextAnswer3.getText().toString();</span>
+<span class="nc" id="L172">        String answer4 = editTextAnswer4.getText().toString();</span>
+<span class="nc" id="L173">        String question = editTextQuestion.getText().toString();</span>
+
+<span class="nc" id="L175">        String requestBody = answer1 + &quot;%3A&quot; + answer2 + &quot;%3A&quot; + answer3 + &quot;%3A&quot; + answer4 + &quot;%3A&quot; + question;</span>
+
+        // Specify the URL of your backend API for creating a multiple-choice question
+<span class="nc" id="L178">        String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/create&quot;;</span>
+
+        // Create a JSON object with the question data
+<span class="nc" id="L181">        JSONObject questionObject = new JSONObject();</span>
+        try {
+<span class="nc" id="L183">            questionObject.put(&quot;answer1&quot;, answer1);</span>
+<span class="nc" id="L184">            questionObject.put(&quot;answer2&quot;, answer2);</span>
+<span class="nc" id="L185">            questionObject.put(&quot;answer3&quot;, answer3);</span>
+<span class="nc" id="L186">            questionObject.put(&quot;answer4&quot;, answer4);</span>
+<span class="nc" id="L187">            questionObject.put(&quot;question&quot;, question);</span>
+
+<span class="nc" id="L189">        } catch (JSONException e) {</span>
+<span class="nc" id="L190">            e.printStackTrace();</span>
+<span class="nc" id="L191">        }</span>
+
+        // Make a POST request using Volley to send the question data to the server
+<span class="nc" id="L194">        RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="nc" id="L195">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.POST, apiUrl,
+<span class="nc" id="L197">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L204">                        Toast.makeText(MultipleChoiceActivity.this, &quot;Question saved successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L205">                        finish();</span>
+<span class="nc" id="L206">                    }</span>
+                },
+<span class="nc" id="L208">                new Response.ErrorListener() {</span>
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L215">                        Toast.makeText(MultipleChoiceActivity.this, &quot;Error saving question&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L216">                        error.printStackTrace();</span>
+<span class="nc" id="L217">                    }</span>
+                }
+<span class="nc" id="L219">        ) {</span>
+            /**
+             * gets the request body by Bytes.
+             * @return - returns the bytes of data in request body.
+             */
+            @Override
+            public byte[] getBody() {
+<span class="nc" id="L226">                return requestBody.getBytes();</span>
+            }
+
+            /**
+             * retrieves the body content type.
+             * @return - body type data.
+             */
+            @Override
+            public String getBodyContentType() {
+<span class="nc" id="L235">                return &quot;application/x-www-form-urlencoded; charset=UTF-8&quot;;</span>
+            }
+        };
+
+        // Add the request to the RequestQueue
+<span class="nc" id="L240">        queue.add(stringRequest);</span>
+<span class="nc" id="L241">    }</span>
+
+    /**
+     * loads the entered question data to edit an existing question in the database by its id.
+     */
+    private void editQuestion() {
+        // Get the text from the EditText views
+<span class="fc" id="L248">        String id = editTextEDITid.getText().toString();</span>
+<span class="fc" id="L249">        String answer1 = editTextCorrect.getText().toString();</span>
+<span class="fc" id="L250">        String answer2 = editTextAnswer2.getText().toString();</span>
+<span class="fc" id="L251">        String answer3 = editTextAnswer3.getText().toString();</span>
+<span class="fc" id="L252">        String answer4 = editTextAnswer4.getText().toString();</span>
+<span class="fc" id="L253">        String question = editTextQuestion.getText().toString();</span>
+
+<span class="fc" id="L255">        String requestBody = id + &quot;%3A&quot; + answer1 + &quot;%3A&quot; + answer2 + &quot;%3A&quot; + answer3 + &quot;%3A&quot; + answer4 + &quot;%3A&quot; + question;</span>
+
+        // Specify the URL of your backend API for creating a multiple-choice question
+<span class="fc" id="L258">        String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/edit&quot;;</span>
+
+        // Create a JSON object with the question data
+<span class="fc" id="L261">        JSONObject questionObject = new JSONObject();</span>
+        try {
+
+<span class="fc" id="L264">            questionObject.put(&quot;id&quot;, id);</span>
+<span class="fc" id="L265">            questionObject.put(&quot;answer1&quot;, answer1);</span>
+<span class="fc" id="L266">            questionObject.put(&quot;answer2&quot;, answer2);</span>
+<span class="fc" id="L267">            questionObject.put(&quot;answer3&quot;, answer3);</span>
+<span class="fc" id="L268">            questionObject.put(&quot;answer4&quot;, answer4);</span>
+<span class="fc" id="L269">            questionObject.put(&quot;question&quot;, question);</span>
+
+<span class="nc" id="L271">        } catch (JSONException e) {</span>
+<span class="nc" id="L272">            e.printStackTrace();</span>
+<span class="fc" id="L273">        }</span>
+
+        // Make a POST request using Volley to send the question data to the server
+<span class="fc" id="L276">        RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L277">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.PUT, apiUrl,
+<span class="fc" id="L279">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * sends a message saying the question was saved correctly.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L286">                        Toast.makeText(MultipleChoiceActivity.this, &quot;Question saved successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L287">                        finish();</span>
+<span class="nc" id="L288">                    }</span>
+                },
+<span class="fc" id="L290">                new Response.ErrorListener() {</span>
+                    /**
+                     * sends an error message when the question text might have an issue or if volley doesn't work.
+                     * @param error - text displayed on screen.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="fc" id="L297">                        Toast.makeText(MultipleChoiceActivity.this, &quot;Error saving question&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L298">                        error.printStackTrace();</span>
+<span class="fc" id="L299">                    }</span>
+                }
+<span class="fc" id="L301">        ) {</span>
+            /**
+             * gets the Bytes of data from the request body.
+             * @return - bytes of request body data.
+             */
+            @Override
+            public byte[] getBody() {
+<span class="fc" id="L308">                return requestBody.getBytes();</span>
+            }
+
+            /**
+             * retrieves the body content type.
+             * @return - type of content.
+             */
+            @Override
+            public String getBodyContentType() {
+<span class="fc" id="L317">                return &quot;application/java&quot;;</span>
+            }
+        };
+
+        // Add the request to the RequestQueue
+<span class="fc" id="L322">        queue.add(stringRequest);</span>
+<span class="fc" id="L323">    }</span>
+
+    /**
+     * deletes the loaded question by the given Id in the text entry box.
+     */
+    private void deleteQuestion() {
+        // Retrieve the text from the EditText for question ID
+<span class="nc" id="L330">        String questionIdText = deleteQuestionId.getText().toString();</span>
+
+        // Check if the entered ID is not empty
+<span class="nc bnc" id="L333" title="All 2 branches missed.">        if (!questionIdText.isEmpty()) {</span>
+<span class="nc" id="L334">            int questionId = Integer.parseInt(questionIdText);</span>
+
+            // Specify the URL of your backend API for deleting a multiple-choice question
+<span class="nc" id="L337">            String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/multiplechoicequestion/&quot; + questionId;</span>
+
+            // Make a DELETE request using Volley to delete the question
+<span class="nc" id="L340">            RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="nc" id="L341">            StringRequest stringRequest = new StringRequest(</span>
+                    Request.Method.DELETE, apiUrl,
+<span class="nc" id="L343">                    new Response.Listener&lt;String&gt;() {</span>
+                        /**
+                         * sends a message when the question is succesfully deleted
+                         * @param response - text displayed on screen.
+                         */
+                        @Override
+                        public void onResponse(String response) {
+<span class="nc" id="L350">                            Toast.makeText(MultipleChoiceActivity.this, &quot;Question deleted successfully&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L351">                            finish();</span>
+<span class="nc" id="L352">                        }</span>
+                    },
+<span class="nc" id="L354">                    new Response.ErrorListener() {</span>
+                        /**
+                         * sends error message when the question cant be found by Id or volley fails.
+                         * @param error - text displayed on screen.
+                         */
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L361">                            Toast.makeText(MultipleChoiceActivity.this, &quot;Error deleting question&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L362">                            error.printStackTrace();</span>
+<span class="nc" id="L363">                        }</span>
+                    }
+            );
+
+            // Add the request to the RequestQueue
+<span class="nc" id="L368">            queue.add(stringRequest);</span>
+<span class="nc" id="L369">        } else {</span>
+<span class="nc" id="L370">            Toast.makeText(this, &quot;Please enter a valid Question ID&quot;, Toast.LENGTH_SHORT).show();</span>
+        }
+<span class="nc" id="L372">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

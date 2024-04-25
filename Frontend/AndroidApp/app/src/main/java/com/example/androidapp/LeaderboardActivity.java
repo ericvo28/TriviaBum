@@ -245,7 +245,7 @@ public class LeaderboardActivity extends AppCompatActivity{
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorBox.setText("Could not load leaderboard");
+                        errorBox.setText("Could not load leaderboard, null values");
                         topPlayers = null;
                     }
                 }
