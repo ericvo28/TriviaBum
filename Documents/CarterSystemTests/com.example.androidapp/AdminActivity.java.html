@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AdminActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">AdminActivity.java</span></div><h1>AdminActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import static com.example.androidapp.LoginSignupActivity.hashString;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.Arrays;
+
+
+/**
+ * Class that implements the admin screen allowing them to fix different aspects of the game and control data.
+ */
+<span class="nc" id="L38">public class AdminActivity extends AppCompatActivity {</span>
+
+    /**
+     * Holds the value of the JSON user object and their info
+     */
+    private JSONObject playerObject;
+
+    /**
+     * Holds true if the user has admin priviledges
+     */
+    private boolean isAdmin;
+    /**
+     * Holds true if the user has question creator privledges
+     */
+    private boolean isQuestionCreator;
+
+    /**
+     * The text entry box for a user's username when admin is inspecting users
+     */
+    private EditText usernameEntry;
+    /**
+     * The text entry box for a user's password when admin is inspecting users
+     */
+    private EditText passwordEntry;
+    /**
+     * The text entry box for changing a user's username when admin is inspecting users
+     */
+    private EditText usernameChangeEntry;
+    /**
+     * The text entry box for changing a user's password when admin is inspecting users
+     */
+    private EditText passwordChangeEntry;
+    /**
+     * The text entry box for a user's clan code when admin is inspecting users
+     */
+    private EditText orgCodeEntry;
+
+    /**
+     * The text entry box for a clan's name when admin is inspecting clans
+     */
+    private EditText orgNameEntry;
+    /**
+     * The text entry box for a new clan's name when admin is inspecting clans
+     */
+    private EditText neworgNameEntry;
+
+    /**
+     * Checkbox to select whether a new user will or will not be an admin
+     */
+    private CheckBox newUserAdmin;
+    /**
+     * Checkbox to select whether a new user will or will not be a question creator
+     */
+
+    private CheckBox newUserQuestionCreator;
+
+    /**
+     * Checkbox to select whether a user is or is not an admin
+     */
+    private CheckBox isAdminCheck;
+    /**
+     * Checkbox to select whether a user is or is not a question creator
+     */
+    private CheckBox isQuestionCreatorCheck;
+
+    /**
+     * Volley requeust queue to use to make volley requests for CRUDL operations
+     */
+    private RequestQueue requestQueue;
+
+    /**
+     * The ID of the selected option from the dropdown menu
+     */
+    private int configurationID;
+
+    /**
+     * Holds the JSON array of the clans and the users to select from
+     */
+    private JSONArray objects;
+
+    /**
+     * The saved names of the users and organizations to place into the dropdowns
+     */
+    private String[] names;
+
+    /**
+     * The spinner for selecting the user and clans to edit
+     */
+    private Spinner spinner;
+
+    /**
+     * Text to display responses to volley
+     */
+    private TextView responseText;
+
+
+    /**
+     * loads the activity and view from the xml file and manifest.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+
+
+
+<span class="nc" id="L146">        super.onCreate(savedInstanceState);</span>
+        // Retrieve the JSONObject from the Intent
+<span class="nc" id="L148">        Intent intent = getIntent();</span>
+<span class="nc" id="L149">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="nc bnc" id="L150" title="All 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="nc" id="L151">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            // Convert the String back to JSONObject
+            try {
+<span class="nc bnc" id="L155" title="All 2 branches missed.">                assert jsonString != null;</span>
+<span class="nc" id="L156">                playerObject = new JSONObject(jsonString);</span>
+
+<span class="nc" id="L158">            } catch (JSONException e) {</span>
+<span class="nc" id="L159">                e.printStackTrace();</span>
+<span class="nc" id="L160">            }</span>
+        }
+<span class="nc bnc" id="L162" title="All 2 branches missed.">        if (intent.getBooleanExtra(&quot;loadUsers&quot;, true)){</span>
+<span class="nc" id="L163">            setContentView(R.layout.activity_admin_users);</span>
+<span class="nc" id="L164">            Button clansOptionButton = (Button)findViewById(R.id.orgsButton);</span>
+<span class="nc" id="L165">            Button newUserButton = (Button)findViewById(R.id.newUserButton);</span>
+<span class="nc" id="L166">            Button changeUsernameButton = (Button)findViewById(R.id.usernameChangeButton);</span>
+<span class="nc" id="L167">            Button changePasswordButton = (Button)findViewById(R.id.passwordChangeButton);</span>
+<span class="nc" id="L168">            Button changePriviledgesButton = (Button)findViewById(R.id.updatePriviledgesButton);</span>
+<span class="nc" id="L169">            Button changeOrgButton = (Button)findViewById(R.id.orgChangeButton);</span>
+<span class="nc" id="L170">            Button leaveOrgButton = (Button)findViewById(R.id.orgLeaveButton);</span>
+<span class="nc" id="L171">            Button deleteUserButton = (Button)findViewById(R.id.deleteUserButton);</span>
+<span class="nc" id="L172">            usernameEntry = (EditText)findViewById(R.id.usernameTextEntry);</span>
+<span class="nc" id="L173">            passwordEntry = (EditText)findViewById(R.id.passwordTextEntry);</span>
+<span class="nc" id="L174">            orgCodeEntry = (EditText)findViewById(R.id.orgChangeTextEntry);</span>
+<span class="nc" id="L175">            newUserAdmin = (CheckBox)findViewById(R.id.isAdminCheckbox);</span>
+<span class="nc" id="L176">            newUserQuestionCreator = (CheckBox)findViewById(R.id.isQuestionMasterCheckbox);</span>
+<span class="nc" id="L177">            isAdminCheck =(CheckBox)findViewById(R.id.changeIsAdminCheckbox);</span>
+<span class="nc" id="L178">            isQuestionCreatorCheck = (CheckBox)findViewById(R.id.changeIsQuestionMasterCheckbox);</span>
+<span class="nc" id="L179">            usernameChangeEntry = (EditText)findViewById(R.id.usernameChangeTextEntry);</span>
+<span class="nc" id="L180">            passwordChangeEntry = (EditText)findViewById(R.id.passwordChangeTextEntry);</span>
+<span class="nc" id="L181">            responseText = (TextView)findViewById(R.id.responseText);</span>
+
+<span class="nc" id="L183">            clansOptionButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Refreshed the admin page to view clans
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+<span class="nc" id="L190">                    Intent intent = new Intent(AdminActivity.this, AdminActivity.class);</span>
+<span class="nc" id="L191">                    intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L192">                    intent.putExtra(&quot;loadUsers&quot;, false);</span>
+<span class="nc" id="L193">                    startActivity(intent);</span>
+<span class="nc" id="L194">                }</span>
+            });
+<span class="nc" id="L196">            changeUsernameButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Changes a user's username with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+<span class="nc" id="L204">                        JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L205">                        player.put(&quot;playerUsername&quot;, usernameChangeEntry.getText().toString());</span>
+<span class="nc" id="L206">                        editUser(requestQueue, player);</span>
+                    }
+<span class="nc" id="L208">                    catch(JSONException e){</span>
+<span class="nc" id="L209">                        responseText.setText(&quot;Could not edit user's password&quot;);</span>
+<span class="nc" id="L210">                    }</span>
+<span class="nc" id="L211">                }</span>
+            });
+<span class="nc" id="L213">            changePasswordButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Changes a user's username with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+<span class="nc" id="L221">                        JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L222">                        player.put(&quot;playerHashedPassword&quot;, hashString(passwordChangeEntry.getText().toString()));</span>
+<span class="nc" id="L223">                        editUser(requestQueue, player);</span>
+                    }
+<span class="nc" id="L225">                    catch(JSONException e){</span>
+<span class="nc" id="L226">                        responseText.setText(&quot;Could not edit user's password&quot;);</span>
+<span class="nc" id="L227">                    }</span>
+<span class="nc" id="L228">                }</span>
+            });
+<span class="nc" id="L230">            changeOrgButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Changes a user's org with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+<span class="nc" id="L237">                    JSONObject player = null;</span>
+                    try {
+<span class="nc" id="L239">                        player = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L240">                        String newOrg = orgCodeEntry.getText().toString();</span>
+<span class="nc" id="L241">                        changeOrg(player, newOrg);</span>
+<span class="nc" id="L242">                    } catch (JSONException e) {</span>
+<span class="nc" id="L243">                        responseText.setText(&quot;Could not change organization&quot;);</span>
+<span class="nc" id="L244">                    }</span>
+
+<span class="nc" id="L246">                }</span>
+            });
+<span class="nc" id="L248">            leaveOrgButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Leaves the user's organization
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+<span class="nc" id="L255">                    JSONObject player = null;</span>
+                    try {
+<span class="nc" id="L257">                        player = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L258">                    } catch (JSONException e) {</span>
+<span class="nc" id="L259">                        responseText.setText(&quot;Could not leave organization&quot;);</span>
+<span class="nc" id="L260">                    }</span>
+                    //default organization
+<span class="nc" id="L262">                    String newOrg = &quot;6&quot;;</span>
+<span class="nc" id="L263">                    changeOrg(player, newOrg);</span>
+
+<span class="nc" id="L265">                }</span>
+            });
+<span class="nc" id="L267">            deleteUserButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Deletes the selected user
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+<span class="nc" id="L274">                    String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot;;</span>
+<span class="nc" id="L275">                    JSONObject player = null;</span>
+<span class="nc" id="L276">                    int id = 0;</span>
+                    try {
+
+<span class="nc" id="L279">                        player = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L280">                        id = player.getInt(&quot;playerId&quot;);</span>
+<span class="nc" id="L281">                    } catch (JSONException e) {</span>
+<span class="nc" id="L282">                        responseText.setText(e.toString());</span>
+<span class="nc" id="L283">                    }</span>
+<span class="nc" id="L284">                    url += id;</span>
+
+<span class="nc" id="L286">                    JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                            Request.Method.DELETE,
+                            url,
+                            player,
+<span class="nc" id="L290">                            new Response.Listener&lt;JSONObject&gt;() {</span>
+                                /**
+                                 * On a successful deletion of a user, the user is routed back to the login/signup screen
+                                 * @param response The JSON Object returned from the DELETE request
+                                 */
+                                @Override
+                                public void onResponse(JSONObject response) {
+
+<span class="nc" id="L298">                                    responseText.setText(&quot;Successfully deleted user&quot;);</span>
+<span class="nc" id="L299">                                }</span>
+                            },
+
+<span class="nc" id="L302">                            new Response.ErrorListener() {</span>
+                                /**
+                                 * On an unsuccessful deletion of a user, the user is shown the error in the error textbox
+                                 * @param error The Volley error causing the unsuccessful DELETE request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+<span class="nc" id="L310">                                    responseText.setText(&quot;Could not delete user&quot;);</span>
+<span class="nc" id="L311">                                }</span>
+                            }
+                    );
+
+                    // Add the request to the provided Volley queue
+<span class="nc" id="L316">                    requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L317">                }</span>
+            });
+<span class="nc" id="L319">            newUserButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Creates a new user using the creditials provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v){
+
+<span class="nc" id="L327">                    String username = usernameEntry.getText().toString();</span>
+                    int isAdminNum;
+<span class="nc bnc" id="L329" title="All 2 branches missed.">                    if (newUserAdmin.isChecked()){</span>
+<span class="nc" id="L330">                        isAdminNum = 1;</span>
+                    }
+                    else{
+<span class="nc" id="L333">                        isAdminNum = 0;</span>
+                    }
+
+                    int isQuestionCreatorNum;
+<span class="nc bnc" id="L337" title="All 2 branches missed.">                    if (newUserQuestionCreator.isChecked()){</span>
+<span class="nc" id="L338">                        isQuestionCreatorNum = 1;</span>
+                    }
+                    else{
+<span class="nc" id="L341">                        isQuestionCreatorNum = 0;</span>
+                    }
+<span class="nc" id="L343">                    String password = passwordEntry.getText().toString();</span>
+
+<span class="nc" id="L345">                    String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/post/&quot; + username + '/' + hashString(password) +'/' + isAdminNum + '/' + isQuestionCreatorNum;</span>
+<span class="nc" id="L346">                    JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                            Request.Method.POST,
+                            url,
+                            //json body request
+                            null,
+<span class="nc" id="L351">                            new Response.Listener&lt;JSONObject&gt;() {</span>
+                                /**
+                                 * On a successful response, display the success message and send user to the GameMenu page
+                                 * @param response The Volley returned JSONObject of the user
+                                 */
+                                @Override
+                                public void onResponse(JSONObject response) {
+                                    // Handle the JSON response
+<span class="nc" id="L359">                                    responseText.setText(&quot;Success: New user added&quot;);</span>
+<span class="nc" id="L360">                                }</span>
+                            },
+<span class="nc" id="L362">                            new Response.ErrorListener() {</span>
+                                /**
+                                 * On an unsuccessful POST request, display the error to the screen
+                                 * @param error The Volley error that caused a failure in the POST request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+<span class="nc" id="L370">                                    responseText.setText(error.toString());</span>
+<span class="nc" id="L371">                                }</span>
+                            }
+                    );
+
+                    // Add the request to the provided Volley queue
+<span class="nc" id="L376">                    requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L377">                }</span>
+            });
+<span class="nc" id="L379">            changePriviledgesButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Changes a user's privileges with the checkboxes provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+<span class="nc" id="L387">                        JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc bnc" id="L388" title="All 2 branches missed.">                        if(isAdminCheck.isChecked()){</span>
+<span class="nc" id="L389">                            player.put(&quot;admin&quot;, 1);</span>
+                        }
+                        else{
+<span class="nc" id="L392">                            player.put(&quot;admin&quot;, 0);</span>
+                        }
+<span class="nc bnc" id="L394" title="All 2 branches missed.">                        if(isQuestionCreatorCheck.isChecked()){</span>
+<span class="nc" id="L395">                            player.put(&quot;questionmaster&quot;, 1);</span>
+                        }
+                        else{
+<span class="nc" id="L398">                            player.put(&quot;questionmaster&quot;, 0);</span>
+
+                        }
+<span class="nc" id="L401">                        editUser(requestQueue, player);</span>
+                    }
+<span class="nc" id="L403">                    catch(JSONException e){</span>
+<span class="nc" id="L404">                        responseText.setText(&quot;Could not edit user&quot;);</span>
+<span class="nc" id="L405">                    }</span>
+<span class="nc" id="L406">                }</span>
+            });
+
+
+<span class="nc" id="L410">        }</span>
+        else{
+<span class="nc" id="L412">            setContentView(R.layout.activity_admin_clans);</span>
+<span class="nc" id="L413">            Button usersOptionButton = (Button)findViewById(R.id.usersButton);</span>
+<span class="nc" id="L414">            neworgNameEntry = (EditText)findViewById(R.id.clanTextEntry);</span>
+<span class="nc" id="L415">            orgNameEntry = (EditText)findViewById(R.id.clanChangeTextEntry);</span>
+<span class="nc" id="L416">            Button newOrgButton = (Button)findViewById(R.id.newClanButton);</span>
+<span class="nc" id="L417">            Button changeOrgButton = (Button)findViewById(R.id.clanChangeButton);</span>
+<span class="nc" id="L418">            Button deleteOrgButton = (Button)findViewById(R.id.clanDeleteButton);</span>
+<span class="nc" id="L419">            responseText = (TextView)findViewById(R.id.responseText);</span>
+
+<span class="nc" id="L421">            usersOptionButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Refreshed the admin page to view users
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+<span class="nc" id="L428">                    Intent intent = new Intent(AdminActivity.this, AdminActivity.class);</span>
+<span class="nc" id="L429">                    intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L430">                    intent.putExtra(&quot;loadUsers&quot;, true);</span>
+<span class="nc" id="L431">                    startActivity(intent);</span>
+<span class="nc" id="L432">                }</span>
+            });
+<span class="nc" id="L434">            changeOrgButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Changes a clan's name with the entry provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+<span class="nc" id="L442">                        JSONObject org = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L443">                        int orgId = 0;</span>
+<span class="nc" id="L444">                        orgId = org.getInt(&quot;id&quot;);</span>
+<span class="nc" id="L445">                        String orgName = orgNameEntry.getText().toString();</span>
+<span class="nc" id="L446">                        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                                Request.Method.PUT,
+                                &quot;http://coms-309-041.class.las.iastate.edu:8080/organizations/&quot; + orgId + &quot;/&quot; + orgName,
+                                null,
+<span class="nc" id="L450">                                new Response.Listener&lt;JSONObject&gt;() {</span>
+                                    /**
+                                     * On a successful response, display the success message
+                                     * @param response The Volley returned JSONObject of the user
+                                     */
+                                    @Override
+                                    public void onResponse(JSONObject response) {
+                                        // Handle the JSON response
+<span class="nc" id="L458">                                        responseText.setText(&quot;Success: Clan name changed&quot;);</span>
+<span class="nc" id="L459">                                    }</span>
+                                },
+<span class="nc" id="L461">                                new Response.ErrorListener() {</span>
+                                    /**
+                                     * On an unsuccessful PUT request, display the error to the screen
+                                     * @param error The Volley error that caused a failure in the PUT request
+                                     */
+                                    @Override
+                                    public void onErrorResponse(VolleyError error) {
+                                        // Handle errors
+<span class="nc" id="L469">                                        responseText.setText(&quot;Error: &quot; + error.toString());</span>
+<span class="nc" id="L470">                                    }</span>
+                                }
+                                );
+                        // Add the request to the provided Volley queue
+<span class="nc" id="L474">                        requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L475">                    } catch (JSONException e) {</span>
+<span class="nc" id="L476">                        responseText.setText(&quot;Error: &quot; + e.toString());</span>
+<span class="nc" id="L477">                    }</span>
+<span class="nc" id="L478">                }</span>
+            });
+<span class="nc" id="L480">            deleteOrgButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Deletes the selected organization, resetting all clan's players to the default clan
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+                    try {
+<span class="nc" id="L488">                        JSONObject org = objects.getJSONObject(spinner.getSelectedItemPosition());</span>
+<span class="nc" id="L489">                        int id = 0;</span>
+<span class="nc" id="L490">                        id = org.getInt(&quot;id&quot;);</span>
+<span class="nc" id="L491">                    StringRequest request = new StringRequest(</span>
+                          Request.Method.DELETE,
+<span class="nc" id="L493">                            &quot;http://coms-309-041.class.las.iastate.edu:8080/organizations/&quot; + id + &quot;/&quot; + objects.getJSONObject(configurationID).getString(&quot;orgName&quot;),</span>
+<span class="nc" id="L494">                            new Response.Listener&lt;String&gt;() {</span>
+                                /**
+                                 * On a successful response, display the success message
+                                 * @param response The Volley returned String name of the organization deleted
+                                 */
+                                @Override
+                                public void onResponse(String response) {
+                                    // Handle the String response
+<span class="nc" id="L502">                                    responseText.setText(&quot;Success: Clan deleted&quot;);</span>
+<span class="nc" id="L503">                                }</span>
+                            },
+<span class="nc" id="L505">                            new Response.ErrorListener() {</span>
+                                /**
+                                 * On an unsuccessful DELETE request, display the error to the screen
+                                 * @param error The Volley error that caused a failure in the DELETE request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+<span class="nc" id="L513">                                    responseText.setText(&quot;Error: &quot; + error.toString());</span>
+<span class="nc" id="L514">                                }</span>
+                            }
+                            );
+                        // Add the request to the provided Volley queue
+<span class="nc" id="L518">                        requestQueue.add(request);</span>
+<span class="nc" id="L519">                    } catch (JSONException e) {</span>
+<span class="nc" id="L520">                        responseText.setText(&quot;Error: could not delete clan&quot;);</span>
+<span class="nc" id="L521">                    }</span>
+<span class="nc" id="L522">                }</span>
+
+            });
+<span class="nc" id="L525">            newOrgButton.setOnClickListener(new View.OnClickListener() {</span>
+                /**
+                 * Creates a new clan using the name provided
+                 * @param v The view that was clicked.
+                 */
+                @Override
+                public void onClick(View v) {
+<span class="nc" id="L532">                    JsonObjectRequest request = new JsonObjectRequest(</span>
+                            Request.Method.POST,
+<span class="nc" id="L534">                            &quot;http://coms-309-041.class.las.iastate.edu:8080/organizations/post/&quot; + neworgNameEntry.getText().toString(),</span>
+                            null,
+<span class="nc" id="L536">                            new Response.Listener&lt;JSONObject&gt;() {</span>
+                                /**
+                                 * On a successful response, display the success message
+                                 * @param response The Volley returned JSON object of the organization added
+                                 */
+                                @Override
+                                public void onResponse(JSONObject response) {
+                                    // Handle the String response
+<span class="nc" id="L544">                                    responseText.setText(&quot;Success: Clan added&quot;);</span>
+<span class="nc" id="L545">                                }</span>
+                            },
+<span class="nc" id="L547">                            new Response.ErrorListener() {</span>
+                                /**
+                                 * On an unsuccessful GET request, display the error to the screen
+                                 * @param error The Volley error that caused a failure in the GET request
+                                 */
+                                @Override
+                                public void onErrorResponse(VolleyError error) {
+                                    // Handle errors
+<span class="nc" id="L555">                                    responseText.setText(&quot;Error: &quot; + error.toString());</span>
+<span class="nc" id="L556">                                }</span>
+                            }
+                    );
+
+                    // Add the request to the provided Volley queue
+<span class="nc" id="L561">                    requestQueue.add(request);</span>
+<span class="nc" id="L562">                }</span>
+            });
+        }
+<span class="nc" id="L565">        Button backButton = (Button)findViewById(R.id.backButton);</span>
+<span class="nc" id="L566">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu with its information
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L573">                Intent intent = new Intent(AdminActivity.this, GameMenuActivity.class);</span>
+<span class="nc" id="L574">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L575">                startActivity(intent);</span>
+<span class="nc" id="L576">            }</span>
+        });
+<span class="nc" id="L578">        getArray(intent.getBooleanExtra(&quot;loadUsers&quot;, true));</span>
+<span class="nc" id="L579">    }</span>
+
+    /**
+     * Edits a user with a volley request
+     * @param requestQueue The Volley request queue to submit the PUT request
+     * @param player the JSONObject of the player
+     * @throws JSONException If the JSONObject was queried incorrectly this is thrown.
+     */
+    public void editUser(RequestQueue requestQueue, JSONObject player) throws JSONException {
+<span class="nc" id="L588">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot;;</span>
+<span class="nc" id="L589">        int id = player.getInt(&quot;playerId&quot;);</span>
+<span class="nc" id="L590">        url += id;</span>
+
+<span class="nc" id="L592">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                url,
+                player,
+
+<span class="nc" id="L597">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                     * @param response The Volley JSON object response from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+<span class="nc" id="L605">                        responseText.setText(&quot;User Successfully edited&quot;);</span>
+<span class="nc" id="L606">                    }</span>
+                },
+<span class="nc" id="L608">                new Response.ErrorListener() {</span>
+                    /**
+                     * Calls the error function to display the error message for the appropriate change
+                     * @param error The Volley error that caused the PUT request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L616">                        responseText.setText(&quot;Could not edit user&quot; + error.toString());</span>
+<span class="nc" id="L617">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="nc" id="L622">        requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L623">    }</span>
+
+    /**
+     * Changes a user's organization through a Volley request
+     * @param player the jsonObject of the player
+     * @param newOrg the string of the id of the player's new organization
+     */
+    private void changeOrg(JSONObject player, String newOrg){
+<span class="nc" id="L631">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/userorg/&quot;;</span>
+<span class="nc" id="L632">        int id = 0;</span>
+        try {
+<span class="nc" id="L634">            id = player.getInt(&quot;playerId&quot;);</span>
+<span class="nc" id="L635">        } catch (JSONException e) {</span>
+<span class="nc" id="L636">            responseText.setText(&quot;Could not edit user's organization &quot;);</span>
+<span class="nc" id="L637">        }</span>
+<span class="nc" id="L638">        url += id + &quot;/&quot; + newOrg;</span>
+
+
+<span class="nc" id="L641">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                url,
+                null,
+<span class="nc" id="L645">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * On a successful PUT request, the users new organization is displayed
+                     * @param response The String of the user's new organization from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L652">                        responseText.setText(&quot;Successfully edited user's organization&quot;);</span>
+<span class="nc" id="L653">                    }</span>
+                },
+<span class="nc" id="L655">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful PUT request, the Volley Error is displayed to the screen
+                     * @param error The Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L663">                        responseText.setText(&quot;Could not edit user's organization &quot; + error.toString());</span>
+
+<span class="nc" id="L665">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="nc" id="L670">        requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L671">    }</span>
+    /**
+     * Gets and saved an array of users/orgs and their names
+     * @param getUsers True if you want to save the array of users, false if organizations
+     */
+    private void getArray(boolean getUsers){
+<span class="nc" id="L677">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080&quot;;</span>
+<span class="nc bnc" id="L678" title="All 2 branches missed.">        if(getUsers){</span>
+<span class="nc" id="L679">            url += &quot;/users&quot;;</span>
+        }
+        else{
+<span class="nc" id="L682">            url +=&quot;/organizations&quot;;</span>
+        }
+<span class="nc" id="L684">        JsonArrayRequest arrayRequest = new JsonArrayRequest(</span>
+                url,
+<span class="nc" id="L686">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    /**
+                     * On a successful GET request, the array object is updated
+                     * @param response The JSONArray of the objects request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="nc" id="L693">                        objects = response;</span>
+<span class="nc" id="L694">                        String[] namesArray = new String[objects.length()];</span>
+<span class="nc bnc" id="L695" title="All 2 branches missed.">                        for(int i = 0; i &lt; objects.length();i++){</span>
+                            try {
+<span class="nc" id="L697">                                JSONObject object = objects.getJSONObject(i);</span>
+<span class="nc bnc" id="L698" title="All 2 branches missed.">                                if(getUsers) {</span>
+<span class="nc" id="L699">                                    namesArray[i] = object.getString(&quot;playerUsername&quot;);</span>
+                                }
+                                else {
+<span class="nc" id="L702">                                    namesArray[i] = object.getString(&quot;orgName&quot;);</span>
+                                }
+<span class="nc" id="L704">                            } catch (JSONException e) {</span>
+<span class="nc" id="L705">                                responseText.setText(&quot;Could not load data&quot;);</span>
+<span class="nc" id="L706">                            }</span>
+                        }
+<span class="nc" id="L708">                        setAdapter(namesArray);</span>
+<span class="nc" id="L709">                    }</span>
+                },
+<span class="nc" id="L711">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the Volley Error is displayed to the screen
+                     * @param error The Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L719">                        responseText.setText(error.toString());</span>
+
+<span class="nc" id="L721">                    }</span>
+                }
+        );
+<span class="nc" id="L724">        requestQueue.add(arrayRequest);</span>
+<span class="nc" id="L725">    }</span>
+
+    private void setAdapter(String[] namesArray){
+<span class="nc" id="L728">        names = namesArray;</span>
+
+        //set dropdown
+<span class="nc" id="L731">        spinner = (Spinner)findViewById(R.id.configurations);</span>
+<span class="nc" id="L732">        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;String&gt;(this, android.R.layout.simple_spinner_item, names);</span>
+<span class="nc" id="L733">        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+
+<span class="nc" id="L735">        spinner.setAdapter(adapter);</span>
+<span class="nc" id="L736">        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {</span>
+            /**
+             * Sets the instance variable of which item is selected by the user
+             * @param parent The AdapterView where the selection happened
+             * @param view The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parent, View view, int position, long id) {
+                // Get the selected item
+<span class="nc" id="L747">                configurationID = (int)id;</span>
+<span class="nc" id="L748">            }</span>
+
+            /**
+             * Handles the case where nothing is selected, chooses first option
+             * @param parent The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView&lt;?&gt; parent) {
+                // Handle the case where nothing is selected.
+<span class="nc" id="L757">                configurationID = 0;</span>
+<span class="nc" id="L758">            }</span>
+        });
+<span class="nc" id="L760">    }</span>
+    public int getLastIndex(){
+<span class="nc" id="L762">        return names.length - 1;</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

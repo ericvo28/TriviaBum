@@ -1,0 +1,891 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PlayActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">PlayActivity.java</span></div><h1>PlayActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.CompoundButton;
+import android.widget.EditText;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import android.widget.Toast;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Collections;
+import java.util.List;
+
+import org.java_websocket.handshake.ServerHandshake;
+
+/**
+ * Class that implements all of the aspects of the &quot;trivia game&quot; allowing users to answer questions and receive feedback with their answers.
+ */
+<span class="fc" id="L39">public class PlayActivity extends AppCompatActivity implements WebSocketScoreListener{</span>
+
+    private WebSocketScore webSocketScoreManager;
+
+    /**
+     * Selectable button on screen for question.
+     */
+    private Button choice1Button;
+
+    /**
+     * Selectable button on screen for question.
+     */
+    private Button choice2Button;
+
+    /**
+     * Selectable button on screen for question.
+     */
+
+    private Button choice3Button;
+
+    /**
+     * Selectable button on screen for question.
+     */
+    private Button choice4Button;
+
+    /**
+     * Displays the current question message.
+     */
+    private TextView questionTextbox;
+
+    /**
+     * Displays Fill in the Blank area
+     */
+    private EditText fillBlank;
+
+    /**
+     * used to submit an answer
+     */
+    private Button enterButton;
+
+    /**
+     * Progress Bar object to keep track of remaining time in a question.
+     */
+    private ProgressBar timerProgressBar;
+
+    /**
+     * variable used to countdown the timer.
+     */
+    private static final long COUNTDOWN_TIME = 30000; // 30 seconds
+
+    /**
+     * CountdownTimer object.
+     */
+    private CountDownTimer countDownTimer;
+
+    /**
+     * stores the text of the correct Answer.
+     */
+    public String correctAnswer;
+
+    /**
+     * queue object to run one volley request at a time.
+     */
+    private RequestQueue requestQueue;
+
+    /**
+     * used to increment through the list of question ids.
+     */
+<span class="fc" id="L107">    private int questionIndex = -1;  // To keep track of the current question index</span>
+
+    /**
+     * object that stores players information
+     */
+    public JSONObject playerObject;
+
+    /**
+     * Url for the connection to the server.
+     */
+    private static final String BASE_URL = &quot;http://coms-309-041.class.las.iastate.edu:8080&quot;;
+
+    public boolean isMultipleChoiceQuestion;
+    public boolean isTrueFalseQuestion;
+    public boolean isFillBlankQuestion;
+    public boolean isSelectQuestion;
+
+    private CompoundButton checkboxOption1;
+    private CompoundButton checkboxOption2;
+    private CompoundButton checkboxOption3;
+    private CompoundButton checkboxOption4;
+    private Button submitButton;
+
+    public String serverUrl;
+
+    public boolean isChecked1;
+    public boolean isChecked2;
+    public boolean isChecked3;
+    public boolean isChecked4;
+
+    public String check1, check2, check3, check4;
+
+    private int currentScore;
+    private EditText scoreBox;
+
+    /**
+     * Holds true if the user is a guest, false otherwise
+     */
+    private boolean isGuest;
+
+    /**
+     * loads the activity xml and view on creation.
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L155">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L156">        setContentView(R.layout.activity_gamescreen);</span>
+<span class="fc" id="L157">        currentScore = 0;</span>
+
+        //get the player object
+<span class="fc" id="L160">        Intent intent = getIntent();</span>
+<span class="fc" id="L161">        isGuest = intent.getBooleanExtra(&quot;isGuest&quot;, false);</span>
+<span class="pc bpc" id="L162" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L163">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            // Convert the String back to JSONObject
+<span class="pc bpc" id="L166" title="1 of 2 branches missed.">            assert jsonString != null;</span>
+            try {
+<span class="fc" id="L168">                playerObject = new JSONObject(jsonString);</span>
+<span class="nc" id="L169">            } catch (JSONException e) {</span>
+<span class="nc" id="L170">                throw new RuntimeException(e);</span>
+<span class="fc" id="L171">            }</span>
+        }
+
+<span class="fc" id="L174">        webSocketScoreManager = WebSocketScore.getInstance();</span>
+<span class="fc" id="L175">        webSocketScoreManager.setWebSocketScoreListener(this);</span>
+
+        try {
+<span class="fc" id="L178">            serverUrl = &quot;ws://coms-309-041.class.las.iastate.edu:8080/score/&quot; + playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="nc" id="L179">        } catch (JSONException e) {</span>
+<span class="nc" id="L180">            throw new RuntimeException(e);</span>
+<span class="fc" id="L181">        }</span>
+<span class="fc" id="L182">        webSocketScoreManager.connectWebSocket(serverUrl);</span>
+
+        // Initialize UI elements
+<span class="fc" id="L185">        choice1Button = findViewById(R.id.choice1Button);</span>
+<span class="fc" id="L186">        choice2Button = findViewById(R.id.choice2Button);</span>
+<span class="fc" id="L187">        choice3Button = findViewById(R.id.choice3Button);</span>
+<span class="fc" id="L188">        choice4Button = findViewById(R.id.choice4Button);</span>
+
+<span class="fc" id="L190">        questionTextbox = findViewById(R.id.questionTextbox);</span>
+<span class="fc" id="L191">        timerProgressBar = findViewById(R.id.timerProgressBar);</span>
+
+<span class="fc" id="L193">        fillBlank = findViewById(R.id.editTextFillBlank);</span>
+<span class="fc" id="L194">        enterButton = findViewById(R.id.enterButton);</span>
+
+<span class="fc" id="L196">        checkboxOption1 = findViewById(R.id.checkboxOption1);</span>
+<span class="fc" id="L197">        checkboxOption2 = findViewById(R.id.checkboxOption2);</span>
+<span class="fc" id="L198">        checkboxOption3 = findViewById(R.id.checkboxOption3);</span>
+<span class="fc" id="L199">        checkboxOption4 = findViewById(R.id.checkboxOption4);</span>
+<span class="fc" id="L200">        submitButton = findViewById(R.id.submitBtn);</span>
+
+<span class="fc" id="L202">        scoreBox = findViewById(R.id.ScoreBox);</span>
+
+        // Initialize Volley request queue
+<span class="fc" id="L205">        requestQueue = Volley.newRequestQueue(this);</span>
+
+        // Initialize click listeners for choice buttons
+<span class="fc" id="L208">        choice1Button.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * selects the first question option.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="fc" id="L216">                    handleAnswer(choice1Button.getText().toString());</span>
+<span class="nc" id="L217">                } catch (JSONException e) {</span>
+<span class="nc" id="L218">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L219">                }</span>
+<span class="fc" id="L220">            }</span>
+        });
+<span class="fc" id="L222">        choice2Button.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * selects the second question option.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="fc" id="L230">                    handleAnswer(choice2Button.getText().toString());</span>
+<span class="nc" id="L231">                } catch (JSONException e) {</span>
+<span class="nc" id="L232">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L233">                }</span>
+<span class="fc" id="L234">            }</span>
+        });
+<span class="fc" id="L236">        choice3Button.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * selects the third question option.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L244">                    handleAnswer(choice3Button.getText().toString());</span>
+<span class="nc" id="L245">                } catch (JSONException e) {</span>
+<span class="nc" id="L246">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L247">                }</span>
+<span class="nc" id="L248">            }</span>
+        });
+<span class="fc" id="L250">        choice4Button.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * selects the fourth question option.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L258">                    handleAnswer(choice4Button.getText().toString());</span>
+<span class="nc" id="L259">                } catch (JSONException e) {</span>
+<span class="nc" id="L260">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L261">                }</span>
+<span class="nc" id="L262">            }</span>
+        });
+<span class="fc" id="L264">        enterButton.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+                try{
+<span class="nc" id="L268">                    handleAnswer(fillBlank.getText().toString());</span>
+<span class="nc" id="L269">                } catch (JSONException e){</span>
+<span class="nc" id="L270">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L271">                }</span>
+<span class="nc" id="L272">            }</span>
+        });
+
+<span class="fc" id="L275">        checkboxOption1.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc bnc" id="L278" title="All 2 branches missed.">                if(isChecked1){</span>
+<span class="nc" id="L279">                    isChecked1 = false;</span>
+                }else{
+<span class="nc" id="L281">                    isChecked1 = true;</span>
+                }
+<span class="nc" id="L283">            }</span>
+        });
+
+<span class="fc" id="L286">        checkboxOption2.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc bnc" id="L289" title="All 2 branches missed.">                if(isChecked2){</span>
+<span class="nc" id="L290">                    isChecked2 = false;</span>
+                }else{
+<span class="nc" id="L292">                    isChecked2 = true;</span>
+                }
+<span class="nc" id="L294">            }</span>
+        });
+
+<span class="fc" id="L297">        checkboxOption3.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc bnc" id="L300" title="All 2 branches missed.">                if(isChecked3){</span>
+<span class="nc" id="L301">                    isChecked3 = false;</span>
+                }else{
+<span class="nc" id="L303">                    isChecked3 = true;</span>
+                }
+<span class="nc" id="L305">            }</span>
+        });
+
+<span class="fc" id="L308">        checkboxOption4.setOnClickListener(new View.OnClickListener() {</span>
+            @Override
+            public void onClick(View v) {
+<span class="nc bnc" id="L311" title="All 2 branches missed.">                if(isChecked4){</span>
+<span class="nc" id="L312">                    isChecked4 = false;</span>
+                }else{
+<span class="nc" id="L314">                    isChecked4 = true;</span>
+                }
+<span class="nc" id="L316">            }</span>
+        });
+
+<span class="fc" id="L319">        submitButton.setOnClickListener(new View.OnClickListener(){</span>
+            @Override
+            public void onClick(View v) {
+
+<span class="nc bnc" id="L323" title="All 2 branches missed.">                if(isChecked1){</span>
+<span class="nc" id="L324">                    check1 = &quot;true&quot;;</span>
+                }else{
+<span class="nc" id="L326">                    check1 = &quot;false&quot;;</span>
+                }
+
+<span class="nc bnc" id="L329" title="All 2 branches missed.">                if(isChecked2){</span>
+<span class="nc" id="L330">                    check2 = &quot;true&quot;;</span>
+                }else{
+<span class="nc" id="L332">                    check2 = &quot;false&quot;;</span>
+                }
+
+<span class="nc bnc" id="L335" title="All 2 branches missed.">                if(isChecked3){</span>
+<span class="nc" id="L336">                    check3 = &quot;true&quot;;</span>
+                }else{
+<span class="nc" id="L338">                    check3 = &quot;false&quot;;</span>
+                }
+
+<span class="nc bnc" id="L341" title="All 2 branches missed.">                if(isChecked4){</span>
+<span class="nc" id="L342">                    check4 = &quot;true&quot;;</span>
+                }else{
+<span class="nc" id="L344">                    check4 = &quot;false&quot;;</span>
+                }
+
+<span class="nc" id="L347">               String selectedAnswers = check1 + check2 + check3 + check4;</span>
+
+                try{
+<span class="nc" id="L350">                    handleAnswer(selectedAnswers);</span>
+
+<span class="nc" id="L352">                    isChecked1 = false;</span>
+<span class="nc" id="L353">                    isChecked2 = false;</span>
+<span class="nc" id="L354">                    isChecked3 = false;</span>
+<span class="nc" id="L355">                    isChecked4 = false;</span>
+
+<span class="nc" id="L357">                    checkboxOption1.setChecked(false);</span>
+<span class="nc" id="L358">                    checkboxOption2.setChecked(false);</span>
+<span class="nc" id="L359">                    checkboxOption3.setChecked(false);</span>
+<span class="nc" id="L360">                    checkboxOption4.setChecked(false);</span>
+
+<span class="nc" id="L362">                } catch (JSONException e){</span>
+<span class="nc" id="L363">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L364">                }</span>
+<span class="nc" id="L365">            }</span>
+        });
+<span class="fc" id="L367">        fetchQuestion();</span>
+<span class="fc" id="L368">    }</span>
+
+    /**
+     * selects the question from the database using volley
+     */
+    public void fetchQuestion() {
+<span class="fc" id="L374">        fillBlank.setText(&quot;&quot;);</span>
+<span class="fc" id="L375">        Random random = new Random();</span>
+<span class="fc" id="L376">        int questionType = random.nextInt(4);</span>
+
+<span class="fc bfc" id="L378" title="All 2 branches covered.">        if (questionType == 0) {</span>
+<span class="fc" id="L379">            isMultipleChoiceQuestion = true;</span>
+<span class="fc" id="L380">            isTrueFalseQuestion = false;</span>
+<span class="fc" id="L381">            isFillBlankQuestion = false;</span>
+<span class="fc" id="L382">            isSelectQuestion = false;</span>
+<span class="fc" id="L383">            fetchMultipleChoiceQuestion();</span>
+
+<span class="fc bfc" id="L385" title="All 2 branches covered.">        } else if(questionType == 1){</span>
+<span class="fc" id="L386">            isMultipleChoiceQuestion = false;</span>
+<span class="fc" id="L387">            isTrueFalseQuestion = false;</span>
+<span class="fc" id="L388">            isFillBlankQuestion =false;</span>
+<span class="fc" id="L389">            isSelectQuestion = true;</span>
+<span class="fc" id="L390">            fetchSelectQuestion();</span>
+
+<span class="fc bfc" id="L392" title="All 2 branches covered.">        } else if(questionType == 2) {</span>
+<span class="fc" id="L393">            isMultipleChoiceQuestion = false;</span>
+<span class="fc" id="L394">            isTrueFalseQuestion = true;</span>
+<span class="fc" id="L395">            isSelectQuestion = false;</span>
+<span class="fc" id="L396">            isFillBlankQuestion = false;</span>
+<span class="fc" id="L397">            fetchTrueFalseQuestion();</span>
+
+<span class="pc bpc" id="L399" title="1 of 2 branches missed.">        } else if (questionType == 3){</span>
+<span class="fc" id="L400">            isMultipleChoiceQuestion = false;</span>
+<span class="fc" id="L401">            isTrueFalseQuestion = false;</span>
+<span class="fc" id="L402">            isSelectQuestion = false;</span>
+<span class="fc" id="L403">            isFillBlankQuestion = true;</span>
+<span class="fc" id="L404">            fetchfillBlankQuestion();</span>
+        }
+<span class="fc" id="L406">    }</span>
+
+    public void fetchMultipleChoiceQuestion() {
+<span class="fc" id="L409">        String url = BASE_URL + &quot;/multiplechoicequestions&quot;;</span>
+
+<span class="fc" id="L411">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,</span>
+<span class="fc" id="L412">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+<span class="nc" id="L416">                        handleQuestionsResponse(response, true,false,false,false,false); // Pass true for multiple choice</span>
+<span class="nc" id="L417">                    }</span>
+                },
+<span class="fc" id="L419">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="fc" id="L422">                        String errorMessage = &quot;Error fetching multiple choice questions&quot;;</span>
+<span class="pc bpc" id="L423" title="2 of 4 branches missed.">                        if (error != null &amp;&amp; error.getMessage() != null) {</span>
+<span class="nc" id="L424">                            errorMessage += &quot;: &quot; + error.getMessage();</span>
+                        }
+<span class="fc" id="L426">                        Log.e(&quot;PlayActivity&quot;, errorMessage);</span>
+<span class="fc" id="L427">                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L428">                    }</span>
+                });
+
+        // Add the request to the RequestQueue
+<span class="fc" id="L432">        requestQueue.add(request);</span>
+<span class="fc" id="L433">    }</span>
+
+    public void fetchTrueFalseQuestion() {
+<span class="fc" id="L436">        String url = BASE_URL + &quot;/truefalse&quot;;</span>
+
+<span class="fc" id="L438">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,</span>
+<span class="fc" id="L439">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+<span class="nc" id="L443">                        handleQuestionsResponse(response, false,false,false,false,true); // Pass false for true/false</span>
+<span class="nc" id="L444">                    }</span>
+                },
+<span class="fc" id="L446">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="fc" id="L449">                        String errorMessage = &quot;Error fetching true/false questions&quot;;</span>
+<span class="pc bpc" id="L450" title="2 of 4 branches missed.">                        if (error != null &amp;&amp; error.getMessage() != null) {</span>
+<span class="nc" id="L451">                            errorMessage += &quot;: &quot; + error.getMessage();</span>
+                        }
+<span class="fc" id="L453">                        Log.e(&quot;PlayActivity&quot;, errorMessage);</span>
+<span class="fc" id="L454">                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L455">                    }</span>
+                });
+
+        // Add the request to the RequestQueue
+<span class="fc" id="L459">        requestQueue.add(request);</span>
+<span class="fc" id="L460">    }</span>
+
+    public void fetchfillBlankQuestion() {
+<span class="fc" id="L463">        String url = BASE_URL + &quot;/fillblanks&quot;;</span>
+
+<span class="fc" id="L465">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,</span>
+<span class="fc" id="L466">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+<span class="nc" id="L470">                        handleQuestionsResponse(response, false,true,false,false,false); // Pass false for fill in the blank</span>
+<span class="nc" id="L471">                    }</span>
+                },
+<span class="fc" id="L473">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="fc" id="L476">                        String errorMessage = &quot;Error fetching fill in the blank questions&quot;;</span>
+<span class="pc bpc" id="L477" title="2 of 4 branches missed.">                        if (error != null &amp;&amp; error.getMessage() != null) {</span>
+<span class="nc" id="L478">                            errorMessage += &quot;: &quot; + error.getMessage();</span>
+                        }
+<span class="fc" id="L480">                        Log.e(&quot;PlayActivity&quot;, errorMessage);</span>
+<span class="fc" id="L481">                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L482">                    }</span>
+                });
+<span class="fc" id="L484">        requestQueue.add(request);</span>
+<span class="fc" id="L485">    }</span>
+
+    public void fetchSelectQuestion(){
+<span class="fc" id="L488">        String url = BASE_URL + &quot;/select&quot;;</span>
+
+<span class="fc" id="L490">        JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,</span>
+<span class="fc" id="L491">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    @Override
+                    public void onResponse(JSONArray response) {
+                        // Handle the JSON array response and update UI
+<span class="nc" id="L495">                        handleQuestionsResponse(response, false,false,true,false,false); // Pass false for fill in the blank</span>
+<span class="nc" id="L496">                    }</span>
+                },
+<span class="fc" id="L498">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="fc" id="L501">                        String errorMessage = &quot;Error fetching checkbox select questions&quot;;</span>
+<span class="pc bpc" id="L502" title="2 of 4 branches missed.">                        if (error != null &amp;&amp; error.getMessage() != null) {</span>
+<span class="nc" id="L503">                            errorMessage += &quot;: &quot; + error.getMessage();</span>
+                        }
+<span class="fc" id="L505">                        Log.e(&quot;PlayActivity&quot;, errorMessage);</span>
+<span class="fc" id="L506">                        Toast.makeText(PlayActivity.this, errorMessage, Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L507">                    }</span>
+                });
+<span class="fc" id="L509">        requestQueue.add(request);</span>
+<span class="fc" id="L510">    }</span>
+
+    /**
+     * updates the ui with the loaded questions from the JSON Array.
+     * @param questions - Array object of questions fetched from the database.
+     */
+    public void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice, boolean isFillBlankQuestion, boolean isSelectQuestion, boolean isPutInOrderQuestion, boolean isTrueFalseQuestion) {
+<span class="fc" id="L517">        runOnUiThread(() -&gt; {</span>
+<span class="pc bpc" id="L518" title="1 of 2 branches missed.">            if (questions.length() &gt; 0) {</span>
+                // Set the question index to a random value within the questions array length
+<span class="fc" id="L520">                questionIndex = new Random().nextInt(questions.length());</span>
+
+<span class="fc" id="L522">                JSONObject questionObject = questions.optJSONObject(questionIndex);</span>
+
+<span class="pc bpc" id="L524" title="1 of 2 branches missed.">                if (isMultipleChoice) {</span>
+<span class="fc" id="L525">                    updateUIWithMultipleChoiceQuestion(questionObject);</span>
+<span class="nc bnc" id="L526" title="All 2 branches missed.">                } else if(isTrueFalseQuestion){</span>
+<span class="nc" id="L527">                    updateUIWithTrueFalseQuestion(questionObject);</span>
+<span class="nc bnc" id="L528" title="All 2 branches missed.">                } else if(isFillBlankQuestion){</span>
+<span class="nc" id="L529">                    updateUIWithfillBlankQuestion(questionObject);</span>
+<span class="nc bnc" id="L530" title="All 2 branches missed.">                } else if(isSelectQuestion){</span>
+<span class="nc" id="L531">                    updateUIWithSelectQuestion(questionObject);</span>
+                }
+<span class="fc" id="L533">                resetTimer();</span>
+<span class="fc" id="L534">            } else {</span>
+<span class="nc" id="L535">                Toast.makeText(PlayActivity.this, &quot;No questions available&quot;, Toast.LENGTH_SHORT).show();</span>
+            }
+<span class="fc" id="L537">        });</span>
+<span class="fc" id="L538">    }</span>
+
+    /**
+     * updates the ui with the collected information from handleQuestionResponse
+     * @param question - json object received from handleQuestionResponse
+     */
+    public void updateUIWithMultipleChoiceQuestion(JSONObject question) {
+        try {
+<span class="fc" id="L546">            String questionText = question.getString(&quot;question&quot;);</span>
+<span class="fc" id="L547">            String answer1 = question.getString(&quot;answer1&quot;);</span>
+<span class="fc" id="L548">            String answer2 = question.getString(&quot;answer2&quot;);</span>
+<span class="fc" id="L549">            String answer3 = question.getString(&quot;answer3&quot;);</span>
+<span class="fc" id="L550">            String answer4 = question.getString(&quot;answer4&quot;);</span>
+
+<span class="fc" id="L552">            List&lt;String&gt; choices = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L553">            choices.add(answer1);</span>
+<span class="fc" id="L554">            choices.add(answer2);</span>
+<span class="fc" id="L555">            choices.add(answer3);</span>
+<span class="fc" id="L556">            choices.add(answer4);</span>
+
+            // Shuffle the choices
+<span class="fc" id="L559">            Collections.shuffle(choices);</span>
+
+<span class="fc" id="L561">            choice1Button.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L562">            choice2Button.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L563">            choice3Button.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L564">            choice4Button.setVisibility(View.VISIBLE);</span>
+
+<span class="fc" id="L566">            fillBlank.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L567">            enterButton.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L569">            checkboxOption1.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L570">            checkboxOption2.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L571">            checkboxOption3.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L572">            checkboxOption4.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L573">            submitButton.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L575">            questionTextbox.setText(questionText);</span>
+<span class="fc" id="L576">            choice1Button.setText(choices.get(0));</span>
+<span class="fc" id="L577">            choice2Button.setText(choices.get(1));</span>
+<span class="fc" id="L578">            choice3Button.setText(choices.get(2));</span>
+<span class="fc" id="L579">            choice4Button.setText(choices.get(3));</span>
+
+<span class="fc" id="L581">            correctAnswer = getCorrectAnswer(question);</span>
+
+<span class="nc" id="L583">        } catch (JSONException e) {</span>
+<span class="nc" id="L584">            e.printStackTrace();</span>
+<span class="nc" id="L585">            Log.e(&quot;PlayActivity&quot;, &quot;Error parsing question data: &quot; + e.getMessage());</span>
+<span class="fc" id="L586">        }</span>
+<span class="fc" id="L587">    }</span>
+
+    /**
+     * updates buttons for true or false questions
+     * @param question
+     */
+    public void updateUIWithTrueFalseQuestion(JSONObject question) {
+        try {
+<span class="fc" id="L595">            String questionText = question.getString(&quot;question&quot;);</span>
+
+<span class="fc" id="L597">            questionTextbox.setText(questionText);</span>
+<span class="fc" id="L598">            choice1Button.setText(&quot;True&quot;);</span>
+<span class="fc" id="L599">            choice2Button.setText(&quot;False&quot;);</span>
+
+            // Make sure to make the buttons visible
+<span class="fc" id="L602">            choice1Button.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L603">            choice2Button.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L604">            choice3Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L605">            choice4Button.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L607">            fillBlank.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L608">            enterButton.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L610">            checkboxOption1.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L611">            checkboxOption2.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L612">            checkboxOption3.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L613">            checkboxOption4.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L614">            submitButton.setVisibility(View.INVISIBLE);</span>
+
+            // Store the correct answer
+<span class="pc bpc" id="L617" title="1 of 2 branches missed.">            correctAnswer = question.getBoolean(&quot;correctAnswer&quot;) ? &quot;True&quot; : &quot;False&quot;;</span>
+
+<span class="nc" id="L619">        } catch (JSONException e) {</span>
+<span class="nc" id="L620">            e.printStackTrace();</span>
+<span class="nc" id="L621">            Log.e(&quot;PlayActivity&quot;, &quot;Error parsing true/false question data: &quot; + e.getMessage());</span>
+<span class="fc" id="L622">        }</span>
+<span class="fc" id="L623">    }</span>
+
+    /**
+     * updates ui with fill in the blank questions.
+     * @param question
+     */
+    public void updateUIWithfillBlankQuestion(JSONObject question){
+        try {
+<span class="fc" id="L631">            String questionText = question.getString(&quot;question&quot;);</span>
+
+<span class="fc" id="L633">            questionTextbox.setText(questionText);</span>
+<span class="fc" id="L634">            choice1Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L635">            choice2Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L636">            choice3Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L637">            choice4Button.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L639">            checkboxOption1.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L640">            checkboxOption2.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L641">            checkboxOption3.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L642">            checkboxOption4.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L643">            submitButton.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L645">            fillBlank.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L646">            enterButton.setVisibility(View.VISIBLE);</span>
+
+            // Store the correct answer
+<span class="nc" id="L649">            correctAnswer = getCorrectAnswer(question);</span>
+
+<span class="fc" id="L651">        } catch (JSONException e) {</span>
+<span class="fc" id="L652">            e.printStackTrace();</span>
+<span class="fc" id="L653">            Log.e(&quot;PlayActivity&quot;, &quot;Error parsing fill in the blank question data: &quot; + e.getMessage());</span>
+<span class="nc" id="L654">        }</span>
+<span class="fc" id="L655">    }</span>
+
+
+    /**
+     * updates ui with select checkbox questions.
+     * @param question
+     */
+    public void updateUIWithSelectQuestion(JSONObject question){
+
+<span class="fc" id="L664">        choice1Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L665">        choice2Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L666">        choice3Button.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L667">        choice4Button.setVisibility(View.INVISIBLE);</span>
+
+<span class="fc" id="L669">        fillBlank.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L670">        enterButton.setVisibility(View.INVISIBLE);</span>
+
+        try {
+<span class="fc" id="L673">            String questionText = question.getString(&quot;question&quot;);</span>
+<span class="fc" id="L674">            String answer1 = question.getString(&quot;answer1&quot;);</span>
+<span class="fc" id="L675">            String answer1correct = question.getString(&quot;answer1correct&quot;);</span>
+<span class="fc" id="L676">            String answer2 = question.getString(&quot;answer2&quot;);</span>
+<span class="fc" id="L677">            String answer2correct = question.getString(&quot;answer2correct&quot;);</span>
+<span class="fc" id="L678">            String answer3 = question.getString(&quot;answer3&quot;);</span>
+<span class="fc" id="L679">            String answer3correct = question.getString(&quot;answer3correct&quot;);</span>
+<span class="fc" id="L680">            String answer4 = question.getString(&quot;answer4&quot;);</span>
+<span class="fc" id="L681">            String answer4correct = question.getString(&quot;answer4correct&quot;);</span>
+
+<span class="fc" id="L683">            questionTextbox.setText(questionText);</span>
+
+<span class="fc" id="L685">            checkboxOption1.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L686">            checkboxOption2.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L687">            checkboxOption3.setVisibility(View.VISIBLE);</span>
+<span class="fc" id="L688">            checkboxOption4.setVisibility(View.VISIBLE);</span>
+
+<span class="fc" id="L690">            checkboxOption1.setText(answer1);</span>
+<span class="fc" id="L691">            checkboxOption2.setText(answer2);</span>
+<span class="fc" id="L692">            checkboxOption3.setText(answer3);</span>
+<span class="fc" id="L693">            checkboxOption4.setText(answer4);</span>
+
+<span class="fc" id="L695">            submitButton.setVisibility(View.VISIBLE);</span>
+
+<span class="fc" id="L697">            correctAnswer = answer1correct + answer2correct + answer3correct + answer4correct;</span>
+
+<span class="nc" id="L699">        } catch (JSONException e) {</span>
+<span class="nc" id="L700">            e.printStackTrace();</span>
+<span class="nc" id="L701">            Log.e(&quot;PlayActivity&quot;, &quot;Error parsing checkbox select question data: &quot; + e.getMessage());</span>
+<span class="fc" id="L702">        }</span>
+<span class="fc" id="L703">    }</span>
+
+    /**
+     * retrieves the correct answer from the question object
+     * @param question - stores the question info in an object
+     * @return - displays the correct answer on the screen of the application.
+     * @throws JSONException
+     */
+    public String getCorrectAnswer(JSONObject question) throws JSONException {
+        // Implement logic to extract the correct answer based on the question structure
+        // Modify this based on your actual JSON structure
+<span class="fc" id="L714">        Toast.makeText(PlayActivity.this, &quot;Correct Answer: &quot; + question.getString(&quot;answer1&quot;), Toast.LENGTH_SHORT).show();</span>
+<span class="fc" id="L715">        return question.getString(&quot;answer1&quot;);</span>
+    }
+
+    /**
+     * takes the selectedAnswer from the OnClick listeners when a button is pressed.
+     * updates logic with player stats and if incorrect ends the game.
+     * @param selectedAnswer - answer button chosen
+     * @throws JSONException
+     */
+    public void handleAnswer(String selectedAnswer) throws JSONException {
+        // Convert both selectedAnswer and correctAnswer to lowercase for case-insensitive comparison
+<span class="fc" id="L726">        String lowercaseSelectedAnswer = selectedAnswer.toLowerCase();</span>
+<span class="fc" id="L727">        String lowercaseCorrectAnswer = correctAnswer.toLowerCase();</span>
+
+        // Increment total question counter
+<span class="fc" id="L730">        int newTotalQuestions = (int) playerObject.get(&quot;totalQuestions&quot;);</span>
+<span class="fc" id="L731">        newTotalQuestions += 1;</span>
+
+<span class="fc bfc" id="L733" title="All 2 branches covered.">        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer)) {</span>
+            // Correct answer, proceed to the next question with incrementation
+<span class="fc" id="L735">            int newTotalCorrect = (int) playerObject.get(&quot;totalCorrect&quot;) + 1;</span>
+<span class="fc" id="L736">            playerObject.put(&quot;totalCorrect&quot;, newTotalCorrect);</span>
+
+<span class="fc" id="L738">            int newCurrentStreak = (int) playerObject.get(&quot;currentStreak&quot;) + 1;</span>
+<span class="fc" id="L739">            playerObject.put(&quot;currentStreak&quot;, newCurrentStreak);</span>
+
+            // Update longest streak if needed
+<span class="pc bpc" id="L742" title="1 of 2 branches missed.">            if ((int) playerObject.get(&quot;longestStreak&quot;) &lt; (int) playerObject.get(&quot;currentStreak&quot;)) {</span>
+<span class="fc" id="L743">                playerObject.put(&quot;longestStreak&quot;, (int) playerObject.get(&quot;currentStreak&quot;));</span>
+            }
+
+<span class="fc" id="L746">            playerObject.put(&quot;totalQuestions&quot;, newTotalQuestions);</span>
+
+<span class="fc" id="L748">            timeTook();</span>
+<span class="fc" id="L749">            fetchQuestion();</span>
+<span class="fc" id="L750">        } else {</span>
+            // Wrong answer, end the game
+<span class="fc" id="L752">            playerObject.put(&quot;currentStreak&quot;, 0);</span>
+<span class="fc" id="L753">            playerObject.put(&quot;totalQuestions&quot;, newTotalQuestions);</span>
+            try {
+<span class="fc" id="L755">                endActivity();</span>
+<span class="nc" id="L756">            } catch (JSONException e) {</span>
+<span class="nc" id="L757">                throw new RuntimeException(e);</span>
+<span class="fc" id="L758">            }</span>
+        }
+<span class="fc" id="L760">        fillBlank.setText(&quot;&quot;);</span>
+<span class="fc" id="L761">    }</span>
+
+    /**
+     * ends the activity if the wrong answer is selected or the timer runs out. Does not edit if the user is a guest
+     * @throws JSONException
+     */
+    public void endActivity() throws JSONException {
+
+<span class="fc" id="L769">        currentScore = 0;</span>
+<span class="fc" id="L770">        webSocketScoreManager.disconnectScoreWebSocket();</span>
+       
+<span class="pc bpc" id="L772" title="1 of 2 branches missed.">        if(isGuest) {</span>
+            //update the player object
+<span class="nc" id="L774">            AccountSettingsActivity.editUser(requestQueue, playerObject, null);</span>
+        }
+
+<span class="fc" id="L777">        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);</span>
+<span class="fc" id="L778">        intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L779">        startActivity(intent);</span>
+<span class="fc" id="L780">    }</span>
+
+    /**
+     * starts timer on activity creation or on a reset.
+     */
+    public void startTimer() {
+
+<span class="fc" id="L787">        countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {</span>
+            /**
+             * updates the timer based on ticks, and measures with remaining time.
+             * @param millisUntilFinished The amount of time until finished.
+             */
+            @Override
+            public void onTick(long millisUntilFinished) {
+                int progress;
+<span class="fc" id="L795">                progress = (int) (millisUntilFinished / 1000);</span>
+<span class="fc" id="L796">                timerProgressBar.setProgress(progress);</span>
+<span class="fc" id="L797">            }</span>
+
+            /**
+             * when the timer bar runs out ends the activity
+             */
+            @Override
+            public void onFinish() {
+                try {
+<span class="nc" id="L805">                    endActivity();</span>
+<span class="nc" id="L806">                } catch (JSONException e) {</span>
+<span class="nc" id="L807">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L808">                }</span>
+<span class="nc" id="L809">            }</span>
+<span class="fc" id="L810">        }.start();</span>
+<span class="fc" id="L811">    }</span>
+
+    /**
+     * gets the time it took for the player to answer
+     */
+    public void timeTook(){
+<span class="fc" id="L817">        webSocketScoreManager.sendScore(String.valueOf(timerProgressBar.getProgress()));</span>
+<span class="fc" id="L818">    }</span>
+
+    /**
+     * connects score websocket
+     * @param handshakedata
+     */
+    @Override
+    public void onWebSocketScoreOpen(ServerHandshake handshakedata) {
+<span class="nc" id="L826">        Log.d(&quot;WebSocket&quot;, &quot;Connected&quot;);</span>
+<span class="nc" id="L827">    }</span>
+
+    /**
+     * closes the score websocket
+     * @param code
+     * @param reason
+     * @param remote
+     */
+    @Override
+    public void onWebSocketScoreClose(int code, String reason, boolean remote) {
+<span class="nc" id="L837">        Log.d(&quot;WebSocket&quot;, &quot;Closed&quot;);</span>
+<span class="nc" id="L838">    }</span>
+
+
+    /**
+     * for error handling with the score websocket
+     * @param ex - example error
+     */
+    @Override
+    public void onWebSocketScoreError(Exception ex) {
+<span class="nc" id="L847">        Log.e(&quot;WebSocket&quot;, &quot;Error: &quot; + ex.getMessage());</span>
+<span class="nc" id="L848">    }</span>
+
+    /**
+     * When a player scores
+     * @param score - appends to the total score.
+     */
+    @Override
+    public void onWebSocketScore(int score) {
+
+<span class="fc" id="L857">        currentScore += score;</span>
+
+<span class="fc" id="L859">        runOnUiThread(() -&gt;{</span>
+<span class="fc" id="L860">           scoreBox.setText(&quot;Score:&quot; + currentScore);</span>
+<span class="fc" id="L861">        });</span>
+<span class="fc" id="L862">    }</span>
+
+    /**
+     * resets the timer bar when a new question is loaded, after a correct answer is selected
+     */
+    private void resetTimer() {
+<span class="pc bpc" id="L868" title="1 of 2 branches missed.">        if (countDownTimer != null) {</span>
+<span class="nc" id="L869">            countDownTimer.cancel();</span>
+        }
+
+        // Reset progress bar to max
+<span class="fc" id="L873">        timerProgressBar.setProgress(timerProgressBar.getMax());</span>
+
+        // Start the timer again
+<span class="fc" id="L876">        startTimer();</span>
+<span class="fc" id="L877">    }</span>
+
+    /**
+     * closes the timer bar when the app is destroyed to prevent memory leaks.
+     */
+    @Override
+    protected void onDestroy() {
+
+<span class="fc bfc" id="L885" title="All 2 branches covered.">        if (countDownTimer != null) {</span>
+<span class="fc" id="L886">            countDownTimer.cancel();</span>
+        }
+<span class="fc" id="L888">        super.onDestroy();</span>
+<span class="fc" id="L889">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>
