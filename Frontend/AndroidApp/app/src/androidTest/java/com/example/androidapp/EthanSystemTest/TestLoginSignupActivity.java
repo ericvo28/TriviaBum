@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.EthanSystemTest;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -184,5 +184,21 @@ public class TestLoginSignupActivity {
         intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
+    }
+
+    /**
+     * Tests the back button returns you to the main menu
+     */
+    @Test
+    public void backButton() {
+
+        Intents.init();
+        //Find the back button and click it
+        Espresso.onView(withId(R.id.Back_Button1)).perform(click());
+
+        // Check if its taking you back to the game menu
+        // Use Espresso Intents to verify that the correct intent has been sent
+        intended(IntentMatchers.hasComponent(MainActivity.class.getName()));
+        Intents.release();
     }
 }

@@ -1,4 +1,5 @@
-package com.example.androidapp;
+package com.example.androidapp.EthanSystemTest;
+import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
@@ -12,19 +13,30 @@ import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
+
+import static androidx.test.espresso.Espresso.onData;
+import static androidx.test.espresso.Espresso.onView;
+import static androidx.test.espresso.action.ViewActions.click;
+import static androidx.test.espresso.action.ViewActions.typeText;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.intent.Intents.intended;
+import static org.hamcrest.CoreMatchers.instanceOf;
+import static org.hamcrest.CoreMatchers.is;
+
 import android.content.Intent;
+
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.HelpChatActivity;
+import com.example.androidapp.R;
 
 
 /**
- * Tests cases for the StatsActivity
- * Tests that the user's stats are displayed and they can view the stats of their friends
- * Tests that the user is routed back to the game menu activity
+ * Tests cases for the HelpChatActivity
+ * Tests that the user can connect to a websocket, send, disconnect, and route back to main menu
  */
 //@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
-public class TestStatsActivity {
+public class TestHelpChatActivity {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
@@ -35,7 +47,7 @@ public class TestStatsActivity {
      * Sets up scenario for testing
      */
     @Rule
-    public ActivityScenarioRule<StatsActivity> activityScenarioRule
+    public ActivityScenarioRule<HelpChatActivity> activityScenarioRule
             = new ActivityScenarioRule<>(intentStarter());
 
     /**
@@ -64,69 +76,46 @@ public class TestStatsActivity {
         }
         // Create an intent with the extra "playerObject"
         Intent intent = null;
-        intent = new Intent(ApplicationProvider.getApplicationContext(), StatsActivity.class);
+        intent = new Intent(ApplicationProvider.getApplicationContext(), HelpChatActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
-        intent.putExtra("statsObject", playerObject.toString());
-        intent.putExtra("routeTo", 0);
         return intent;
     }
 
-    /**
-     * Test case that a user can view their stats by clicking My Stats
-     */
-    @Test
-    public void testStatsDisplay() {
-
-        //Test All Players
-        Espresso.onView(withId(R.id.myStats)).perform(ViewActions.click());
-
-        // Put thread to sleep to allow volley to handle the request
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {
-        }
-
-        // Check if the TextView displays that the leaderboard was correctly updated
-        Espresso.onView(withId(R.id.errorBox))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Retrieved Stats Successfully")));
-    }
 
     /**
-     * Test case that a user can view their friends stats by clicking load friend's stats
+     * Tests that the connect button has no errors when connecting over a websocket
+     * Tests that you can send a message over the websocket with no errors
+     * Tests that you can disconnect the web socket and return back to the game menu
      */
     @Test
-    public void testFriendsStatsDisplay() {
-
-        //Test All Players
-        Espresso.onView(withId(R.id.friendButton)).perform(ViewActions.click());
-
-        // Put thread to sleep to allow volley to handle the request
-        try {
-            Thread.sleep(SIMULATION_DELAY_MS);
-        } catch (InterruptedException ignored) {
-        }
-
-        // Check if the TextView displays that the leaderboard was correctly updated
-        Espresso.onView(withId(R.id.errorBox))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Retrieved Stats Successfully")));
-    }
-
-    /**
-     * Tests that the back button will return you to the game menu
-     */
-    @Test
-    public void testBackButton(){
-
+    public void testConnectSendDisconnectButton() {
         Intents.init();
-        //Find the back button and click it
+
+        Espresso.onView(ViewMatchers.withId(R.id.connectButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        onView(withId(R.id.socketMessage)).perform(typeText("Testing Message"));
+        Espresso.closeSoftKeyboard();
+
+        Espresso.onView(withId(R.id.sendButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
         Espresso.onView(withId(R.id.backButton)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
         intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
-
     }
-
 
 }

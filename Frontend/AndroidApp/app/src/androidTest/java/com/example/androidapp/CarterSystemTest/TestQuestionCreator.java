@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.CarterSystemTest;
 
 import static android.widget.Toast.makeText;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -17,6 +17,15 @@ import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.intent.rule.IntentsTestRule;
+import androidx.test.espresso.matcher.ViewMatchers;
+
+import com.example.androidapp.FillBlankActivity;
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.MultipleChoiceActivity;
+import com.example.androidapp.QuestionCreatorActivity;
+import com.example.androidapp.R;
+import com.example.androidapp.SelectQuestionsActivity;
+import com.example.androidapp.TrueFalseActivity;
 
 import org.hamcrest.Matcher;
 import org.json.JSONException;
@@ -79,7 +88,7 @@ public class TestQuestionCreator {
     public void testBackButton() throws Exception {
         launchWithFakePlayer(QuestionCreatorActivity.class);
 
-        Espresso.onView(withId(R.id.backButton)).perform(click());
+        Espresso.onView(ViewMatchers.withId(R.id.backButton)).perform(click());
 
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
