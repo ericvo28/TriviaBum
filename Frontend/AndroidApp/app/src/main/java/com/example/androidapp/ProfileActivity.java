@@ -79,7 +79,7 @@ public class ProfileActivity extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
-        uiDesign.applyRandomBackgroundColor(this);
+        //uiDesign.applyRandomBackgroundColor(this);
 
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
@@ -92,7 +92,7 @@ public class ProfileActivity extends AppCompatActivity{
         Button backButton = (Button) findViewById(R.id.backButton);
         Button editProfile = (Button) findViewById(R.id.editProfile);
         requestQueue = Volley.newRequestQueue(this);
-        errorBox = (TextView) findViewById(R.id.errorBox);
+        errorBox = (TextView) findViewById(R.id.errorText);
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
