@@ -183,6 +183,8 @@ public class GameMenuActivity extends AppCompatActivity {
         usertoAdd = (EditText) findViewById(R.id.searchEditText);
         friendsDropdown = (Spinner) findViewById(R.id.playerListView);
         clansButton = (Button) findViewById(R.id.clansButton);
+        Button friendsProfileButton = (Button) findViewById(R.id.profilebutton);
+        Button myProfileButton = (Button) findViewById(R.id.myProfileButton);
 
         if (isAdmin == 1) {
             startButton.setVisibility(View.INVISIBLE);
@@ -250,6 +252,14 @@ public class GameMenuActivity extends AppCompatActivity {
 
             findViewById(R.id.friendsTitle).setVisibility(View.INVISIBLE);
             findViewById(R.id.friendsTitle).setClickable(false);
+
+            friendsProfileButton.setVisibility(View.INVISIBLE);
+            friendsProfileButton.setClickable(false);
+
+            myProfileButton.setVisibility(View.INVISIBLE);
+            myProfileButton.setClickable(false);
+
+
 
 
         }
@@ -402,6 +412,44 @@ public class GameMenuActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 removeFriend();
+            }
+        });
+
+        friendsProfileButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * loads the profile of a friend or searched user
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+
+                Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("profileUsername", usertoAdd.getText().toString());
+                intent.putExtra("routeTo", 0);
+                startActivity(intent);
+            }
+        });
+
+        friendsProfileButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * loads the profile of a friend or searched user
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+
+                String playerUsername = null;
+                try {
+                    playerUsername = playerObject.getString("playerUsername");
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+                Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("profileUsername", playerUsername);
+                intent.putExtra("routeTo", 0);
+                startActivity(intent);
             }
         });
 

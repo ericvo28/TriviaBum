@@ -1,24 +1,22 @@
 package com.example.androidapp;//Types of widgets
-import android.accounts.Account;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.Spinner;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
+import com.android.volley.toolbox.ImageRequest;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
-import com.example.androidapp.LoginSignupActivity;
-
+import android.widget.ImageView;
+import android.widget.Toast;
 
 
 import org.json.JSONException;
@@ -64,6 +62,16 @@ public class ProfileActivity extends AppCompatActivity{
     private String clanName;
 
     /**
+     * Holds the string array of all the user's friends
+     */
+    private String[] friends;
+
+    /**
+     * The image element from the xml file to hold the profile image
+     */
+    private ImageView imageView;
+
+    /**
      * The Volley request queue to help perform CRUDL operations
      */
     @Override
@@ -76,8 +84,10 @@ public class ProfileActivity extends AppCompatActivity{
         String bio = null;
         String name = null;
         String username = null;
-        String[] friends = null;
         clanName = null;
+        imageView = findViewById(R.id.profile_image);
+        Button backButton = (Button) findViewById(R.id.backButton);
+        Button editProfile = (Button) findViewById(R.id.editProfile);
         requestQueue = Volley.newRequestQueue(this);
         errorBox = (TextView) findViewById(R.id.errorBox);
 
@@ -91,9 +101,44 @@ public class ProfileActivity extends AppCompatActivity{
                 assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
                 username = playerObject.getString("playerUsername");
+                assert profileUsername != null;
                 if (!profileUsername.equals(username)) {
-                    //TODO HIDE THE EDIT PROFILE BUTTON
+                    editProfile.setVisibility(View.INVISIBLE);
+                    editProfile.setClickable(false);
                 }
+
+                // Make a GET request using Volley to fetch the list of friends
+                StringRequest stringRequest = new StringRequest(
+                        Request.Method.GET,
+                        "http://coms-309-041.class.las.iastate.edu:8080/friends/" + profileUsername,
+                        new Response.Listener<String>() {
+                            /**
+                             * Handle the response containing the string of friends.
+                             *
+                             * @param response The string response containing the list of friends.
+                             */
+                            @Override
+                            public void onResponse(String response) {
+                                // Split the string response into an array of friend usernames
+                                friends = response.split(" ");
+                            }
+                        },
+                        new Response.ErrorListener() {
+                            /**
+                             * Handle errors that occur during the GET request.
+                             *
+                             * @param error The error object containing details about the error.
+                             */
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                errorBox.setText("Could not load user's friends");
+                            }
+                        }
+                );
+                //TODO Undo this
+                 //requestQueue.add(stringRequest);
+                friends = new String[]{"Carter", "Ethan", "Eric", "Yonas", "Mustafa"};
+
 
                 //Get the profile object
                 JsonObjectRequest profileRequest = new JsonObjectRequest(
@@ -120,17 +165,27 @@ public class ProfileActivity extends AppCompatActivity{
                             }
                         }
                 );
-                // Add the request to the RequestQueue
-                requestQueue.add(profileRequest);
+                //TODO Add the request to the RequestQueue
+                //requestQueue.add(profileRequest);
+
+                profileObject = new JSONObject("\n" +
+                        "\"picture_url\" : \"https://www.cs.iastate.edu/files/styles/people_thumb/public/people/profilepictures/1517665937421.jpg?itok=15jJS_fr\"," +
+                        "\"bio\" : \"I am a professor at ISU and the coolest little computer algorithm man you'll ever meet\"" +
+                        "\"name\" : \"Abraham Aldaco\",\n" +
+                        "}");
+
+
                 //TODO Add the actual names of the attributes
 
                 picture_url = profileObject.getString("picture_url");
-                //TODO add the picture from url
+                setProfileImage(picture_url);
+
                 bio = profileObject.getString("bio");
                 ((TextView)findViewById(R.id.bioText)).setText("Bio: \n" + bio);
+
                 name = profileObject.getString("name");
                 ((TextView)findViewById(R.id.main_msg_txt)).setText(name);
-                friends = profileObject.getString("friends").split(" ");
+
                 ((TextView)findViewById(R.id.friendsText)).setText(Arrays.toString(friends));
                 ((TextView)findViewById(R.id.clanText)).setText(clanName);
 
@@ -139,8 +194,7 @@ public class ProfileActivity extends AppCompatActivity{
                 errorBox.setText("Unable to retrieve profile");
             }
         }
-        Button backButton = (Button) findViewById(R.id.backButton);
-        Button editProfile = (Button) findViewById(R.id.editProfile);
+
 
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
@@ -173,5 +227,36 @@ public class ProfileActivity extends AppCompatActivity{
                 startActivity(intent);
             }
         });
+    }
+    /**
+     * Retrieve an image from Volley using a image address link
+     */
+    public void setProfileImage(String url){
+        ImageRequest imageRequest = new ImageRequest(
+                url,
+                new Response.Listener<Bitmap>() {
+                    /**
+                     * The method running after a successful volley response to set the image into the app page
+                     * @param response The bitmap for the profile image
+                     */
+            @Override
+            public void onResponse(Bitmap response) {
+                // Set the Bitmap to the ImageView
+                imageView.setImageBitmap(response);
+            }
+        }, 200, 500, ImageView.ScaleType.CENTER_INSIDE, Bitmap.Config.RGB_565,
+                new Response.ErrorListener() {
+                    /**
+                     * The method to run on failure to show an error message
+                     * @param error The volley error for the request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        errorBox.setText("Could not load profile picture");
+                    }
+                }
+        );
+        requestQueue.add(imageRequest);
     }
 }
