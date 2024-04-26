@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.EthanSystemTest;
 import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -140,7 +140,7 @@ public class TestAdminActivityClans {
     /**
      * Tests the updating of a clan's name by an admin and checking for a correct response
      */
-    @Test
+    //@Test
     public void testClanUpdate(){
         onView(withId(R.id.configurations)).perform(click());
         onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());

@@ -2,22 +2,19 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="TestLoginSignupActivity">
-        <State />
-      </entry>
       <entry key="app">
         <State />
       </entry>
-      <entry key="testAddFriendButton()">
+      <entry key="testLeaderboardDisplay()">
         <State />
       </entry>
-      <entry key="testConnectSendDisconnectButton()">
+      <entry key="testSendBackButton()">
         <State />
       </entry>
-      <entry key="testGuestButton()">
+      <entry key="testUserUpdatePassword()">
         <State />
       </entry>
-      <entry key="testSuccessfulLogin()">
+      <entry key="testUserUpdateUsername()">
         <State />
       </entry>
     </value>

@@ -1,8 +1,9 @@
-package com.example.androidapp;
+package com.example.androidapp.CarterSystemTest;
 
 import android.content.Intent;
 
 import androidx.test.espresso.intent.rule.IntentsTestRule;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.espresso.intent.Intents;
 
@@ -19,6 +20,11 @@ import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.isEnabled;
 
+import com.example.androidapp.CreditsActivity;
+import com.example.androidapp.LoginSignupActivity;
+import com.example.androidapp.MainActivity;
+import com.example.androidapp.R;
+
 @RunWith(AndroidJUnit4.class)
 public class TestMain {
 
@@ -28,7 +34,7 @@ public class TestMain {
     @Test
     public void testNavigateToLoginSignupActivity() {
         // Click the "Play" button
-        onView(withId(R.id.play_Button)).perform(click());
+        onView(ViewMatchers.withId(R.id.play_Button)).perform(click());
 
         // Check if the intent to start the LoginSignupActivity was sent
         intended(hasComponent(LoginSignupActivity.class.getName()));

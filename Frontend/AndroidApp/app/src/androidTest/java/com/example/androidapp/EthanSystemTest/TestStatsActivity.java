@@ -1,5 +1,4 @@
-package com.example.androidapp;
-import org.hamcrest.Matchers;
+package com.example.androidapp.EthanSystemTest;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;
@@ -13,38 +12,34 @@ import androidx.test.espresso.intent.matcher.IntentMatchers;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.filters.LargeTest;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
-
-import static androidx.test.espresso.Espresso.onData;
-import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.typeText;
-import static androidx.test.espresso.intent.matcher.IntentMatchers.hasComponent;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.intent.Intents.intended;
-import static org.hamcrest.CoreMatchers.instanceOf;
-import static org.hamcrest.CoreMatchers.is;
-
 import android.content.Intent;
 
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.R;
+import com.example.androidapp.StatsActivity;
 
 
 /**
- * Tests cases for the Clan Activity
+ * Tests cases for the StatsActivity
+ * Tests that the user's stats are displayed and they can view the stats of their friends
+ * Tests that the user is routed back to the game menu activity
  */
 //@RunWith(AndroidJUnit4ClassRunner.class)
 @LargeTest
-public class TestClanActivity {
+public class TestStatsActivity {
 
     /**
      * Holds the integer of milliseconds to wait in between each volley request
      */
-    private static int SIMULATION_DELAY_MS = 5000;
+    private static int SIMULATION_DELAY_MS = 3500;
 
     /**
      * Sets up scenario for testing
      */
     @Rule
-    public ActivityScenarioRule<ClansActivity> activityScenarioRule
+    public ActivityScenarioRule<StatsActivity> activityScenarioRule
             = new ActivityScenarioRule<>(intentStarter());
 
     /**
@@ -73,58 +68,51 @@ public class TestClanActivity {
         }
         // Create an intent with the extra "playerObject"
         Intent intent = null;
-        intent = new Intent(ApplicationProvider.getApplicationContext(), ClansActivity.class);
+        intent = new Intent(ApplicationProvider.getApplicationContext(), StatsActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
+        intent.putExtra("statsObject", playerObject.toString());
+        intent.putExtra("routeTo", 0);
         return intent;
     }
 
     /**
-     * Tests that the add friend button gives a successful response
+     * Test case that a user can view their stats by clicking My Stats
      */
     @Test
-    public void testFriendAddButton(){
+    public void testStatsDisplay() {
 
-        onView(withId(R.id.usernameSpinner)).perform(click());
-        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
+        //Test All Players
+        Espresso.onView(ViewMatchers.withId(R.id.myStats)).perform(ViewActions.click());
 
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
+
+        // Check if the TextView displays that the leaderboard was correctly updated
+        Espresso.onView(withId(R.id.errorBox))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Retrieved Stats Successfully")));
+    }
+
+    /**
+     * Test case that a user can view their friends stats by clicking load friend's stats
+     */
+    @Test
+    public void testFriendsStatsDisplay() {
+
+        //Test All Players
         Espresso.onView(withId(R.id.friendButton)).perform(ViewActions.click());
 
-        // Check if its taking you back to the game menu
-        // Check if the TextView displays the correct clan name set by default
-        onView(withId(R.id.errorText))
-                .check(ViewAssertions.matches(ViewMatchers.withText("Friend added")));
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {
+        }
 
-    }
-
-    /**
-     * Tests that the send button produces no errors when sending a message over the websocket
-     */
-    @Test
-    public void testSendButton(){
-        onView(withId(R.id.chatTextEntry)).perform(typeText("Testing Message"));
-        Espresso.closeSoftKeyboard();
-
-        Espresso.onView(withId(R.id.sendButton)).perform(ViewActions.click());
-
-    }
-    /**
-     * Tests that the friends stats will send the user to the stats activity
-     */
-    @Test
-    public void testMemberStatsButton(){
-
-        Intents.init();
-
-        onView(withId(R.id.usernameSpinner)).perform(click());
-        onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());
-
-        Espresso.onView(withId(R.id.friendStatsButton)).perform(ViewActions.click());
-
-        // Check if its taking you back to the game menu
-        // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(StatsActivity.class.getName()));
-        Intents.release();
-
+        // Check if the TextView displays that the leaderboard was correctly updated
+        Espresso.onView(withId(R.id.errorBox))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Retrieved Stats Successfully")));
     }
 
     /**
@@ -135,11 +123,11 @@ public class TestClanActivity {
 
         Intents.init();
         //Find the back button and click it
-        Espresso.onView(withId(R.id.back_button)).perform(ViewActions.click());
+        Espresso.onView(withId(R.id.backButton)).perform(ViewActions.click());
 
         // Check if its taking you back to the game menu
         // Use Espresso Intents to verify that the correct intent has been sent
-        intended(hasComponent(GameMenuActivity.class.getName()));
+        intended(IntentMatchers.hasComponent(GameMenuActivity.class.getName()));
         Intents.release();
 
     }

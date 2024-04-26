@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.EthanSystemTest;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.junit.Rule;

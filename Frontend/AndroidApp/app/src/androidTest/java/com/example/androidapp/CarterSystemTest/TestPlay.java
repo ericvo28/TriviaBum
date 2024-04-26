@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.CarterSystemTest;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -14,7 +14,11 @@ import android.content.Intent;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.intent.Intents;
 import androidx.test.espresso.intent.rule.IntentsTestRule;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+
+import com.example.androidapp.PlayActivity;
+import com.example.androidapp.R;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -68,7 +72,7 @@ public class TestPlay {
             intentsTestRule.getActivity().handleQuestionsResponse(fakeQuestions, true, false, false, false, false);
         });
 
-        onView(withId(R.id.questionTextbox)).check(matches(isDisplayed()));
+        onView(ViewMatchers.withId(R.id.questionTextbox)).check(matches(isDisplayed()));
         onView(withId(R.id.choice1Button)).check(matches(isDisplayed()));
         onView(withId(R.id.choice2Button)).check(matches(isDisplayed()));
         onView(withId(R.id.choice3Button)).check(matches(isDisplayed()));

@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.EthanSystemTest;
 import org.hamcrest.Matchers;
 import org.json.JSONException;
 import org.json.JSONObject;

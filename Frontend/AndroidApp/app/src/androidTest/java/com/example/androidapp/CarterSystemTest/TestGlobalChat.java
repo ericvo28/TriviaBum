@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.CarterSystemTest;
 
 import static androidx.test.espresso.action.ViewActions.click;
 import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
@@ -9,6 +9,10 @@ import android.content.Intent;
 import androidx.test.espresso.Espresso;
 import androidx.test.espresso.action.ViewActions;
 import androidx.test.espresso.intent.rule.IntentsTestRule;
+import androidx.test.espresso.matcher.ViewMatchers;
+
+import com.example.androidapp.GlobalChatActivity;
+import com.example.androidapp.R;
 
 import org.java_websocket.handshake.ServerHandshake;
 import org.json.JSONException;
@@ -53,7 +57,7 @@ public class TestGlobalChat {
 
         ServerHandshake handshake = null;
 
-        Espresso.onView(withId(R.id.bt1)).perform(click());
+        Espresso.onView(ViewMatchers.withId(R.id.bt1)).perform(click());
 
         String serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/chat/" + useFakePlayer().toString();
 

@@ -1,4 +1,4 @@
-package com.example.androidapp;
+package com.example.androidapp.CarterSystemTest;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.click;
@@ -31,6 +31,10 @@ import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
+
+import com.example.androidapp.GameMenuActivity;
+import com.example.androidapp.LoginSignupActivity;
+import com.example.androidapp.R;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -86,7 +90,7 @@ public class TestGameMenu {
     @Test
     public void testBackButton(){
         Intents.init();
-        Espresso.onView(withId(R.id.backButton)).perform(click());
+        Espresso.onView(ViewMatchers.withId(R.id.backButton)).perform(click());
 
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
