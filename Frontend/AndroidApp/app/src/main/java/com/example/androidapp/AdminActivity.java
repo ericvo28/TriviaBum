@@ -141,6 +141,9 @@ public class AdminActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
+        uiDesign.applyRandomBackgroundColor(this);
+
+
 
 
         super.onCreate(savedInstanceState);
@@ -159,6 +162,7 @@ public class AdminActivity extends AppCompatActivity {
                 e.printStackTrace();
             }
         }
+
         if (intent.getBooleanExtra("loadUsers", true)){
             setContentView(R.layout.activity_admin_users);
             Button clansOptionButton = (Button)findViewById(R.id.orgsButton);

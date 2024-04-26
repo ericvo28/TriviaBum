@@ -77,7 +77,10 @@ public class ProfileActivity extends AppCompatActivity{
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_stats);
+        setContentView(R.layout.activity_profile);
+
+        uiDesign.applyRandomBackgroundColor(this);
+
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
         String picture_url = null;

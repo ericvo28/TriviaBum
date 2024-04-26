@@ -76,6 +76,10 @@ public class StatsActivity extends AppCompatActivity{
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_stats);
+
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
         String title = null;

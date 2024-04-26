@@ -431,9 +431,9 @@ public class GameMenuActivity extends AppCompatActivity {
             }
         });
 
-        friendsProfileButton.setOnClickListener(new View.OnClickListener() {
+        myProfileButton.setOnClickListener(new View.OnClickListener() {
             /**
-             * loads the profile of a friend or searched user
+             * loads the profile of the player
              * @param v The view that was clicked.
              */
             @Override
