@@ -70,6 +70,7 @@ public class User {
         this.isQuestionMaster = false;
         this.friendlist = "";
         this.userBio = "Edit your bio to share your status with your friends!";
+        this.profilePictureURL = "";
 
 
 
@@ -87,6 +88,7 @@ public class User {
         this.isQuestionMaster = false;
         this.friendlist = "";
         this.userBio = "Edit your bio to share your status with your friends!";
+        this.profilePictureURL = "";
     }
 
     // =============================== Getters and Setters for each field ================================== //
