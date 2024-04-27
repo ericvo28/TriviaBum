@@ -79,7 +79,7 @@ public class ProfileActivity extends AppCompatActivity{
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
-        //uiDesign.applyRandomBackgroundColor(this);
+        uiDesign.applyRandomBackgroundColor(this);
 
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
@@ -124,6 +124,11 @@ public class ProfileActivity extends AppCompatActivity{
                             public void onResponse(String response) {
                                 // Split the string response into an array of friend usernames
                                 friends = response.split(" ");
+                                String friendsString = Arrays.toString(friends);
+                                if(friendsString.length() > 2){
+                                    friendsString = friendsString.substring(1, friendsString.length()-1);
+                                }
+                                ((TextView)findViewById(R.id.friendsText)).setText(friendsString);
                             }
                         },
                         new Response.ErrorListener() {
@@ -138,10 +143,7 @@ public class ProfileActivity extends AppCompatActivity{
                             }
                         }
                 );
-                //TODO Undo this
-                 //requestQueue.add(stringRequest);
-                friends = new String[]{"Carter", "Ethan", "Eric", "Yonas", "Mustafa"};
-
+                requestQueue.add(stringRequest);
 
                 //Get the profile object
                 JsonObjectRequest profileRequest = new JsonObjectRequest(
@@ -171,10 +173,40 @@ public class ProfileActivity extends AppCompatActivity{
                 //TODO Add the request to the RequestQueue
                 //requestQueue.add(profileRequest);
 
-                profileObject = new JSONObject("\n" +
-                        "\"picture_url\" : \"https://www.cs.iastate.edu/files/styles/people_thumb/public/people/profilepictures/1517665937421.jpg?itok=15jJS_fr\"," +
-                        "\"bio\" : \"I am a professor at ISU and the coolest little computer algorithm man you'll ever meet\"" +
-                        "\"name\" : \"Abraham Aldaco\",\n" +
+                //Get the clan name
+                StringRequest clanRequest = new StringRequest(
+                        Request.Method.GET,
+                        "http://coms-309-041.class.las.iastate.edu:8080/userorg/" + profileUsername,
+                        new Response.Listener<String>() {
+                            /**
+                             * On a successful GET request, the organization text display is updated to show the user's clan
+                             * @param response The String of the user's clan from the GET request
+                             */
+                            @Override
+                            public void onResponse(String response) {
+                                ((TextView)findViewById(R.id.clanText)).setText(response);
+                            }
+                        },
+                        new Response.ErrorListener() {
+                            /**
+                             * On an unsuccessful GET request, the error is displayed to the text box
+                             * @param error The Volley error that caused an unsuccessful GET request
+                             */
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                // Handle errors
+                                errorBox.setText("Error getting user's clan");
+                            }
+                        }
+                );
+
+                // Add the request to the provided Volley queue
+                requestQueue.add(clanRequest);
+
+                profileObject = new JSONObject("{\n" +
+                        "   \"picture_url\": \"https://www.cs.iastate.edu/files/styles/people_thumb/public/people/profilepictures/1517665937421.jpg?itok=15jJS_fr\",\n" +
+                        "   \"bio\": \"I am a professor at ISU and the coolest little computer algorithm man you'll ever meet\",\n" +
+                        "   \"name\": \"Abraham Aldaco\"\n" +
                         "}");
 
 
@@ -184,15 +216,12 @@ public class ProfileActivity extends AppCompatActivity{
                 setProfileImage(picture_url);
 
                 bio = profileObject.getString("bio");
-                ((TextView)findViewById(R.id.bioText)).setText("Bio: \n" + bio);
+                ((TextView)findViewById(R.id.bioText)).setText(bio);
 
                 name = profileObject.getString("name");
                 ((TextView)findViewById(R.id.main_msg_txt)).setText(name);
 
-                ((TextView)findViewById(R.id.friendsText)).setText(Arrays.toString(friends));
-                ((TextView)findViewById(R.id.clanText)).setText(clanName);
 
-                errorBox.setText("Retrieved Profile Successfully");
             } catch (JSONException e) {
                 errorBox.setText("Unable to retrieve profile");
             }
@@ -247,7 +276,7 @@ public class ProfileActivity extends AppCompatActivity{
                 // Set the Bitmap to the ImageView
                 imageView.setImageBitmap(response);
             }
-        }, 200, 500, ImageView.ScaleType.CENTER_INSIDE, Bitmap.Config.RGB_565,
+        }, 350, 400, ImageView.ScaleType.CENTER_INSIDE, Bitmap.Config.RGB_565,
                 new Response.ErrorListener() {
                     /**
                      * The method to run on failure to show an error message

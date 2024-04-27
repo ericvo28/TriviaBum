@@ -27,7 +27,7 @@
         android:layout_toRightOf="@id/backButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="6dp"
         android:layout_marginTop="16dp"
         android:text="Account" />
     <Button
@@ -35,7 +35,7 @@
         android:layout_toRightOf="@id/accountButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="6dp"
         android:layout_marginTop="16dp"
         android:text="Profile" />
 
@@ -45,7 +45,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginStart="310dp"
+        android:layout_marginStart="312dp"
         android:layout_marginTop="16dp"
         android:text="Stats" />
 
@@ -110,10 +110,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/genreSpinner"
-        android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:textSize="10dp"
-        android:layout_alignStart="@id/statsButton"
+        android:layout_marginStart="300dp"
         android:text="Leaderboard" />
 
     <Button
