@@ -71,8 +71,13 @@ public class ProfileActivity extends AppCompatActivity{
      */
     private ImageView imageView;
 
+
     /**
-     * The Volley request queue to help perform CRUDL operations
+     * The overidden function to create the android screen
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  <b><i>Note: Otherwise it is null.</i></b>
+     *
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -256,6 +261,7 @@ public class ProfileActivity extends AppCompatActivity{
             public void onClick(View v) {
                 Intent intent = new Intent(ProfileActivity.this, EditProfileActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("profileObject", profileObject.toString());
                 startActivity(intent);
             }
         });
