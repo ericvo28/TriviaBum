@@ -90,17 +90,17 @@ public class TestLeaderboardActivity {
         Espresso.onView(withId(R.id.errorBox))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: All Players")));
 
-//        //Test Top Organizations
-//        Espresso.onView(withId(R.id.orgsButton)).perform(ViewActions.click());
-//
-//        // Put thread to sleep to allow volley to handle the request
-//        try {
-//            Thread.sleep(SIMULATION_DELAY_MS);
-//        } catch (InterruptedException ignored) {}
-//
-//        // Check if the TextView displays that the leaderboard was correctly updated
-//        Espresso.onView(withId(R.id.errorBox))
-//                .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: Top Clans")));
+        //Test Top Organizations
+        Espresso.onView(withId(R.id.orgsButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
+
+        // Check if the TextView displays that the leaderboard was correctly updated
+        Espresso.onView(withId(R.id.errorBox))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: Top Clans")));
 
         //Test Top Players in clans
         Espresso.onView(withId(R.id.myOrgButton)).perform(ViewActions.click());

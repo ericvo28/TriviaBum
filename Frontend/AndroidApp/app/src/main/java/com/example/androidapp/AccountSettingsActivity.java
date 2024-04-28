@@ -108,6 +108,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_accountsettings);
         // Retrieve the JSONObject from the Intent

@@ -115,6 +115,10 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_clans);
+
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         Intent intent = getIntent();
         requestQueue = Volley.newRequestQueue(this);
         if (intent.hasExtra("playerObject")) {
@@ -140,6 +144,7 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
         Button sendButton = findViewById(R.id.sendButton);
         Button friendButton = findViewById(R.id.friendButton);
         Button statsButton = findViewById(R.id.friendStatsButton);
+        Button profileButton = findViewById(R.id.profileButton);
         spinner = findViewById(R.id.usernameSpinner);
         chatEntry = findViewById(R.id.chatTextEntry);
         txChat = (TextView)findViewById(R.id.chatText);
@@ -179,6 +184,21 @@ public class ClansActivity extends AppCompatActivity implements WebSocketListene
              */
             @Override
             public void onNothingSelected(AdapterView<?> parentView) {
+            }
+        });
+        profileButton.setOnClickListener(new View.OnClickListener() {
+            /**
+             * loads the profile of a clan member
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                onWebSocketClose(1, "Exiting Clan page", true);
+                Intent intent = new Intent(ClansActivity.this, ProfileActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
+                intent.putExtra("profileUsername", clanList[spinner_position]);
+                intent.putExtra("routeTo", 1);
+                startActivity(intent);
             }
         });
 
