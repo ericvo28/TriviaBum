@@ -4,7 +4,10 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationController;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Questions.PowerUp.Powerup;
 import jakarta.persistence.*;
+import org.hibernate.annotations.Cascade;
+import org.hibernate.annotations.CascadeType;
 import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
@@ -25,6 +28,11 @@ public class User {
      * The annotation @ID marks the field below as the primary key for the table created by springboot
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @Cascade(CascadeType.ALL)
+    @JoinColumn(name = "powerup_id")
+    private Powerup powerup;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "organization_id")
@@ -150,4 +158,11 @@ public class User {
         friendlist += newFriend + " ";
     }
 
+    public Powerup getPowerup() {
+        return powerup;
+    }
+
+    public void setPowerup(Powerup powerup) {
+        this.powerup = powerup;
+    }
 }
