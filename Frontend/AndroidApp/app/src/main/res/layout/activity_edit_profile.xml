@@ -142,12 +142,6 @@
                     android:id="@+id/viewImage"/>
             </LinearLayout>
 
-            <ImageView
-                android:layout_width="350dp"
-                android:layout_height="400dp"
-                android:layout_gravity="center_horizontal"
-                android:id="@+id/profile_image"/>
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -156,6 +150,12 @@
                 android:text=""
                 android:layout_gravity="center_horizontal"
                 android:id="@+id/errorText"/>
+            <ImageView
+                android:layout_width="350dp"
+                android:layout_height="400dp"
+                android:layout_gravity="center_horizontal"
+                android:id="@+id/profile_image"/>
+
         </LinearLayout>
     </ScrollView>
 

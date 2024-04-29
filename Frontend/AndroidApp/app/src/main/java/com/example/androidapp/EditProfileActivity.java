@@ -70,11 +70,9 @@ public class EditProfileActivity extends AppCompatActivity {
         uiDesign.applyRandomBackgroundColor(this);
         if (intent.hasExtra("playerObject")) {
             jsonString = intent.getStringExtra("playerObject");
-            jsonString1 = intent.getStringExtra("profileObject");
         }
         try {
             playerObject = new JSONObject(jsonString);
-            profileObject = new JSONObject(jsonString1);
             username = playerObject.getString("playerUsername");
         } catch (JSONException e) {
             throw new RuntimeException(e);
@@ -88,6 +86,31 @@ public class EditProfileActivity extends AppCompatActivity {
         errorBox = findViewById(R.id.errorText);
         requestQueue = Volley.newRequestQueue(this);
 
+        //Get the profile object
+        JsonObjectRequest profileRequest = new JsonObjectRequest(
+                "http://coms-309-041.class.las.iastate.edu:8080/profile/" + username,
+                new Response.Listener<JSONObject>() {
+                    /**
+                     * Sets the instance variable of the profile Object on a valid Volley response
+                     *
+                     * @param response the profile object of the given player
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        profileObject = response;
+                    }
+                },
+                /**
+                 * Displays an error that the player could not be updated
+                 */
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        errorBox.setText("Unable to retrieve user's profile");
+                    }
+                }
+        );
+        requestQueue.add(profileRequest);
 
         backButton.setOnClickListener(new View.OnClickListener() {
             /**
@@ -214,7 +237,7 @@ public class EditProfileActivity extends AppCompatActivity {
     public void editProfile(JSONObject profile, String username){
         JsonObjectRequest profileUpdate = new JsonObjectRequest(
                 Request.Method.PUT,
-                "http://coms-309-041.class.las.iastate.edu/profiles/" + username,
+                "http://coms-309-041.class.las.iastate.edu:8080/profile/" + username,
                 profile,
                 new Response.Listener<JSONObject>() {
                     /**
