@@ -42,22 +42,6 @@ public class MultipleChoiceController{
     }
 
 
-    /**
-     * This method is for getting the ID number of a multiplechoice question object
-     * @param question the exact question string of the question ID you are trying to find
-     * @return the associated ID of the question, or returns an error message
-     */
-    @Operation(summary = "Method to get the ID number of a multiplechoice question object")
-    @GetMapping(path = "/multiplechoicequestion/{question}")
-    Object getMultipleChoiceId(@PathVariable String question){
-        for(int i = 0; i < MCquestionRepository.count(); i++) {
-            MultipleChoice mult = MCquestionRepository.getReferenceById((long)i);
-            if (Objects.equals(mult.question, question)) {
-                return mult.getId();
-            }
-        }
-        return "Question not found, unable to return ID";
-    }
 
     /**
      * This is a method used to get the correct answer of a multiplechoice question object
