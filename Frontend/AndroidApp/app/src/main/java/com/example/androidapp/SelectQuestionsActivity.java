@@ -93,6 +93,10 @@ public class SelectQuestionsActivity extends AppCompatActivity {
     public boolean isChecked2;
     public boolean isChecked3;
     public boolean isChecked4;
+    /**
+     * Holds the JSON object for the player including its information
+     */
+    private JSONObject playerObject;
 
     public String check1, check2, check3, check4;
 
@@ -136,6 +140,12 @@ public class SelectQuestionsActivity extends AppCompatActivity {
         checkBox2.setChecked(false);
         checkBox3.setChecked(false);
         checkBox4.setChecked(false);
+
+        try {
+            playerObject = new JSONObject(getIntent().getStringExtra("playerObject"));
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
 
         buttonSave.setOnClickListener(new View.OnClickListener() {
             /**
@@ -224,6 +234,7 @@ public class SelectQuestionsActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(SelectQuestionsActivity.this, QuestionCreatorActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });

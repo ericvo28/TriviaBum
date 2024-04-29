@@ -131,6 +131,7 @@ public class QuestionCreatorActivity extends AppCompatActivity {
                 }
 
                 if (intent != null) {
+                    intent.putExtra("playerObject", playerObject.toString());
                     startActivity(intent);
                 }
             }

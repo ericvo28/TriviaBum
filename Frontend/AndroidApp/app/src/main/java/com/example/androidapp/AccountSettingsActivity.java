@@ -1,6 +1,7 @@
 package com.example.androidapp;//Types of widgets
 import static com.android.volley.Request.Method.GET;
 
+import android.accounts.Account;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -92,6 +93,12 @@ public class AccountSettingsActivity extends AppCompatActivity{
     private RequestQueue requestQueue;
 
     /**
+     * The string holding the entered organization code
+     */
+    private String newUserOrg;
+
+
+    /**
      * The function that creates and binds xml objects with functionalities for the account
      * settings page
      * @param savedInstanceState If the activity is being re-initialized after
@@ -101,6 +108,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_accountsettings);
         // Retrieve the JSONObject from the Intent
@@ -142,13 +152,6 @@ public class AccountSettingsActivity extends AppCompatActivity{
             usernameTitle.setText(text);
         } catch (JSONException e) {
             usernameTitle.setText("Username broken");
-        }
-
-        //Edit the Org Title
-        try {
-            getOrg(requestQueue, playerObject);
-        } catch (JSONException e) {
-            throw new RuntimeException(e);
         }
 
         backButton.setOnClickListener(new View.OnClickListener() {
@@ -269,10 +272,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
              */
             @Override
             public void onClick(View v) {
-                String orgId = orgTextEntry.getText().toString();
+                newUserOrg = orgTextEntry.getText().toString();
                 try {
-                    setOrg(requestQueue, playerObject, orgId);
-                    getOrg(requestQueue, playerObject);
+                    setOrg(requestQueue, playerObject, newUserOrg);
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
@@ -288,7 +290,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {
                     @Override
                     public void onSuccess(JSONObject result) {
-                        String text = "Success! Changed to default organization";
+                        String text = "Success! Changed to default clan";
                         orgError.setText(text);
                     }
 
@@ -304,10 +306,16 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }
-                orgTitle.setText("Organization: None");
+                orgTitle.setText("Clan: default");
 
             }
         });
+        //Edit the Org Title
+        try {
+            getOrg(playerObject);
+        } catch (JSONException e) {
+            orgError.setText("Could not get Clan");
+        }
 
     }
 
@@ -443,12 +451,11 @@ public class AccountSettingsActivity extends AppCompatActivity{
 
     /**
      * Performs the GET CRUDL operation that gets the organization name of a user
-     * @param requestQueue The volley request queue to run CRUDL operations
-     * @param player The JSON player object with the account info
+     * * @param player The JSON player object with the account info
      * @throws JSONException Throws if a user object or its expected attributes aren't found
 
      */
-    public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
+    public void getOrg(JSONObject player) throws JSONException {
         String url = "http://coms-309-041.class.las.iastate.edu:8080/userorg/";
         String username = player.getString("playerUsername");
         url += username;
@@ -463,7 +470,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                      */
                     @Override
                     public void onResponse(String response) {
-                        orgTitle.setText("Organization: " + response);
+                        orgTitle.setText("Clan: " + response);
                     }
                 },
                 new Response.ErrorListener() {
@@ -474,7 +481,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        orgError.setText(error.toString());
+                        orgError.setText("Error getting clan");
                     }
                 }
         );
@@ -496,7 +503,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
         url += "" + id + '/' + newUserOrg;
 
         JsonObjectRequest stringRequest = new JsonObjectRequest(
+                Request.Method.PUT,
                 url,
+                null,
                 new Response.Listener<JSONObject>() {
                     /**
                      * On a successful PUT request, the users new organization is displayed
@@ -505,6 +514,11 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onResponse(JSONObject response) {
                         playerObject = response;
+                        try {
+                            getOrg(response);
+                        } catch (JSONException e) {
+                            orgError.setText("Could not change clan");
+                        }
                     }
                 },
                 new Response.ErrorListener() {
@@ -515,7 +529,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        orgError.setText(error.toString() + newUserOrg);
+                        orgError.setText("Could not change clan");
                     }
                 }
         );

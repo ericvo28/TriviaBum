@@ -22,6 +22,7 @@ import org.json.JSONObject;
 import androidx.appcompat.app.AppCompatActivity;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Random;
 
 /**
  * The class that binds and dictates the fucntionality of xml design elements
@@ -54,6 +55,8 @@ public class LoginSignupActivity extends AppCompatActivity {
      */
     private RequestQueue requestQueue;
 
+    private static TextView Title;
+
 
     /**
      * The creation and binding of xml design elements to manage buttons and text boxes
@@ -68,11 +71,17 @@ public class LoginSignupActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_loginsignup);
 
+        Title = (TextView) findViewById(R.id.Title_Text);
+
+        int backgroundColor = uiDesign.applyRandomBackgroundColor(this);
+        uiDesign.loadTitleAnimation(Title, backgroundColor);
+
         Button loginButton = (Button) findViewById(R.id.Login_Button);
         Button signupButton = (Button) findViewById(R.id.Signup_Button);
         usernameEntry = (EditText) findViewById(R.id.Username_Entry);
         passwordEntry = (EditText) findViewById(R.id.Password_Entry);
         Button backButton = (Button) findViewById(R.id.Back_Button1);
+        Button guestButton = (Button) findViewById(R.id.guestButton);
         errorText = (TextView) findViewById(R.id.Error_Text);
         requestQueue = Volley.newRequestQueue(this);
         loginButton.setOnClickListener(new View.OnClickListener() {
@@ -112,6 +121,48 @@ public class LoginSignupActivity extends AppCompatActivity {
             @Override
             public void onClick(View v){
                 Intent intent = new Intent(LoginSignupActivity.this, MainActivity.class);
+                startActivity(intent);
+            }
+
+        });
+        guestButton.setOnClickListener(new View.OnClickListener(){
+            /**
+             * Sends user to the game menu with a temporary guest account
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v){
+                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
+                String guestObject = "{\n" +
+                        "    \"organization\": {\n" +
+                        "        \"user\": [],\n" +
+                        "        \"orgName\": \"default\",\n" +
+                        "        \"id\": 6\n" +
+                        "    },\n" +
+                        "    \"playerId\": 0,\n" +
+                        "    \"playerUsername\": \"Guest\",\n" +
+                        "    \"playerHashedPassword\": \"null\",\n" +
+                        "    \"totalQuestions\": 0,\n" +
+                        "    \"totalCorrect\": 0,\n" +
+                        "    \"currentStreak\": 0,\n" +
+                        "    \"longestStreak\": 0,\n" +
+                        "    \"correctRatio\": 0.0,\n" +
+                        "    \"friendlist\": null,\n" +
+                        "    \"admin\": 0,\n" +
+                        "    \"questionMaster\": 0\n" +
+                        "}";
+                JSONObject guestJSON;
+                try {
+                    guestJSON = new JSONObject(guestObject);
+                    Random random = new Random();
+                    String randomusername = "Guest-" + (random.nextInt(90000) + 10000);
+                    guestJSON.put("playerUsername",randomusername);
+                } catch (JSONException e) {
+                    throw new RuntimeException(e);
+                }
+
+                intent.putExtra("playerObject", guestJSON.toString());
+                intent.putExtra("isGuest", true);
                 startActivity(intent);
             }
 
@@ -199,7 +250,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorText.setText(error.toString());
+                        errorText.setText("Could not login user\n" + error.toString());
                     }
                 }
         );
@@ -244,7 +295,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorText.setText(error.toString());
+                        errorText.setText("Could not sign up user");
                     }
                 }
         );

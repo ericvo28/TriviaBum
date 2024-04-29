@@ -8,4 +8,5 @@ import coms309.TriviaBum.Organization.*;
 
 public interface LeaderboardRepository extends JpaRepository<Leaderboard, Long> {
 
+
 }

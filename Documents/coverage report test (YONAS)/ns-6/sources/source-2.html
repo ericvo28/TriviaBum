@@ -1,0 +1,299 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > MultipleChoiceController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Questions.MultipleChoice</a>
+</div>
+
+<h1>Coverage Summary for Class: MultipleChoiceController (coms309.TriviaBum.Questions.MultipleChoice)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">MultipleChoiceController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    90.9%
+  </span>
+  <span class="absValue">
+    (10/11)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    66.7%
+  </span>
+  <span class="absValue">
+    (26/39)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Questions.MultipleChoice;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;import java.util.Objects;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.Q4RequestParser;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.Q4RequestParserID;
+&nbsp;import io.swagger.v3.oas.annotations.Parameter;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;
+&nbsp;@RestController
+&nbsp;//@Api(tags = &quot;MultipleChoice Controller&quot;, description = &quot;Controller for multiple choice question objects&quot;)
+<b class="fc">&nbsp;public class MultipleChoiceController{</b>
+&nbsp;    @Autowired
+&nbsp;    MultipleChoiceRepository MCquestionRepository;
+<b class="fc">&nbsp;    private final String success = &quot;{\&quot;message\&quot;:\&quot;success\&quot;}&quot;;</b>
+<b class="fc">&nbsp;    private final String failure = &quot;{\&quot;message\&quot;:\&quot;failure\&quot;}&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get all questions
+&nbsp;     * @return an array of all of the multiplechoice question objects
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method to get all questions&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestions&quot;)
+&nbsp;    public List&lt;MultipleChoice&gt; getAllQuestions(){
+<b class="fc">&nbsp;        return MCquestionRepository.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get a certain multiplechoice question object
+&nbsp;     * @param id The ID of the question you are trying to find
+&nbsp;     * @return the multiplechoice object associated with the ID given
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method to get a certain multiplechoice question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestion/{id}&quot;)
+&nbsp;    MultipleChoice findById(@PathVariable Long id){
+<b class="fc">&nbsp;        return MCquestionRepository.getReferenceById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the correct answer of a multiplechoice question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the correct answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the correct answer of a multiplechoice question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestion/getanswer1/{id}&quot;)
+&nbsp;    String getAnswer1(@PathVariable Long id){
+<b class="fc">&nbsp;        MultipleChoice temp = MCquestionRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;         return temp.answer1;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the first incorrect answer of a multiplechoice question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the first incorrect answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the first incorrect answer of a multiplechoice question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestion/getanswer2/{id}&quot;)
+&nbsp;    String getAnswer2(@PathVariable Long id){
+<b class="fc">&nbsp;        MultipleChoice temp = MCquestionRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer2;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the second incorrect answer of a multiplechoice question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the second answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the second incorrect answer of a multiplechoice question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestion/getanswer3/{id}&quot;)
+&nbsp;    String getAnswer3(@PathVariable Long id){
+<b class="fc">&nbsp;        MultipleChoice temp = MCquestionRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer3;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to get the first third answer of a multiplechoice question object
+&nbsp;     * @param id the ID of the question you are trying to find
+&nbsp;     * @return returns the string of the third incorrect answer
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to get the third incorrect answer of a multiplechoice question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestion/getanswer4/{id}&quot;)
+&nbsp;    String getAnswer4(@PathVariable Long id){
+<b class="fc">&nbsp;        MultipleChoice temp = MCquestionRepository.getReferenceById(id);</b>
+<b class="fc">&nbsp;        return temp.answer4;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this is a method used to get the question of a multiplechoice question object
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return returns the string of the question
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method to get the question of a multiplechoice question object&quot;)
+&nbsp;    @GetMapping(path = &quot;/multiplechoicequestion/getquestion/{id}&quot;)
+&nbsp;    String getQuestion(@PathVariable Long id){
+<b class="nc">&nbsp;        MultipleChoice temp = MCquestionRepository.getReferenceById(id);</b>
+<b class="nc">&nbsp;        return temp.question;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    /**
+&nbsp;     * this is a method used to delete a multiplechoice question object from its respective repository
+&nbsp;     * @param id the ID of the question you are trying to search about
+&nbsp;     * @return a string based that reads either success or failure depending on if the delete task worked
+&nbsp;     */
+&nbsp;    @Operation(summary = &quot;Method used to delete a multiplechoice question object from its respective repository&quot;)
+&nbsp;    @DeleteMapping(path = &quot;/multiplechoicequestion/{id}&quot;)
+&nbsp;    String deleteMultipleChoice(@PathVariable Long id){
+<b class="fc">&nbsp;        MCquestionRepository.deleteById(id);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;//    //method to create from path variables    (this is shit don&#39;t use this)
+&nbsp;//    @PostMapping(path = &quot;/multiplechoicequestion/create/{answer1}/{answer2}/{answer3}/{answer4}/{question}&quot;)
+&nbsp;//    String createMultipleChoice(@PathVariable String answer1, @PathVariable String answer2,@PathVariable String answer3,
+&nbsp;//                                @PathVariable String answer4,@PathVariable String question){
+&nbsp;//        if (answer1 == null | answer2 == null | answer3 == null | answer4 == null | question == null){
+&nbsp;//            return failure;
+&nbsp;//        }
+&nbsp;//        MultipleChoice multipleChoice = new MultipleChoice(answer1, answer2, answer3, answer4, question);
+&nbsp;//        MCquestionRepository.save(multipleChoice);
+&nbsp;//        return success;
+&nbsp;//    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to create a new multiplechoice question object
+&nbsp;     * @param question requests a parsed string that contains the question, correct answer, and 3 incorrect answers
+&nbsp;     *                 this is used with the Q4parser get the separate strings
+&nbsp;     * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
+&nbsp;     */
+&nbsp;    @Parameter(description = &quot;The field must contain the correct answer, 3 inncorrect answers and the question in that order seperated by &#39;%3A&#39;&quot;)
+&nbsp;    @Operation(summary = &quot;Method used to create a new multiplechoice question object&quot;)
+&nbsp;    @PostMapping(path = &quot;/multiplechoicequestion/create&quot;)
+&nbsp;    String createMultipleChoiceRB(@RequestBody String question){
+<b class="fc">&nbsp;        Q4RequestParser temp = new Q4RequestParser(question);</b>
+<b class="fc">&nbsp;        MultipleChoice multipleChoice = new MultipleChoice(temp.getAnswer1(), temp.getAnswer2(), temp.getAnswer3(),</b>
+<b class="fc">&nbsp;                temp.getAnswer4(), temp.getQuestion());</b>
+<b class="fc">&nbsp;        MCquestionRepository.save(multipleChoice);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to edit an already existing multiplechoice question object
+&nbsp;     * @param question requests a parsed string that contains the question, correct answer, and 3 incorrect answers
+&nbsp;     *      *                 this is used with the Q4parser get the separate strings
+&nbsp;     * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
+&nbsp;     */
+&nbsp;
+&nbsp;    @Parameter(description = &quot;The field must contain the question id, correct answer, 3 inncorrect answers and the question in that order seperated by &#39;%3A&#39;&quot;)
+&nbsp;    @Operation(summary = &quot;Method used to edit an already existing multiplechoice question object&quot;)
+&nbsp;    @PutMapping(path = &quot;multiplechoicequestion/edit&quot;)
+&nbsp;    String editMultipleChoice(@RequestBody String question){
+&nbsp;        try {
+<b class="fc">&nbsp;            Q4RequestParserID temp = new Q4RequestParserID(question);</b>
+<b class="fc">&nbsp;            MultipleChoice old = MCquestionRepository.getReferenceById((long)temp.getID());</b>
+<b class="fc">&nbsp;            if(temp.getAnswer1() != null){</b>
+<b class="fc">&nbsp;                old.setAnswer1(temp.getAnswer1());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer2().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setAnswer2(temp.getAnswer2());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer3().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setAnswer3(temp.getAnswer4());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer4().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setAnswer4(temp.getAnswer4());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getQuestion().isEmpty())) {</b>
+<b class="nc">&nbsp;                old.setQuestion(temp.getQuestion());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            MCquestionRepository.save(old);</b>
+<b class="fc">&nbsp;        }catch(Exception e){</b>
+<b class="fc">&nbsp;            return failure;</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>

@@ -77,6 +77,9 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_helpchat);
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
         if (intent.hasExtra("playerObject")) {
@@ -107,7 +110,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
         // Set WebSocketListener
         webSocketManager.setWebSocketListener(this);
         try {
-            if(playerObject.getBoolean("admin")){
+            if(playerObject.getInt("admin") == 1){
                 //get the string of the username of next in queue
                 connectButton.setText("Connect/Next");
             }
@@ -127,6 +130,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
             public void onClick(View v) {
                 Intent intent = new Intent(HelpChatActivity.this, GameMenuActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
+                webSocketManager.disconnectWebSocket();
                 startActivity(intent);
             }
         });
@@ -141,7 +145,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                 String serverUrl = null;
                 try {
                     int userId= playerObject.getInt("playerId");
-                    if(playerObject.getBoolean("admin")){
+                    if(playerObject.getInt("admin") == 1){
                         //get the string of the username of next in queue
                         getQueue();
                         serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/admin/connect/" + username;

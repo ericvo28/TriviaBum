@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>uiDesign.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">uiDesign.java</span></div><h1>uiDesign.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.Color;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import java.util.Random;
+
+<span class="nc" id="L15">public class uiDesign {</span>
+
+<span class="fc" id="L17">    private static final int[] COLORS = new int[]{</span>
+            R.color.Baby_Blue,
+            R.color.Cornflower_Blue,
+            R.color.Dodger_Blue,
+            R.color.Blue_Crayola,
+            R.color.Blue_Munsell,
+            R.color.Blue_NCS,
+            R.color.Blue_Pigment,
+            R.color.Royal_Blue,
+            R.color.Midnight_Blue,
+            R.color.Prussian_Blue,
+            R.color.Space_Blue,
+            R.color.Indigo_Dye,
+            R.color.Yale_Blue,
+            R.color.Egyptian_Blue
+    };
+
+    public static int applyRandomBackgroundColor(Activity activity) {
+        // Get the root view
+<span class="fc" id="L36">        View rootView = activity.findViewById(android.R.id.content);</span>
+
+        // Generate a random index
+<span class="fc" id="L39">        int randomColorIndex = new Random().nextInt(COLORS.length);</span>
+
+        // Get the actual color value
+<span class="fc" id="L42">        int color = activity.getResources().getColor(COLORS[randomColorIndex], activity.getTheme());</span>
+
+        // Set the background color to a random color
+<span class="fc" id="L45">        rootView.setBackgroundColor(color);</span>
+
+<span class="fc" id="L47">        return color;</span>
+    }
+
+    private static void adjustViewColors(View view, int backgroundColor) {
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        if (view instanceof ViewGroup) {</span>
+<span class="nc" id="L52">            ViewGroup viewGroup = (ViewGroup) view;</span>
+<span class="nc bnc" id="L53" title="All 2 branches missed.">            for (int i = 0; i &lt; viewGroup.getChildCount(); i++) {</span>
+<span class="nc" id="L54">                adjustViewColors(viewGroup.getChildAt(i), backgroundColor);</span>
+            }
+<span class="nc bnc" id="L56" title="All 2 branches missed.">        } else if (view instanceof TextView) { // Adjusting text color</span>
+<span class="nc" id="L57">            TextView textView = (TextView) view;</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">            textView.setTextColor(isColorDark(backgroundColor) ? Color.WHITE : Color.BLACK);</span>
+        }
+
+<span class="nc bnc" id="L61" title="All 2 branches missed.">        if (view instanceof Button) { // Adjusting button background and text color</span>
+<span class="nc" id="L62">            Button button = (Button) view;</span>
+<span class="nc bnc" id="L63" title="All 2 branches missed.">            button.setTextColor(isColorDark(backgroundColor) ? Color.BLACK : Color.WHITE); // Invert text color relative to button background</span>
+<span class="nc bnc" id="L64" title="All 2 branches missed.">            button.setBackgroundColor(isColorDark(backgroundColor) ? Color.LTGRAY : Color.GRAY); // Adjust button background</span>
+        }
+<span class="nc" id="L66">    }</span>
+
+    // Utility method to check if the color is dark
+    private static boolean isColorDark(int color) {
+<span class="fc" id="L70">        double darkness = 1 - (0.299 * Color.red(color) + 0.587 * Color.green(color) + 0.114 * Color.blue(color)) / 255;</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">        return darkness &gt;= 0.5;</span>
+    }
+
+<span class="fc" id="L74">    public static int[] titleColors = new int[]{</span>
+            Color.WHITE, // Good against dark backgrounds
+            Color.BLACK, // Good against light backgrounds
+            Color.YELLOW, // Usually stands out
+            Color.RED, // Bold and generally visible
+            Color.BLUE  // Bright and clear
+    };
+
+
+    /**
+     * makes a title animation in the Main Activity
+     */
+    public static void loadTitleAnimation(TextView titleTextView, int backgroundColor) {
+        // Initial text color based on background color for contrast
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        titleTextView.setTextColor(isColorDark(backgroundColor) ? Color.WHITE : Color.BLACK);</span>
+
+        // Create a ValueAnimator instance
+<span class="fc" id="L91">        ValueAnimator colorAnimation = ValueAnimator.ofArgb(Color.WHITE, Color.BLACK, Color.YELLOW, Color.RED, Color.BLUE);</span>
+<span class="fc" id="L92">        colorAnimation.setDuration(5000); // Set the duration to cycle through the colors</span>
+<span class="fc" id="L93">        colorAnimation.setRepeatCount(ValueAnimator.INFINITE); // Set it to repeat indefinitely</span>
+<span class="fc" id="L94">        colorAnimation.setRepeatMode(ValueAnimator.RESTART);</span>
+
+        // Update the TextView's text color with the animated color value
+<span class="fc" id="L97">        colorAnimation.addUpdateListener(animation -&gt; {</span>
+<span class="fc" id="L98">            int animatedColor = (int) animation.getAnimatedValue();</span>
+<span class="fc" id="L99">            titleTextView.setTextColor(animatedColor);</span>
+<span class="fc" id="L100">        });</span>
+
+<span class="fc" id="L102">        colorAnimation.start();</span>
+<span class="fc" id="L103">    }</span>
+
+    /**
+     * floating text that says thanks for playing
+     * @param activity
+     * @param textView
+     * @param backgroundColor
+     */
+    public static void loadFloatingTextAnimation(Activity activity, TextView textView, int backgroundColor) {
+        // Position animation setup
+<span class="fc" id="L113">        float startY = textView.getY();</span>
+<span class="fc" id="L114">        float endY = startY - 200; // Change 200 to the distance you want the text to move up</span>
+
+<span class="fc" id="L116">        ValueAnimator positionAnimator = ValueAnimator.ofFloat(startY, endY);</span>
+<span class="fc" id="L117">        positionAnimator.setInterpolator(new AccelerateDecelerateInterpolator());</span>
+<span class="fc" id="L118">        positionAnimator.setDuration(3000); // Duration of 3 seconds</span>
+<span class="fc" id="L119">        positionAnimator.setRepeatCount(ValueAnimator.INFINITE);</span>
+<span class="fc" id="L120">        positionAnimator.setRepeatMode(ValueAnimator.REVERSE);</span>
+<span class="fc" id="L121">        positionAnimator.addUpdateListener(animation -&gt; {</span>
+<span class="fc" id="L122">            float animatedValue = (float) animation.getAnimatedValue();</span>
+<span class="fc" id="L123">            textView.setY(animatedValue);</span>
+<span class="fc" id="L124">        });</span>
+
+        // Color animation setup, similar to title color change
+<span class="fc" id="L127">        int[] textColors = new int[]{0xFFFFFFFF, 0xFF000000, 0xFFFFFF00, 0xFFFF0000, 0xFF0000FF}; // White, Black, Yellow, Red, Blue</span>
+<span class="fc" id="L128">        ValueAnimator colorAnimator = ValueAnimator.ofArgb(textColors);</span>
+<span class="fc" id="L129">        colorAnimator.setDuration(5000); // Duration of 5 seconds to cycle through the colors</span>
+<span class="fc" id="L130">        colorAnimator.setRepeatCount(ValueAnimator.INFINITE);</span>
+<span class="fc" id="L131">        colorAnimator.setRepeatMode(ValueAnimator.RESTART);</span>
+<span class="fc" id="L132">        colorAnimator.addUpdateListener(animation -&gt; {</span>
+<span class="fc" id="L133">            int animatedColor = (int) animation.getAnimatedValue();</span>
+<span class="fc" id="L134">            textView.setTextColor(animatedColor);</span>
+<span class="fc" id="L135">        });</span>
+
+        // Start both animations
+<span class="fc" id="L138">        positionAnimator.start();</span>
+<span class="fc" id="L139">        colorAnimator.start();</span>
+<span class="fc" id="L140">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

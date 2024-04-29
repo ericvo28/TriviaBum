@@ -3,7 +3,7 @@ package coms309.TriviaBum.Organization;
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
-import coms309.TriviaBum.Users.UserRepository;
+import coms309.TriviaBum.Users.UserController;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -15,8 +15,6 @@ import java.util.Optional;
 public class OrganizationController {
     @Autowired
     OrganizationRepository organizationRepository;
-    @Autowired
-    UserRepository userRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -32,7 +30,9 @@ public class OrganizationController {
     @PostMapping(path = "organizations/post/{organizationname}")
     Organization PostOrganizationByPath( @PathVariable String organizationname){
         Organization newOrganization = new Organization(organizationname);
-
+        if(organizationRepository.existsByOrgName(organizationname)) {
+            throw new UserController.UsernameAlreadyExistsException("Username already exists: " + organizationname);
+        }
         return organizationRepository.save(newOrganization);
 
     }
@@ -51,13 +51,17 @@ public class OrganizationController {
 
 
     @Operation(summary = "Method to update organization by orgId and org json object")
-    @PutMapping("organizations/{id}")
-    Optional<Organization> updateOrganization(@PathVariable Long id, @RequestBody Organization request){
-        if(organizationRepository.findById(id) == null){
+    @PutMapping("organizations/{id}/{newOrgName}")
+    Optional<Organization> updateOrganization(@PathVariable int id, @PathVariable String newOrgName){
+        if(organizationRepository.findById((long)id) == null){
             return null;
         }
-        organizationRepository.save(request);
-        return organizationRepository.findById(id);
+        Organization org = organizationRepository.findByOrgid(id);
+        org.setOrgName(newOrgName);
+        organizationRepository.save(org);
+
+
+        return organizationRepository.findById((long) id);
     }
 
     @Operation(summary = "Method to delete organization by ID")
@@ -79,12 +83,9 @@ public class OrganizationController {
         if (organization != null) {
             return organization.getUsers();
         } else {
-            return null;
+            return null; // Handle the case where the organization with the given ID does not exist
         }
     }
-
-
-
 
 
 

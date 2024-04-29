@@ -70,6 +70,11 @@ public class TrueFalseActivity extends AppCompatActivity{
      */
     private Button backButton;
 
+    /**
+     * Holds the JSON object for the player including its information
+     */
+    private JSONObject playerObject;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -86,6 +91,11 @@ public class TrueFalseActivity extends AppCompatActivity{
         buttonDelete = findViewById(R.id.buttonDelete);
         backButton = findViewById(R.id.backButton);
 
+        try {
+            playerObject = new JSONObject(getIntent().getStringExtra("playerObject"));
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
         buttonSave.setOnClickListener(new View.OnClickListener() {
             /**
              * sends the entered question to be created in the database.
@@ -124,6 +134,7 @@ public class TrueFalseActivity extends AppCompatActivity{
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(TrueFalseActivity.this, QuestionCreatorActivity.class);
+                intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
         });

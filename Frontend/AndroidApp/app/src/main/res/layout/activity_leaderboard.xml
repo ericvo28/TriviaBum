@@ -83,38 +83,43 @@
         android:layout_marginTop="20sp"
         android:layout_marginStart="50sp"
         android:layout_width="300dp"
-        android:layout_height="65dp"
+        android:layout_height="60dp"
         android:text=""
         android:textSize='20sp'
         android:textAlignment="center"/>
 
     <Button
         android:id="@+id/allPlayersButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="150sp"
+        android:layout_height="45sp"
         android:layout_below="@id/errorBox"
-        android:layout_toLeftOf="@id/orgsButton"
-
-        android:layout_marginStart="10sp"
+        android:layout_marginStart="25sp"
 
         android:text="All Players" />
     <Button
         android:id="@+id/orgsButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="150sp"
+        android:layout_height="45sp"
         android:layout_below="@id/errorBox"
-        android:layout_centerHorizontal="true"
-        android:layout_marginStart="10sp"
+        android:layout_marginStart="250sp"
         android:text="Clans" />
 
     <Button
         android:id="@+id/myOrgButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/errorBox"
-        android:layout_toEndOf="@id/orgsButton"
-        android:layout_marginStart="10sp"
+        android:layout_width="150sp"
+        android:layout_height="45sp"
+        android:layout_below="@id/allPlayersButton"
+        android:layout_marginTop="10sp"
+        android:layout_marginStart="25sp"
         android:text="My Clan" />
+    <Button
+        android:id="@+id/myFriendsButton"
+        android:layout_width="150sp"
+        android:layout_height="45sp"
+        android:layout_below="@id/allPlayersButton"
+        android:layout_marginTop="10sp"
+        android:layout_marginStart="250sp"
+        android:text="My Friends" />
 
 
 </RelativeLayout>

@@ -1,0 +1,229 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > TrueFalseController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Questions.TrueFalse</a>
+</div>
+
+<h1>Coverage Summary for Class: TrueFalseController (coms309.TriviaBum.Questions.TrueFalse)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">TrueFalseController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    70.8%
+  </span>
+  <span class="absValue">
+    (17/24)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">TrueFalseController$$SpringCGLIB$$0</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    70.8%
+  </span>
+  <span class="absValue">
+    (17/24)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Questions.TrueFalse;
+&nbsp;
+&nbsp;import java.util.List;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.Q1RequestParser;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.Q2RequestParser;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.Q2RequestParserID;
+&nbsp;import coms309.TriviaBum.Helpers.Parsers.Q4RequestParser;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import jakarta.transaction.Transactional;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class TrueFalseController {</b>
+&nbsp;    @Autowired
+&nbsp;    coms309.TriviaBum.Questions.TrueFalse.TrueFalseRepository TrueFalseRepository;
+<b class="fc">&nbsp;    private String success = &quot;{\&quot;message\&quot;:\&quot;success\&quot;}&quot;;</b>
+<b class="fc">&nbsp;    private String failure = &quot;{\&quot;message\&quot;:\&quot;failure\&quot;}&quot;;</b>
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * method to get all of the truefalse question object
+&nbsp;     * @return An array of type TrueFalse containing all of the truefalse objects
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get all truefalse questions&quot;)
+&nbsp;    @GetMapping(path = &quot;/truefalse&quot;)
+&nbsp;    List&lt;TrueFalse&gt; getAllQuestions(){
+<b class="fc">&nbsp;        return TrueFalseRepository.findAll();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get a truefalse question from ID tag
+&nbsp;     * @param id the ID of the truefalse object you are trying to find
+&nbsp;     * @return the truefalse object with the given ID tag
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get a truefalse question from ID tag&quot;)
+&nbsp;    @GetMapping(path = &quot;/truefalse/{id}&quot;)
+&nbsp;    TrueFalse findById(@PathVariable int id){
+<b class="fc">&nbsp;        return TrueFalseRepository.findById(id);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * Method to get TrueFalse question object from &quot;question&quot; string
+&nbsp;     * @param question parsed string with proper format, used by Q4parser to get individual strings for each field,
+&nbsp;     *                 the string needs to contain the correct answer, incorrect answer, and question
+&nbsp;     * @return a string that reads success or failure depending if the task was
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get truefalse question object from question string&quot;)
+&nbsp;    @PostMapping(path = &quot;/truefalse/create&quot;)
+&nbsp;    String createMultipleChoiceRB(@RequestBody String question){
+<b class="fc">&nbsp;        Q2RequestParser temp = new Q2RequestParser(question);</b>
+<b class="fc">&nbsp;        TrueFalse truefalse = new TrueFalse(temp.getAnswer1(), temp.getAnswer2(), temp.getQuestion());</b>
+<b class="fc">&nbsp;        TrueFalseRepository.save(truefalse);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * method to delete true false question by using its ID tag
+&nbsp;     * @param id the associated id of the question you want to delete
+&nbsp;     * @return A string that reads either success of failure depending on if deletion was successful or not
+&nbsp;     */
+&nbsp;
+&nbsp;    @Transactional
+&nbsp;    @Operation(summary = &quot;Method to delete a truefalse question object from the ID tag&quot;)
+&nbsp;    @DeleteMapping(path = &quot;/truefalse/{id}&quot;)
+&nbsp;    String deleteTrueFalse(@PathVariable int id){
+<b class="fc">&nbsp;        TrueFalseRepository.deleteById(id);</b>
+<b class="fc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;
+&nbsp;    /**
+&nbsp;     * This is a method used to edit an already existing truefalse question object
+&nbsp;     * @param question requests a parsed string that contains the question, correct answer, and 3 incorrect answers
+&nbsp;     *      *                 this is used with the Q4parser get the separate strings
+&nbsp;     * @return a string based on if the task was able to be completed. Should expect to receive either success or failure
+&nbsp;     */
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method used to edit an already existing truefalse question object&quot;)
+&nbsp;    @PutMapping(path = &quot;truefalse/edit&quot;)
+&nbsp;    String editMultipleChoice(@RequestBody String question){
+&nbsp;        try {
+<b class="fc">&nbsp;            Q2RequestParserID temp = new Q2RequestParserID(question);</b>
+<b class="fc">&nbsp;            TrueFalse old = TrueFalseRepository.getReferenceById((long)temp.getID());</b>
+<b class="fc">&nbsp;            if(!(temp.getAnswer1().isEmpty())){</b>
+<b class="fc">&nbsp;                old.setCorrectAnswer(temp.getAnswer1());</b>
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getAnswer2().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setIncorrectAnswer(temp.getAnswer2());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            if(!(temp.getQuestion().isEmpty())){</b>
+<b class="nc">&nbsp;                old.setQuestion(temp.getQuestion());</b>
+&nbsp;
+&nbsp;            }
+<b class="nc">&nbsp;            TrueFalseRepository.save(old);</b>
+<b class="fc">&nbsp;        }catch(Exception e){</b>
+<b class="fc">&nbsp;            return failure;</b>
+<b class="nc">&nbsp;        }</b>
+&nbsp;
+&nbsp;
+<b class="nc">&nbsp;        return success;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>

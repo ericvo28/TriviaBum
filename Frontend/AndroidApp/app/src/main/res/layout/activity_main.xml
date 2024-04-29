@@ -1,57 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.appcompat.widget.LinearLayoutCompat xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".MainActivity">
+    tools:context=".MainActivity"
+    android:id="@+id/mainLayout">
 
     <TextView
         android:id="@+id/main_msg_txt"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:textAlignment="center"
-        android:layout_marginTop="100dp"
-        android:layout_marginBottom="50dp"
-        android:textColor="#000000"
-        android:textSize="50sp"
         android:text="Trivia Bum"
-        tools:ignore="HardcodedText"
-        />
+        android:textSize="50sp"
+        android:textStyle="bold"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="100dp"
+        android:textAlignment="center"
+        android:layout_gravity="center"/>
 
     <Button
         android:id="@+id/play_Button"
         android:layout_width="180dp"
         android:layout_height="60dp"
         android:text="Play"
-        android:layout_gravity="center"
+        android:layout_below="@id/main_msg_txt"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
         android:textAlignment="center"
-        tools:layout_editor_absoluteX="118dp"
-        tools:layout_editor_absoluteY="584dp"
-        />
+        android:layout_gravity="center"/>
 
     <Button
         android:id="@+id/credits_Button"
         android:layout_width="180dp"
         android:layout_height="60dp"
         android:text="Credits"
-        android:layout_gravity="center"
+        android:layout_below="@id/play_Button"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
         android:textAlignment="center"
-        tools:layout_editor_absoluteX="117dp"
-        tools:layout_editor_absoluteY="678dp"
+        android:layout_gravity="center"/>
+
+    <TextView
+        android:id="@+id/floating_text_view"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Thanks for Playing the Game!"
+        android:layout_below="@id/credits_Button"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:textSize="16sp"
+        android:textAlignment="center"
+        android:layout_gravity="center"
         />
 
-    <Button
-        android:id="@+id/skipSignin"
-        android:layout_width="180dp"
-        android:layout_height="60dp"
-        android:text="Skiper"
-        android:layout_gravity="center"
-        android:textAlignment="center"
-        tools:layout_editor_absoluteX="117dp"
-        tools:layout_editor_absoluteY="678dp"
-        />
-
-
-</androidx.appcompat.widget.LinearLayoutCompat>
+</RelativeLayout>

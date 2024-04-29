@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LoginSignupActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">LoginSignupActivity.java</span></div><h1>LoginSignupActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;//Types of widgets
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+
+//For JSON Importing to check username/passwords
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import androidx.appcompat.app.AppCompatActivity;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.Random;
+
+/**
+ * The class that binds and dictates the fucntionality of xml design elements
+ * to login or signup users using Volley CRUDL requests.
+ */
+<span class="fc" id="L31">public class LoginSignupActivity extends AppCompatActivity {</span>
+    /**
+     * The text entry box for the username for login/signup
+     */
+    EditText usernameEntry;
+    /**
+     * The text entry box for the password for login/signup
+     */
+    EditText passwordEntry;
+    /**
+     * The text box to display any Volley errors for login/signup
+     */
+    private static TextView errorText;
+    /**
+     * The string set to hold the value placed in the username text entry box
+     */
+    static String usernameText;
+    /**
+     * The string set to hold the value placed in the password text entry box
+     */
+    String passwordText;
+
+    /**
+     * The Volley request queue to help perform CRUDL operations
+     */
+    private RequestQueue requestQueue;
+
+
+    /**
+     * The creation and binding of xml design elements to manage buttons and text boxes
+     * with functionality of a login/signup page.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L69">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L70">        setContentView(R.layout.activity_loginsignup);</span>
+
+<span class="fc" id="L72">        Button loginButton = (Button) findViewById(R.id.Login_Button);</span>
+<span class="fc" id="L73">        Button signupButton = (Button) findViewById(R.id.Signup_Button);</span>
+<span class="fc" id="L74">        usernameEntry = (EditText) findViewById(R.id.Username_Entry);</span>
+<span class="fc" id="L75">        passwordEntry = (EditText) findViewById(R.id.Password_Entry);</span>
+<span class="fc" id="L76">        Button backButton = (Button) findViewById(R.id.Back_Button1);</span>
+<span class="fc" id="L77">        Button guestButton = (Button) findViewById(R.id.guestButton);</span>
+<span class="fc" id="L78">        errorText = (TextView) findViewById(R.id.Error_Text);</span>
+<span class="fc" id="L79">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L80">        loginButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Attempts to login as a user with the given credentials
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L87">                usernameText = usernameEntry.getText().toString();</span>
+<span class="fc" id="L88">                passwordText = passwordEntry.getText().toString();</span>
+
+                //grab the json object of the user with volley
+<span class="fc" id="L91">                loginUser(requestQueue, usernameText);</span>
+
+<span class="fc" id="L93">            }</span>
+        });
+<span class="fc" id="L95">        signupButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Attempts to sign up a user with the entered credentials
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L102">                String usernameText = usernameEntry.getText().toString();</span>
+<span class="fc" id="L103">                String passwordText = passwordEntry.getText().toString();</span>
+                //Add a new user with volley
+<span class="fc" id="L105">                signupUser(requestQueue, usernameText, passwordText);</span>
+
+<span class="fc" id="L107">            }</span>
+        });
+<span class="fc" id="L109">        backButton.setOnClickListener(new View.OnClickListener(){</span>
+            /**
+             * Sends user back to the main screen
+              * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v){
+<span class="fc" id="L116">                Intent intent = new Intent(LoginSignupActivity.this, MainActivity.class);</span>
+<span class="fc" id="L117">                startActivity(intent);</span>
+<span class="fc" id="L118">            }</span>
+
+        });
+<span class="fc" id="L121">        guestButton.setOnClickListener(new View.OnClickListener(){</span>
+            /**
+             * Sends user to the game menu with a temporary guest account
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v){
+<span class="fc" id="L128">                Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L129">                String guestObject = &quot;{\n&quot; +</span>
+                        &quot;    \&quot;organization\&quot;: {\n&quot; +
+                        &quot;        \&quot;user\&quot;: [],\n&quot; +
+                        &quot;        \&quot;orgName\&quot;: \&quot;default\&quot;,\n&quot; +
+                        &quot;        \&quot;id\&quot;: 6\n&quot; +
+                        &quot;    },\n&quot; +
+                        &quot;    \&quot;playerId\&quot;: 0,\n&quot; +
+                        &quot;    \&quot;playerUsername\&quot;: \&quot;Guest\&quot;,\n&quot; +
+                        &quot;    \&quot;playerHashedPassword\&quot;: \&quot;null\&quot;,\n&quot; +
+                        &quot;    \&quot;totalQuestions\&quot;: 0,\n&quot; +
+                        &quot;    \&quot;totalCorrect\&quot;: 0,\n&quot; +
+                        &quot;    \&quot;currentStreak\&quot;: 0,\n&quot; +
+                        &quot;    \&quot;longestStreak\&quot;: 0,\n&quot; +
+                        &quot;    \&quot;correctRatio\&quot;: 0.0,\n&quot; +
+                        &quot;    \&quot;friendlist\&quot;: null,\n&quot; +
+                        &quot;    \&quot;admin\&quot;: 0,\n&quot; +
+                        &quot;    \&quot;questionMaster\&quot;: 0\n&quot; +
+                        &quot;}&quot;;
+                JSONObject guestJSON;
+                try {
+<span class="fc" id="L149">                    guestJSON = new JSONObject(guestObject);</span>
+<span class="fc" id="L150">                    Random random = new Random();</span>
+<span class="fc" id="L151">                    String randomusername = &quot;Guest-&quot; + (random.nextInt(90000) + 10000);</span>
+<span class="fc" id="L152">                    guestJSON.put(&quot;playerUsername&quot;,randomusername);</span>
+<span class="nc" id="L153">                } catch (JSONException e) {</span>
+<span class="nc" id="L154">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L155">                }</span>
+
+<span class="fc" id="L157">                intent.putExtra(&quot;playerObject&quot;, guestJSON.toString());</span>
+<span class="fc" id="L158">                intent.putExtra(&quot;isGuest&quot;, true);</span>
+<span class="fc" id="L159">                startActivity(intent);</span>
+<span class="fc" id="L160">            }</span>
+
+        });
+<span class="fc" id="L163">    }</span>
+
+    /**
+     * Hashes a string input with encryption
+     * @param input The String you would like hashed
+     * @return The hashed string of the String input
+     */
+    public static String hashString(String input) {
+        try {
+            // Create a MessageDigest instance for SHA-256
+<span class="fc" id="L173">            MessageDigest md = MessageDigest.getInstance(&quot;SHA-256&quot;);</span>
+
+            // Update the digest with the input string
+<span class="fc" id="L176">            md.update(input.getBytes());</span>
+
+            // Get the hash bytes
+<span class="fc" id="L179">            byte[] hashBytes = md.digest();</span>
+
+            // Convert the hash bytes to a hexadecimal string
+<span class="fc" id="L182">            StringBuilder hashStringBuilder = new StringBuilder();</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">            for (byte b : hashBytes) {</span>
+<span class="fc" id="L184">                hashStringBuilder.append(String.format(&quot;%02x&quot;, b));</span>
+            }
+
+<span class="fc" id="L187">            return hashStringBuilder.toString();</span>
+<span class="nc" id="L188">        } catch (NoSuchAlgorithmException e) {</span>
+            // Handle the exception (e.g., print an error message)
+<span class="nc" id="L190">            e.printStackTrace();</span>
+<span class="nc" id="L191">            return null;</span>
+        }
+    }
+
+    /**
+     * Performs the GET CRUDL operation that gets object of an existing user
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param username The JSON player object's username with the account's username
+     */
+    // Make a GET request to retrieve user data
+    public void loginUser(RequestQueue requestQueue, String username) {
+<span class="fc" id="L202">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot; + username;</span>
+
+<span class="fc" id="L204">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.GET,
+                url,
+                null,
+<span class="fc" id="L208">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * On a successful GET request, check the password, if correct, display a success message, and route the user to the GameMenu page
+                     * If the password is not correct, display the password was incorrect
+                     * @param response The Volley returned JSONObject of the user with the username
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+<span class="pc bpc" id="L217" title="1 of 2 branches missed.">                        if(response == null){</span>
+<span class="nc" id="L218">                            errorText.setText(&quot;Username not found&quot;);</span>
+                        }
+                        else{
+
+                            try {
+<span class="pc bpc" id="L223" title="1 of 4 branches missed.">                                if(response.getString(&quot;playerUsername&quot;).equals(usernameText) &amp;&amp; response.getString(&quot;playerHashedPassword&quot;).equals(hashString(passwordText))) {</span>
+<span class="fc" id="L224">                                    errorText.setText(&quot;Success&quot;);</span>
+<span class="fc" id="L225">                                    Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L226">                                    intent.putExtra(&quot;playerObject&quot;, response.toString());</span>
+<span class="fc" id="L227">                                    startActivity(intent);</span>
+<span class="fc" id="L228">                                }</span>
+                                else{
+<span class="fc" id="L230">                                    errorText.setText(&quot;Incorrect Password&quot;);</span>
+                                }
+<span class="nc" id="L232">                            } catch (JSONException e) {</span>
+<span class="nc" id="L233">                                throw new RuntimeException(e);</span>
+<span class="fc" id="L234">                            }</span>
+                        }
+<span class="fc" id="L236">                    }</span>
+                },
+<span class="fc" id="L238">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, display the error message to the screen
+                     * @param error The Volley error that caused the GET request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="fc" id="L246">                        errorText.setText(&quot;Could not login user&quot;);</span>
+<span class="fc" id="L247">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="fc" id="L252">        requestQueue.add(jsonObjectRequest);</span>
+<span class="fc" id="L253">    }</span>
+
+    /**
+     * The POST CRUDL operation that creates a new user object in the database and logs you in
+     * @param requestQueue The Volley Request Queue that helps perform the CRUDL operation.
+     * @param username The username of the user, found from the text entry
+     * @param password The hashed password of the user, found and hashed from the text entry
+     */
+    public void signupUser(RequestQueue requestQueue, String username, String password){
+        //url bad
+<span class="fc" id="L263">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/post/&quot; + username + '/' + hashString(password) +&quot;/0/0&quot;;</span>
+<span class="fc" id="L264">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.POST,
+                url,
+                //json body request
+                null,
+<span class="fc" id="L269">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * On a successful response, display the success message and send user to the GameMenu page
+                     * @param response The Volley returned JSONObject of the user
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+<span class="fc" id="L277">                        errorText.setText(&quot;Success: New user &quot;+ usernameText + &quot;added&quot;);</span>
+<span class="fc" id="L278">                        Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L279">                        intent.putExtra(&quot;playerObject&quot;, response.toString());</span>
+<span class="fc" id="L280">                        startActivity(intent);</span>
+<span class="fc" id="L281">                    }</span>
+                },
+<span class="fc" id="L283">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful POST request, display the error to the screen
+                     * @param error The Volley error that caused a failure in the POST request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L291">                        errorText.setText(&quot;Could not sign up user&quot;);</span>
+<span class="nc" id="L292">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="fc" id="L297">        requestQueue.add(jsonObjectRequest);</span>
+<span class="fc" id="L298">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

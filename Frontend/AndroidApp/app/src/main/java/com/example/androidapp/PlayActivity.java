@@ -53,6 +53,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     /**
      * Selectable button on screen for question.
      */
+
     private Button choice3Button;
 
     /**
@@ -93,7 +94,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     /**
      * stores the text of the correct Answer.
      */
-    private String correctAnswer;
+    public String correctAnswer;
 
     /**
      * queue object to run one volley request at a time.
@@ -108,7 +109,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     /**
      * object that stores players information
      */
-    private JSONObject playerObject;
+    public JSONObject playerObject;
 
     /**
      * Url for the connection to the server.
@@ -139,6 +140,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     private EditText scoreBox;
 
     /**
+     * Holds true if the user is a guest, false otherwise
+     */
+    private boolean isGuest;
+
+    /**
      * loads the activity xml and view on creation.
      * @param savedInstanceState If the activity is being re-initialized after
      *     previously being shut down then this Bundle contains the data it most
@@ -152,6 +158,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
         //get the player object
         Intent intent = getIntent();
+        isGuest = intent.getBooleanExtra("isGuest", false);
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
@@ -363,7 +370,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     /**
      * selects the question from the database using volley
      */
-    private void fetchQuestion() {
+    public void fetchQuestion() {
         fillBlank.setText("");
         Random random = new Random();
         int questionType = random.nextInt(4);
@@ -398,7 +405,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
-    private void fetchMultipleChoiceQuestion() {
+    public void fetchMultipleChoiceQuestion() {
         String url = BASE_URL + "/multiplechoicequestions";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
@@ -425,7 +432,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         requestQueue.add(request);
     }
 
-    private void fetchTrueFalseQuestion() {
+    public void fetchTrueFalseQuestion() {
         String url = BASE_URL + "/truefalse";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
@@ -452,7 +459,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         requestQueue.add(request);
     }
 
-    private void fetchfillBlankQuestion() {
+    public void fetchfillBlankQuestion() {
         String url = BASE_URL + "/fillblanks";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
@@ -477,7 +484,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         requestQueue.add(request);
     }
 
-    private void fetchSelectQuestion(){
+    public void fetchSelectQuestion(){
         String url = BASE_URL + "/select";
 
         JsonArrayRequest request = new JsonArrayRequest(Request.Method.GET, url, null,
@@ -506,7 +513,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * updates the ui with the loaded questions from the JSON Array.
      * @param questions - Array object of questions fetched from the database.
      */
-    private void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice, boolean isFillBlankQuestion, boolean isSelectQuestion, boolean isPutInOrderQuestion, boolean isTrueFalseQuestion) {
+    public void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice, boolean isFillBlankQuestion, boolean isSelectQuestion, boolean isPutInOrderQuestion, boolean isTrueFalseQuestion) {
         runOnUiThread(() -> {
             if (questions.length() > 0) {
                 // Set the question index to a random value within the questions array length
@@ -534,7 +541,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * updates the ui with the collected information from handleQuestionResponse
      * @param question - json object received from handleQuestionResponse
      */
-    private void updateUIWithMultipleChoiceQuestion(JSONObject question) {
+    public void updateUIWithMultipleChoiceQuestion(JSONObject question) {
         try {
             String questionText = question.getString("question");
             String answer1 = question.getString("answer1");
@@ -579,7 +586,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
-    private void updateUIWithTrueFalseQuestion(JSONObject question) {
+    /**
+     * updates buttons for true or false questions
+     * @param question
+     */
+    public void updateUIWithTrueFalseQuestion(JSONObject question) {
         try {
             String questionText = question.getString("question");
 
@@ -611,7 +622,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
-    private void updateUIWithfillBlankQuestion(JSONObject question){
+    /**
+     * updates ui with fill in the blank questions.
+     * @param question
+     */
+    public void updateUIWithfillBlankQuestion(JSONObject question){
         try {
             String questionText = question.getString("question");
 
@@ -639,7 +654,12 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
-    private void updateUIWithSelectQuestion(JSONObject question){
+
+    /**
+     * updates ui with select checkbox questions.
+     * @param question
+     */
+    public void updateUIWithSelectQuestion(JSONObject question){
 
         choice1Button.setVisibility(View.INVISIBLE);
         choice2Button.setVisibility(View.INVISIBLE);
@@ -688,7 +708,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * @return - displays the correct answer on the screen of the application.
      * @throws JSONException
      */
-    private String getCorrectAnswer(JSONObject question) throws JSONException {
+    public String getCorrectAnswer(JSONObject question) throws JSONException {
         // Implement logic to extract the correct answer based on the question structure
         // Modify this based on your actual JSON structure
         Toast.makeText(PlayActivity.this, "Correct Answer: " + question.getString("answer1"), Toast.LENGTH_SHORT).show();
@@ -701,13 +721,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * @param selectedAnswer - answer button chosen
      * @throws JSONException
      */
-    private void handleAnswer(String selectedAnswer) throws JSONException {
+    public void handleAnswer(String selectedAnswer) throws JSONException {
         // Convert both selectedAnswer and correctAnswer to lowercase for case-insensitive comparison
         String lowercaseSelectedAnswer = selectedAnswer.toLowerCase();
         String lowercaseCorrectAnswer = correctAnswer.toLowerCase();
 
         // Increment total question counter
-        playerObject.put("totalQuestions", (int) playerObject.get("totalQuestions"));
+        int newTotalQuestions = (int) playerObject.get("totalQuestions");
+        newTotalQuestions += 1;
 
         if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer)) {
             // Correct answer, proceed to the next question with incrementation
@@ -722,11 +743,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 playerObject.put("longestStreak", (int) playerObject.get("currentStreak"));
             }
 
+            playerObject.put("totalQuestions", newTotalQuestions);
+
             timeTook();
             fetchQuestion();
         } else {
             // Wrong answer, end the game
             playerObject.put("currentStreak", 0);
+            playerObject.put("totalQuestions", newTotalQuestions);
             try {
                 endActivity();
             } catch (JSONException e) {
@@ -737,24 +761,28 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     }
 
     /**
-     * ends the activity if the wrong answer is selected or the timer runs out.
+     * ends the activity if the wrong answer is selected or the timer runs out. Does not edit if the user is a guest
      * @throws JSONException
      */
-    private void endActivity() throws JSONException {
-        //update the player object
-        AccountSettingsActivity.editUser(requestQueue, playerObject, null);
-        // Navigate back to GameMenuActivity
-        Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
+    public void endActivity() throws JSONException {
+
+        currentScore = 0;
+        webSocketScoreManager.disconnectScoreWebSocket();
+       
+        if(isGuest) {
+            //update the player object
+            AccountSettingsActivity.editUser(requestQueue, playerObject, null);
+        }
+
+        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
-        currentScore =0;
-        webSocketScoreManager.disconnectScoreWebSocket();
     }
 
     /**
      * starts timer on activity creation or on a reset.
      */
-    private void startTimer() {
+    public void startTimer() {
 
         countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {
             /**
@@ -782,25 +810,47 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }.start();
     }
 
-    private void timeTook(){
+    /**
+     * gets the time it took for the player to answer
+     */
+    public void timeTook(){
         webSocketScoreManager.sendScore(String.valueOf(timerProgressBar.getProgress()));
     }
 
+    /**
+     * connects score websocket
+     * @param handshakedata
+     */
     @Override
     public void onWebSocketScoreOpen(ServerHandshake handshakedata) {
         Log.d("WebSocket", "Connected");
     }
 
+    /**
+     * closes the score websocket
+     * @param code
+     * @param reason
+     * @param remote
+     */
     @Override
     public void onWebSocketScoreClose(int code, String reason, boolean remote) {
         Log.d("WebSocket", "Closed");
     }
 
+
+    /**
+     * for error handling with the score websocket
+     * @param ex - example error
+     */
     @Override
     public void onWebSocketScoreError(Exception ex) {
         Log.e("WebSocket", "Error: " + ex.getMessage());
     }
 
+    /**
+     * When a player scores
+     * @param score - appends to the total score.
+     */
     @Override
     public void onWebSocketScore(int score) {
 

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    xmlns:tools="http://schemas.android.com/tools"
     tools:context=".AdminActivity">
 
 
@@ -64,7 +65,7 @@
         android:layout_below="@id/divider2"
         android:layout_marginTop="20dp"
         android:layout_width="wrap_content"
-        android:layout_height="40dp"
+        android:layout_height="48dp"
         android:hint="Enter new clan name"
         android:inputType="text"
         android:autofillHints="false" />
@@ -97,14 +98,14 @@
     <Spinner
         android:id="@+id/configurations"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_below="@id/selectionText"
         android:entries="@array/admin_user_array"
         />
     <View
         android:id="@+id/divider4"
         android:layout_width="match_parent"
-        android:layout_height="4dp"
+        android:layout_height="48dp"
         android:layout_below="@id/configurations"
         android:background="?android:attr/listDivider" />
 
@@ -114,13 +115,13 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/configurations"
         android:layout_centerHorizontal="true"
-        android:text="Editting Clan: "
+        android:text="Editing Clan: "
         android:textSize="20sp" />
     <EditText
         android:id="@+id/clanChangeTextEntry"
         android:layout_below="@id/divider4"
         android:layout_width="wrap_content"
-        android:layout_height="40dp"
+        android:layout_height="48dp"
         android:layout_marginTop="15sp"
         android:hint="Edit Name"
         android:inputType="text"
@@ -137,6 +138,15 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Delete Clan" />
+
+    <TextView
+        android:id="@+id/responseText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/clanDeleteButton"
+        android:layout_centerHorizontal="true"
+        android:text=""
+        android:textSize="20sp" />
 
 
 

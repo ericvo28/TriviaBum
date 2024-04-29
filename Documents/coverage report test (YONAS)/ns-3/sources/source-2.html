@@ -1,0 +1,212 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=windows-1252"> 
+  <title>Coverage Report > LeaderboardController</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">coms309.TriviaBum.Organization</a>
+</div>
+
+<h1>Coverage Summary for Class: LeaderboardController (coms309.TriviaBum.Organization)</h1>
+
+<table class="coverageStats">
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Class, %
+</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">LeaderboardController</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (1/1)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    100%
+  </span>
+  <span class="absValue">
+    (6/6)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    89.5%
+  </span>
+  <span class="absValue">
+    (34/38)
+  </span>
+</td>
+</tr>
+
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package coms309.TriviaBum.Organization;
+&nbsp;
+&nbsp;import coms309.TriviaBum.Users.User;
+&nbsp;import coms309.TriviaBum.Users.UserRepository;
+&nbsp;import io.swagger.v3.oas.annotations.Operation;
+&nbsp;import jakarta.websocket.server.PathParam;
+&nbsp;import org.springframework.beans.factory.annotation.Autowired;
+&nbsp;import org.springframework.web.bind.annotation.*;
+&nbsp;
+&nbsp;import java.util.*;
+&nbsp;import java.util.stream.Collectors;
+&nbsp;
+&nbsp;@RestController
+<b class="fc">&nbsp;public class LeaderboardController {</b>
+&nbsp;    @Autowired
+&nbsp;    LeaderboardRepository leaderboardRepository;
+&nbsp;    @Autowired
+&nbsp;    UserRepository userRepository;
+&nbsp;    @Autowired
+&nbsp;    OrganizationRepository organizationRepository;
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get all Leaderboards of every organization&quot;)
+&nbsp;    @GetMapping(path = &quot;leaderboard&quot;)
+<b class="fc">&nbsp;    List&lt;User&gt; getLeaderboard() { return userRepository.findAllByOrderByCorrectRatioDesc(); }</b>
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get Top 5 players over all organizations&quot;)
+&nbsp;    @GetMapping(path = &quot;leaderboard/top&quot;)
+&nbsp;    List&lt;User&gt; getTopPlayers() {
+<b class="fc">&nbsp;            List&lt;User&gt; topPlayers = userRepository.findTop5ByOrderByCorrectRatioDesc();</b>
+<b class="fc">&nbsp;            List&lt;User&gt; filledTopPlayers = new ArrayList&lt;&gt;();</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; 5; i++) {</b>
+<b class="fc">&nbsp;            if (i &lt; topPlayers.size()) {</b>
+<b class="fc">&nbsp;                filledTopPlayers.add(topPlayers.get(i));</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                filledTopPlayers.add(null); // Add null for remaining positions</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return filledTopPlayers;</b>
+&nbsp;    }
+&nbsp;    @Operation(summary = &quot;Method to get Top 5 players per organization&quot;)
+&nbsp;   @GetMapping(path = &quot;leaderboard/top/org/{username}&quot;)
+&nbsp;    List&lt;User&gt; getOrgTopPlayers(@PathVariable String username) {
+&nbsp;
+<b class="fc">&nbsp;        User user = userRepository.findByPlayerUsername(username);</b>
+<b class="fc">&nbsp;        List&lt;User&gt; topPlayers = userRepository.findByOrganizationIdOrderByCorrectRatioDesc((long) user.getOrganization().getId());</b>
+<b class="fc">&nbsp;        List&lt;User&gt; filledTopPlayers = new ArrayList&lt;&gt;();</b>
+&nbsp;
+<b class="fc">&nbsp;        for (int i = 0; i &lt; 5; i++) {</b>
+<b class="fc">&nbsp;            if (i &lt; topPlayers.size()) {</b>
+<b class="fc">&nbsp;                filledTopPlayers.add(topPlayers.get(i));</b>
+&nbsp;            } else {
+<b class="nc">&nbsp;                filledTopPlayers.add(null); // Add null for remaining positions</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return filledTopPlayers;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Operation(summary = &quot;Method to get Top 5 players per organization&quot;)
+&nbsp;    @GetMapping(path = &quot;leaderboard/top/orgs&quot;)
+&nbsp;    List&lt;Organization&gt; getOrgTopOrgs() {
+&nbsp;
+<b class="fc">&nbsp;        List&lt;Organization&gt; organizations = organizationRepository.findTop5ByOrderByTotalCorrectDesc();</b>
+<b class="fc">&nbsp;        List&lt;Organization&gt; filledTopOrgs = new ArrayList&lt;&gt;();</b>
+&nbsp;
+<b class="fc">&nbsp;        for (int i = 0; i &lt; 5; i++) {</b>
+<b class="fc">&nbsp;            if (i &lt; organizations.size()) {</b>
+<b class="fc">&nbsp;                filledTopOrgs.add(organizations.get(i));</b>
+&nbsp;            } else {
+<b class="fc">&nbsp;                filledTopOrgs.add(null); // Add null for remaining positions</b>
+&nbsp;            }
+&nbsp;        }
+<b class="fc">&nbsp;        return filledTopOrgs;</b>
+&nbsp;
+&nbsp;    }
+&nbsp;    @Operation(summary = &quot;Method to get leaderboard of top 5 player&#39;s on a user&#39;s friendslist&quot;)
+&nbsp;    @GetMapping(path = &quot;leaderboard/top/friends/{username}&quot;)
+&nbsp;    List&lt;User&gt; getTop5Friends(@PathVariable String username) {
+<b class="fc">&nbsp;        User user = userRepository.findByPlayerUsername(username);</b>
+<b class="fc">&nbsp;        if (user == null) {</b>
+&nbsp;            // Handle case where user doesn&#39;t exist
+<b class="nc">&nbsp;            return Collections.emptyList();</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        String[] userFriends = user.getFriendlist().split(&quot; &quot;);</b>
+<b class="fc">&nbsp;        List&lt;User&gt; userFriendsList = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;        // Populate userFriendsList and filter out null elements
+<b class="fc">&nbsp;        for (String friend : userFriends) {</b>
+<b class="fc">&nbsp;            User friendUser = userRepository.findByPlayerUsername(friend);</b>
+<b class="fc">&nbsp;            if (friendUser != null) {</b>
+<b class="nc">&nbsp;                userFriendsList.add(friendUser);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;
+&nbsp;        // Sort the list
+<b class="fc">&nbsp;        userFriendsList.sort(Comparator.comparingDouble(User::getCorrectRatio).reversed());</b>
+&nbsp;
+&nbsp;        // Add null elements if needed
+<b class="fc">&nbsp;        int missingFriends = Math.max(0, 5 - userFriendsList.size());</b>
+<b class="fc">&nbsp;        for (int i = 0; i &lt; missingFriends; i++) {</b>
+<b class="fc">&nbsp;            userFriendsList.add(null);</b>
+&nbsp;        }
+&nbsp;
+<b class="fc">&nbsp;        return userFriendsList;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2024-04-24 15:52</div>
+</div>
+</body>
+</html>
