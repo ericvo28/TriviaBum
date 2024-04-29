@@ -141,6 +141,9 @@ public class AdminActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
+        uiDesign.applyRandomBackgroundColor(this);
+
+
 
 
         super.onCreate(savedInstanceState);
@@ -159,6 +162,7 @@ public class AdminActivity extends AppCompatActivity {
                 e.printStackTrace();
             }
         }
+
         if (intent.getBooleanExtra("loadUsers", true)){
             setContentView(R.layout.activity_admin_users);
             Button clansOptionButton = (Button)findViewById(R.id.orgsButton);
@@ -386,16 +390,16 @@ public class AdminActivity extends AppCompatActivity {
                     try {
                         JSONObject player = objects.getJSONObject(spinner.getSelectedItemPosition());
                         if(isAdminCheck.isChecked()){
-                            player.put("admin", 1);
+                            player.put("admin", true);
                         }
                         else{
-                            player.put("admin", 0);
+                            player.put("admin", false);
                         }
                         if(isQuestionCreatorCheck.isChecked()){
-                            player.put("questionmaster", 1);
+                            player.put("questionMaster", true);
                         }
                         else{
-                            player.put("questionmaster", 0);
+                            player.put("questionMaster", false);
 
                         }
                         editUser(requestQueue, player);

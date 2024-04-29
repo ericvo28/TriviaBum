@@ -9,7 +9,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginStart="16dp"
+        android:layout_marginStart="5dp"
         android:layout_marginTop="16dp"
         android:text="Back" />
 
@@ -24,13 +24,20 @@
 
     <Button
         android:id="@+id/accountButton"
+        android:layout_toRightOf="@id/backButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentTop="true"
-        android:layout_marginStart="150dp"
+        android:layout_marginStart="6dp"
         android:layout_marginTop="16dp"
         android:text="Account" />
+    <Button
+        android:id="@+id/myProfileButton"
+        android:layout_toRightOf="@id/accountButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="16dp"
+        android:text="Profile" />
 
     <Button
         android:id="@+id/statsButton"
@@ -38,7 +45,7 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginStart="300dp"
+        android:layout_marginStart="312dp"
         android:layout_marginTop="16dp"
         android:text="Stats" />
 
@@ -103,10 +110,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/genreSpinner"
-        android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
         android:textSize="10dp"
-        android:layout_alignStart="@id/statsButton"
+        android:layout_marginStart="300dp"
         android:text="Leaderboard" />
 
     <Button
@@ -199,6 +205,14 @@
                 android:layout_toRightOf="@id/addbutton"
                 android:layout_below="@id/searchEditText"
                 android:text="Remove" />
+            <Button
+                android:id="@+id/profilebutton"
+                android:layout_width="100dp"
+                android:layout_marginLeft="10sp"
+                android:layout_height="48dp"
+                android:layout_toRightOf="@id/removebutton"
+                android:layout_below="@id/searchEditText"
+                android:text="Profile" />
 
             <Spinner
                 android:id="@+id/playerListView"
