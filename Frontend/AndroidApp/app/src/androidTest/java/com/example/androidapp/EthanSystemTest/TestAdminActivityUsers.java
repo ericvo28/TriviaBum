@@ -65,7 +65,7 @@ public class TestAdminActivityUsers {
         JSONObject playerObject;
         try {
             playerObject = new JSONObject("{\n" +
-                    "    \"playerId\": 500,\n" +
+                    "    \"playerId\": 5402,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 25,\n" +
@@ -308,7 +308,7 @@ public class TestAdminActivityUsers {
         }
         // Perform actions to trigger the change
         onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
-        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("406"));
+        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("500"));
 
         Espresso.closeSoftKeyboard();
         onView(withId(R.id.orgChangeButton)).perform(click());
@@ -349,7 +349,7 @@ public class TestAdminActivityUsers {
         }
         // Perform actions to trigger the change
         onView(withId(R.id.orgChangeTextEntry)).perform(ViewActions.clearText());
-        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
+        onView(withId(R.id.orgChangeTextEntry)).perform(typeText("500"));
 
         Espresso.closeSoftKeyboard();
         onView(withId(R.id.orgChangeButton)).perform(click());

@@ -42,6 +42,10 @@ public class EditProfileActivity extends AppCompatActivity {
      * Where you display errors by text on the screen
      */
     private TextView errorBox;
+    /**
+     * The username of the player
+     */
+    private String username;
 
     /**
      * The request queue for volley operations
@@ -71,6 +75,7 @@ public class EditProfileActivity extends AppCompatActivity {
         try {
             playerObject = new JSONObject(jsonString);
             profileObject = new JSONObject(jsonString1);
+            username = playerObject.getString("playerUsername");
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -105,13 +110,12 @@ public class EditProfileActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-                //TODO add real names
                 try {
-                    profileObject.put("bio", ((EditText)findViewById(R.id.bioText)).getText().toString());
+                    profileObject.put("userBio", ((EditText)findViewById(R.id.bioText)).getText().toString());
                 } catch (JSONException e) {
                     errorBox.setText("Could not change bio");
                 }
-                editProfile(profileObject);
+                editProfile(profileObject, username);
             }
         });
         setName.setOnClickListener(new View.OnClickListener() {
@@ -122,13 +126,12 @@ public class EditProfileActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-                //TODO add real names
                 try {
-                    profileObject.put("name", ((EditText)findViewById(R.id.nameText)).getText().toString());
+                    profileObject.put("fullName", ((EditText)findViewById(R.id.nameText)).getText().toString());
                 } catch (JSONException e) {
                     errorBox.setText("Could not change name");
                 }
-                editProfile(profileObject);
+                editProfile(profileObject, username);
             }
         });
 
@@ -140,13 +143,12 @@ public class EditProfileActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-                //TODO add real names
                 try {
-                    profileObject.put("profile_image", ((EditText)findViewById(R.id.imageText)).getText().toString());
+                    profileObject.put("profileImageUrl", ((EditText)findViewById(R.id.imageText)).getText().toString());
                 } catch (JSONException e) {
                     errorBox.setText("Could not change profile image");
                 }
-                editProfile(profileObject);
+                editProfile(profileObject, username);
             }
         });
 
@@ -158,7 +160,6 @@ public class EditProfileActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-                //TODO add real names
                 ImageRequest imageRequest = new ImageRequest(
                         ((EditText)findViewById(R.id.imageText)).getText().toString(),
                         new Response.Listener<Bitmap>() {
@@ -210,11 +211,10 @@ public class EditProfileActivity extends AppCompatActivity {
             }
         });
     }
-    public void editProfile(JSONObject profile){
+    public void editProfile(JSONObject profile, String username){
         JsonObjectRequest profileUpdate = new JsonObjectRequest(
                 Request.Method.PUT,
-                //TODO add correct link
-                "http://coms-309-041.class.las.iastate.edu/profiles/",
+                "http://coms-309-041.class.las.iastate.edu/profiles/" + username,
                 profile,
                 new Response.Listener<JSONObject>() {
                     /**

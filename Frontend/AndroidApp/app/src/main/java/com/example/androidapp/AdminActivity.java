@@ -263,7 +263,7 @@ public class AdminActivity extends AppCompatActivity {
                         responseText.setText("Could not leave organization");
                     }
                     //default organization
-                    String newOrg = "6";
+                    String newOrg = "2002";
                     changeOrg(player, newOrg);
 
                 }
