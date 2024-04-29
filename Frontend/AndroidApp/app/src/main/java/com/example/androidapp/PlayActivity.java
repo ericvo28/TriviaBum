@@ -12,7 +12,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
@@ -30,6 +29,8 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Collections;
 import java.util.List;
+
+import android.os.Handler;
 
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -84,7 +85,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     /**
      * variable used to countdown the timer.
      */
-    private static final long COUNTDOWN_TIME = 30000; // 30 seconds
+    private static final long COUNTDOWN_TIME = 60000; // 60 seconds
 
     /**
      * CountdownTimer object.
@@ -121,23 +122,47 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     public boolean isFillBlankQuestion;
     public boolean isSelectQuestion;
 
+    /** select question items */
     private CompoundButton checkboxOption1;
     private CompoundButton checkboxOption2;
     private CompoundButton checkboxOption3;
     private CompoundButton checkboxOption4;
     private Button submitButton;
-
-    public String serverUrl;
-
     public boolean isChecked1;
     public boolean isChecked2;
     public boolean isChecked3;
     public boolean isChecked4;
-
     public String check1, check2, check3, check4;
 
+
+    /** score websocket */
+    public String serverUrl;
     private int currentScore;
     private EditText scoreBox;
+
+
+    /** powerup related items */
+    private int questionsAnswered;
+    private int freezeAmount;
+    private int doublePointsAmount;
+    private int trollAmount;
+
+    /**
+     * adds 10 secs to timer
+     */
+    private Button freeze;
+
+    /**
+     * doubles points scored for question
+     */
+    private Button doublePoints;
+    private boolean isDouble;
+
+    /**
+     * funny powerup ....
+     */
+    private Button troll;
+    private boolean istroll;
 
     /**
      * Holds true if the user is a guest, false otherwise
@@ -154,13 +179,16 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
+
+        questionsAnswered = 0;
         currentScore = 0;
 
         //get the player object
         Intent intent = getIntent();
-        isGuest = intent.getBooleanExtra("isGuest", false);
+
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
+            isGuest = intent.getBooleanExtra("isGuest", false);
 
             // Convert the String back to JSONObject
             assert jsonString != null;
@@ -169,6 +197,12 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             } catch (JSONException e) {
                 throw new RuntimeException(e);
             }
+        }
+
+        try {
+            powerUp.getUserPowerups(this, playerObject.getString("playerUsername"));
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
         }
 
         webSocketScoreManager = WebSocketScore.getInstance();
@@ -200,6 +234,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         submitButton = findViewById(R.id.submitBtn);
 
         scoreBox = findViewById(R.id.ScoreBox);
+
+        freeze = findViewById(R.id.freeze);
+        doublePoints = findViewById(R.id.doublePoints);
+        troll = findViewById(R.id.troll);
 
         // Initialize Volley request queue
         requestQueue = Volley.newRequestQueue(this);
@@ -364,6 +402,67 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
+
+        /** powerup buttons */
+
+        freeze.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                if (freezeAmount > 0) {
+                    freezeAmount--;
+
+                    try {
+                        powerUp.usefreezePowerup(PlayActivity.this, playerObject.getString("playerUsername"), freezeAmount);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                    pauseTimer();
+                    // Optionally, you could add a delay here and resume the timer after some time
+                    new Handler().postDelayed(new Runnable() {
+                        @Override
+                        public void run() {
+                            resumeTimer();
+                        }
+                    }, 10000); // pauses for 10 seconds
+                } else {
+                    Toast.makeText(PlayActivity.this, "No freeze powerups left!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        doublePoints.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                if (doublePointsAmount > 0) {
+                    doublePointsAmount--;
+                    isDouble = true;
+
+                    try {
+                        powerUp.usetwoTimesPowerup(PlayActivity.this, playerObject.getString("playerUsername"), doublePointsAmount);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                } else {
+                    Toast.makeText(PlayActivity.this, "No double point powerups left!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        troll.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                if (trollAmount > 0) {
+                    trollAmount--;
+                    istroll = true;
+
+                } else {
+                    Toast.makeText(PlayActivity.this, "No trolls left!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
         fetchQuestion();
     }
 
@@ -654,7 +753,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
-
     /**
      * updates ui with select checkbox questions.
      * @param question
@@ -730,7 +828,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         int newTotalQuestions = (int) playerObject.get("totalQuestions");
         newTotalQuestions += 1;
 
-        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer)) {
+        //testing for powerUps
+        if(questionsAnswered < 5) {
+            questionsAnswered += 1;
+        }else if (questionsAnswered == 5){
+            powerUp.givePowerup(this, playerObject.getString("playerUsername"));
+        }
+
+        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && !playerObject.getBoolean("isGuest")) {
             // Correct answer, proceed to the next question with incrementation
             int newTotalCorrect = (int) playerObject.get("totalCorrect") + 1;
             playerObject.put("totalCorrect", newTotalCorrect);
@@ -747,8 +852,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
             timeTook();
             fetchQuestion();
-        } else {
-            // Wrong answer, end the game
+
+        } else if (playerObject.getBoolean("isGuest")){
+            try {
+                endActivity();
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        } else{
             playerObject.put("currentStreak", 0);
             playerObject.put("totalQuestions", newTotalQuestions);
             try {
@@ -767,6 +878,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     public void endActivity() throws JSONException {
 
         currentScore = 0;
+        questionsAnswered = 0;
         webSocketScoreManager.disconnectScoreWebSocket();
        
         if(isGuest) {
@@ -854,6 +966,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     @Override
     public void onWebSocketScore(int score) {
 
+        if(isDouble){
+            currentScore += (score * 2);
+        }
+
         currentScore += score;
 
         runOnUiThread(() ->{
@@ -874,6 +990,41 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
         // Start the timer again
         startTimer();
+    }
+
+    private long timeLeftInMillis;
+
+    public void pauseTimer() {
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+            countDownTimer = null;
+        }
+    }
+
+    public void resumeTimer() {
+        if (timeLeftInMillis > 0) {
+            countDownTimer = new CountDownTimer(timeLeftInMillis, 1000) {
+                @Override
+                public void onTick(long millisUntilFinished) {
+                    timeLeftInMillis = millisUntilFinished;
+                    updateTimerUI(millisUntilFinished);
+                }
+
+                @Override
+                public void onFinish() {
+                    try {
+                        endActivity();
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }.start();
+        }
+    }
+
+    public void updateTimerUI(long millisUntilFinished) {
+        int progress = (int) (millisUntilFinished / 1000);
+        timerProgressBar.setProgress(progress);
     }
 
     /**
