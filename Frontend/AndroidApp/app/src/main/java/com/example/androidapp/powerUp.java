@@ -2,8 +2,6 @@ package com.example.androidapp;
 
 
 import android.content.Context;
-import android.view.View;
-import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
@@ -11,9 +9,6 @@ import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
-
-import org.json.JSONException;
-import org.json.JSONObject;
 
 public class powerUp {
 
@@ -36,18 +31,22 @@ public class powerUp {
 
     static String url = "http://coms-309-041.class.las.iastate.edu:8080/powerups/";
 
+    public static String powerUpCounts;
+
+    public static int[] powerUpAmounts;
 
     /**
      * sends server the amount of each powerup the user already has
+     *
      * @param username
+     * @return
      */
-    public static void getUserPowerups(Context context, String username){
+    public static int[] getUserPowerups(Context context, String username){
 
        String listen = url + "/" + username;
 
-        String requestBody = timesTwoCount + "%3A" +  freezeCount + "%3A" +  trollCount;
+        //powerUpCounts = timesTwoCount + "%3A" +  freezeCount + "%3A" +  trollCount;
 
-        // Make a POST request using Volley to send the question data to the server
         RequestQueue queue = Volley.newRequestQueue(context);
         StringRequest stringRequest = new StringRequest(
                 Request.Method.GET, listen,
@@ -57,7 +56,21 @@ public class powerUp {
                      * @param response - text displayed on screen.
                      */
                     @Override
-                    public void onResponse(String response) {}
+                    public void onResponse(String response) {
+
+                        String[] splitResponse = response.split("%3A");
+                        int[] powerupAmounts = new int[splitResponse.length];
+
+                        try {
+                            for (int i = 0; i < splitResponse.length; i++) {
+                                powerupAmounts[i] = Integer.parseInt(splitResponse[i].trim()); // Convert to integer and add to array
+                            }
+                            // Now you have an integer array of powerups. You can use this array as needed.
+                        } catch (NumberFormatException e) {
+                            e.printStackTrace();
+
+                        }
+                    }
                 },
                 new Response.ErrorListener() {
                     /**
@@ -74,7 +87,7 @@ public class powerUp {
              */
             @Override
             public byte[] getBody() {
-                return requestBody.getBytes();
+                return powerUpCounts.getBytes();
             }
 
             /**
@@ -89,6 +102,8 @@ public class powerUp {
 
         // Add the request to the RequestQueue
         queue.add(stringRequest);
+
+        return powerUpAmounts;
     }
 
     /**
@@ -99,8 +114,6 @@ public class powerUp {
 
     public static void givePowerup(Context context, String username){
         String listen = url1 + "new" + "/" + username;
-
-        String requestBody = "";
 
         // Make a POST request using Volley to send the question data to the server
         RequestQueue queue = Volley.newRequestQueue(context);
@@ -122,25 +135,7 @@ public class powerUp {
                     @Override
                     public void onErrorResponse(VolleyError error) {}
                 }
-        ) {
-            /**
-             * gets the request body by Bytes.
-             * @return - returns the bytes of data in request body.
-             */
-            @Override
-            public byte[] getBody() {
-                return requestBody.getBytes();
-            }
-
-            /**
-             * retrieves the body content type.
-             * @return - body type data.
-             */
-            @Override
-            public String getBodyContentType() {
-                return "application/x-www-form-urlencoded; charset=UTF-8";
-            }
-        };
+        ) {};
 
         // Add the request to the RequestQueue
         queue.add(stringRequest);

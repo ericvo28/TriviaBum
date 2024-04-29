@@ -156,13 +156,13 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * doubles points scored for question
      */
     private Button doublePoints;
-    private boolean isDouble;
+    private boolean isDouble = false;
 
     /**
      * funny powerup ....
      */
     private Button troll;
-    private boolean istroll;
+    private boolean istroll = false;
 
     /**
      * Holds true if the user is a guest, false otherwise
@@ -188,7 +188,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
-            isGuest = intent.getBooleanExtra("isGuest", false);
 
             // Convert the String back to JSONObject
             assert jsonString != null;
@@ -197,10 +196,20 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             } catch (JSONException e) {
                 throw new RuntimeException(e);
             }
+        }else if(intent.hasExtra("isGuest")){
+            isGuest = intent.getBooleanExtra("isGuest", true);
         }
 
         try {
             powerUp.getUserPowerups(this, playerObject.getString("playerUsername"));
+            doublePointsAmount = powerUp.powerUpAmounts[0];
+            freezeAmount = powerUp.powerUpAmounts[1];
+            trollAmount = powerUp.powerUpAmounts[2];
+
+            doublePoints.setText(doublePointsAmount);
+            freeze.setText(freezeAmount);
+            troll.setText(trollAmount);
+
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -409,7 +418,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             @Override
             public void onClick(View v) {
                 if (freezeAmount > 0) {
-                    freezeAmount--;
 
                     try {
                         powerUp.usefreezePowerup(PlayActivity.this, playerObject.getString("playerUsername"), freezeAmount);
@@ -435,7 +443,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             @Override
             public void onClick(View v) {
                 if (doublePointsAmount > 0) {
-                    doublePointsAmount--;
                     isDouble = true;
 
                     try {
@@ -454,15 +461,19 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             @Override
             public void onClick(View v) {
                 if (trollAmount > 0) {
-                    trollAmount--;
                     istroll = true;
+
+                    try {
+                        powerUp.usetrollPowerup(PlayActivity.this, playerObject.getString("playerUsername"), trollAmount);
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
 
                 } else {
                     Toast.makeText(PlayActivity.this, "No trolls left!", Toast.LENGTH_SHORT).show();
                 }
             }
         });
-
         fetchQuestion();
     }
 
@@ -833,9 +844,14 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             questionsAnswered += 1;
         }else if (questionsAnswered == 5){
             powerUp.givePowerup(this, playerObject.getString("playerUsername"));
+            powerUp.getUserPowerups(this, playerObject.getString("playerUsername"));
+
+            doublePointsAmount = powerUp.powerUpAmounts[0];
+            freezeAmount = powerUp.powerUpAmounts[1];
+            trollAmount = powerUp.powerUpAmounts[2];
         }
 
-        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && !playerObject.getBoolean("isGuest")) {
+        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && !isGuest) {
             // Correct answer, proceed to the next question with incrementation
             int newTotalCorrect = (int) playerObject.get("totalCorrect") + 1;
             playerObject.put("totalCorrect", newTotalCorrect);
@@ -896,7 +912,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     public void startTimer() {
 
-        countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {
+        //changed interval from 1000 to 60000
+        countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 60000) {
             /**
              * updates the timer based on ticks, and measures with remaining time.
              * @param millisUntilFinished The amount of time until finished.
@@ -1003,7 +1020,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
     public void resumeTimer() {
         if (timeLeftInMillis > 0) {
-            countDownTimer = new CountDownTimer(timeLeftInMillis, 1000) {
+            //changed interval from 1000 to 60000
+            countDownTimer = new CountDownTimer(timeLeftInMillis, 60000) {
                 @Override
                 public void onTick(long millisUntilFinished) {
                     timeLeftInMillis = millisUntilFinished;
