@@ -5,6 +5,7 @@ import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,6 +20,8 @@ public class UserController {
     UserRepository userRepository;
     @Autowired
     OrganizationRepository organizationRepository;
+    @Autowired
+    ProfileRepository profileRepository;
 
     private String success = "{\"message\":\"success\"}";
     private String failure = "{\"message\":\"failure\"}";
@@ -34,7 +37,13 @@ public class UserController {
     @PostMapping(path = "users/post/{username}/{password}/{isAdmin}/{isQuestionMaster}")
     User PostUserByPath(@PathVariable String username, @PathVariable String password, @PathVariable int isAdmin, @PathVariable int isQuestionMaster) {
 
+        if(userRepository.existsByPlayerUsername(username)) {
+            return null;
+        }
+
         User newUser = new User(username, password);
+
+
         if (isAdmin == 1) {
             newUser.setAdmin(true);
         }
@@ -46,8 +55,13 @@ public class UserController {
 
         Organization newOrganization = optionalOrganization.get();
 
-        // Update user's organization
+        Profile newProfile = new Profile();
+        profileRepository.save(newProfile);
         newUser.setOrganization(newOrganization);
+        newUser.setProfile(newProfile);
+        newProfile.setUser(newUser);
+
+
 
         return userRepository.save(newUser);
 
@@ -78,7 +92,12 @@ public class UserController {
 
             request.setCorrectRatio(totalCorrect / totalQuestions);
         }
-        userRepository.save(request);
+        Optional<User> optionalUser = userRepository.findById(id);
+        User user = optionalUser.get();
+
+        BeanUtils.copyProperties(request, user, "id", "organization","profile");
+
+        userRepository.save(user);
         return userRepository.findById(id);
     }
 

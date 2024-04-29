@@ -21,16 +21,19 @@ import java.util.List;
 
 public class User {
 
-     /* 
+     /*
      * The annotation @ID marks the field below as the primary key for the table created by springboot
      * The @GeneratedValue generates a value if not already present, The strategy in this case is to start from 1 and increment for each table
      */
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "organization_id")
+    @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    @JoinColumn(name = "organization_orgid")
     @JsonIgnore
     private Organization organization;
 
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JsonIgnore
+    private Profile profile;
 
 
     @Id
@@ -52,10 +55,6 @@ public class User {
 
     private String friendlist;
 
-    private String profilePictureURL;
-
-    private String userBio;
-
 
     public User(String username, String password) {
 
@@ -69,11 +68,6 @@ public class User {
         this.isAdmin = false;
         this.isQuestionMaster = false;
         this.friendlist = "";
-        this.userBio = "Edit your bio to share your status with your friends!";
-        this.profilePictureURL = "";
-
-
-
     }
 
     public User() {
@@ -87,8 +81,6 @@ public class User {
         this.isAdmin = false;
         this.isQuestionMaster = false;
         this.friendlist = "";
-        this.userBio = "Edit your bio to share your status with your friends!";
-        this.profilePictureURL = "";
     }
 
     // =============================== Getters and Setters for each field ================================== //
@@ -170,5 +162,13 @@ public class User {
 
     public boolean isAdmin() {
         return isAdmin;
+    }
+
+    public Profile getProfile() {
+        return profile;
+    }
+
+    public void setProfile(Profile profile) {
+        this.profile = profile;
     }
 }

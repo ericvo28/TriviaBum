@@ -55,6 +55,7 @@ public class OrganizationController {
         }
         Organization org = organizationRepository.findByOrgid(id);
         org.setOrgName(newOrgName);
+        organizationRepository.save(org);
 
 
         return organizationRepository.findById((long) id);

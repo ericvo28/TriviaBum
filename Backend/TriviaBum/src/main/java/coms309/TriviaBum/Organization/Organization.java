@@ -13,19 +13,18 @@ import java.util.List;
 @Entity
 
 public class Organization {
-
-    @OneToMany(mappedBy = "organization",fetch = FetchType.LAZY) //-> creates some sort of recursion error
-    @JsonIgnore
-    public List<User> user;
-    private String orgName;
-
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int orgid;
 
+    @OneToMany(mappedBy = "organization",fetch = FetchType.LAZY, cascade = CascadeType.ALL) //-> creates some sort of recursion error
+    public List<User> user;
+    private String orgName;
+
     public Organization(String orgName) {
 
         this.orgName = orgName;
+        this.user = new ArrayList<>();
         addUser(new User("no","data"));
     }
 
