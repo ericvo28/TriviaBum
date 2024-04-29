@@ -1,5 +1,6 @@
 package coms309.TriviaBum.Users;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import coms309.TriviaBum.Users.User;
 import jakarta.persistence.*;
 
@@ -8,6 +9,7 @@ import jakarta.persistence.*;
 public class Profile {
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_player_id")
+    @JsonIgnore
     private User user;
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)

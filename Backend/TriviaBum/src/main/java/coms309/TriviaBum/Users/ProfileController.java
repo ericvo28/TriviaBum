@@ -1,6 +1,7 @@
 package coms309.TriviaBum.Users;
 
 import io.swagger.v3.oas.annotations.Operation;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,10 +15,20 @@ public class ProfileController {
 
     @Operation(summary = "Method to get user linked to this profile")
     @GetMapping(path = "profile/{username}")
-    User getUser(@PathVariable String username) {
-        Profile profile = profileRepository.findByUser(userRepository.findByPlayerUsername(username));
+    Profile getUser(@PathVariable String username) {
 
-        return profile.getUser();
+        return profileRepository.findByUser(userRepository.findByPlayerUsername(username));
+    }
+
+    @Operation(summary = "Method to all Properties of profile")
+    @PutMapping(path = "profile/{username}")
+    Profile setProfile(@PathVariable String username, @RequestBody Profile profile) {
+        Profile newProfile = profileRepository.findByUser(userRepository.findByPlayerUsername(username));
+
+        BeanUtils.copyProperties(profile, newProfile, "user", "profile_id");
+
+
+        return profileRepository.save(newProfile);
     }
 
     @Operation(summary = "Method to get user profile image")
@@ -30,10 +41,11 @@ public class ProfileController {
 
     @Operation(summary = "Method to set profile image")
     @PutMapping(path = "profile/pfp/{username}")
-    void setProfileImageUrl(@PathVariable String username, @RequestBody String profileurl) {
-        Profile profile = profileRepository.findByUser(userRepository.findByPlayerUsername(username));
+    void setProfileImageUrl(@PathVariable String username, @RequestBody Profile profile) {
+        Profile newProfile = profileRepository.findByUser(userRepository.findByPlayerUsername(username));
 
-        profile.setProfileImageUrl(profileurl);
+        BeanUtils.copyProperties(profile, newProfile, "profile_id", "userBio","user", "fullName");
+
         profileRepository.save(profile);
 
     }
