@@ -42,7 +42,7 @@ public class UserController {
             newUser.setQuestionMaster(true);
         }
 
-        Optional<Organization> optionalOrganization = organizationRepository.findById(6L);
+        Optional<Organization> optionalOrganization = organizationRepository.findById(2002L);
 
         Organization newOrganization = optionalOrganization.get();
 
