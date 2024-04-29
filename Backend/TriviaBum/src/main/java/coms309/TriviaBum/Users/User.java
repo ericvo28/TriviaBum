@@ -46,7 +46,7 @@ public class User {
 
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int playerId;
     private String playerUsername;
     private String playerHashedPassword;

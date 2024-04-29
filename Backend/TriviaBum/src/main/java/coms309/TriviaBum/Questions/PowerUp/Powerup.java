@@ -12,7 +12,7 @@ public class Powerup {
     private User user;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int powerup_id;
 
     private int timeFreezeCount;
