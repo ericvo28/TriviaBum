@@ -7,6 +7,7 @@ import coms309.TriviaBum.Users.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -38,7 +39,7 @@ public class UserController {
     User PostUserByPath(@PathVariable String username, @PathVariable String password, @PathVariable int isAdmin, @PathVariable int isQuestionMaster) {
 
         if(userRepository.existsByPlayerUsername(username)) {
-            return null;
+            throw new UsernameAlreadyExistsException("Username already exists: " + username);
         }
 
         User newUser = new User(username, password);
@@ -51,20 +52,29 @@ public class UserController {
             newUser.setQuestionMaster(true);
         }
 
-        Optional<Organization> optionalOrganization = organizationRepository.findById(6L);
-
-        Organization newOrganization = optionalOrganization.get();
+        Optional<Organization> optionalOrganization = organizationRepository.findById(2002L);
+        Organization newOrganization;
+        newOrganization = optionalOrganization.orElseGet(Organization::new);
 
         Profile newProfile = new Profile();
-        profileRepository.save(newProfile);
         newUser.setOrganization(newOrganization);
         newUser.setProfile(newProfile);
         newProfile.setUser(newUser);
+        newUser = userRepository.save(newUser);
+        profileRepository.save(newProfile);
 
 
 
-        return userRepository.save(newUser);
+        return newUser;
 
+
+    }
+
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public static class UsernameAlreadyExistsException extends RuntimeException {
+        public UsernameAlreadyExistsException(String message) {
+            super(message);
+        }
 
     }
 
@@ -267,4 +277,6 @@ public class UserController {
 
         return "username of friend to add not found";
     }
+
+
 }

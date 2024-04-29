@@ -19,4 +19,6 @@ public interface OrganizationRepository extends JpaRepository<Organization, Long
 
     Organization findByOrgName(String orgName);
 
+    boolean existsByOrgName(String orgName);
+
 }

@@ -3,6 +3,7 @@ package coms309.TriviaBum.Organization;
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
 import coms309.TriviaBum.Users.User;
+import coms309.TriviaBum.Users.UserController;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -29,7 +30,9 @@ public class OrganizationController {
     @PostMapping(path = "organizations/post/{organizationname}")
     Organization PostOrganizationByPath( @PathVariable String organizationname){
         Organization newOrganization = new Organization(organizationname);
-
+        if(organizationRepository.existsByOrgName(organizationname)) {
+            throw new UserController.UsernameAlreadyExistsException("Username already exists: " + organizationname);
+        }
         return organizationRepository.save(newOrganization);
 
     }
