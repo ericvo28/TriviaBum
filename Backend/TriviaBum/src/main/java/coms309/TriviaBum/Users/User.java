@@ -39,7 +39,8 @@ public class User {
     @JsonIgnore
     private Organization organization;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "user", fetch = FetchType.LAZY)
+    @Cascade(CascadeType.ALL)
     @JsonIgnore
     private Profile profile;
 
@@ -166,6 +167,14 @@ public class User {
 
     public void addFriend(String newFriend){
         friendlist += newFriend + " ";
+    }
+
+    public Powerup getPowerup() {
+        return powerup;
+    }
+
+    public void setPowerup(Powerup powerup) {
+        this.powerup = powerup;
     }
 
     public boolean isAdmin() {
