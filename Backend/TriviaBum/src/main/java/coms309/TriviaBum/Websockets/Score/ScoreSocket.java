@@ -84,7 +84,7 @@ public class ScoreSocket {
 
         double score = (double) seconds / 30.0;
 
-        int finalscore = (int) (score * 1000);
+        int finalscore = (int) (score * 100);
 
         session.getBasicRemote().sendText(String.valueOf(finalscore));
 
