@@ -63,7 +63,7 @@ public class TestAccountSettingsActivity {
         JSONObject playerObject;
         try {
             playerObject = new JSONObject("{\n" +
-                    "    \"playerId\": 500,\n" +
+                    "    \"playerId\": 5402,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 25,\n" +
@@ -259,7 +259,7 @@ public class TestAccountSettingsActivity {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
         // Enter the ID of the test clan and check if its updated the text
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("500"));
         Espresso.closeSoftKeyboard();
 
 
@@ -295,7 +295,7 @@ public class TestAccountSettingsActivity {
     @Test
     public void testLeaveClan(){
         // Enter the ID of the test clan and check if its updated the text
-        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("5"));
+        Espresso.onView(withId(R.id.orgChangeTextEntry)).perform(typeText("500"));
         Espresso.closeSoftKeyboard();
 
 

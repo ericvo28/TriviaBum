@@ -152,7 +152,6 @@ public class ProfileActivity extends AppCompatActivity{
 
                 //Get the profile object
                 JsonObjectRequest profileRequest = new JsonObjectRequest(
-                        //TODO Get the real name
                         "http://coms-309-041.class.las.iastate.edu/profile/" + profileUsername,
                         new Response.Listener<JSONObject>() {
                             /**
@@ -175,8 +174,7 @@ public class ProfileActivity extends AppCompatActivity{
                             }
                         }
                 );
-                //TODO Add the request to the RequestQueue
-                //requestQueue.add(profileRequest);
+                requestQueue.add(profileRequest);
 
                 //Get the clan name
                 StringRequest clanRequest = new StringRequest(
@@ -208,22 +206,14 @@ public class ProfileActivity extends AppCompatActivity{
                 // Add the request to the provided Volley queue
                 requestQueue.add(clanRequest);
 
-                profileObject = new JSONObject("{\n" +
-                        "   \"picture_url\": \"https://www.cs.iastate.edu/files/styles/people_thumb/public/people/profilepictures/1517665937421.jpg?itok=15jJS_fr\",\n" +
-                        "   \"bio\": \"I am a professor at ISU and the coolest little computer algorithm man you'll ever meet\",\n" +
-                        "   \"name\": \"Abraham Aldaco\"\n" +
-                        "}");
 
-
-                //TODO Add the actual names of the attributes
-
-                picture_url = profileObject.getString("picture_url");
+                picture_url = profileObject.getString("profileImageUrl");
                 setProfileImage(picture_url);
 
-                bio = profileObject.getString("bio");
+                bio = profileObject.getString("userBio");
                 ((TextView)findViewById(R.id.bioText)).setText(bio);
 
-                name = profileObject.getString("name");
+                name = profileObject.getString("fullName");
                 ((TextView)findViewById(R.id.main_msg_txt)).setText(name);
 
 

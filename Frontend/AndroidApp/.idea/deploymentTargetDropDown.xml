@@ -2,22 +2,13 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="LeaderboardActivity">
-        <State />
-      </entry>
       <entry key="MainActivity">
-        <State />
-      </entry>
-      <entry key="TestHelpChatActivity">
-        <State />
-      </entry>
-      <entry key="TestStatsActivity">
         <State />
       </entry>
       <entry key="app">
         <State />
       </entry>
-      <entry key="testLeaderboardDisplay()">
+      <entry key="testSuccessfulUpdatePassword()">
         <State />
       </entry>
     </value>
