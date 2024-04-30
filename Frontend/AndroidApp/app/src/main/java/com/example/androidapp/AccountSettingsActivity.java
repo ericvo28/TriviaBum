@@ -108,6 +108,9 @@ public class AccountSettingsActivity extends AppCompatActivity{
      */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_accountsettings);
         // Retrieve the JSONObject from the Intent
@@ -299,7 +302,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 };
                 try {
 
-                    setOrg(requestQueue, playerObject, "6");
+                    setOrg(requestQueue, playerObject, "2002");
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }

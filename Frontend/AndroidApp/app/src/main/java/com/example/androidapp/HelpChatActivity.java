@@ -77,6 +77,9 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_helpchat);
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         // Retrieve the JSONObject from the Intent
         Intent intent = getIntent();
         if (intent.hasExtra("playerObject")) {

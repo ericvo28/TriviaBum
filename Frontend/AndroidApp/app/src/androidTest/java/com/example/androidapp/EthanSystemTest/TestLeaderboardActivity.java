@@ -50,7 +50,8 @@ public class TestLeaderboardActivity {
         JSONObject playerObject;
         try {
             playerObject = new JSONObject("{\n" +
-                    "    \"playerId\": 500,\n" +
+                    "    \"powerup\": null," +
+                    "    \"playerId\": 5702,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 25,\n" +
@@ -90,17 +91,17 @@ public class TestLeaderboardActivity {
         Espresso.onView(withId(R.id.errorBox))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: All Players")));
 
-//        //Test Top Organizations
-//        Espresso.onView(withId(R.id.orgsButton)).perform(ViewActions.click());
-//
-//        // Put thread to sleep to allow volley to handle the request
-//        try {
-//            Thread.sleep(SIMULATION_DELAY_MS);
-//        } catch (InterruptedException ignored) {}
-//
-//        // Check if the TextView displays that the leaderboard was correctly updated
-//        Espresso.onView(withId(R.id.errorBox))
-//                .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: Top Clans")));
+        //Test Top Organizations
+        Espresso.onView(withId(R.id.orgsButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
+
+        // Check if the TextView displays that the leaderboard was correctly updated
+        Espresso.onView(withId(R.id.errorBox))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: Top Clans")));
 
         //Test Top Players in clans
         Espresso.onView(withId(R.id.myOrgButton)).perform(ViewActions.click());

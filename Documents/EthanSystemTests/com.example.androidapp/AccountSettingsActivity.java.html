@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AccountSettingsActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">AccountSettingsActivity.java</span></div><h1>AccountSettingsActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;//Types of widgets
+import static com.android.volley.Request.Method.GET;
+
+import android.accounts.Account;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.w3c.dom.Text;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
+/**
+ *  Class that monitors and controls a screen process where users can access their account information
+ *  such as usernames, passwords, and organizations. A series of buttons and text entries dictates updating
+ *  user information in the backend through REST functions.
+ */
+<span class="fc" id="L35">public class AccountSettingsActivity extends AppCompatActivity{</span>
+
+
+    /**
+     * Text box used to display a user's username within the account settings
+     */
+    public TextView usernameTitle;
+
+    /**
+     * The text box used to display a user's organization key within the account settings page
+     */
+    public static TextView orgTitle;
+    /**
+     * The text box used to display error messages when updating account info
+     */
+    public static TextView usernameError;
+    /**
+     * The text box used to display error messages when account password info
+     */
+    public TextView passwordError;
+    /**
+     * The text box used to display error messages when updating account organization info
+     */
+    public static TextView orgError;
+
+    /**
+     * The JSON object of the user object containing its account info
+     */
+    private JSONObject playerObject;
+
+    /**
+     * The text entry box for the user to input their desired new username
+     */
+    private EditText usernameTextEntry;
+    /**
+     * The text entry box for the user to input their desired new password
+     */
+    private EditText passwordTextEntry;
+    /**
+     * The text entry box for the user to input their desired new password again for verification
+     */
+    private EditText passwordTextEntry2;
+    /**
+     * The text entry box for the user to input their desired new organization ID
+     */
+    private EditText orgTextEntry;
+
+    /**
+     * The String value to set the text that was entered into the username text entry
+     */
+    private String usernameText;
+    /**
+     * The String value to set the text that was entered into the password text entry
+     */
+    private String passwordText;
+    /**
+     * The volley request Queue to make new Volley CRUDL operations
+     */
+    private RequestQueue requestQueue;
+
+
+    /**
+     * The function that creates and binds xml objects with functionalities for the account
+     * settings page
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L106">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L107">        setContentView(R.layout.activity_accountsettings);</span>
+        // Retrieve the JSONObject from the Intent
+<span class="fc" id="L109">        Intent intent = getIntent();</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L111">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            // Convert the String back to JSONObject
+            try {
+<span class="pc bpc" id="L115" title="1 of 2 branches missed.">                assert jsonString != null;</span>
+<span class="fc" id="L116">                playerObject = new JSONObject(jsonString);</span>
+
+                // Now you can use the receivedJsonObject as needed
+
+<span class="nc" id="L120">            } catch (JSONException e) {</span>
+<span class="nc" id="L121">                e.printStackTrace();</span>
+<span class="fc" id="L122">            }</span>
+        }
+
+<span class="fc" id="L125">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L126">        Button backButton = (Button) findViewById(R.id.backButton);</span>
+<span class="fc" id="L127">        usernameTitle = (TextView) findViewById(R.id.usernameChangeText);</span>
+<span class="fc" id="L128">        usernameTextEntry = (EditText) findViewById(R.id.usernameChangeTextEntry);</span>
+<span class="fc" id="L129">        Button usernameButton = (Button) findViewById(R.id.usernameChangeButton);</span>
+<span class="fc" id="L130">        passwordTextEntry = (EditText) findViewById(R.id.passwordChangeTextEntry);</span>
+<span class="fc" id="L131">        passwordTextEntry2 = (EditText) findViewById(R.id.passwordChangeTextEntry2);</span>
+<span class="fc" id="L132">        Button passwordButton = (Button) findViewById(R.id.passwordChangeButton);</span>
+<span class="fc" id="L133">        orgTitle = (TextView) findViewById(R.id.orgChangeText);</span>
+<span class="fc" id="L134">        orgTextEntry = (EditText) findViewById(R.id.orgChangeTextEntry);</span>
+<span class="fc" id="L135">        Button orgChangeButton = (Button) findViewById(R.id.orgChangeButton);</span>
+<span class="fc" id="L136">        Button orgLeaveButton = (Button) findViewById(R.id.orgLeaveButton);</span>
+<span class="fc" id="L137">        usernameError = (TextView) findViewById(R.id.usernameChangeResponseText);</span>
+<span class="fc" id="L138">        passwordError = (TextView) findViewById(R.id.passwordChangeResponseText);</span>
+<span class="fc" id="L139">        orgError = (TextView) findViewById(R.id.orgChangeResponseText);</span>
+<span class="fc" id="L140">        Button deleteButton = (Button) findViewById(R.id.deleteButton);</span>
+
+        try {
+<span class="fc" id="L143">            String text = &quot;Username: &quot; + playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="fc" id="L144">            usernameTitle.setText(text);</span>
+<span class="nc" id="L145">        } catch (JSONException e) {</span>
+<span class="nc" id="L146">            usernameTitle.setText(&quot;Username broken&quot;);</span>
+<span class="fc" id="L147">        }</span>
+
+        //Edit the Org Title
+        try {
+<span class="fc" id="L151">            getOrg(requestQueue, playerObject);</span>
+<span class="nc" id="L152">        } catch (JSONException e) {</span>
+<span class="nc" id="L153">            throw new RuntimeException(e);</span>
+<span class="fc" id="L154">        }</span>
+
+<span class="fc" id="L156">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu with its information
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L163">                Intent intent = new Intent(AccountSettingsActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L164">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L165">                startActivity(intent);</span>
+<span class="fc" id="L166">            }</span>
+        });
+<span class="fc" id="L168">        usernameButton.setOnClickListener(new View.OnClickListener() {</span>
+
+            /**
+             * Attempts to edit the username
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L176">                usernameText = usernameTextEntry.getText().toString();</span>
+                try {
+<span class="fc" id="L178">                    playerObject.put(&quot;playerUsername&quot;, usernameText);</span>
+<span class="nc" id="L179">                } catch (JSONException e) {</span>
+<span class="nc" id="L180">                    usernameError.setText(&quot;Cannot submit new username&quot;);</span>
+<span class="fc" id="L181">                }</span>
+
+<span class="fc" id="L183">                AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {</span>
+                    /**
+                     * Displays the successful operation response in the username textbox
+                     * @param result The resulting JSON object from the operation
+                     */
+                    @Override
+                    public void onSuccess(JSONObject result) {
+<span class="fc" id="L190">                        String text = &quot;Success! Changed to &quot; + usernameText;</span>
+<span class="fc" id="L191">                        usernameError.setText(text);</span>
+<span class="fc" id="L192">                        text = &quot;Username: &quot; + usernameText;</span>
+<span class="fc" id="L193">                        usernameTitle.setText(text);</span>
+<span class="fc" id="L194">                    }</span>
+
+                    /**
+                     * Display the error message in the user text box from the Volley query
+                     * @param error The Volley String error
+                     */
+                    @Override
+                    public void onError(String error) {
+<span class="nc" id="L202">                        usernameError.setText(error);</span>
+                        ;
+<span class="nc" id="L204">                    }</span>
+                };
+                try {
+<span class="fc" id="L207">                    editUser(requestQueue, playerObject, callback);</span>
+<span class="nc" id="L208">                } catch (JSONException e) {</span>
+<span class="nc" id="L209">                    usernameError.setText(e.toString());</span>
+<span class="fc" id="L210">                }</span>
+
+<span class="fc" id="L212">            }</span>
+        });
+<span class="fc" id="L214">        passwordButton.setOnClickListener(new View.OnClickListener() {</span>
+
+            /**
+             * Attempts to change the password
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc bfc" id="L222" title="All 2 branches covered.">                if (passwordTextEntry.getText().toString().equals(passwordTextEntry2.getText().toString())) {</span>
+<span class="fc" id="L223">                    passwordText = passwordTextEntry.getText().toString();</span>
+                    try {
+<span class="fc" id="L225">                        playerObject.put(&quot;playerHashedPassword&quot;, hashString(passwordText));</span>
+<span class="nc" id="L226">                    } catch (JSONException e) {</span>
+<span class="nc" id="L227">                        passwordError.setText(&quot;Cannot submit new password&quot;);</span>
+<span class="fc" id="L228">                    }</span>
+<span class="fc" id="L229">                    AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {</span>
+                        @Override
+                        public void onSuccess(JSONObject result) {
+<span class="fc" id="L232">                            String text = &quot;Success! Password Changed&quot;;</span>
+<span class="fc" id="L233">                            passwordError.setText(text);</span>
+<span class="fc" id="L234">                        }</span>
+
+                        @Override
+                        public void onError(String error) {
+<span class="nc" id="L238">                            passwordError.setText(error);</span>
+<span class="nc" id="L239">                        }</span>
+                    };
+                    try {
+<span class="fc" id="L242">                        editUser(requestQueue, playerObject, callback);</span>
+<span class="nc" id="L243">                    } catch (JSONException e) {</span>
+<span class="nc" id="L244">                        passwordError.setText(e.toString());</span>
+<span class="fc" id="L245">                    }</span>
+
+<span class="fc" id="L247">                } else {</span>
+<span class="fc" id="L248">                    passwordError.setText(&quot;Passwords do not match&quot;);</span>
+                }
+<span class="fc" id="L250">            }</span>
+        });
+<span class="fc" id="L252">        deleteButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Attempts to delete the user
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L260">                    deleteUser(requestQueue, playerObject);</span>
+<span class="nc" id="L261">                } catch (JSONException e) {</span>
+<span class="nc" id="L262">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L263">                }</span>
+<span class="nc" id="L264">            }</span>
+
+        });
+<span class="fc" id="L267">        orgChangeButton.setOnClickListener(new View.OnClickListener(){</span>
+            /**
+             * Attempts to change the user's organization
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L274">                String orgId = orgTextEntry.getText().toString();</span>
+                try {
+<span class="fc" id="L276">                    setOrg(requestQueue, playerObject, orgId);</span>
+<span class="nc" id="L277">                } catch (JSONException e) {</span>
+<span class="nc" id="L278">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L279">                }</span>
+<span class="fc" id="L280">            }</span>
+        });
+<span class="fc" id="L282">        orgLeaveButton.setOnClickListener(new View.OnClickListener(){</span>
+            /**
+             * Attempts to leave the user's organization
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L289">                AccountSettingsActivity.VolleyCallback callback = new VolleyCallback() {</span>
+                    @Override
+                    public void onSuccess(JSONObject result) {
+<span class="nc" id="L292">                        String text = &quot;Success! Changed to default clan&quot;;</span>
+<span class="nc" id="L293">                        orgError.setText(text);</span>
+<span class="nc" id="L294">                    }</span>
+
+                    @Override
+                    public void onError(String error) {
+<span class="nc" id="L298">                        orgError.setText(error);</span>
+
+<span class="nc" id="L300">                    }</span>
+                };
+                try {
+
+<span class="fc" id="L304">                    setOrg(requestQueue, playerObject, &quot;6&quot;);</span>
+<span class="nc" id="L305">                } catch (JSONException e) {</span>
+<span class="nc" id="L306">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L307">                }</span>
+<span class="fc" id="L308">                orgTitle.setText(&quot;Clan: default&quot;);</span>
+
+<span class="fc" id="L310">            }</span>
+        });
+
+<span class="fc" id="L313">    }</span>
+
+    /**
+     * Hashes a string input with encryption
+     * @param input The String you would like hashed
+     * @return The hashed string of the String input
+     */
+    public static String hashString(String input) {
+        try {
+            // Create a MessageDigest instance for SHA-256
+<span class="fc" id="L323">            MessageDigest md = MessageDigest.getInstance(&quot;SHA-256&quot;);</span>
+
+            // Update the digest with the input string
+<span class="fc" id="L326">            md.update(input.getBytes());</span>
+
+            // Get the hash bytes
+<span class="fc" id="L329">            byte[] hashBytes = md.digest();</span>
+
+            // Convert the hash bytes to a hexadecimal string
+<span class="fc" id="L332">            StringBuilder hashStringBuilder = new StringBuilder();</span>
+<span class="fc bfc" id="L333" title="All 2 branches covered.">            for (byte b : hashBytes) {</span>
+<span class="fc" id="L334">                hashStringBuilder.append(String.format(&quot;%02x&quot;, b));</span>
+            }
+
+<span class="fc" id="L337">            return hashStringBuilder.toString();</span>
+<span class="nc" id="L338">        } catch (NoSuchAlgorithmException e) {</span>
+            // Handle the exception (e.g., print an error message)
+<span class="nc" id="L340">            e.printStackTrace();</span>
+<span class="nc" id="L341">            return null;</span>
+        }
+    }
+
+    /**
+     * Performs a PUT operation, editing a user in the database
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @param callback The function to return to after editing the user
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+     */
+    public static void editUser(RequestQueue requestQueue, JSONObject player, final VolleyCallback callback) throws JSONException {
+<span class="fc" id="L353">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot;;</span>
+<span class="fc" id="L354">        int id = player.getInt(&quot;playerId&quot;);</span>
+<span class="fc" id="L355">        url += id;</span>
+
+<span class="fc" id="L357">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                url,
+                player,
+
+<span class="fc" id="L362">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                     * @param response The Volley JSON object response from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+                        try {
+<span class="fc" id="L371">                            callback.onSuccess(response);</span>
+<span class="nc" id="L372">                        } catch (JSONException e) {</span>
+<span class="nc" id="L373">                            usernameError.setText(e.toString());</span>
+<span class="fc" id="L374">                        }</span>
+<span class="fc" id="L375">                    }</span>
+                },
+<span class="fc" id="L377">                new Response.ErrorListener() {</span>
+                    /**
+                     * Calls the error function to display the error message for the appropriate change
+                     * @param error The Volley error that caused the PUT request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        try {
+<span class="nc" id="L386">                            callback.onError(error.toString());</span>
+<span class="nc" id="L387">                        } catch (JSONException e) {</span>
+<span class="nc" id="L388">                            throw new RuntimeException(e);</span>
+<span class="nc" id="L389">                        }</span>
+<span class="nc" id="L390">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="fc" id="L395">        requestQueue.add(jsonObjectRequest);</span>
+<span class="fc" id="L396">    }</span>
+
+    /**
+     * Completes the DELETE operation for a user, deleting them from the database,
+     * and exits to the title page
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+
+     */
+    public void deleteUser(RequestQueue requestQueue, JSONObject player) throws JSONException {
+<span class="nc" id="L407">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot;;</span>
+<span class="nc" id="L408">        int id = player.getInt(&quot;playerId&quot;);</span>
+<span class="nc" id="L409">        url += id;</span>
+
+<span class="nc" id="L411">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.DELETE,
+                url,
+                player,
+<span class="nc" id="L415">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * On a successful deletion of a user, the user is routed back to the login/signup screen
+                     * @param response The JSON Object returned from the DELETE request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+
+<span class="nc" id="L423">                        Intent intent = new Intent(AccountSettingsActivity.this, LoginSignupActivity.class);</span>
+<span class="nc" id="L424">                        startActivity(intent);</span>
+<span class="nc" id="L425">                    }</span>
+                },
+
+<span class="nc" id="L428">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful deletion of a user, the user is shown the error in the error textbox
+                     * @param error The Volley error causing the unsuccessful DELETE request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L436">                        usernameError.setText(error.toString());</span>
+<span class="nc" id="L437">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="nc" id="L442">        requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L443">    }</span>
+
+    /**
+     * Performs the GET CRUDL operation that gets the organization name of a user
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+
+     */
+    public void getOrg(RequestQueue requestQueue, JSONObject player) throws JSONException {
+<span class="fc" id="L453">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/userorg/&quot;;</span>
+<span class="fc" id="L454">        String username = player.getString(&quot;playerUsername&quot;);</span>
+<span class="fc" id="L455">        url += username;</span>
+
+<span class="fc" id="L457">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.GET,
+                url,
+<span class="fc" id="L460">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * On a successful GET request, the organization text display is updated to show the user's organization
+                     * @param response The String of the user's organization from the GET request
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="fc" id="L467">                        orgTitle.setText(&quot;Clan: &quot; + response);</span>
+<span class="fc" id="L468">                    }</span>
+                },
+<span class="fc" id="L470">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error is displayed to the text box
+                     * @param error The Volley error that caused an unsuccessful GET request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L478">                        orgError.setText(error.toString());</span>
+<span class="nc" id="L479">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="fc" id="L484">        requestQueue.add(stringRequest);</span>
+<span class="fc" id="L485">    }</span>
+
+    /**
+     * Completes a PUT request to edit the organization of a user
+     * @param requestQueue The volley request queue to run CRUDL operations
+     * @param player The JSON player object with the account info
+     * @param newUserOrg The desired new Organization ID for the user
+     * @throws JSONException Throws if a user object or its expected attributes aren't found
+     */
+    public void setOrg(RequestQueue requestQueue, JSONObject player, String newUserOrg) throws JSONException {
+<span class="fc" id="L495">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/userorg/&quot;;</span>
+<span class="fc" id="L496">        int id = player.getInt(&quot;playerId&quot;);</span>
+<span class="fc" id="L497">        url += &quot;&quot; + id + '/' + newUserOrg;</span>
+
+<span class="fc" id="L499">        JsonObjectRequest stringRequest = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                url,
+                null,
+<span class="fc" id="L503">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * On a successful PUT request, the users new organization is displayed
+                     * @param response The object of the user's new organization from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="fc" id="L510">                        playerObject = response;</span>
+                        try {
+<span class="fc" id="L512">                            String newOrgName = response.getJSONObject(&quot;organization&quot;).getString(&quot;orgName&quot;);</span>
+<span class="fc" id="L513">                            orgTitle.setText(&quot;Clan: &quot; + newOrgName);</span>
+
+
+<span class="nc" id="L516">                        } catch (JSONException e) {</span>
+<span class="nc" id="L517">                            orgError.setText(&quot;Could not change clan&quot;);</span>
+<span class="fc" id="L518">                        }</span>
+<span class="fc" id="L519">                }</span>
+                },
+<span class="fc" id="L521">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful PUT request, the Volley Error is displayed to the screen
+                     * @param error The Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="fc" id="L529">                        orgError.setText(&quot;Could not change clan&quot;);</span>
+<span class="fc" id="L530">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="fc" id="L535">        requestQueue.add(stringRequest);</span>
+<span class="fc" id="L536">    }</span>
+
+    /**
+     * A defined callback response function to operate specific instructions based
+     * on a success or a failure.
+     */
+    public interface VolleyCallback {
+        /**
+         * Operates when a successful Volley CRUDL operation was performed
+         * @param result The resulting JSON object from the operation
+         * @throws JSONException An exception is thrown when the user's object or expected attributes aren't found
+         */
+        void onSuccess(JSONObject result) throws JSONException;
+
+        /**
+         * Operates when an unsuccessful Volley CRUDL operation was performed
+         * @param error The Volley String error
+         * @throws JSONException An exception is thrown when the user's object or expected attributes aren't found
+         */
+        void onError(String error) throws JSONException;
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

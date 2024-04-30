@@ -134,11 +134,7 @@ public class LoginSignupActivity extends AppCompatActivity {
             public void onClick(View v){
                 Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                 String guestObject = "{\n" +
-                        "    \"organization\": {\n" +
-                        "        \"user\": [],\n" +
-                        "        \"orgName\": \"default\",\n" +
-                        "        \"id\": 6\n" +
-                        "    },\n" +
+                        "    \"powerup\": null," +
                         "    \"playerId\": 0,\n" +
                         "    \"playerUsername\": \"Guest\",\n" +
                         "    \"playerHashedPassword\": \"null\",\n" +
@@ -231,6 +227,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                                     errorText.setText("Success");
                                     Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                                     intent.putExtra("playerObject", response.toString());
+                                    intent.putExtra("isGuest", false);
                                     startActivity(intent);
                                 }
                                 else{
@@ -250,7 +247,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorText.setText("Could not login user");
+                        errorText.setText("Could not login user\n" + error.toString());
                     }
                 }
         );
@@ -284,6 +281,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                         errorText.setText("Success: New user "+ usernameText + "added");
                         Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                         intent.putExtra("playerObject", response.toString());
+                        intent.putExtra("isGuest", false);
                         startActivity(intent);
                     }
                 },

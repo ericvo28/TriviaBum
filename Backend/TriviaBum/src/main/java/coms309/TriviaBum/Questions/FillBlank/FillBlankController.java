@@ -42,22 +42,6 @@ public class FillBlankController{
     }
 
 
-    /**
-     * This method is for getting the ID number of a fillblank question object
-     * @param question the exact question string of the question ID you are trying to find
-     * @return the associated ID of the question, or returns an error message
-     */
-    @Operation(summary = "Method to get the ID number of a fillblank question object")
-    @GetMapping(path = "/fillblank/{question}")
-    Object getfillblankId(@PathVariable String question){
-        for(int i = 0; i < FillBlankRepository.count(); i++) {
-            FillBlank tf = FillBlankRepository.getReferenceById((long)i);
-            if (Objects.equals(tf.question, question)) {
-                return tf.getId();
-            }
-        }
-        return "Question not found, unable to return ID";
-    }
 
     /**
      * This is a method used to get the correct answer of a fillblank question object

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClansActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">ClansActivity.java</span></div><h1>ClansActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ScrollView;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.w3c.dom.Text;
+
+/**
+ * This class operates the clans page where you can message and add friends from members within the clan
+ */
+<span class="nc" id="L41">public class ClansActivity extends AppCompatActivity implements WebSocketListener{</span>
+
+    /**
+     * Holds the value of the JSON user object and their info
+     */
+    private JSONObject playerObject;
+    /**
+     * Volley requeust queue to use to make volley requests for CRUDL operations
+     */
+    private RequestQueue requestQueue;
+
+    /**
+     * The text entry to send the message through the websocket chat connection to the clan
+     */
+    private EditText chatEntry;
+
+    /**
+     * Holds the list of usernames of all users in the clan
+     */
+    private static String[] clanList;
+    /**
+     * The dropdown to hold all the members of the clan to add them as a friend or view their stats
+     */
+    private Spinner spinner;
+
+    /**
+     * The currently selected username from the clan usernamne spinner
+     */
+<span class="nc" id="L69">    private int spinner_position = 0;</span>
+
+    /**
+     * Holds the string of the user's clan
+     */
+    private String orgName;
+    /**
+     * Holds the integer of the organization's ID
+     */
+    private int orgId;
+    /**
+     * Holds the string of the user's username
+     */
+    private String username;
+    /**
+     * The textview for the websocket connected clan chat
+     */
+    private TextView txChat;
+    /**
+     * The ScrollView containing the textview for the websocket connected clan chat
+     */
+    private ScrollView scrollView;
+
+    /**
+     * loads the websocket manager.
+     */
+    private WebSocketManager webSocketManager;
+
+    /**
+     * Holds the string name of the user's clan
+     */
+    private String clanName;
+
+
+    /**
+     * Binds the back button to route back to the MainActivity page
+     * on creation of the page.
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L112">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L113">        setContentView(R.layout.activity_clans);</span>
+<span class="nc" id="L114">        Intent intent = getIntent();</span>
+<span class="nc" id="L115">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="nc" id="L117">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+
+            // Convert the String back to JSONObject
+            try {
+<span class="nc bnc" id="L122" title="All 2 branches missed.">                assert jsonString != null;</span>
+<span class="nc" id="L123">                playerObject = new JSONObject(jsonString);</span>
+<span class="nc" id="L124">                username = playerObject.getString(&quot;playerUsername&quot;);</span>
+
+<span class="nc" id="L126">            } catch (JSONException e) {</span>
+<span class="nc" id="L127">                Toast.makeText(ClansActivity.this, &quot;Could not load Clan Page. Exiting&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L128">                intent = new Intent(ClansActivity.this, GameMenuActivity.class);</span>
+<span class="nc" id="L129">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L130">                startActivity(intent);</span>
+<span class="nc" id="L131">            }</span>
+        }
+
+
+<span class="nc" id="L135">        Button backButton = findViewById(R.id.back_button);</span>
+<span class="nc" id="L136">        Button sendButton = findViewById(R.id.sendButton);</span>
+<span class="nc" id="L137">        Button friendButton = findViewById(R.id.friendButton);</span>
+<span class="nc" id="L138">        Button statsButton = findViewById(R.id.friendStatsButton);</span>
+<span class="nc" id="L139">        spinner = findViewById(R.id.usernameSpinner);</span>
+<span class="nc" id="L140">        chatEntry = findViewById(R.id.chatTextEntry);</span>
+<span class="nc" id="L141">        txChat = (TextView)findViewById(R.id.chatText);</span>
+<span class="nc" id="L142">        scrollView = (ScrollView)findViewById(R.id.scrollView);</span>
+
+
+        try{
+<span class="nc" id="L146">            getOrg(username);</span>
+
+        }
+<span class="nc" id="L149">        catch(Error e){</span>
+<span class="nc" id="L150">            Toast.makeText(ClansActivity.this, &quot;Could not load Clan chat. Exiting&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L151">            intent = new Intent(ClansActivity.this, GameMenuActivity.class);</span>
+<span class="nc" id="L152">            intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L153">            startActivity(intent);</span>
+<span class="nc" id="L154">        }</span>
+
+
+<span class="nc" id="L157">        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {</span>
+            /**
+             * dropdown for selecting the user of a clan.
+             *
+             * @param parentView The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parentView, View selectedItemView, int position, long id) {
+<span class="nc" id="L168">                spinner_position = position;</span>
+<span class="nc" id="L169">            }</span>
+
+            /**
+             * does nothing when nothing is selected from the dropdown.
+             * @param parentView The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView&lt;?&gt; parentView) {
+<span class="nc" id="L177">            }</span>
+        });
+
+<span class="nc" id="L180">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Main Activity
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L188">                Intent intent = new Intent(ClansActivity.this, GameMenuActivity.class);</span>
+<span class="nc" id="L189">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L190">                onWebSocketClose(1, &quot;Exiting Clan page&quot;, true);</span>
+<span class="nc" id="L191">                startActivity(intent);</span>
+<span class="nc" id="L192">            }</span>
+        });
+
+<span class="nc" id="L195">        sendButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user input to the clan chat
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L203">                webSocketManager.sendMessage(chatEntry.getText().toString());</span>
+<span class="nc" id="L204">            }</span>
+        });
+<span class="nc" id="L206">        statsButton.setOnClickListener(new View.OnClickListener(){</span>
+            @Override
+            public void onClick(View v){
+<span class="nc" id="L209">                String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot; + clanList[spinner_position];</span>
+
+<span class="nc" id="L211">                JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                        Request.Method.GET,
+                        url,
+                        null,
+<span class="nc" id="L215">                        new Response.Listener&lt;JSONObject&gt;() {</span>
+                            /**
+                             * Sets the instance variable of the playerObject on a valid Volley response
+                             * @param response The JSON object of the player selected
+                             */
+                            @Override
+                            public void onResponse(JSONObject response) {
+<span class="nc" id="L222">                                Intent intent = new Intent(ClansActivity.this, StatsActivity.class);</span>
+<span class="nc" id="L223">                                intent.putExtra(&quot;statsObject&quot;, response.toString());</span>
+<span class="nc" id="L224">                                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L225">                                intent.putExtra(&quot;routeTo&quot;, 1);</span>
+<span class="nc" id="L226">                                startActivity(intent);</span>
+<span class="nc" id="L227">                            }</span>
+                        },
+                        /**
+                         * Displays an error that the player could not be updated
+                         */
+<span class="nc" id="L232">                        new Response.ErrorListener() {</span>
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L235">                                Toast.makeText(ClansActivity.this, &quot;Could not update user's statistical data&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L236">                            }</span>
+                        }
+                );
+<span class="nc" id="L239">                requestQueue.add(jsonObjectRequest);</span>
+<span class="nc" id="L240">            }</span>
+        });
+<span class="nc" id="L242">        friendButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Adds the user selected from the clan member dropdown to the list of the user's friends
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L248">                String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/friends/&quot; + username + &quot;/&quot; + clanList[spinner_position];</span>
+
+                // Make a POST request using Volley to add a friend
+<span class="nc" id="L251">                StringRequest stringRequest = new StringRequest(</span>
+                        Request.Method.POST, apiUrl,
+<span class="nc" id="L253">                        new Response.Listener&lt;String&gt;() {</span>
+                            /**
+                             * sends a message when the user is successfully added as a friend
+                             * @param response - the string of the user added as a friend.
+                             */
+                            @Override
+                            public void onResponse(String response) {
+<span class="nc" id="L260">                                Toast.makeText(ClansActivity.this, &quot;Friend added&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L261">                            }</span>
+                        },
+<span class="nc" id="L263">                        new Response.ErrorListener() {</span>
+                            /**
+                             * sends error message when the friend cant be added.
+                             * @param error - text displayed on screen.
+                             */
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L270">                                Toast.makeText(ClansActivity.this, &quot;Error Adding Friend&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L271">                                error.printStackTrace();</span>
+<span class="nc" id="L272">                            }</span>
+                        }
+                );
+
+                // Add the request to the RequestQueue
+<span class="nc" id="L277">                requestQueue.add(stringRequest);</span>
+
+<span class="nc" id="L279">            }</span>
+        });
+<span class="nc" id="L281">    }</span>
+    /**
+     * using the three way handshake a connection is made with a web socket
+     * @param handshakedata Information about the server handshake.
+     */
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+<span class="nc" id="L288">        Log.d(&quot;WebSocket&quot;, &quot;Connected&quot;);</span>
+<span class="nc" id="L289">    }</span>
+    /**
+     * message being sent back from web socket confirming its connected.
+     * @param message The received WebSocket message.
+     */
+    @Override
+    public void onWebSocketMessage(String message) {
+        // Received a message from WebSocket server
+<span class="nc" id="L297">        Log.d(&quot;WebSocket&quot;, &quot;Received message: &quot; + message);</span>
+<span class="nc" id="L298">        runOnUiThread(() -&gt; {</span>
+<span class="nc" id="L299">            txChat.append(message + &quot;\n&quot;);</span>
+<span class="nc" id="L300">            scrollView.fullScroll(View.FOCUS_DOWN);</span>
+<span class="nc" id="L301">        });</span>
+<span class="nc" id="L302">    }</span>
+    /**
+     * closes the websocket connection to the app.
+     *
+     * @param code   The status code indicating the reason for closure.
+     * @param reason A human-readable explanation for the closure.
+     * @param remote Indicates whether the closure was initiated by the remote endpoint.
+     */
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+        // WebSocket connection closed
+<span class="nc" id="L313">        Log.d(&quot;WebSocket&quot;, &quot;Closed&quot;);</span>
+<span class="nc" id="L314">    }</span>
+
+    /**
+     * displays error message if the web socket connection fails.
+     * @param ex The exception that describes the error.
+     */
+    @Override
+    public void onWebSocketError(Exception ex) {
+
+<span class="nc" id="L323">    }</span>
+    /**
+     * used to disconnect the web socket when the app is closed completely.
+     */
+    @Override
+    protected void onDestroy() {
+<span class="nc" id="L329">        super.onDestroy();</span>
+        // Disconnect WebSocket when activity is destroyed
+<span class="nc" id="L331">        webSocketManager.disconnectWebSocket();</span>
+<span class="nc" id="L332">    }</span>
+
+    public void getOrg(String username){
+<span class="nc" id="L335">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/userorg/&quot;;</span>
+<span class="nc" id="L336">        url += username;</span>
+
+<span class="nc" id="L338">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.GET,
+                url,
+<span class="nc" id="L341">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * On a successful GET request, the organization text display is updated to show the user's organization
+                     * @param response The String of the user's organization from the GET request
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L348">                        getClanList(response);</span>
+<span class="nc" id="L349">                        startSockets(response);</span>
+<span class="nc" id="L350">                        ((TextView)findViewById(R.id.clansTitle)).setText(&quot;Clan: &quot; + response);</span>
+<span class="nc" id="L351">                    }</span>
+                },
+<span class="nc" id="L353">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error is displayed to the text box
+                     * @param error The Volley error that caused an unsuccessful GET request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+
+
+<span class="nc" id="L363">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="nc" id="L368">        requestQueue.add(stringRequest);</span>
+<span class="nc" id="L369">    }</span>
+    private void getClanList(String clanName){
+<span class="nc" id="L371">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/organizations/&quot; + clanName + &quot;/users&quot;;</span>
+
+<span class="nc" id="L373">        JsonArrayRequest arrayRequest = new JsonArrayRequest(</span>
+                url,
+<span class="nc" id="L375">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    /**
+                     * On a successful GET request, the clans username list is set in the instance variable
+                     * @param response The json array of strings of the users in the clan
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="nc" id="L382">                        clanList = new String[response.length()];</span>
+<span class="nc bnc" id="L383" title="All 2 branches missed.">                        for(int i = 0; i &lt; response.length(); i++){</span>
+                            try {
+<span class="nc" id="L385">                                JSONObject object =  new JSONObject(response.getString(i));</span>
+<span class="nc" id="L386">                                clanList[i] =object.getString(&quot;playerUsername&quot;);</span>
+<span class="nc" id="L387">                            } catch (JSONException e) {</span>
+<span class="nc" id="L388">                                Toast.makeText(ClansActivity.this, &quot;Could not load all clan members&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L389">                            }</span>
+                        }
+<span class="nc" id="L391">                        adapterSetup(clanList);</span>
+<span class="nc" id="L392">                    }</span>
+                },
+<span class="nc" id="L394">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error is displayed to the text box
+                     * @param error The Volley error that caused an unsuccessful GET request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L402">                        Toast.makeText(ClansActivity.this, error.toString(), Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L403">                    }</span>
+                }
+        );
+
+<span class="nc" id="L407">        requestQueue.add(arrayRequest);</span>
+<span class="nc" id="L408">    }</span>
+    private void startSockets(String clanName){
+        // Initialize WebSocketManager
+<span class="nc" id="L411">        webSocketManager = WebSocketManager.getInstance();</span>
+        // Set WebSocketListener
+<span class="nc" id="L413">        webSocketManager.setWebSocketListener(this);</span>
+<span class="nc" id="L414">        String serverUrl = &quot;ws://coms-309-041.class.las.iastate.edu:8080/clan/chat/&quot; + clanName + '/' + username;</span>
+<span class="nc" id="L415">        webSocketManager.connectWebSocket(serverUrl);</span>
+<span class="nc" id="L416">    }</span>
+    private void adapterSetup(String[] clanList){
+<span class="nc" id="L418">        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(ClansActivity.this, android.R.layout.simple_spinner_item, clanList);</span>
+<span class="nc" id="L419">        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="nc" id="L420">        spinner.setAdapter(adapter);</span>
+<span class="nc" id="L421">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>
