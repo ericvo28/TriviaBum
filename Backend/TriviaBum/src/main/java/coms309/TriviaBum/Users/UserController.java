@@ -2,6 +2,7 @@ package coms309.TriviaBum.Users;
 
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Questions.PowerUp.PowerUpRepository;
 import coms309.TriviaBum.Questions.PowerUp.Powerup;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
@@ -18,6 +19,8 @@ import java.util.Optional;
 @RestController
 public class UserController {
 
+    @Autowired
+    PowerUpRepository powerUpRepository;
     @Autowired
     UserRepository userRepository;
     @Autowired
@@ -42,6 +45,9 @@ public class UserController {
         if(userRepository.existsByPlayerUsername(username)) {
             throw new UsernameAlreadyExistsException("Username already exists: " + username);
         }
+        //create a new powerup object and save it to powerup table
+        Powerup power = new Powerup();
+        powerUpRepository.save(power);
 
         User newUser = new User(username, password);
 
@@ -61,8 +67,9 @@ public class UserController {
         newUser.setOrganization(newOrganization);
         newUser.setProfile(newProfile);
 
-        Powerup power = new Powerup();
+        //set the user to have the powerup generated earlier
         newUser.setPowerup(power);
+
 
         newProfile.setUser(newUser);
         newUser = userRepository.save(newUser);
