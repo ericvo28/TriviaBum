@@ -74,7 +74,7 @@ public class LoginSignupActivity extends AppCompatActivity {
         Title = (TextView) findViewById(R.id.Title_Text);
 
         int backgroundColor = uiDesign.applyRandomBackgroundColor(this);
-        uiDesign.loadTitleAnimation(Title, backgroundColor);
+        //uiDesign.loadTitleAnimation(Title, backgroundColor);
 
         Button loginButton = (Button) findViewById(R.id.Login_Button);
         Button signupButton = (Button) findViewById(R.id.Signup_Button);
