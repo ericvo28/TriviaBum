@@ -2,6 +2,7 @@ package coms309.TriviaBum.Users;
 
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Questions.PowerUp.Powerup;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
@@ -59,6 +60,10 @@ public class UserController {
         Profile newProfile = new Profile();
         newUser.setOrganization(newOrganization);
         newUser.setProfile(newProfile);
+
+        Powerup power = new Powerup();
+        newUser.setPowerup(power);
+
         newProfile.setUser(newUser);
         newUser = userRepository.save(newUser);
         profileRepository.save(newProfile);
