@@ -477,9 +477,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
-        mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
-        mediaPlayer.setLooping(true);
-        mediaPlayer.start();
+//        mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
+//        mediaPlayer.setLooping(true);
+//        mediaPlayer.start();
         fetchQuestion();
     }
 
@@ -920,9 +920,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         currentScore = 0;
         questionsAnswered = 0;
         webSocketScoreManager.disconnectScoreWebSocket();
-
-        mediaPlayer.stop();
-        mediaPlayer.release();
+//
+//        mediaPlayer.stop();
+//        mediaPlayer.release();
 
 
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
@@ -1093,10 +1093,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         if (countDownTimer != null) {
             countDownTimer.cancel();
         }
-        if (mediaPlayer != null){
-            mediaPlayer.stop();
-            mediaPlayer.release();
-        }
+//        if (mediaPlayer != null){
+//            mediaPlayer.stop();
+//            mediaPlayer.release();
+//        }
         super.onDestroy();
     }
 

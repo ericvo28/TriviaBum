@@ -135,7 +135,7 @@ public class TestClanActivity {
     /**
      * Tests that the send and back button will return you to the game menu
      */
-    //@Test
+    @Test
     public void testSendBackButton(){
         Intents.init();
         onView(withId(R.id.chatTextEntry)).perform(typeText("Testing Message"));

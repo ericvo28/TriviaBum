@@ -142,7 +142,7 @@ public class TestLoginSignupActivity {
     /**
      * Tests a successful signup of creating a new user and sending them to the game menu
      */
-    //@Test
+    @Test
     public void testSuccessSignup() {
         Intents.init();
         // Find the EditText and perform type text action

@@ -119,17 +119,17 @@ public class TestLeaderboardActivity {
         Espresso.onView(withId(R.id.errorBox))
                 .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: My Clan")));
 
-//        //Test Top in Friends list
-//        Espresso.onView(withId(R.id.myFriendsButton)).perform(ViewActions.click());
-//
-//        // Put thread to sleep to allow volley to handle the request
-//        try {
-//            Thread.sleep(SIMULATION_DELAY_MS);
-//        } catch (InterruptedException ignored) {}
-//
-//        // Check if the TextView displays that the leaderboard was correctly updated
-//        Espresso.onView(withId(R.id.errorBox))
-//                .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: My Friends")));
+        //Test Top in Friends list
+        Espresso.onView(withId(R.id.myFriendsButton)).perform(ViewActions.click());
+
+        // Put thread to sleep to allow volley to handle the request
+        try {
+            Thread.sleep(SIMULATION_DELAY_MS);
+        } catch (InterruptedException ignored) {}
+
+        // Check if the TextView displays that the leaderboard was correctly updated
+        Espresso.onView(withId(R.id.errorBox))
+                .check(ViewAssertions.matches(ViewMatchers.withText("Leaderboard Updated: My Friends")));
 
     }
 

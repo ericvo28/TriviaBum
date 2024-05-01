@@ -122,7 +122,7 @@ public class TestAdminActivityClans {
     /**
      * Tests the creation of a new clan by the admin and checks for a successful response
      */
-    //@Test
+    @Test
     public void testClanCreation(){
 
         // Perform actions to trigger the post method
@@ -145,7 +145,7 @@ public class TestAdminActivityClans {
     /**
      * Tests the updating of a clan's name by an admin and checking for a correct response
      */
-    //@Test
+    @Test
     public void testClanUpdate(){
         onView(withId(R.id.configurations)).perform(click());
         onData(Matchers.allOf(is(instanceOf(String.class)))).atPosition(0).perform(click());

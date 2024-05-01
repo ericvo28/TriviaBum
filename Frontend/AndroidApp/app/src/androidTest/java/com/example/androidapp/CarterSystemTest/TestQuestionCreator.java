@@ -56,13 +56,24 @@ public class TestQuestionCreator {
     public IntentsTestRule<FillBlankActivity> fillBlankIntentsTestRule = new IntentsTestRule<>(FillBlankActivity.class, true, false);
 
     private void launchWithFakePlayer(Class activityClass) throws Exception {
-        JSONObject fakePlayer = new JSONObject();
-        fakePlayer.put("playerUsername", "testUser");
-        fakePlayer.put("totalQuestions", 0);
-        fakePlayer.put("totalCorrect", 0);
-        fakePlayer.put("currentStreak", 0);
-        fakePlayer.put("longestStreak", 0);
-        fakePlayer.put("questionMaster", 1);
+        JSONObject fakePlayer = new JSONObject("{\n" +
+                "    \"powerup\": {\n" +
+                "        \"timeFreezeCount\": 0,\n" +
+                "        \"doublePointsCount\": 0,\n" +
+                "        \"trollCount\": 0\n" +
+                "    }," +
+                "    \"playerId\": 1,\n" +
+                "    \"playerUsername\": \"testCase\",\n" +
+                "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
+                "    \"totalQuestions\": 25,\n" +
+                "    \"totalCorrect\": 50,\n" +
+                "    \"currentStreak\": 0,\n" +
+                "    \"longestStreak\": 5,\n" +
+                "    \"correctRatio\": 0.5,\n" +
+                "    \"friendlist\": \"testCaseFriend\",\n" +
+                "    \"admin\": 0,\n" +
+                "    \"questionMaster\": 0\n" +
+                "}");
 
         Intent intent = new Intent();
         intent.putExtra("isGuest", false);
