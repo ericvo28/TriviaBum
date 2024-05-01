@@ -65,7 +65,7 @@ public class HelpChatServer {
             // Admin is sending the message
             // Handle admin messages, e.g., broadcast to users or perform admin-specific actions
 
-                AdminEndpoint.sendMessage(adminUsernameSessionMap.get(username),message);
+                AdminEndpoint.sendMessage(adminUsernameSessionMap.get(username),username + ": " + message);
 
         }
         else if (username != null) {
@@ -197,7 +197,7 @@ public class HelpChatServer {
             logger.info("Admin '{}' disconnected", adminId);
 
             adminSessionUsernameMap.remove(adminSession);
-            adminSessionUsernameMap.remove(sessionUsernameMap.get(nextUser));
+            adminSessionUsernameMap.remove(usernameSessionMap.get(nextUser));
             broadcast("Admin '" + adminId + "' disconnected");
         }
 
