@@ -55,7 +55,7 @@ public class TestLeaderboardActivity {
                     "        \"doublePointsCount\": 0,\n" +
                     "        \"trollCount\": 0\n" +
                     "    }," +
-                    "    \"playerId\": 5702,\n" +
+                    "    \"playerId\": 1,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 25,\n" +
