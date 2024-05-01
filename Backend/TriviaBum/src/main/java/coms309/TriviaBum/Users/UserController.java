@@ -112,7 +112,7 @@ public class UserController {
             double totalCorrect = request.getTotalCorrect();
             double totalQuestions = request.getTotalQuestions();
 
-            request.setCorrectRatio(Math.round(totalCorrect / totalQuestions) * 100.0 / 100.0);
+            request.setCorrectRatio(Math.round((totalCorrect / totalQuestions) * 100.0 / 100.0));
 
 
         }
