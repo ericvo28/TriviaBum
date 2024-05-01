@@ -147,7 +147,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                     int userId= playerObject.getInt("playerId");
                     if(playerObject.getBoolean("admin")){
                         //get the string of the username of next in queue
-                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/adminchat/" + username;
+                        serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/admin/" + userId;
                     }
                     else {
                         serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/help/queue/" + username;
@@ -172,6 +172,10 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                     webSocketManager.sendMessage(message);
                     socketMessage.getText().clear();
                 }
+                runOnUiThread(() -> {
+                    txChat.append("[Me] " + message + "\n");
+                    scrollView.fullScroll(View.FOCUS_DOWN);
+                });
             }
         });
 
