@@ -112,7 +112,9 @@ public class UserController {
             double totalCorrect = request.getTotalCorrect();
             double totalQuestions = request.getTotalQuestions();
 
-            request.setCorrectRatio(totalCorrect / totalQuestions);
+            request.setCorrectRatio(Math.round(totalCorrect / totalQuestions) * 100.0 / 100.0);
+
+
         }
         Optional<User> optionalUser = userRepository.findById(id);
         User user = optionalUser.get();

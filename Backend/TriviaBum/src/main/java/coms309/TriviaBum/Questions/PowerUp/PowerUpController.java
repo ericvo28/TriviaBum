@@ -46,7 +46,6 @@ public class PowerUpController {
     String GivePowerupByPath(@PathVariable String user){
 
         User user1 = userRepository.findByPlayerUsername(user);
-
             Random ran = new Random();
             int i = ran.nextInt(3) + 1;
             if (i == 1) {
