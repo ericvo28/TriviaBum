@@ -68,11 +68,11 @@ public class TestClanActivity {
                     "    \"playerId\": 1,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
-                    "    \"totalQuestions\": 25,\n" +
-                    "    \"totalCorrect\": 50,\n" +
+                    "    \"totalQuestions\": 0,\n" +
+                    "    \"totalCorrect\": 0,\n" +
                     "    \"currentStreak\": 0,\n" +
-                    "    \"longestStreak\": 5,\n" +
-                    "    \"correctRatio\": 0.5,\n" +
+                    "    \"longestStreak\": 0,\n" +
+                    "    \"correctRatio\": 0.0,\n" +
                     "    \"friendlist\": \"testCaseFriend\",\n" +
                     "    \"admin\": false,\n" +
                     "    \"questionMaster\": false\n" +
