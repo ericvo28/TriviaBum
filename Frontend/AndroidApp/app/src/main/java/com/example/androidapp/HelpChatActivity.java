@@ -110,7 +110,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
         // Set WebSocketListener
         webSocketManager.setWebSocketListener(this);
         try {
-            if(playerObject.getInt("admin") == 1){
+            if(playerObject.getBoolean("admin")){
                 //get the string of the username of next in queue
                 connectButton.setText("Connect/Next");
             }
@@ -145,7 +145,7 @@ public class HelpChatActivity extends AppCompatActivity implements WebSocketList
                 String serverUrl = null;
                 try {
                     int userId= playerObject.getInt("playerId");
-                    if(playerObject.getInt("admin") == 1){
+                    if(playerObject.getBoolean("admin")){
                         //get the string of the username of next in queue
                         getQueue();
                         serverUrl = "ws://coms-309-041.class.las.iastate.edu:8080/admin/connect/" + username;
