@@ -247,7 +247,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        errorText.setText("Could not login user\n" + error.toString());
+                        errorText.setText("Could not login user");
                     }
                 }
         );

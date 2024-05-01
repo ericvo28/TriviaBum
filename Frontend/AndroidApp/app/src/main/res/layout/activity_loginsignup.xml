@@ -101,10 +101,18 @@
     <TextView
         android:id="@+id/Error_Text"
         android:layout_width="400dp"
-        android:layout_height="200dp"
+        android:layout_height="40dp"
         android:layout_gravity="center"
         android:textAlignment="center"
         android:textSize="20sp"
         android:text="" />
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_below="@id/guestButton"
+        android:contentDescription="Logo"
+        android:src="@drawable/triviabum"
+        />
 
 </androidx.appcompat.widget.LinearLayoutCompat>
