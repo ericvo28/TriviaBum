@@ -8,9 +8,9 @@
 
     <string-array name="genre_array">
         <item>Random</item>
-        <item>True or False</item>
-        <item>Fill in the Blank</item>
         <item>Multiple Choice</item>
         <item>Check Box</item>
+        <item>True or False</item>
+        <item>Fill in the Blank</item>
     </string-array>
 </resources>
