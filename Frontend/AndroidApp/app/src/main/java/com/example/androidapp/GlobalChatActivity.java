@@ -74,6 +74,9 @@ public class GlobalChatActivity extends AppCompatActivity implements WebSocketLi
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_globalchat);
 
+        uiDesign.applyRandomBackgroundColor(this);
+
+
         Intent intent = getIntent();
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");

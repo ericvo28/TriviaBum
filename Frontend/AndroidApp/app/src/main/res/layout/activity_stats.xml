@@ -14,7 +14,7 @@
         android:id="@+id/myStats"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="280dp"
+        android:layout_marginStart="290dp"
         android:text="My Stats" />
 
     <TextView
@@ -23,6 +23,7 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/backButton"
         android:textSize="40sp"
+        android:textStyle="bold"
         android:layout_centerHorizontal="true"
         android:text="Statistics" />
 
