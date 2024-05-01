@@ -71,8 +71,8 @@ public class TestQuestionCreator {
                 "    \"longestStreak\": 5,\n" +
                 "    \"correctRatio\": 0.5,\n" +
                 "    \"friendlist\": \"testCaseFriend\",\n" +
-                "    \"admin\": 0,\n" +
-                "    \"questionMaster\": 0\n" +
+                "    \"admin\": false,\n" +
+                "    \"questionMaster\": false\n" +
                 "}");
 
         Intent intent = new Intent();
