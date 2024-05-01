@@ -35,7 +35,7 @@ public class User {
     private Powerup powerup;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "organization_id")
+    @JoinColumn(name = "organization_orgid")
     @JsonIgnore
     private Organization organization;
 
