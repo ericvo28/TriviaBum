@@ -121,6 +121,9 @@ public class GameMenuActivity extends AppCompatActivity {
      */
     private int spinner_position = 0;
 
+    private Spinner questionTypeSpinner;
+
+
     /**
      * Holds true if the user is playing as a guest, false otherwise
      */
@@ -141,6 +144,7 @@ public class GameMenuActivity extends AppCompatActivity {
         uiDesign.applyRandomBackgroundColor(this);
 
         Intent intent = getIntent();
+
         isGuest = intent.getBooleanExtra("isGuest", false);
 
         if (intent.hasExtra("playerObject")) {
@@ -293,6 +297,7 @@ public class GameMenuActivity extends AppCompatActivity {
                 Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("isGuest", isGuest);
+                intent.putExtra("selectedQuestionType", questionTypeSpinner.getSelectedItemPosition());
                 startActivity(intent);
             }
         });
@@ -458,39 +463,24 @@ public class GameMenuActivity extends AppCompatActivity {
             }
         });
 
-        // Initialize genre Spinner
-        Spinner genreSpinner = findViewById(R.id.genreSpinner);
-        ArrayAdapter<CharSequence> genreAdapter = ArrayAdapter.createFromResource(
+        questionTypeSpinner = findViewById(R.id.genreSpinner);
+        ArrayAdapter<CharSequence> questionTypeAdapter = ArrayAdapter.createFromResource(
                 this, R.array.genre_array, android.R.layout.simple_spinner_item
         );
-        genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        genreSpinner.setAdapter(genreAdapter);
+        questionTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        questionTypeSpinner.setAdapter(questionTypeAdapter);
 
-        genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            /**
-             * dropdown for selecting question type.
-             *
-             * @param parentView The AdapterView where the selection happened
-             * @param selectedItemView The view within the AdapterView that was clicked
-             * @param position The position of the view in the adapter
-             * @param id The row id of the item that is selected
-             */
+        questionTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
-                // Handle the selected genre
-                String selectedGenre = parentView.getItemAtPosition(position).toString();
-                // You can use selectedGenre as needed
+                // You might want to store the selected position in a field to use it when starting PlayActivity
+               int selectedQuestionTypePosition = position;  // Ensure this variable is declared in your activity
             }
 
-            /**
-             * does nothing when nothing is selected from the dropdown.
-             * @param parentView The AdapterView that now contains no selected item.
-             */
             @Override
-            public void onNothingSelected(AdapterView<?> parentView) {
-                // Do nothing here if nothing is selected
-            }
+            public void onNothingSelected(AdapterView<?> parentView) {}
         });
+
         updateFriendsList(username);
     }
 
