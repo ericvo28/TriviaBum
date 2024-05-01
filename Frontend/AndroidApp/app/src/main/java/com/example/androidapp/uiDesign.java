@@ -3,6 +3,7 @@ package com.example.androidapp;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.graphics.Color;
+import android.media.MediaPlayer;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AccelerateDecelerateInterpolator;
@@ -138,4 +139,5 @@ public class uiDesign {
         positionAnimator.start();
         colorAnimator.start();
     }
+
 }

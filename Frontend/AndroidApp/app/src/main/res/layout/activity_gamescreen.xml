@@ -11,8 +11,8 @@
         android:layout_height="8dp"
         android:layout_alignParentTop="true"
         android:layout_marginTop="20dp"
-        android:max="100"
-        android:progress="100"
+        android:max="10"
+        android:progress="10"
         android:progressTint="@color/teal_200" />
 
     <TextView
@@ -181,6 +181,7 @@
                 android:background="@drawable/ic_freeze_powerup"/>
 
             <TextView
+                android:id="@+id/freezecount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|right"
@@ -205,6 +206,7 @@
                 android:background="@drawable/ic_double_powerup"/>
 
             <TextView
+                android:id="@+id/doublecount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|right"
@@ -229,6 +231,7 @@
                 android:background="@drawable/ic_troll_powerup"/>
 
             <TextView
+                android:id="@+id/trollcount"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="bottom|right"

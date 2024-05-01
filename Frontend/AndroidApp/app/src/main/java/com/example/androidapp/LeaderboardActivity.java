@@ -1,6 +1,7 @@
 package com.example.androidapp;//Types of widgets
 import android.accounts.Account;
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -22,6 +23,7 @@ import org.json.JSONArray;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 
@@ -46,6 +48,11 @@ public class LeaderboardActivity extends AppCompatActivity{
      * The error text box to display any Volley errors
      */
     private static TextView errorBox;
+
+    /**
+     * The MediaPlayer to produce sound effects
+     */
+    private MediaPlayer mediaPlayer;
 
 
     /**
@@ -95,10 +102,13 @@ public class LeaderboardActivity extends AppCompatActivity{
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(LeaderboardActivity.this, GameMenuActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
             }
+
         });
         allPlayersButton.setOnClickListener(new View.OnClickListener() {
             /**
@@ -156,6 +166,8 @@ public class LeaderboardActivity extends AppCompatActivity{
         });
         //default by getting the top players out of total pool of players
         getTopPlayers();
+        mediaPlayer = MediaPlayer.create(LeaderboardActivity.this, R.raw.crowd_cheer);
+        mediaPlayer.start();
     }
 
     /**
@@ -376,4 +388,15 @@ public class LeaderboardActivity extends AppCompatActivity{
     }
 
 
+    /**
+     * Stops the music from playing
+     */
+    @Override
+    public void onDestroy() {
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+        }
+        super.onDestroy();
+    }
 }

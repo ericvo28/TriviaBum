@@ -1,5 +1,6 @@
 package com.example.androidapp;//Types of widgets
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -98,6 +99,11 @@ public class GameMenuActivity extends AppCompatActivity {
      * The remove button for removing a friend
      */
     private Button removeButton;
+
+    /**
+     * MediaPlayer to play main theme
+     */
+    private MediaPlayer mediaPlayer;
     /**
      * The clans button to show the clans page
      */
@@ -283,6 +289,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, LoginSignupActivity.class);
                 startActivity(intent);
             }
@@ -294,6 +302,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("isGuest", isGuest);
@@ -308,6 +318,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, AccountSettingsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -320,6 +332,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("statsObject", playerObject.toString());
@@ -334,6 +348,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -346,6 +362,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, LeaderboardActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -359,6 +377,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, GlobalChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -372,6 +392,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -384,6 +406,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("loadUsers", true);
@@ -397,6 +421,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, ClansActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -432,6 +458,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
 
                 Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
@@ -448,6 +476,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
 
                 String playerUsername = null;
                 try {
@@ -482,6 +512,9 @@ public class GameMenuActivity extends AppCompatActivity {
         });
 
         updateFriendsList(username);
+        mediaPlayer = MediaPlayer.create(GameMenuActivity.this, R.raw.main_theme);
+        mediaPlayer.setLooping(true);
+        mediaPlayer.start();
     }
 
     /**
@@ -606,5 +639,16 @@ public class GameMenuActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(GameMenuActivity.this, android.R.layout.simple_spinner_item, friendsList);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         friendsDropdown.setAdapter(adapter);
+    }
+    /**
+     * Stops the music from playing
+     */
+    @Override
+    public void onDestroy() {
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+        }
+        super.onDestroy();
     }
 }
