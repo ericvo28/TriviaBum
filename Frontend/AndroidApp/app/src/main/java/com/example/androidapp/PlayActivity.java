@@ -2,6 +2,7 @@ package com.example.androidapp;
 
 import android.content.Context;
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.util.Log;
@@ -20,6 +21,7 @@ import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
@@ -168,6 +170,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * funny powerup ....
      */
     private TextView trollText;
+
+    /**
+     * The media player for during the game
+     */
+    private MediaPlayer mediaPlayer;
 
     private Button troll;
     private boolean istroll = false;
@@ -470,7 +477,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
-
+        mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
+        mediaPlayer.setLooping(true);
+        mediaPlayer.start();
         fetchQuestion();
     }
 
@@ -912,6 +921,45 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         questionsAnswered = 0;
         webSocketScoreManager.disconnectScoreWebSocket();
 
+        mediaPlayer.stop();
+        mediaPlayer.release();
+
+
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
+        int id = playerObject.getInt("playerId");
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                playerObject,
+
+                new Response.Listener<JSONObject>() {
+                    /**
+                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                     * @param response The Volley JSON object response from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+                        playerObject = response;
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * Calls the error function to display the error message for the appropriate change
+                     * @param error The Volley error that caused the PUT request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        Toast.makeText(PlayActivity.this, "Did not update: " + error.toString(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
+
         Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
         startActivity(intent);
@@ -1037,13 +1085,17 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     }
 
     /**
-     * closes the timer bar when the app is destroyed to prevent memory leaks.
+     * closes the timer bar and stops music when the app is destroyed to prevent memory leaks.
      */
     @Override
     protected void onDestroy() {
 
         if (countDownTimer != null) {
             countDownTimer.cancel();
+        }
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
         }
         super.onDestroy();
     }

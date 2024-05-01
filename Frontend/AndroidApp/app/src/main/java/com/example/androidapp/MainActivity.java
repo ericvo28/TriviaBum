@@ -6,6 +6,7 @@ import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.graphics.Color;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -32,6 +33,11 @@ public class MainActivity extends AppCompatActivity {
      * button to start credits page
      */
     private Button creditsButton;
+
+    /**
+     * MediaPLayer for intro music
+     */
+    private MediaPlayer mediaPlayer;
 
     /**
      * Makes page layout
@@ -68,6 +74,8 @@ public class MainActivity extends AppCompatActivity {
          * loads login signup activity
          */
         playButton.setOnClickListener(v -> {
+            mediaPlayer.stop();
+            mediaPlayer.release();
             Intent intent = new Intent(MainActivity.this, LoginSignupActivity.class);
             startActivity(intent);
         });
@@ -76,12 +84,29 @@ public class MainActivity extends AppCompatActivity {
          * loads credits activity
          */
         creditsButton.setOnClickListener(v -> {
+            mediaPlayer.stop();
+            mediaPlayer.release();
             Intent intent = new Intent(MainActivity.this, CreditsActivity.class);
             startActivity(intent);
         });
+
+        mediaPlayer = MediaPlayer.create(MainActivity.this, R.raw.intro);
+        mediaPlayer.start();
     }
 
     private static String colorToHexString(int color) {
         return String.format("#%06X", (0xFFFFFF & color));
+    }
+
+    /**
+     * Stops the music from playing
+     */
+    @Override
+    public void onDestroy() {
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+        }
+        super.onDestroy();
     }
 }
