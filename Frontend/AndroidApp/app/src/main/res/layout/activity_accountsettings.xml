@@ -29,11 +29,18 @@
         android:id="@+id/accountTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textStyle="bold"
         android:layout_below="@id/backButton"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:text="Account Settings"
         android:textSize="30sp" />
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_below="@id/accountTitle"
+        android:background="?android:attr/listDivider" />
+
 
     <TextView
         android:id="@+id/usernameChangeText"

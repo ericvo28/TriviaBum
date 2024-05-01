@@ -6,7 +6,7 @@
     <Button
         android:id="@+id/backButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
         android:layout_marginStart="5dp"
@@ -25,7 +25,7 @@
         android:id="@+id/accountButton"
         android:layout_toRightOf="@id/backButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_marginStart="6dp"
         android:layout_marginTop="16dp"
         android:text="Account" />
@@ -33,7 +33,7 @@
         android:id="@+id/myProfileButton"
         android:layout_toRightOf="@id/accountButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_marginStart="6dp"
         android:layout_marginTop="16dp"
         android:text="Profile" />
@@ -41,7 +41,7 @@
     <Button
         android:id="@+id/statsButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="48dp"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
         android:layout_marginStart="312dp"
@@ -55,9 +55,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="15dp"
         android:text="Game Menu"
-        android:textSize="24sp" />
+        android:textSize="30sp" />
 
     <View
         android:id="@+id/divider2"
