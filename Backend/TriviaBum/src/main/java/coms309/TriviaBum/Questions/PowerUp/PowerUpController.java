@@ -41,19 +41,11 @@ public class PowerUpController {
         }
     }
 
-
     @Operation(summary = "Method to give a user a new powerup")
     @PostMapping(path = "powerup/new/{user}")
-    String PostPowerupByPath(@PathVariable String user){
+    String GivePowerupByPath(@PathVariable String user){
 
         User user1 = userRepository.findByPlayerUsername(user);
-        if (user1.getPowerup() == null){
-            user1.setPowerup(new Powerup());
-            userRepository.save(user1);
-            return "new powerup table generated";
-        //working on fixing case for adding a new powerup and creating a new table
-        }
-        else {
             Random ran = new Random();
             int i = ran.nextInt(3) + 1;
             if (i == 1) {
@@ -67,7 +59,7 @@ public class PowerUpController {
             }
             userRepository.save(user1);
             return "existing powerup table altered";
-        }
+
 
     }
 

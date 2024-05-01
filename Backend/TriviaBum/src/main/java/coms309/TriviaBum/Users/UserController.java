@@ -2,6 +2,8 @@ package coms309.TriviaBum.Users;
 
 import coms309.TriviaBum.Organization.Organization;
 import coms309.TriviaBum.Organization.OrganizationRepository;
+import coms309.TriviaBum.Questions.PowerUp.PowerUpRepository;
+import coms309.TriviaBum.Questions.PowerUp.Powerup;
 import coms309.TriviaBum.Users.User;
 import coms309.TriviaBum.Users.UserRepository;
 import io.swagger.v3.oas.annotations.Operation;
@@ -17,6 +19,8 @@ import java.util.Optional;
 @RestController
 public class UserController {
 
+    @Autowired
+    PowerUpRepository powerUpRepository;
     @Autowired
     UserRepository userRepository;
     @Autowired
@@ -41,6 +45,9 @@ public class UserController {
         if(userRepository.existsByPlayerUsername(username)) {
             throw new UsernameAlreadyExistsException("Username already exists: " + username);
         }
+        //create a new powerup object and save it to powerup table
+        Powerup power = new Powerup();
+        powerUpRepository.save(power);
 
         User newUser = new User(username, password);
 
@@ -59,6 +66,11 @@ public class UserController {
         Profile newProfile = new Profile();
         newUser.setOrganization(newOrganization);
         newUser.setProfile(newProfile);
+
+        //set the user to have the powerup generated earlier
+        newUser.setPowerup(power);
+
+
         newProfile.setUser(newUser);
         newUser = userRepository.save(newUser);
         profileRepository.save(newProfile);
@@ -100,7 +112,9 @@ public class UserController {
             double totalCorrect = request.getTotalCorrect();
             double totalQuestions = request.getTotalQuestions();
 
-            request.setCorrectRatio(totalCorrect / totalQuestions);
+            request.setCorrectRatio(Math.round(totalCorrect / totalQuestions) * 100.0 / 100.0);
+
+
         }
         Optional<User> optionalUser = userRepository.findById(id);
         User user = optionalUser.get();

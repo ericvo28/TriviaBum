@@ -202,9 +202,9 @@ public class TestQuestionCreator {
         Espresso.onView(withId(R.id.editTextQuestion))
                 .perform(ViewActions.typeText("Is the Earth flat?"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextCorrect))
-                .perform(ViewActions.typeText("No"), ViewActions.closeSoftKeyboard());
+                .perform(ViewActions.typeText("false"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextIncorrect1))
-                .perform(ViewActions.typeText("Yes"), ViewActions.closeSoftKeyboard());
+                .perform(ViewActions.typeText("true"), ViewActions.closeSoftKeyboard());
 
         // Click the save button
         Espresso.onView(withId(R.id.buttonSave)).perform(click());
@@ -218,7 +218,7 @@ public class TestQuestionCreator {
         Espresso.onView(withId(R.id.editquestionid))
                 .perform(ViewActions.typeText("123"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextCorrect))
-                .perform(ViewActions.typeText("Yes"), ViewActions.closeSoftKeyboard());
+                .perform(ViewActions.typeText("true"), ViewActions.closeSoftKeyboard());
 
         // Click the edit button
         Espresso.onView(withId(R.id.editButton)).perform(click());

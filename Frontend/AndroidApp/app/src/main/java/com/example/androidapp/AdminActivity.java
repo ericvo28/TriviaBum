@@ -263,7 +263,7 @@ public class AdminActivity extends AppCompatActivity {
                         responseText.setText("Could not leave organization");
                     }
                     //default organization
-                    String newOrg = "6";
+                    String newOrg = "2002";
                     changeOrg(player, newOrg);
 
                 }
@@ -514,7 +514,7 @@ public class AdminActivity extends AppCompatActivity {
                                 @Override
                                 public void onErrorResponse(VolleyError error) {
                                     // Handle errors
-                                    responseText.setText("Error: " + error.toString());
+                                    responseText.setText("Error deleting clan");
                                 }
                             }
                             );
@@ -556,7 +556,7 @@ public class AdminActivity extends AppCompatActivity {
                                 @Override
                                 public void onErrorResponse(VolleyError error) {
                                     // Handle errors
-                                    responseText.setText("Error: " + error.toString());
+                                    responseText.setText("Error adding clan");
                                 }
                             }
                     );
@@ -617,7 +617,7 @@ public class AdminActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        responseText.setText("Could not edit user" + error.toString());
+                        responseText.setText("Could not edit user");
                     }
                 }
         );
@@ -664,7 +664,7 @@ public class AdminActivity extends AppCompatActivity {
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        responseText.setText("Could not edit user's organization " + error.toString());
+                        responseText.setText("Could not edit user's organization");
 
                     }
                 }

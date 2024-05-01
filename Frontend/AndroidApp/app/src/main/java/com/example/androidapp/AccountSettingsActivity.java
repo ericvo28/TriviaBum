@@ -302,7 +302,7 @@ public class AccountSettingsActivity extends AppCompatActivity{
                 };
                 try {
 
-                    setOrg(requestQueue, playerObject, "6");
+                    setOrg(requestQueue, playerObject, "2002");
                 } catch (JSONException e) {
                     throw new RuntimeException(e);
                 }

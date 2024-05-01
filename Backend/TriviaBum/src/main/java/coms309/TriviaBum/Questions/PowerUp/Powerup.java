@@ -12,7 +12,7 @@ public class Powerup {
     private User user;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int powerup_id;
 
     private int timeFreezeCount;
@@ -24,16 +24,6 @@ public class Powerup {
         this.timeFreezeCount = 0;
         this.doublePointsCount = 0;
         this.trollCount = 0;
-
-        Random ran = new Random();
-        int i = ran.nextInt(3)+1;
-        if (i == 1){
-            this.timeFreezeCount = 1;
-        } else if(i == 2){
-            this.doublePointsCount = 1;
-        }else{
-            this.trollCount = 1;
-        }
     }
 
     public int getTimeFreezeCount() {

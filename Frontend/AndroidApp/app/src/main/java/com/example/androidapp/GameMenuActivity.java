@@ -1,5 +1,6 @@
 package com.example.androidapp;//Types of widgets
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -98,6 +99,11 @@ public class GameMenuActivity extends AppCompatActivity {
      * The remove button for removing a friend
      */
     private Button removeButton;
+
+    /**
+     * MediaPlayer to play main theme
+     */
+    private MediaPlayer mediaPlayer;
     /**
      * The clans button to show the clans page
      */
@@ -121,6 +127,9 @@ public class GameMenuActivity extends AppCompatActivity {
      */
     private int spinner_position = 0;
 
+    private Spinner questionTypeSpinner;
+
+
     /**
      * Holds true if the user is playing as a guest, false otherwise
      */
@@ -141,6 +150,7 @@ public class GameMenuActivity extends AppCompatActivity {
         uiDesign.applyRandomBackgroundColor(this);
 
         Intent intent = getIntent();
+
         isGuest = intent.getBooleanExtra("isGuest", false);
 
         if (intent.hasExtra("playerObject")) {
@@ -279,6 +289,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, LoginSignupActivity.class);
                 startActivity(intent);
             }
@@ -290,9 +302,12 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("isGuest", isGuest);
+                intent.putExtra("selectedQuestionType", questionTypeSpinner.getSelectedItemPosition());
                 startActivity(intent);
             }
         });
@@ -303,6 +318,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, AccountSettingsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -315,6 +332,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("statsObject", playerObject.toString());
@@ -329,6 +348,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -341,6 +362,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, LeaderboardActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -354,6 +377,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, GlobalChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -367,6 +392,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -379,6 +406,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("loadUsers", true);
@@ -392,6 +421,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, ClansActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -427,6 +458,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
 
                 Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
@@ -443,6 +476,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
+                mediaPlayer.stop();
+                mediaPlayer.release();
 
                 String playerUsername = null;
                 try {
@@ -458,40 +493,28 @@ public class GameMenuActivity extends AppCompatActivity {
             }
         });
 
-        // Initialize genre Spinner
-        Spinner genreSpinner = findViewById(R.id.genreSpinner);
-        ArrayAdapter<CharSequence> genreAdapter = ArrayAdapter.createFromResource(
+        questionTypeSpinner = findViewById(R.id.genreSpinner);
+        ArrayAdapter<CharSequence> questionTypeAdapter = ArrayAdapter.createFromResource(
                 this, R.array.genre_array, android.R.layout.simple_spinner_item
         );
-        genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        genreSpinner.setAdapter(genreAdapter);
+        questionTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        questionTypeSpinner.setAdapter(questionTypeAdapter);
 
-        genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            /**
-             * dropdown for selecting question type.
-             *
-             * @param parentView The AdapterView where the selection happened
-             * @param selectedItemView The view within the AdapterView that was clicked
-             * @param position The position of the view in the adapter
-             * @param id The row id of the item that is selected
-             */
+        questionTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parentView, View selectedItemView, int position, long id) {
-                // Handle the selected genre
-                String selectedGenre = parentView.getItemAtPosition(position).toString();
-                // You can use selectedGenre as needed
+                // You might want to store the selected position in a field to use it when starting PlayActivity
+               int selectedQuestionTypePosition = position;  // Ensure this variable is declared in your activity
             }
 
-            /**
-             * does nothing when nothing is selected from the dropdown.
-             * @param parentView The AdapterView that now contains no selected item.
-             */
             @Override
-            public void onNothingSelected(AdapterView<?> parentView) {
-                // Do nothing here if nothing is selected
-            }
+            public void onNothingSelected(AdapterView<?> parentView) {}
         });
+
         updateFriendsList(username);
+        mediaPlayer = MediaPlayer.create(GameMenuActivity.this, R.raw.main_theme);
+        mediaPlayer.setLooping(true);
+        mediaPlayer.start();
     }
 
     /**
@@ -616,5 +639,16 @@ public class GameMenuActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(GameMenuActivity.this, android.R.layout.simple_spinner_item, friendsList);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         friendsDropdown.setAdapter(adapter);
+    }
+    /**
+     * Stops the music from playing
+     */
+    @Override
+    public void onDestroy() {
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+        }
+        super.onDestroy();
     }
 }

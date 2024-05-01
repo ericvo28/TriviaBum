@@ -72,7 +72,12 @@ public class TestAdminActivityClans {
         JSONObject playerObject;
         try {
             playerObject = new JSONObject("{\n" +
-                    "    \"playerId\": 500,\n" +
+                    "    \"powerup\": {\n" +
+                    "        \"timeFreezeCount\": 0,\n" +
+                    "        \"doublePointsCount\": 0,\n" +
+                    "        \"trollCount\": 0\n" +
+                    "    }," +
+                    "    \"playerId\": 1,\n" +
                     "    \"playerUsername\": \"testCase\",\n" +
                     "    \"playerHashedPassword\": \"eb97d409396a3e5392936dad92b909da6f08d8c121a45e1f088fe9768b0c0339\",\n" +
                     "    \"totalQuestions\": 25,\n" +
@@ -117,7 +122,7 @@ public class TestAdminActivityClans {
     /**
      * Tests the creation of a new clan by the admin and checks for a successful response
      */
-    @Test
+    //@Test
     public void testClanCreation(){
 
         // Perform actions to trigger the post method

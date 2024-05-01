@@ -1,6 +1,8 @@
 package com.example.androidapp;
 
+import android.content.Context;
 import android.content.Intent;
+import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.util.Log;
@@ -12,7 +14,6 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
@@ -20,6 +21,8 @@ import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.VolleyError;
 import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
 import com.android.volley.toolbox.Volley;
 
 import org.json.JSONArray;
@@ -30,6 +33,8 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Collections;
 import java.util.List;
+
+import android.os.Handler;
 
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -121,23 +126,58 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     public boolean isFillBlankQuestion;
     public boolean isSelectQuestion;
 
+    /** select question items */
     private CompoundButton checkboxOption1;
     private CompoundButton checkboxOption2;
     private CompoundButton checkboxOption3;
     private CompoundButton checkboxOption4;
     private Button submitButton;
-
-    public String serverUrl;
-
     public boolean isChecked1;
     public boolean isChecked2;
     public boolean isChecked3;
     public boolean isChecked4;
-
     public String check1, check2, check3, check4;
 
+
+    /** score websocket */
+    public String serverUrl;
     private int currentScore;
     private EditText scoreBox;
+
+
+    /** powerup related items */
+    private int questionsAnswered;
+    private int freezeAmount;
+    private int doublePointsAmount;
+    private int trollAmount;
+
+    /**
+     * adds 10 secs to timer
+     */
+    private TextView freezeText;
+
+    private Button freeze;
+
+    /**
+     * doubles points scored for question
+     */
+    private TextView doublePointsText;
+
+    private Button doublePoints;
+    private boolean isDouble = false;
+
+    /**
+     * funny powerup ....
+     */
+    private TextView trollText;
+
+    /**
+     * The media player for during the game
+     */
+    private MediaPlayer mediaPlayer;
+
+    private Button troll;
+    private boolean istroll = false;
 
     /**
      * Holds true if the user is a guest, false otherwise
@@ -154,22 +194,33 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
+
         currentScore = 0;
 
         //get the player object
         Intent intent = getIntent();
+
         isGuest = intent.getBooleanExtra("isGuest", false);
+
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
 
-            // Convert the String back to JSONObject
-            assert jsonString != null;
             try {
+                assert jsonString != null;
                 playerObject = new JSONObject(jsonString);
+
             } catch (JSONException e) {
-                throw new RuntimeException(e);
+                e.printStackTrace();
             }
         }
+
+        freezeText = findViewById(R.id.freezecount);
+        doublePointsText = findViewById(R.id.doublecount);
+        trollText = findViewById(R.id.trollcount);
+
+        freeze = findViewById(R.id.freeze);
+        doublePoints = findViewById(R.id.doublePoints);
+        troll = findViewById(R.id.troll);
 
         webSocketScoreManager = WebSocketScore.getInstance();
         webSocketScoreManager.setWebSocketScoreListener(this);
@@ -364,6 +415,71 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
+
+        /** powerup buttons */
+
+        freeze.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                if (fcount > 0) {
+                    try {
+                        usefreezePowerup(PlayActivity.this, playerObject.getString("playerUsername"));
+                        pauseTimer();
+
+                        updatePowerUpsUI();
+
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                } else {
+                    Toast.makeText(PlayActivity.this, "No freeze powerups left!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        doublePoints.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                if (dcount > 0) {
+                    try {
+                        usetwoTimesPowerup(PlayActivity.this, playerObject.getString("playerUsername"));
+                        isDouble = true;
+
+                        updatePowerUpsUI();
+
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                } else {
+                    Toast.makeText(PlayActivity.this, "No double point powerups left!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+
+        troll.setOnClickListener(new View.OnClickListener(){
+            @Override
+            public void onClick(View v) {
+                if (tcount > 0) {
+                    try {
+                        usetrollPowerup(PlayActivity.this, playerObject.getString("playerUsername"));
+                        istroll = true;
+
+                        updatePowerUpsUI();
+
+                    } catch (JSONException e) {
+                        throw new RuntimeException(e);
+                    }
+
+                } else {
+                    Toast.makeText(PlayActivity.this, "No trolls left!", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+        mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
+        mediaPlayer.setLooping(true);
+        mediaPlayer.start();
         fetchQuestion();
     }
 
@@ -372,36 +488,49 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     public void fetchQuestion() {
         fillBlank.setText("");
-        Random random = new Random();
-        int questionType = random.nextInt(4);
+        updatePowerUpsUI();
 
-        if (questionType == 0) {
-            isMultipleChoiceQuestion = true;
-            isTrueFalseQuestion = false;
-            isFillBlankQuestion = false;
-            isSelectQuestion = false;
-            fetchMultipleChoiceQuestion();
+        // Get the selected question type from the intent
+        int questionType = getIntent().getIntExtra("selectedQuestionType", 0); // Default to 0 which is Random
 
-        } else if(questionType == 1){
-            isMultipleChoiceQuestion = false;
-            isTrueFalseQuestion = false;
-            isFillBlankQuestion =false;
-            isSelectQuestion = true;
-            fetchSelectQuestion();
+        // Handle random separately
+        if (questionType == 0) { // Assuming Random is at index 0
+            Random random = new Random();
+            questionType = random.nextInt(3) + 1;
+        }
 
-        } else if(questionType == 2) {
-            isMultipleChoiceQuestion = false;
-            isTrueFalseQuestion = true;
-            isSelectQuestion = false;
-            isFillBlankQuestion = false;
-            fetchTrueFalseQuestion();
-
-        } else if (questionType == 3){
-            isMultipleChoiceQuestion = false;
-            isTrueFalseQuestion = false;
-            isSelectQuestion = false;
-            isFillBlankQuestion = true;
-            fetchfillBlankQuestion();
+        // Adjusted to account for 'Random' being index 0
+        switch (questionType) {
+            case 1:
+                isMultipleChoiceQuestion = true;
+                isTrueFalseQuestion = false;
+                isFillBlankQuestion = false;
+                isSelectQuestion = false;
+                fetchMultipleChoiceQuestion();
+                break;
+            case 2:
+                isMultipleChoiceQuestion = false;
+                isTrueFalseQuestion = false;
+                isFillBlankQuestion =false;
+                isSelectQuestion = true;
+                fetchSelectQuestion();
+                break;
+            case 3:
+                isMultipleChoiceQuestion = false;
+                isTrueFalseQuestion = true;
+                isSelectQuestion = false;
+                isFillBlankQuestion = false;
+                fetchTrueFalseQuestion();
+                break;
+            case 4:
+                isMultipleChoiceQuestion = false;
+                isTrueFalseQuestion = false;
+                isSelectQuestion = false;
+                isFillBlankQuestion = true;
+                fetchfillBlankQuestion();
+                break;
+            default:
+                throw new IllegalStateException("Unexpected value: " + questionType);
         }
     }
 
@@ -514,7 +643,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * @param questions - Array object of questions fetched from the database.
      */
     public void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice, boolean isFillBlankQuestion, boolean isSelectQuestion, boolean isPutInOrderQuestion, boolean isTrueFalseQuestion) {
+        updatePowerUpsUI();
+
         runOnUiThread(() -> {
+
             if (questions.length() > 0) {
                 // Set the question index to a random value within the questions array length
                 questionIndex = new Random().nextInt(questions.length());
@@ -530,10 +662,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 } else if(isSelectQuestion){
                     updateUIWithSelectQuestion(questionObject);
                 }
-                resetTimer();
+
             } else {
                 Toast.makeText(PlayActivity.this, "No questions available", Toast.LENGTH_SHORT).show();
             }
+            resetTimer();
         });
     }
 
@@ -654,7 +787,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         }
     }
 
-
     /**
      * updates ui with select checkbox questions.
      * @param question
@@ -711,7 +843,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     public String getCorrectAnswer(JSONObject question) throws JSONException {
         // Implement logic to extract the correct answer based on the question structure
         // Modify this based on your actual JSON structure
-        Toast.makeText(PlayActivity.this, "Correct Answer: " + question.getString("answer1"), Toast.LENGTH_SHORT).show();
         return question.getString("answer1");
     }
 
@@ -722,6 +853,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * @throws JSONException
      */
     public void handleAnswer(String selectedAnswer) throws JSONException {
+
+        updatePowerUpsUI();
+
         // Convert both selectedAnswer and correctAnswer to lowercase for case-insensitive comparison
         String lowercaseSelectedAnswer = selectedAnswer.toLowerCase();
         String lowercaseCorrectAnswer = correctAnswer.toLowerCase();
@@ -730,7 +864,18 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         int newTotalQuestions = (int) playerObject.get("totalQuestions");
         newTotalQuestions += 1;
 
-        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer)) {
+        //testing for powerUps
+        if(questionsAnswered < 5) {
+            questionsAnswered += 1;
+
+        }else if (questionsAnswered == 5){
+
+            givePowerup(this, playerObject.getString("playerUsername"));
+
+            questionsAnswered = 0;
+        }
+
+        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && !isGuest) {
             // Correct answer, proceed to the next question with incrementation
             int newTotalCorrect = (int) playerObject.get("totalCorrect") + 1;
             playerObject.put("totalCorrect", newTotalCorrect);
@@ -746,9 +891,15 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             playerObject.put("totalQuestions", newTotalQuestions);
 
             timeTook();
+
+            if(paused){
+                resetTimer();
+                paused = false;
+            }
+
             fetchQuestion();
-        } else {
-            // Wrong answer, end the game
+
+        }  else{
             playerObject.put("currentStreak", 0);
             playerObject.put("totalQuestions", newTotalQuestions);
             try {
@@ -767,12 +918,47 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     public void endActivity() throws JSONException {
 
         currentScore = 0;
+        questionsAnswered = 0;
         webSocketScoreManager.disconnectScoreWebSocket();
-       
-        if(isGuest) {
-            //update the player object
-            AccountSettingsActivity.editUser(requestQueue, playerObject, null);
-        }
+
+        mediaPlayer.stop();
+        mediaPlayer.release();
+
+
+        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
+        int id = playerObject.getInt("playerId");
+        url += id;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                Request.Method.PUT,
+                url,
+                playerObject,
+
+                new Response.Listener<JSONObject>() {
+                    /**
+                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                     * @param response The Volley JSON object response from the PUT request
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Handle the JSON response
+                        playerObject = response;
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * Calls the error function to display the error message for the appropriate change
+                     * @param error The Volley error that caused the PUT request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+                        Toast.makeText(PlayActivity.this, "Did not update: " + error.toString(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+        );
+        // Add the request to the provided Volley queue
+        requestQueue.add(jsonObjectRequest);
 
         Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
         intent.putExtra("playerObject", playerObject.toString());
@@ -784,6 +970,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     public void startTimer() {
 
+        //changed interval from 1000 to 60000
         countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {
             /**
              * updates the timer based on ticks, and measures with remaining time.
@@ -837,7 +1024,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         Log.d("WebSocket", "Closed");
     }
 
-
     /**
      * for error handling with the score websocket
      * @param ex - example error
@@ -853,6 +1039,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     @Override
     public void onWebSocketScore(int score) {
+
+        if(isDouble){
+            currentScore += (score * 2);
+            isDouble = false;
+        }
 
         currentScore += score;
 
@@ -876,8 +1067,25 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         startTimer();
     }
 
+    private long timeLeftInMillis;
+
+    private boolean paused = false;
+
+    public void pauseTimer() {
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+            countDownTimer = null;
+            paused = true;
+        }
+    }
+
+    public void updateTimerUI(long millisUntilFinished) {
+        int progress = (int) (millisUntilFinished / 1000);
+        timerProgressBar.setProgress(progress);
+    }
+
     /**
-     * closes the timer bar when the app is destroyed to prevent memory leaks.
+     * closes the timer bar and stops music when the app is destroyed to prevent memory leaks.
      */
     @Override
     protected void onDestroy() {
@@ -885,6 +1093,335 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         if (countDownTimer != null) {
             countDownTimer.cancel();
         }
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+        }
         super.onDestroy();
+    }
+
+    /** POWERUPS RELATED SECTION */
+
+    public String url1 = "http://coms-309-041.class.las.iastate.edu:8080/powerup/";
+
+    public String url = "http://coms-309-041.class.las.iastate.edu:8080/powerups/";
+
+    /**
+     * String value of double points powerups
+     */
+    public String timesTwoCount;
+
+    /**
+     * String value of freeze powerups
+     */
+    public String freezeCount;
+
+    /**
+     * String value of troll powerups
+     */
+    public String trollCount;
+
+    /**
+     * integer count of freeze powerups
+     */
+    public int fcount;
+
+    /**
+     * integer count of double points powerups
+     */
+    public int dcount;
+
+    /**
+     * integer count of troll powerups
+     */
+    public int tcount;
+
+    /**
+     * updates powerup views
+     */
+    public void updatePowerUpsUI(){
+        runOnUiThread(() -> {
+
+            try {
+                getUserPowerups(PlayActivity.this, playerObject.getString("playerUsername"));
+
+                doublePointsText.setText(timesTwoCount);
+                freezeText.setText(freezeCount);
+                trollText.setText(trollCount);
+
+            } catch (JSONException e) {
+                throw new RuntimeException(e);
+            }
+        });
+    }
+
+    /**
+     * sends server the amount of each powerup the user already has
+     *
+     * @param username
+     * @return
+     */
+    public void getUserPowerups(Context context, String username){
+
+        String listen = url + username;
+
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.GET, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        try {
+                            String[] splitResponse = response.split("%3A");
+                            if (splitResponse.length >= 3) {
+                                timesTwoCount = String.valueOf(Integer.parseInt(splitResponse[0]));
+                                freezeCount = String.valueOf(Integer.parseInt(splitResponse[1]));
+                                trollCount = String.valueOf(Integer.parseInt(splitResponse[2]));
+
+                                dcount = Integer.parseInt(timesTwoCount);
+                                fcount = Integer.parseInt(freezeCount);
+                                tcount = Integer.parseInt(trollCount);
+                            }
+                        } catch (NumberFormatException e) {
+                            e.printStackTrace();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {
+        };
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+    /**
+     * for user that has never gotten powerups, gives a random one to create a table
+     * otherwise gives a powerup
+     * @param username - user playing game
+     */
+    public void givePowerup(Context context, String username){
+        String listen = url1 + "new" + "/" + username;
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.POST, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response){
+                        Toast.makeText(PlayActivity.this, "Powerup Received", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {};
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+    /**
+     * manually sets the amount of powerups a user has.
+     * @param username
+     */
+    public void editPowerups(Context context, String username, int freezeCount, int timesTwoCount, int trollCount){
+
+        String listen = url + username + "/" + freezeCount + "/" + timesTwoCount + "/" + trollCount;
+
+        String requestBody = timesTwoCount + "%3A" +  freezeCount + "%3A" +  trollCount;
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.PUT, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {}
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {};
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+    /**
+     * when a user plays this powerup it removes 1 from its count
+     * @param username
+     */
+    public void deleteUserPowerups(Context context, String username){
+
+        String listen = url + username;
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.DELETE, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {}
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {
+        };
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+    }
+
+    /**
+     * when a user plays this powerup it removes 1 from its count
+     * @param username
+     */
+    public void usefreezePowerup(Context context, String username){
+
+        String listen = url + "freeze" + "/" + username;
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.DELETE, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(PlayActivity.this, "FREEZE", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {
+        };
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+
+    }
+
+    /**
+     * when a user plays this powerup it removes 1 from its count
+     * @param username
+     */
+    public void usetwoTimesPowerup(Context context, String username){
+
+        String listen = url + "double" + "/" + username;
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.DELETE, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(PlayActivity.this, "HERE COMES DA MONEY", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {
+        };
+
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
+
+    }
+
+    /**
+     * when a user plays this powerup it removes 1 from its count
+     * @param username
+     */
+    public void usetrollPowerup(Context context, String username){
+
+        String listen = url + "troll" + "/" + username;
+
+        // Make a POST request using Volley to send the question data to the server
+        RequestQueue queue = Volley.newRequestQueue(context);
+        StringRequest stringRequest = new StringRequest(
+                Request.Method.DELETE, listen,
+                new Response.Listener<String>() {
+                    /**
+                     * sends a message saying the question saved correctly over volley.
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(PlayActivity.this, "LOL U BAD", Toast.LENGTH_SHORT).show();
+                    }
+                },
+                new Response.ErrorListener() {
+                    /**
+                     * sends an error message if the question doesn't save or send over volley.
+                     * @param error - error message text
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {}
+                }
+        ) {
+        };
+        // Add the request to the RequestQueue
+        queue.add(stringRequest);
     }
 }

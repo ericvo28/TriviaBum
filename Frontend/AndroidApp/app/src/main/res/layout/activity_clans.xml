@@ -21,6 +21,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Clan Name"
+        android:textStyle="bold"
         android:textSize="35sp"
         android:layout_gravity="center" />
 
@@ -40,22 +41,23 @@
     <Button
         android:id="@+id/friendButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="45dp"
+        android:layout_marginStart="5dp"
         android:text="Add Friend" />
 
     <Button
         android:id="@+id/friendStatsButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="45dp"
         android:layout_marginStart="135dp"
-        android:layout_marginTop="-50dp"
+        android:layout_marginTop="-46dp"
         android:text="View Stats" />
     <Button
         android:id="@+id/profileButton"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="45dp"
         android:layout_marginStart="265dp"
-        android:layout_marginTop="-50dp"
+        android:layout_marginTop="-46dp"
         android:text="View Profile" />
 
 

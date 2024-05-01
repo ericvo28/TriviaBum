@@ -71,6 +71,11 @@ public class ProfileActivity extends AppCompatActivity{
      */
     private ImageView imageView;
 
+    /**
+     * Stores the username of the profile
+     */
+    private String profileUsername;
+
 
     /**
      * The overidden function to create the android screen
@@ -101,7 +106,7 @@ public class ProfileActivity extends AppCompatActivity{
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
-            String profileUsername = intent.getStringExtra("profileUsername");
+            profileUsername = intent.getStringExtra("profileUsername");
             backRouter = intent.getIntExtra("routeTo", 0);
 
             // Convert the String back to JSONObject
@@ -152,8 +157,7 @@ public class ProfileActivity extends AppCompatActivity{
 
                 //Get the profile object
                 JsonObjectRequest profileRequest = new JsonObjectRequest(
-                        //TODO Get the real name
-                        "http://coms-309-041.class.las.iastate.edu/profile/" + profileUsername,
+                        "http://coms-309-041.class.las.iastate.edu:8080/profile/" + profileUsername,
                         new Response.Listener<JSONObject>() {
                             /**
                              * Sets the instance variable of the profile Object on a valid Volley response
@@ -162,7 +166,20 @@ public class ProfileActivity extends AppCompatActivity{
                              */
                             @Override
                             public void onResponse(JSONObject response) {
-                                profileObject = response;
+                                try {
+                                    profileObject = new JSONObject(response.toString());
+                                    String picture_url = response.getString("profileImageUrl");
+                                    setProfileImage(picture_url);
+
+                                    String bio = response.getString("userBio");
+                                    ((TextView) findViewById(R.id.bioText)).setText(bio);
+
+                                    String name = response.getString("fullName");
+                                    ((TextView) findViewById(R.id.main_msg_txt)).setText(name);
+                                }
+                                catch(JSONException e){
+                                    errorBox.setText("Unable to retrieve user's profile");
+                                }
                             }
                         },
                         /**
@@ -175,8 +192,7 @@ public class ProfileActivity extends AppCompatActivity{
                             }
                         }
                 );
-                //TODO Add the request to the RequestQueue
-                //requestQueue.add(profileRequest);
+                requestQueue.add(profileRequest);
 
                 //Get the clan name
                 StringRequest clanRequest = new StringRequest(
@@ -207,25 +223,6 @@ public class ProfileActivity extends AppCompatActivity{
 
                 // Add the request to the provided Volley queue
                 requestQueue.add(clanRequest);
-
-                profileObject = new JSONObject("{\n" +
-                        "   \"picture_url\": \"https://www.cs.iastate.edu/files/styles/people_thumb/public/people/profilepictures/1517665937421.jpg?itok=15jJS_fr\",\n" +
-                        "   \"bio\": \"I am a professor at ISU and the coolest little computer algorithm man you'll ever meet\",\n" +
-                        "   \"name\": \"Abraham Aldaco\"\n" +
-                        "}");
-
-
-                //TODO Add the actual names of the attributes
-
-                picture_url = profileObject.getString("picture_url");
-                setProfileImage(picture_url);
-
-                bio = profileObject.getString("bio");
-                ((TextView)findViewById(R.id.bioText)).setText(bio);
-
-                name = profileObject.getString("name");
-                ((TextView)findViewById(R.id.main_msg_txt)).setText(name);
-
 
             } catch (JSONException e) {
                 errorBox.setText("Unable to retrieve profile");
@@ -261,7 +258,6 @@ public class ProfileActivity extends AppCompatActivity{
             public void onClick(View v) {
                 Intent intent = new Intent(ProfileActivity.this, EditProfileActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
-                intent.putExtra("profileObject", profileObject.toString());
                 startActivity(intent);
             }
         });

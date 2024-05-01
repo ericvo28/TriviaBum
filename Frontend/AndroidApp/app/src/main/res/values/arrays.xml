@@ -7,10 +7,10 @@
     </string-array>
 
     <string-array name="genre_array">
-        <item>Choose Option</item>
-        <item>True or False</item>
-        <item>Fill in the Blank</item>
+        <item>Random</item>
         <item>Multiple Choice</item>
         <item>Check Box</item>
+        <item>True or False</item>
+        <item>Fill in the Blank</item>
     </string-array>
 </resources>

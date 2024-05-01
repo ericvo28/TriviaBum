@@ -2,22 +2,26 @@
 <project version="4">
   <component name="deploymentTargetDropDown">
     <value>
-      <entry key="LeaderboardActivity">
-        <State />
-      </entry>
       <entry key="MainActivity">
-        <State />
-      </entry>
-      <entry key="TestHelpChatActivity">
-        <State />
-      </entry>
-      <entry key="TestStatsActivity">
-        <State />
+        <State>
+          <targetSelectedWithDropDown>
+            <Target>
+              <type value="QUICK_BOOT_TARGET" />
+              <deviceKey>
+                <Key>
+                  <type value="VIRTUAL_DEVICE_PATH" />
+                  <value value="C:\Users\ethan\.android\avd\Bigger_bitch_boy.avd" />
+                </Key>
+              </deviceKey>
+            </Target>
+          </targetSelectedWithDropDown>
+          <timeTargetWasSelectedWithDropDown value="2024-05-01T18:26:12.401092600Z" />
+        </State>
       </entry>
       <entry key="app">
         <State />
       </entry>
-      <entry key="testLeaderboardDisplay()">
+      <entry key="testSuccessfulUpdatePassword()">
         <State />
       </entry>
     </value>
