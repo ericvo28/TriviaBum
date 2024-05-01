@@ -62,7 +62,7 @@ public class MainActivity extends AppCompatActivity {
         String hexColor = colorToHexString(backgroundColor);
 
         // Show the color in a toast message
-        Toast.makeText(MainActivity.this, "Background color: " + hexColor, Toast.LENGTH_SHORT).show();
+        //Toast.makeText(MainActivity.this, "Background color: " + hexColor, Toast.LENGTH_SHORT).show();
 
         /**
          * loads login signup activity
