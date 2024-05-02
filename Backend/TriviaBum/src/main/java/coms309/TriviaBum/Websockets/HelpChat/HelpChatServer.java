@@ -51,6 +51,22 @@ public class HelpChatServer {
 
         helpQueue.offer(username); // Add user to the help queue
 
+        int queuePos = -1; // Initialize index to -1 (not found)
+        for (String user : helpQueue) {
+            queuePos += 1;
+            if (user.equals(username)) {
+
+                break; // Break the loop once the user's session is found
+            }
+        }
+        if(queuePos == 1) {
+            sendMessageToPArticularUser(username, "There is " + queuePos + " user ahead of you. Please wait until the next admin is available"); // Notify the user
+
+        }
+        else {
+            sendMessageToPArticularUser(username, "There are " + queuePos + " users ahead of you. Please wait until the next admin is available"); // Notify the user
+        }
+
 
     }
 
@@ -66,6 +82,7 @@ public class HelpChatServer {
             // Handle admin messages, e.g., broadcast to users or perform admin-specific actions
 
                 AdminEndpoint.sendMessage(adminUsernameSessionMap.get(username),username + ": " + message);
+                sendMessageToPArticularUser(username, "Me: " + message);
 
         }
         else if (username != null) {

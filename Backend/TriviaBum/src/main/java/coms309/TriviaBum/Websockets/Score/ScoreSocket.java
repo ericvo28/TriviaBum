@@ -80,11 +80,13 @@ public class ScoreSocket {
         logger.info("[onMessage] " + username + ": " + message);
 
 
-        int seconds = Integer.parseInt(message);
+        double seconds = Math.round(Integer.parseInt(message) / 1000.0);
 
-        double score = (double) seconds / 30.0;
+        double score = seconds / 30.0;
 
-        int finalscore = (int) (score * 100);
+        int finalscore = (int) Math.round(score * 100);
+
+        logger.info("[SCORE] " + username + ": " + finalscore);
 
         session.getBasicRemote().sendText(String.valueOf(finalscore));
 

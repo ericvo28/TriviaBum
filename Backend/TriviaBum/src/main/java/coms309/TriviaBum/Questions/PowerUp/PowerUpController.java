@@ -43,30 +43,32 @@ public class PowerUpController {
 
     @Operation(summary = "Method to give a user a new powerup")
     @PostMapping(path = "powerup/new/{user}")
-    String GivePowerupByPath(@PathVariable String user){
+    String GivePowerup(@PathVariable String user){
 
-        User user1 = userRepository.findByPlayerUsername(user);
+        Powerup temp = userRepository.findByPlayerUsername(user).getPowerup();
             Random ran = new Random();
             int i = ran.nextInt(3) + 1;
             if (i == 1) {
-                user1.getPowerup().setTimeFreezeCount(user1.getPowerup().getTimeFreezeCount() + 1);
+                temp.setTimeFreezeCount(temp.getTimeFreezeCount() + 1);
+                powerUpRepository.save(temp);
+                return "Time Freeze Power-up Received!";
             }
             if (i == 2) {
-                user1.getPowerup().setDoublePointsCount(user1.getPowerup().getTimeFreezeCount() + 1);
+                temp.setDoublePointsCount(temp.getDoublePointsCount() + 1);
+                powerUpRepository.save(temp);
+                return "Double Points Power-up Received!";
             }
-            if (i == 3) {
-                user1.getPowerup().setTrollCount(user1.getPowerup().getTimeFreezeCount() + 1);
+            else {
+                temp.setTrollCount(temp.getTrollCount() + 1);
+                powerUpRepository.save(temp);
+                return "Gamble Power-up Received!";
             }
-            userRepository.save(user1);
-            return "existing powerup table altered";
-
-
     }
 
 
     @Operation(summary = "Method to edit all powerups from a user")
     @PutMapping(path = "powerups/{user}/{freeze}/{x2}/{troll}")
-    String EdutUserPowerups(@PathVariable String user, @PathVariable int freeze,
+    String EdittUserPowerups(@PathVariable String user, @PathVariable int freeze,
                             @PathVariable int x2,@PathVariable int troll){
         //finish writing code to delete powerup. Need to check if powerup exists, then clear it
         //then save the user and return success, make failure case as well
@@ -78,7 +80,7 @@ public class PowerUpController {
         temp.getPowerup().setTimeFreezeCount(freeze);
         temp.getPowerup().setTrollCount(troll);
 
-        userRepository.save(temp);
+        powerUpRepository.save(temp.getPowerup());
         return success;
     }
 
@@ -95,46 +97,46 @@ public class PowerUpController {
         temp.getPowerup().setDoublePointsCount(0);
         temp.getPowerup().setTimeFreezeCount(0);
 
-        userRepository.save(temp);
+        powerUpRepository.save(temp.getPowerup());
         return success;
     }
 
-    @Operation(summary = "Method to delete (use) a freeze powerup from a user")
-    @DeleteMapping(path = "powerups/freeze/{user}")
-    String deleteFreezePowerup(@PathVariable String user){
+    @Operation(summary = "Method to use a freeze powerup from a user")
+    @PutMapping(path = "powerups/freeze/{user}")
+    String useFreezePowerup(@PathVariable String user){
         User temp = userRepository.findByPlayerUsername(user);
         if (temp.getPowerup().getTimeFreezeCount() <= 0){
             return failure;
         }
-        temp.getPowerup().setTimeFreezeCount(temp.getPowerup().getTimeFreezeCount() - 1);
-
-        userRepository.save(temp);
+        int tempP = (temp.getPowerup().getTimeFreezeCount()) - 1;
+        temp.getPowerup().setTimeFreezeCount(tempP);
+        powerUpRepository.save(temp.getPowerup());
         return success;
     }
 
-    @Operation(summary = "Method to delete (use) a double points powerup from a user")
-    @DeleteMapping(path = "powerups/double/{user}")
-    String deleteDoublePointsPowerup(@PathVariable String user){
+    @Operation(summary = "Method to use a double points powerup from a user")
+    @PutMapping(path = "powerups/double/{user}")
+    String useDoublePointsPowerup(@PathVariable String user){
         User temp = userRepository.findByPlayerUsername(user);
         if (temp.getPowerup().getDoublePointsCount() <= 0){
             return failure;
         }
-        temp.getPowerup().setDoublePointsCount(temp.getPowerup().getDoublePointsCount() - 1);
-
-        userRepository.save(temp);
+        int tempP = (temp.getPowerup().getDoublePointsCount()) - 1;
+        temp.getPowerup().setDoublePointsCount(tempP);
+        powerUpRepository.save(temp.getPowerup());
         return success;
     }
 
-    @Operation(summary = "Method to delete (use) a troll powerup from a user")
-    @DeleteMapping(path = "powerups/troll/{user}")
-    String deleteTrollPowerups(@PathVariable String user){
+    @Operation(summary = "Method to use a troll powerup from a user")
+    @PutMapping(path = "powerups/troll/{user}")
+    String useTrollPowerups(@PathVariable String user){
         User temp = userRepository.findByPlayerUsername(user);
         if (temp.getPowerup().getTrollCount() <= 0){
             return failure;
         }
-        temp.getPowerup().setTrollCount(temp.getPowerup().getTrollCount() - 1);
-
-        userRepository.save(temp);
+        int tempP = (temp.getPowerup().getTrollCount()) - 1;
+        temp.getPowerup().setTrollCount(tempP);
+        powerUpRepository.save(temp.getPowerup());
         return success;
     }
 }

@@ -31,6 +31,7 @@ public class Powerup {
     }
 
     public void setTimeFreezeCount(int timeFreezeCount) {
+
         this.timeFreezeCount = timeFreezeCount;
     }
 
