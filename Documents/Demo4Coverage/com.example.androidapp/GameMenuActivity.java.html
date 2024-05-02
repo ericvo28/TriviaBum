@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameMenuActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">GameMenuActivity.java</span></div><h1>GameMenuActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;//Types of widgets
+import android.content.Intent;
+import android.media.MediaPlayer;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Arrays;
+
+//yo was poppin4
+
+/**
+ * loads the trivia games main menu, allowing the user to edit settings use chats edit questions and play the game.
+ */
+<span class="fc" id="L33">public class GameMenuActivity extends AppCompatActivity {</span>
+    /**
+     * button starts previous activity.
+     */
+    private Button backButton;
+
+    /**
+     * button that begins the play activity.
+     */
+    private Button startButton;
+
+    /**
+     * loads the activity to the users account settings
+     */
+    private Button accountButton;
+
+    /**
+     * loads the users stats activity.
+     */
+    private Button statsButton;
+
+    /**
+     * loads the question creator activity.
+     */
+    private Button creatorButton;
+
+    /**
+     * loads the leaderboard activity.
+     */
+    private Button leaderboardButton;
+
+    /**
+     * loads the global chat activity.
+     */
+    private Button globalchatButton;
+
+    /**
+     * loads the help chat activity.
+     */
+    private Button helpButton;
+
+    /**
+     * loads the admin activity.
+     */
+    private Button adminButton;
+
+    /**
+     * object that stores player data.
+     */
+    private JSONObject playerObject;
+
+    /**
+     * bool to check is the user is an admin, player, or question creator.
+     */
+    private boolean isAdmin;
+    private boolean isQuestionCreator;
+    /**
+     * Holds the username of the player
+     */
+    private String username;
+
+    /**
+     * The add button for adding friends
+     */
+    private Button addButton;
+    /**
+     * The remove button for removing a friend
+     */
+    private Button removeButton;
+
+    /**
+     * MediaPlayer to play main theme
+     */
+    private MediaPlayer mediaPlayer;
+    /**
+     * The clans button to show the clans page
+     */
+    private Button clansButton;
+    /**
+     * Edit text to enter the username of a friend to add
+     */
+    private EditText usertoAdd;
+    /**
+     * Dropdown containing the user's friend's usernames
+     */
+    private Spinner friendsDropdown;
+
+    /**
+     * String array containing the user's friend's usernames
+     */
+    private String[] friendsArray1;
+
+    /**
+     * Marks the location for a friend in the dropdown
+     */
+<span class="fc" id="L128">    private int spinner_position = 0;</span>
+
+    private Spinner questionTypeSpinner;
+
+
+    /**
+     * Holds true if the user is playing as a guest, false otherwise
+     */
+    private boolean isGuest;
+
+    /**
+     * loads the activity and view from the xml file and manifest.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *                           previously being shut down then this Bundle contains the data it most
+     *                           recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L147">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L148">        setContentView(R.layout.activity_gamemenu);</span>
+
+<span class="fc" id="L150">        uiDesign.applyRandomBackgroundColor(this);</span>
+
+<span class="fc" id="L152">        Intent intent = getIntent();</span>
+
+<span class="fc" id="L154">        isGuest = intent.getBooleanExtra(&quot;isGuest&quot;, false);</span>
+
+<span class="pc bpc" id="L156" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L157">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            try {
+<span class="pc bpc" id="L160" title="1 of 2 branches missed.">                assert jsonString != null;</span>
+<span class="fc" id="L161">                playerObject = new JSONObject(jsonString);</span>
+<span class="fc" id="L162">                username = playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="fc" id="L163">                isAdmin = playerObject.getBoolean(&quot;admin&quot;);</span>
+<span class="fc" id="L164">                isQuestionCreator = playerObject.getBoolean(&quot;questionMaster&quot;);</span>
+
+<span class="fc" id="L166">            } catch (JSONException e) {</span>
+<span class="fc" id="L167">                e.printStackTrace();</span>
+<span class="fc" id="L168">            }</span>
+        }
+
+<span class="fc" id="L171">        backButton = (Button) findViewById(R.id.backButton);</span>
+<span class="fc" id="L172">        startButton = (Button) findViewById(R.id.startButton);</span>
+<span class="fc" id="L173">        accountButton = (Button) findViewById(R.id.accountButton);</span>
+<span class="fc" id="L174">        statsButton = (Button) findViewById(R.id.statsButton);</span>
+<span class="fc" id="L175">        creatorButton = (Button) findViewById(R.id.creatorButton);</span>
+<span class="fc" id="L176">        leaderboardButton = (Button) findViewById(R.id.leaderboardButton);</span>
+<span class="fc" id="L177">        globalchatButton = (Button) findViewById(R.id.chatButton);</span>
+<span class="fc" id="L178">        helpButton = (Button) findViewById(R.id.helpButton);</span>
+<span class="fc" id="L179">        adminButton = (Button) findViewById(R.id.adminButton);</span>
+<span class="fc" id="L180">        addButton = (Button) findViewById(R.id.addbutton);</span>
+<span class="fc" id="L181">        removeButton = (Button) findViewById(R.id.removebutton);</span>
+<span class="fc" id="L182">        usertoAdd = (EditText) findViewById(R.id.searchEditText);</span>
+<span class="fc" id="L183">        friendsDropdown = (Spinner) findViewById(R.id.playerListView);</span>
+<span class="fc" id="L184">        clansButton = (Button) findViewById(R.id.clansButton);</span>
+<span class="fc" id="L185">        Button friendsProfileButton = (Button) findViewById(R.id.profilebutton);</span>
+<span class="fc" id="L186">        Button myProfileButton = (Button) findViewById(R.id.myProfileButton);</span>
+
+<span class="pc bpc" id="L188" title="1 of 2 branches missed.">        if (isAdmin) {</span>
+<span class="nc" id="L189">            startButton.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L190">            startButton.setClickable(false);</span>
+
+<span class="nc" id="L192">            statsButton.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L193">            statsButton.setClickable(false);</span>
+
+<span class="pc bpc" id="L195" title="1 of 2 branches missed.">        } else if (isQuestionCreator) {</span>
+
+<span class="nc" id="L197">            adminButton.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L198">            adminButton.setClickable(false);</span>
+
+<span class="nc" id="L200">            startButton.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L201">            startButton.setClickable(false);</span>
+
+<span class="nc" id="L203">            creatorButton.setVisibility(View.VISIBLE);</span>
+<span class="nc" id="L204">            creatorButton.setClickable(true);</span>
+
+        } else {
+<span class="fc" id="L207">            creatorButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L208">            creatorButton.setClickable(false);</span>
+
+<span class="fc" id="L210">            adminButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L211">            adminButton.setClickable(false);</span>
+        }
+
+<span class="fc bfc" id="L214" title="All 2 branches covered.">        if(isGuest){</span>
+<span class="fc" id="L215">            statsButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L216">            statsButton.setClickable(false);</span>
+
+<span class="fc" id="L218">            adminButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L219">            adminButton.setClickable(false);</span>
+
+<span class="fc" id="L221">            clansButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L222">            clansButton.setClickable(false);</span>
+
+<span class="fc" id="L224">            creatorButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L225">            creatorButton.setClickable(false);</span>
+
+<span class="fc" id="L227">            leaderboardButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L228">            leaderboardButton.setClickable(false);</span>
+
+<span class="fc" id="L230">            helpButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L231">            helpButton.setClickable(false);</span>
+
+<span class="fc" id="L233">            globalchatButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L234">            globalchatButton.setClickable(false);</span>
+
+<span class="fc" id="L236">            friendsDropdown.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L237">            friendsDropdown.setClickable(false);</span>
+
+<span class="fc" id="L239">            addButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L240">            addButton.setClickable(false);</span>
+
+<span class="fc" id="L242">            removeButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L243">            removeButton.setClickable(false);</span>
+
+<span class="fc" id="L245">            leaderboardButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L246">            leaderboardButton.setClickable(false);</span>
+
+<span class="fc" id="L248">            accountButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L249">            accountButton.setClickable(false);</span>
+
+<span class="fc" id="L251">            usertoAdd.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L252">            usertoAdd.setClickable(false);</span>
+
+<span class="fc" id="L254">            findViewById(R.id.friendsTitle).setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L255">            findViewById(R.id.friendsTitle).setClickable(false);</span>
+
+<span class="fc" id="L257">            friendsProfileButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L258">            friendsProfileButton.setClickable(false);</span>
+
+<span class="fc" id="L260">            myProfileButton.setVisibility(View.INVISIBLE);</span>
+<span class="fc" id="L261">            myProfileButton.setClickable(false);</span>
+        }
+
+<span class="fc" id="L264">        friendsDropdown.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {</span>
+            /**
+             * dropdown for selecting the user of a clan.
+             *
+             * @param parentView       The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position         The position of the view in the adapter
+             * @param id               The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parentView, View selectedItemView, int position, long id) {
+<span class="fc" id="L275">                spinner_position = position;</span>
+<span class="fc" id="L276">            }</span>
+            /**
+             * does nothing when nothing is selected from the dropdown.
+             *
+             * @param parentView The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView&lt;?&gt; parentView) {
+<span class="nc" id="L284">            }</span>
+        });
+
+<span class="fc" id="L287">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * when clicked loads the previous activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L294">                mediaPlayer.stop();</span>
+<span class="fc" id="L295">                mediaPlayer.release();</span>
+<span class="fc" id="L296">                mediaPlayer = null;</span>
+<span class="fc" id="L297">                Intent intent = new Intent(GameMenuActivity.this, LoginSignupActivity.class);</span>
+<span class="fc" id="L298">                startActivity(intent);</span>
+<span class="fc" id="L299">            }</span>
+        });
+<span class="fc" id="L301">        startButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * starts the play activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L308">                mediaPlayer.stop();</span>
+<span class="nc" id="L309">                mediaPlayer.release();</span>
+<span class="nc" id="L310">                mediaPlayer = null;</span>
+<span class="nc" id="L311">                Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);</span>
+<span class="nc" id="L312">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L313">                intent.putExtra(&quot;isGuest&quot;, isGuest);</span>
+<span class="nc" id="L314">                intent.putExtra(&quot;selectedQuestionType&quot;, questionTypeSpinner.getSelectedItemPosition());</span>
+<span class="nc" id="L315">                startActivity(intent);</span>
+<span class="nc" id="L316">            }</span>
+        });
+<span class="fc" id="L318">        accountButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the user's account settings activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L325">                mediaPlayer.stop();</span>
+<span class="nc" id="L326">                mediaPlayer.release();</span>
+<span class="nc" id="L327">                mediaPlayer = null;</span>
+<span class="nc" id="L328">                Intent intent = new Intent(GameMenuActivity.this, AccountSettingsActivity.class);</span>
+<span class="nc" id="L329">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L330">                startActivity(intent);</span>
+<span class="nc" id="L331">            }</span>
+        });
+<span class="fc" id="L333">        statsButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the user's stats activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L340">                mediaPlayer.stop();</span>
+<span class="nc" id="L341">                mediaPlayer.release();</span>
+<span class="nc" id="L342">                mediaPlayer = null;</span>
+
+<span class="nc" id="L344">                Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);</span>
+<span class="nc" id="L345">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L346">                intent.putExtra(&quot;statsObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L347">                intent.putExtra(&quot;routeTo&quot;, 0);</span>
+<span class="nc" id="L348">                startActivity(intent);</span>
+<span class="nc" id="L349">            }</span>
+        });
+<span class="fc" id="L351">        creatorButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the question creator activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L358">                mediaPlayer.stop();</span>
+<span class="nc" id="L359">                mediaPlayer.release();</span>
+<span class="nc" id="L360">                mediaPlayer = null;</span>
+
+<span class="nc" id="L362">                Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);</span>
+<span class="nc" id="L363">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L364">                startActivity(intent);</span>
+<span class="nc" id="L365">            }</span>
+        });
+<span class="fc" id="L367">        leaderboardButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the leaderboard activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L374">                mediaPlayer.stop();</span>
+<span class="nc" id="L375">                mediaPlayer.release();</span>
+<span class="nc" id="L376">                mediaPlayer = null;</span>
+
+<span class="nc" id="L378">                Intent intent = new Intent(GameMenuActivity.this, LeaderboardActivity.class);</span>
+<span class="nc" id="L379">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L380">                startActivity(intent);</span>
+<span class="nc" id="L381">            }</span>
+        });
+
+<span class="fc" id="L384">        globalchatButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the global chat activity page.
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L391">                mediaPlayer.stop();</span>
+<span class="nc" id="L392">                mediaPlayer.release();</span>
+<span class="nc" id="L393">                mediaPlayer = null;</span>
+
+<span class="nc" id="L395">                Intent intent = new Intent(GameMenuActivity.this, GlobalChatActivity.class);</span>
+<span class="nc" id="L396">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L397">                startActivity(intent);</span>
+<span class="nc" id="L398">            }</span>
+        });
+
+<span class="fc" id="L401">        helpButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the help chat activity page
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L408">                mediaPlayer.stop();</span>
+<span class="nc" id="L409">                mediaPlayer.release();</span>
+<span class="nc" id="L410">                mediaPlayer = null;</span>
+
+<span class="nc" id="L412">                Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);</span>
+<span class="nc" id="L413">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L414">                startActivity(intent);</span>
+<span class="nc" id="L415">            }</span>
+        });
+<span class="fc" id="L417">        adminButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L424">                mediaPlayer.stop();</span>
+<span class="nc" id="L425">                mediaPlayer.release();</span>
+<span class="nc" id="L426">                mediaPlayer = null;</span>
+
+<span class="nc" id="L428">                Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);</span>
+<span class="nc" id="L429">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L430">                intent.putExtra(&quot;loadUsers&quot;, true);</span>
+<span class="nc" id="L431">                startActivity(intent);</span>
+<span class="nc" id="L432">            }</span>
+        });
+<span class="fc" id="L434">        clansButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L441">                mediaPlayer.stop();</span>
+<span class="nc" id="L442">                mediaPlayer.release();</span>
+<span class="nc" id="L443">                mediaPlayer = null;</span>
+
+<span class="nc" id="L445">                Intent intent = new Intent(GameMenuActivity.this, ClansActivity.class);</span>
+<span class="nc" id="L446">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L447">                startActivity(intent);</span>
+<span class="nc" id="L448">            }</span>
+        });
+
+<span class="fc" id="L451">        addButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L458">                addFriend(username);</span>
+<span class="fc" id="L459">            }</span>
+        });
+
+<span class="fc" id="L462">        removeButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the admin activity page to edit Users
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L469">                removeFriend(username);</span>
+<span class="fc" id="L470">            }</span>
+        });
+
+<span class="fc" id="L473">        friendsProfileButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the profile of a friend or searched user
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L480">                mediaPlayer.stop();</span>
+<span class="nc" id="L481">                mediaPlayer.release();</span>
+<span class="nc" id="L482">                mediaPlayer = null;</span>
+
+
+<span class="nc" id="L485">                Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);</span>
+<span class="nc" id="L486">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L487">                intent.putExtra(&quot;profileUsername&quot;, usertoAdd.getText().toString());</span>
+<span class="nc" id="L488">                intent.putExtra(&quot;routeTo&quot;, 0);</span>
+<span class="nc" id="L489">                startActivity(intent);</span>
+<span class="nc" id="L490">            }</span>
+        });
+
+<span class="fc" id="L493">        myProfileButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the profile of the player
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L500">                mediaPlayer.stop();</span>
+<span class="nc" id="L501">                mediaPlayer.release();</span>
+<span class="nc" id="L502">                mediaPlayer = null;</span>
+
+
+<span class="nc" id="L505">                String playerUsername = null;</span>
+                try {
+<span class="nc" id="L507">                    playerUsername = playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="nc" id="L508">                } catch (JSONException e) {</span>
+<span class="nc" id="L509">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L510">                }</span>
+<span class="nc" id="L511">                Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);</span>
+<span class="nc" id="L512">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L513">                intent.putExtra(&quot;profileUsername&quot;, playerUsername);</span>
+<span class="nc" id="L514">                intent.putExtra(&quot;routeTo&quot;, 0);</span>
+<span class="nc" id="L515">                startActivity(intent);</span>
+<span class="nc" id="L516">            }</span>
+        });
+
+<span class="fc" id="L519">        questionTypeSpinner = findViewById(R.id.genreSpinner);</span>
+<span class="fc" id="L520">        ArrayAdapter&lt;CharSequence&gt; questionTypeAdapter = ArrayAdapter.createFromResource(</span>
+                this, R.array.genre_array, android.R.layout.simple_spinner_item
+        );
+<span class="fc" id="L523">        questionTypeAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="fc" id="L524">        questionTypeSpinner.setAdapter(questionTypeAdapter);</span>
+
+<span class="fc" id="L526">        questionTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {</span>
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parentView, View selectedItemView, int position, long id) {
+                // You might want to store the selected position in a field to use it when starting PlayActivity
+<span class="fc" id="L530">               int selectedQuestionTypePosition = position;  // Ensure this variable is declared in your activity</span>
+<span class="fc" id="L531">            }</span>
+
+            @Override
+<span class="nc" id="L534">            public void onNothingSelected(AdapterView&lt;?&gt; parentView) {}</span>
+        });
+
+<span class="fc" id="L537">        updateFriendsList(username);</span>
+<span class="fc" id="L538">        mediaPlayer = MediaPlayer.create(GameMenuActivity.this, R.raw.main_theme);</span>
+<span class="fc" id="L539">        mediaPlayer.setLooping(true);</span>
+<span class="fc" id="L540">        mediaPlayer.start();</span>
+<span class="fc" id="L541">    }</span>
+
+    /**
+     * Method used to remove a friend from the friends list, using the search bar
+     */
+    public void removeFriend(String username){
+<span class="fc" id="L547">        String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/friends/&quot; + username + &quot;/&quot; + usertoAdd.getText().toString();</span>
+
+        // Make a DELETE request using Volley to delete the question
+<span class="fc" id="L550">        RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L551">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.DELETE, apiUrl,
+<span class="fc" id="L553">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * sends a message when the friend is succesfully deleted
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="fc" id="L560">                        updateFriendsList(username);</span>
+<span class="fc" id="L561">                    }</span>
+                },
+<span class="fc" id="L563">                new Response.ErrorListener() {</span>
+                    /**
+                     * sends error message when the friend cant be removed by name or volley fails.
+                     * @param error - text displayed on screen.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L570">                        Toast.makeText(GameMenuActivity.this, &quot;Error Removing Friend&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L571">                        error.printStackTrace();</span>
+<span class="nc" id="L572">                    }</span>
+                }
+        );
+
+        // Add the request to the RequestQueue
+<span class="fc" id="L577">        queue.add(stringRequest);</span>
+
+<span class="fc" id="L579">    }</span>
+
+    /**
+     * Method for adding a friend to your friends list using the search bar.
+     */
+    public void addFriend(String username){
+<span class="fc" id="L585">        String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/friends/&quot; + username + &quot;/&quot; + usertoAdd.getText().toString();</span>
+
+        // Make a POST request using Volley to add the friend
+<span class="fc" id="L588">        RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L589">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.POST, apiUrl,
+<span class="fc" id="L591">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * sends a message when the question is succesfully deleted
+                     * @param response - text displayed on screen.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="fc" id="L598">                        updateFriendsList(username);</span>
+<span class="fc" id="L599">                    }</span>
+                },
+<span class="fc" id="L601">                new Response.ErrorListener() {</span>
+                    /**
+                     * sends error message when the question cant be found by Id or volley fails.
+                     * @param error - text displayed on screen.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L608">                        Toast.makeText(GameMenuActivity.this, &quot;Error Adding Friend&quot;, Toast.LENGTH_SHORT).show();</span>
+<span class="nc" id="L609">                        error.printStackTrace();</span>
+<span class="nc" id="L610">                    }</span>
+                }
+        );
+
+        // Add the request to the RequestQueue
+<span class="fc" id="L615">        queue.add(stringRequest);</span>
+<span class="fc" id="L616">    }</span>
+
+    /**
+     * Updates the user's friends list
+     */
+    public void updateFriendsList(String username){
+<span class="fc" id="L622">        StringRequest updatedPlayer = new StringRequest(</span>
+                Request.Method.GET,
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/friends/&quot; + username,
+<span class="fc" id="L625">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * Sends the updated player object
+                     * @param response - the updated player object
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        try {
+<span class="fc" id="L633">                            playerObject.put(&quot;friendlist&quot;, response);</span>
+<span class="nc" id="L634">                        } catch (JSONException ignored) {</span>
+<span class="fc" id="L635">                        }</span>
+
+<span class="fc" id="L637">                        friendsArray1 = response.split(&quot; &quot;);</span>
+<span class="fc" id="L638">                        adapterSetup(friendsArray1);</span>
+<span class="fc" id="L639">                    }</span>
+                },
+<span class="fc" id="L641">                new Response.ErrorListener() {</span>
+                    /**
+                     * sends error message when the player cant be found by username or volley fails.
+                     * @param error - text displayed on screen.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L648">                        Toast.makeText(GameMenuActivity.this, &quot;Error finding friends&quot;, Toast.LENGTH_LONG).show();</span>
+<span class="nc" id="L649">                    }</span>
+                }
+        );
+<span class="fc" id="L652">        RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L653">        queue.add(updatedPlayer);</span>
+<span class="fc" id="L654">        }</span>
+
+
+    /**
+     * Sets up the adapter for the friends list
+     * @param friendsList the list of freinds the user has
+     */
+    private void adapterSetup(String[] friendsList){
+<span class="fc" id="L662">        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(GameMenuActivity.this, android.R.layout.simple_spinner_item, friendsList);</span>
+<span class="fc" id="L663">        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="fc" id="L664">        friendsDropdown.setAdapter(adapter);</span>
+<span class="fc" id="L665">    }</span>
+    /**
+     * Stops the music from playing
+     */
+    @Override
+    public void onDestroy() {
+<span class="fc bfc" id="L671" title="All 2 branches covered.">        if (mediaPlayer != null){</span>
+<span class="fc" id="L672">            mediaPlayer.stop();</span>
+<span class="fc" id="L673">            mediaPlayer.release();</span>
+<span class="fc" id="L674">            mediaPlayer = null;</span>
+
+        }
+<span class="fc" id="L677">        super.onDestroy();</span>
+<span class="fc" id="L678">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

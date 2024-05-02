@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>StatsActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">StatsActivity.java</span></div><h1>StatsActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;//Types of widgets
+import android.accounts.Account;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import com.example.androidapp.LoginSignupActivity;
+
+
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+/**
+ * The class linking xlm elements to display a user's stats using
+ * the user's object.
+ */
+<span class="fc" id="L34">public class StatsActivity extends AppCompatActivity{</span>
+
+    /**
+     * The JSON object of a user, containing its stats information.
+     */
+    private JSONObject playerObject;
+
+    /**
+     * The JSON object of the user to display its stats information.
+     */
+    private JSONObject statsObject;
+
+    /**
+     * The request queue for volley get request
+     */
+    private RequestQueue requestQueue;
+    /**
+     * String array holding the list of usernames of the player's friends
+     */
+    private String[] friendsArray;
+    /**
+     * The spinner object for the friends to be listed
+     */
+    private Spinner spinner;
+
+    /**
+     * int holding the position currently selected by the spinner
+     */
+<span class="fc" id="L62">    private int spinner_position = 0;</span>
+    /**
+     * Where to route to when pressing the back button. 0 = GameMenu, 1 = Clan Page
+     */
+    private int backRouter;
+    /**
+     * Holds the error or success messages during volley requests
+     */
+    private TextView errorBox;
+
+    /**
+     * The Volley request queue to help perform CRUDL operations
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L77">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L78">        setContentView(R.layout.activity_stats);</span>
+
+<span class="fc" id="L80">        uiDesign.applyRandomBackgroundColor(this);</span>
+
+
+        // Retrieve the JSONObject from the Intent
+<span class="fc" id="L84">        Intent intent = getIntent();</span>
+<span class="fc" id="L85">        String title = null;</span>
+<span class="fc" id="L86">        String currStreak = null;</span>
+<span class="fc" id="L87">        String longStreak = null;</span>
+<span class="fc" id="L88">        String totQuestions = null;</span>
+<span class="fc" id="L89">        String totCorr = null;</span>
+<span class="fc" id="L90">        String corrRatio = null;</span>
+<span class="fc" id="L91">        String username = null;</span>
+<span class="fc" id="L92">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L93">        errorBox = (TextView)findViewById(R.id.errorBox);</span>
+
+<span class="pc bpc" id="L95" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L96">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+<span class="fc" id="L97">            String jsonString2 = intent.getStringExtra(&quot;statsObject&quot;);</span>
+<span class="fc" id="L98">            backRouter = intent.getIntExtra(&quot;routeTo&quot;, 0);</span>
+
+            // Convert the String back to JSONObject
+            try {
+<span class="pc bpc" id="L102" title="1 of 2 branches missed.">                assert jsonString != null;</span>
+<span class="fc" id="L103">                playerObject = new JSONObject(jsonString);</span>
+<span class="fc" id="L104">                statsObject = new JSONObject(jsonString2);</span>
+<span class="fc" id="L105">                username = playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="fc" id="L106">                String statsUsername = statsObject.getString(&quot;playerUsername&quot;);</span>
+<span class="fc" id="L107">                getPlayer(statsUsername);</span>
+<span class="pc bpc" id="L108" title="1 of 2 branches missed.">                if(username.charAt(username.length() - 1) == 's'){</span>
+<span class="nc" id="L109">                    title = statsUsername + &quot;' Statistics&quot;;</span>
+                }
+                else {
+<span class="fc" id="L112">                    title = statsUsername + &quot;'s Statistics&quot;;</span>
+                }
+<span class="fc" id="L114">                currStreak = &quot;Current Streak: &quot; + statsObject.getInt(&quot;currentStreak&quot;);</span>
+<span class="fc" id="L115">                longStreak = &quot;Longest Streak: &quot; + statsObject.getInt(&quot;longestStreak&quot;);</span>
+<span class="fc" id="L116">                totQuestions=&quot;Total Questions: &quot; + statsObject.getInt(&quot;totalQuestions&quot;);</span>
+<span class="fc" id="L117">                totCorr =    &quot;Total Correct: &quot; + statsObject.getInt(&quot;totalCorrect&quot;);</span>
+<span class="fc" id="L118">                corrRatio =  &quot;Correct Ratio: &quot; + statsObject.getDouble(&quot;correctRatio&quot;);</span>
+<span class="fc" id="L119">                errorBox.setText(&quot;Retrieved Stats Successfully&quot;);</span>
+<span class="nc" id="L120">            } catch (JSONException e) {</span>
+<span class="nc" id="L121">                errorBox.setText(&quot;Unable to retrieve stats&quot;);</span>
+<span class="fc" id="L122">            }</span>
+        }
+<span class="fc" id="L124">        Button backButton = (Button) findViewById(R.id.backButton);</span>
+<span class="fc" id="L125">        Button myStats = (Button) findViewById(R.id.myStats);</span>
+<span class="fc" id="L126">        Button friendButton = (Button)findViewById(R.id.friendButton);</span>
+<span class="fc" id="L127">        ((TextView)findViewById(R.id.statsTitle)).setText(title);</span>
+<span class="fc" id="L128">        ((TextView)findViewById(R.id.currentStreak)).setText(currStreak);</span>
+<span class="fc" id="L129">        ((TextView)findViewById(R.id.longestStreak)).setText(longStreak);</span>
+<span class="fc" id="L130">        ((TextView)findViewById(R.id.totalQuestions)).setText(totQuestions);</span>
+<span class="fc" id="L131">        ((TextView)findViewById(R.id.totalCorrect)).setText(totCorr);</span>
+<span class="fc" id="L132">        ((TextView)findViewById(R.id.correctRatio)).setText(corrRatio);</span>
+<span class="fc" id="L133">        spinner = (Spinner)findViewById(R.id.friendSpinner);</span>
+<span class="fc" id="L134">        String apiUrl = &quot;http://coms-309-041.class.las.iastate.edu:8080/friends/&quot; + username;</span>
+
+        // Make a GET request using Volley to fetch the list of friends
+<span class="fc" id="L137">        RequestQueue queue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L138">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.GET, apiUrl,
+<span class="fc" id="L140">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * Handle the response containing the string of friends.
+                     * @param response The string response containing the list of friends.
+                     */
+                    @Override
+                    public void onResponse(String response) {
+                        // Split the string response into an array of friend usernames
+<span class="fc" id="L148">                        friendsArray = response.split(&quot; &quot;);</span>
+<span class="fc" id="L149">                        ArrayAdapter&lt;String&gt; adapter = new ArrayAdapter&lt;&gt;(StatsActivity.this, android.R.layout.simple_spinner_item, friendsArray);</span>
+<span class="fc" id="L150">                        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+
+<span class="fc" id="L152">                        spinner.setAdapter(adapter);</span>
+<span class="fc" id="L153">                    }</span>
+                },
+<span class="fc" id="L155">                new Response.ErrorListener() {</span>
+                    /**
+                     * Handle errors that occur during the GET request.
+                     * @param error The error object containing details about the error.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L162">                        errorBox.setText(&quot;Unable to retrieve friend's stats&quot;);</span>
+<span class="nc" id="L163">                    }</span>
+                }
+        );
+
+        // Add the request to the RequestQueue
+<span class="fc" id="L168">        requestQueue.add(stringRequest);</span>
+<span class="fc" id="L169">        spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {</span>
+            /**
+             * dropdown for selecting a friend to view their stats
+             *
+             * @param parentView The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position The position of the view in the adapter
+             * @param id The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parentView, View selectedItemView, int position, long id) {
+<span class="fc" id="L180">                spinner_position = position;</span>
+<span class="fc" id="L181">            }</span>
+
+            /**
+             * does nothing when nothing is selected from the dropdown.
+             * @param parentView The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView&lt;?&gt; parentView) {
+<span class="nc" id="L189">            }</span>
+        });
+
+
+<span class="fc" id="L193">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu with the player object
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L200">                Intent intent = null;</span>
+<span class="pc bpc" id="L201" title="1 of 2 branches missed.">                if(backRouter == 0) {</span>
+<span class="fc" id="L202">                    intent = new Intent(StatsActivity.this, GameMenuActivity.class);</span>
+                }
+                else{
+<span class="nc" id="L205">                    intent = new Intent(StatsActivity.this, ClansActivity.class);</span>
+                }
+<span class="fc" id="L207">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L208">                startActivity(intent);</span>
+<span class="fc" id="L209">            }</span>
+        });
+<span class="fc" id="L211">        friendButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu with the player object
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L218">                getFriendsStats(friendsArray[spinner_position]);</span>
+<span class="fc" id="L219">            }</span>
+        });
+<span class="fc" id="L221">        myStats.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Refreshes the Stats page using the player's info as the stats
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L228">                Intent intent = new Intent(StatsActivity.this, StatsActivity.class);</span>
+<span class="fc" id="L229">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L230">                intent.putExtra(&quot;statsObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L231">                startActivity(intent);</span>
+<span class="fc" id="L232">            }</span>
+        });
+<span class="fc" id="L234">    }</span>
+    private void getPlayer(String username){
+<span class="fc" id="L236">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot; + username;</span>
+
+<span class="fc" id="L238">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.GET,
+                url,
+                null,
+<span class="fc" id="L242">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * Sets the instance variable of the playerObject on a valid Volley response
+                     * @param response
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="fc" id="L249">                        statsObject = response;</span>
+<span class="fc" id="L250">                    }</span>
+                },
+                /**
+                 * Displays an error that the player could not be updated
+                 */
+<span class="fc" id="L255">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L258">                        errorBox.setText(&quot;Unable to retrieve user's data&quot;);</span>
+<span class="nc" id="L259">                    }</span>
+                }
+                );
+<span class="fc" id="L262">        requestQueue.add(jsonObjectRequest);</span>
+<span class="fc" id="L263">    }</span>
+
+    /**
+     * Creates and executes a volley request to update the stats page and view a friend's stats
+     * @param username the username of the friend they would like to view
+     */
+    private void getFriendsStats(String username){
+<span class="fc" id="L270">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/users/&quot; + username;</span>
+
+<span class="fc" id="L272">        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(</span>
+                Request.Method.GET,
+                url,
+                null,
+<span class="fc" id="L276">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * Sets the instance variable of the playerObject on a valid Volley response
+                     * @param response
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="fc" id="L283">                        Intent intent = new Intent(StatsActivity.this, StatsActivity.class);</span>
+<span class="fc" id="L284">                        intent.putExtra(&quot;statsObject&quot;, response.toString());</span>
+<span class="fc" id="L285">                        intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L286">                        startActivity(intent);</span>
+<span class="fc" id="L287">                    }</span>
+                },
+                /**
+                 * Displays an error that the player could not be updated
+                 */
+<span class="fc" id="L292">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L295">                        errorBox.setText(&quot;Unable to retrieve user's stats&quot;);</span>
+<span class="nc" id="L296">                    }</span>
+                }
+        );
+<span class="fc" id="L299">        requestQueue.add(jsonObjectRequest);</span>
+<span class="fc" id="L300">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>HelpChatActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">HelpChatActivity.java</span></div><h1>HelpChatActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.java_websocket.handshake.ServerHandshake;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * This class implements, controls, and binds, xml objects on the Help Chat screen
+ * that helps connect admin and player users over a websocket through a help queue priority.
+ */
+<span class="fc" id="L30">public class HelpChatActivity extends AppCompatActivity implements WebSocketListener {</span>
+    /**
+     * The user's object passed into the screen that holds their information
+     */
+    private JSONObject playerObject;
+    /**
+     * The Volley Request Queue to perform the CRUDL operations
+     */
+    private static RequestQueue requestQueue;
+    /**
+     * The text box for the text to be displayed for websocket connection information
+     */
+    private static TextView txChat;
+    /**
+     * The text box for the text to be displayed for websocket data transfer.
+     * Has scrolling functionality.
+     */
+    private static ScrollView scrollView;
+    /**
+     * The manager the helps connect to a websocket based on a url
+     */
+    private WebSocketManager webSocketManager;
+
+    /**
+     * The username of the user from playerObject
+     */
+    private String username;
+    /**
+     * Set to the next user's id in the help queue
+     */
+    private static String nextUserId;
+    /**
+     * The text entry box for the user to place a message they want to be
+     * sent over the websocket connection.
+     */
+    private EditText socketMessage;
+
+    /**
+     * The creation binding of xml buttons and text boxes to dictate the functionality
+     * of the help chat.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L78">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L79">        setContentView(R.layout.activity_helpchat);</span>
+<span class="fc" id="L80">        uiDesign.applyRandomBackgroundColor(this);</span>
+
+
+        // Retrieve the JSONObject from the Intent
+<span class="fc" id="L84">        Intent intent = getIntent();</span>
+<span class="pc bpc" id="L85" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L86">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            // Convert the String back to JSONObject
+            try {
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">                assert jsonString != null;</span>
+<span class="fc" id="L91">                playerObject = new JSONObject(jsonString);</span>
+<span class="fc" id="L92">                username = playerObject.getString(&quot;playerUsername&quot;);</span>
+
+                // Now you can use the receivedJsonObject as needed
+
+<span class="nc" id="L96">            } catch (JSONException e) {</span>
+<span class="nc" id="L97">                e.printStackTrace();</span>
+<span class="fc" id="L98">            }</span>
+        }
+<span class="fc" id="L100">        Button backButton = (Button) findViewById(R.id.backButton);</span>
+<span class="fc" id="L101">        Button connectButton = (Button) findViewById(R.id.connectButton);</span>
+<span class="fc" id="L102">        Button sendButton = (Button) findViewById(R.id.sendButton);</span>
+<span class="fc" id="L103">        txChat = findViewById(R.id.socketText);</span>
+<span class="fc" id="L104">        scrollView = findViewById(R.id.scrollView);</span>
+<span class="fc" id="L105">        socketMessage = findViewById(R.id.socketMessage);</span>
+
+        // Initialize WebSocketManager
+<span class="fc" id="L108">        webSocketManager = WebSocketManager.getInstance();</span>
+
+        // Set WebSocketListener
+<span class="fc" id="L111">        webSocketManager.setWebSocketListener(this);</span>
+        try {
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">            if(playerObject.getBoolean(&quot;admin&quot;)){</span>
+                //get the string of the username of next in queue
+<span class="nc" id="L115">                connectButton.setText(&quot;Connect/Next&quot;);</span>
+            }
+            else{
+<span class="fc" id="L118">                connectButton.setText(&quot;Connect&quot;);</span>
+            }
+<span class="nc" id="L120">        } catch (JSONException e) {</span>
+<span class="nc" id="L121">            throw new RuntimeException(e);</span>
+<span class="fc" id="L122">        }</span>
+
+<span class="fc" id="L124">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the GameMenu page
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L131">                Intent intent = new Intent(HelpChatActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L132">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L133">                webSocketManager.disconnectWebSocket();</span>
+<span class="fc" id="L134">                startActivity(intent);</span>
+<span class="fc" id="L135">            }</span>
+        });
+<span class="fc" id="L137">        connectButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Attempts to connect the user to the websocket ws://{serverURL}/help/{username}
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                // Connect to WebSocket server
+<span class="fc" id="L145">                String serverUrl = null;</span>
+                try {
+<span class="fc" id="L147">                    int userId= playerObject.getInt(&quot;playerId&quot;);</span>
+<span class="pc bpc" id="L148" title="1 of 2 branches missed.">                    if(playerObject.getBoolean(&quot;admin&quot;)){</span>
+                        //get the string of the username of next in queue
+<span class="nc" id="L150">                        serverUrl = &quot;ws://coms-309-041.class.las.iastate.edu:8080/help/admin/&quot; + userId;</span>
+                    }
+                    else {
+<span class="fc" id="L153">                        serverUrl = &quot;ws://coms-309-041.class.las.iastate.edu:8080/help/queue/&quot; + username;</span>
+                    }
+<span class="nc" id="L155">                } catch (JSONException e) {</span>
+<span class="nc" id="L156">                    throw new RuntimeException(e);</span>
+<span class="fc" id="L157">                }</span>
+<span class="fc" id="L158">                webSocketManager.connectWebSocket(serverUrl);</span>
+<span class="fc" id="L159">            }</span>
+        });
+
+<span class="fc" id="L162">        sendButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Attempts to send a message over the websocket connection
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                // Send message
+<span class="nc" id="L170">                String message = socketMessage.getText().toString().trim();</span>
+<span class="nc bnc" id="L171" title="All 2 branches missed.">                if (!message.isEmpty()) {</span>
+<span class="nc" id="L172">                    webSocketManager.sendMessage(message);</span>
+<span class="nc" id="L173">                    socketMessage.getText().clear();</span>
+                }
+<span class="nc" id="L175">                runOnUiThread(() -&gt; {</span>
+<span class="nc" id="L176">                    txChat.append(&quot;[Me] &quot; + message + &quot;\n&quot;);</span>
+<span class="nc" id="L177">                    scrollView.fullScroll(View.FOCUS_DOWN);</span>
+<span class="nc" id="L178">                });</span>
+<span class="nc" id="L179">            }</span>
+        });
+
+<span class="fc" id="L182">        requestQueue = Volley.newRequestQueue(this);</span>
+
+<span class="fc" id="L184">    }</span>
+
+    /**
+     * Logs that the websocket connection is initiated
+     * @param handshakedata the data from the TLS handshake performed to intiate a websocket connection
+     */
+    @Override
+    public void onWebSocketOpen(ServerHandshake handshakedata) {
+        // WebSocket connection opened
+<span class="fc" id="L193">        Log.d(&quot;WebSocket&quot;, &quot;Connected&quot;);</span>
+<span class="fc" id="L194">    }</span>
+
+    /**
+     * Writes the incoming websocket message to the scrolling text box
+     * @param message The string message coming from the websocket connection
+     */
+    @Override
+    public void onWebSocketMessage(String message) {
+<span class="fc" id="L202">        runOnUiThread(() -&gt; {</span>
+<span class="fc" id="L203">            txChat.append(message + &quot;\n&quot;);</span>
+<span class="fc" id="L204">            scrollView.fullScroll(View.FOCUS_DOWN);</span>
+<span class="fc" id="L205">        });</span>
+<span class="fc" id="L206">    }</span>
+
+    /**
+     * The action performed when a websocket is closed
+     * @param code The code for why the websocket closed
+     * @param reason The string for why the websocket closed
+     * @param remote The boolean value dictating if it was a remote connection
+     */
+    @Override
+    public void onWebSocketClose(int code, String reason, boolean remote) {
+
+<span class="fc" id="L217">    }</span>
+
+    /**
+     * The operation performed when an error from the websocket connection occurs
+     * @param ex The exception that the error comes from
+     */
+
+    @Override
+    public void onWebSocketError(Exception ex) {
+
+<span class="nc" id="L227">    }</span>
+
+    /**
+     * The disconnection protocol for closing a websocket.
+     */
+    @Override
+    protected void onDestroy() {
+<span class="fc" id="L234">        super.onDestroy();</span>
+        // Disconnect WebSocket when activity is destroyed
+<span class="fc" id="L236">        webSocketManager.disconnectWebSocket();</span>
+<span class="fc" id="L237">    }</span>
+
+    /**
+     * Function performing the GET operation to get the string of the username with the user's
+     * username. Used to connect admin to the user's websocket in the top of the queue.
+     */
+    private static void getQueue(){
+<span class="nc" id="L244">        String url = &quot;http://coms-309-041.class.las.iastate.edu:8080/helpqueue/&quot;;</span>
+
+<span class="nc" id="L246">        StringRequest stringRequest = new StringRequest(</span>
+                Request.Method.GET,
+                url,
+
+<span class="nc" id="L250">                new Response.Listener&lt;String&gt;() {</span>
+                    /**
+                     * On a successful GET request, the next username is set as an instance variable
+                     * @param response The Volley response of the String of the next username in the queue
+                     */
+                    @Override
+                    public void onResponse(String response) {
+<span class="nc" id="L257">                        nextUserId = response;</span>
+<span class="nc" id="L258">                    }</span>
+                },
+<span class="nc" id="L260">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error is added to the scrolling text box
+                     * @param error The Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L268">                        txChat.append(error.toString() + &quot;\n&quot;);</span>
+<span class="nc" id="L269">                        scrollView.fullScroll(View.FOCUS_DOWN);</span>
+<span class="nc" id="L270">                    }</span>
+                }
+        );
+
+        // Add the request to the provided Volley queue
+<span class="nc" id="L275">        requestQueue.add(stringRequest);</span>
+<span class="nc" id="L276">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

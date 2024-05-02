@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>LeaderboardActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">LeaderboardActivity.java</span></div><h1>LeaderboardActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;//Types of widgets
+import android.accounts.Account;
+import android.content.Intent;
+import android.media.MediaPlayer;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonArrayRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.json.JSONArray;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Map;
+
+/**
+ * Controller for the Leaderboard screen to display the top 5 scoring
+ * players on the leaderboard by using xml object design.
+ */
+<span class="fc" id="L34">public class LeaderboardActivity extends AppCompatActivity{</span>
+    /**
+     * The JSON object of the user, holding its information
+     */
+    private JSONObject playerObject;
+    /**
+     * The JSON Array that is set with the top 5 scoring players
+     */
+    private static JSONArray topPlayers;
+    /**
+     * The Volley request queue to perform the CRUDL operations
+     */
+    private static RequestQueue requestQueue;
+    /**
+     * The error text box to display any Volley errors
+     */
+    private static TextView errorBox;
+
+    /**
+     * The MediaPlayer to produce sound effects
+     */
+    private MediaPlayer mediaPlayer;
+
+
+    /**
+     * Method to create and bind xml design units to the Leaderboard screen
+     * to view, press, and set display.
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L68">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L69">        setContentView(R.layout.activity_leaderboard);</span>
+<span class="fc" id="L70">        uiDesign.applyRandomBackgroundColor(this);</span>
+
+<span class="fc" id="L72">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="fc" id="L73">        Button backButton = (Button) findViewById(R.id.backButton);</span>
+<span class="fc" id="L74">        Button orgsButton = (Button) findViewById(R.id.orgsButton);</span>
+<span class="fc" id="L75">        Button myOrgButton = (Button) findViewById(R.id.myOrgButton);</span>
+<span class="fc" id="L76">        Button allPlayersButton = (Button) findViewById(R.id.allPlayersButton);</span>
+<span class="fc" id="L77">        errorBox = (TextView) findViewById(R.id.errorBox);</span>
+<span class="fc" id="L78">        Button friendsButton = (Button) findViewById(R.id.myFriendsButton);</span>
+
+        // Retrieve the JSONObject from the Intent
+<span class="fc" id="L81">        Intent intent = getIntent();</span>
+<span class="pc bpc" id="L82" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L83">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            // Convert the String back to JSONObject
+            try {
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">                assert jsonString != null;</span>
+<span class="fc" id="L88">                playerObject = new JSONObject(jsonString);</span>
+
+                // Now you can use the receivedJsonObject as needed
+
+<span class="nc" id="L92">            } catch (JSONException e) {</span>
+<span class="nc" id="L93">                errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="fc" id="L94">            }</span>
+        }
+
+<span class="fc" id="L97">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the GameMenu page with their info
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L105">                mediaPlayer.stop();</span>
+<span class="fc" id="L106">                mediaPlayer.release();</span>
+<span class="fc" id="L107">                mediaPlayer = null;</span>
+
+<span class="fc" id="L109">                Intent intent = new Intent(LeaderboardActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L110">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L111">                startActivity(intent);</span>
+<span class="fc" id="L112">            }</span>
+
+        });
+<span class="fc" id="L115">        allPlayersButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the GameMenu page with their info
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L123">                getTopPlayers();</span>
+<span class="fc" id="L124">            }</span>
+        });
+
+<span class="fc" id="L127">        friendsButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Updates the leaderboard to display the top scoring players of the user and their friends
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="fc" id="L136">                    getTopFriends(playerObject.getString(&quot;playerUsername&quot;));</span>
+<span class="nc" id="L137">                } catch (JSONException e) {</span>
+<span class="nc" id="L138">                    errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="fc" id="L139">                }</span>
+<span class="fc" id="L140">            }</span>
+        });
+<span class="fc" id="L142">        orgsButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Displays the top clans in the leaderboard when clicked.
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L150">                getTopOrgs();</span>
+<span class="fc" id="L151">            }</span>
+        });
+<span class="fc" id="L153">        myOrgButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Display the top players in the user's clan in the leaderboard when clicked
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+
+                try {
+<span class="fc" id="L163">                    getTopInOrg(playerObject.getString(&quot;playerUsername&quot;));</span>
+<span class="nc" id="L164">                } catch (JSONException e) {</span>
+<span class="nc" id="L165">                    errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="fc" id="L166">                };</span>
+<span class="fc" id="L167">            }</span>
+        });
+        //default by getting the top players out of total pool of players
+<span class="fc" id="L170">        getTopPlayers();</span>
+<span class="fc" id="L171">        mediaPlayer = MediaPlayer.create(LeaderboardActivity.this, R.raw.crowd_cheer);</span>
+<span class="fc" id="L172">        mediaPlayer.start();</span>
+<span class="fc" id="L173">    }</span>
+
+    /**
+     * Places a list of data from the topPlayer's instance variable into the leaderboard display
+     */
+    public void placeInData(boolean players){
+
+        //fill the leaderboard with the players and their stats
+<span class="fc" id="L181">        ArrayList&lt;String&gt; leaderboardContents = new ArrayList&lt;&gt;();</span>
+
+<span class="fc bfc" id="L183" title="All 2 branches covered.">        if(players){</span>
+<span class="fc bfc" id="L184" title="All 2 branches covered.">            for(int i = 0; i &lt; 5; i++) {</span>
+                try {
+<span class="pc bpc" id="L186" title="1 of 2 branches missed.">                    if (topPlayers.getJSONObject(i) == null) {</span>
+<span class="nc" id="L187">                        leaderboardContents.add(i, &quot;Not enough data&quot;);</span>
+                    } else {
+<span class="fc" id="L189">                        JSONObject player = topPlayers.getJSONObject(i);</span>
+<span class="fc" id="L190">                        String message = &quot;#&quot; + (i + 1) + &quot;: &quot; + player.getString(&quot;playerUsername&quot;) + &quot;\n&quot; + &quot;Correct Ratio: &quot; + player.getDouble(&quot;correctRatio&quot;);</span>
+<span class="fc" id="L191">                        leaderboardContents.add(i, message);</span>
+                    }
+<span class="nc" id="L193">                } catch (JSONException e) {</span>
+<span class="nc" id="L194">                    errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="fc" id="L195">                }</span>
+            }
+<span class="fc" id="L197">            ((TextView)findViewById(R.id.player1)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L198">            ((TextView)findViewById(R.id.player2)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L199">            ((TextView)findViewById(R.id.player3)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L200">            ((TextView)findViewById(R.id.player4)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L201">            ((TextView)findViewById(R.id.player5)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L202">            ((TextView)findViewById(R.id.player1)).setText(leaderboardContents.get(0));</span>
+<span class="fc" id="L203">            ((TextView)findViewById(R.id.player2)).setText(leaderboardContents.get(1));</span>
+<span class="fc" id="L204">            ((TextView)findViewById(R.id.player3)).setText(leaderboardContents.get(2));</span>
+<span class="fc" id="L205">            ((TextView)findViewById(R.id.player4)).setText(leaderboardContents.get(3));</span>
+<span class="fc" id="L206">            ((TextView)findViewById(R.id.player5)).setText(leaderboardContents.get(4));</span>
+        }
+        else{
+<span class="fc bfc" id="L209" title="All 2 branches covered.">            for(int i = 0; i &lt; 5; i++) {</span>
+                try {
+<span class="pc bpc" id="L211" title="1 of 2 branches missed.">                    if (topPlayers.getJSONObject(i) == null) {</span>
+<span class="nc" id="L212">                        leaderboardContents.add(i, &quot;Not enough data&quot;);</span>
+                    } else {
+<span class="fc" id="L214">                        JSONObject org = topPlayers.getJSONObject(i);</span>
+<span class="fc" id="L215">                        String message = &quot;#&quot; + (i+1) + &quot;\n&quot; + org.getString(&quot;orgName&quot;);</span>
+<span class="fc" id="L216">                        leaderboardContents.add(i, message);</span>
+                    }
+<span class="nc" id="L218">                } catch (JSONException e) {</span>
+<span class="nc" id="L219">                    errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="fc" id="L220">                }</span>
+            }
+<span class="fc" id="L222">            ((TextView)findViewById(R.id.player1)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L223">            ((TextView)findViewById(R.id.player2)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L224">            ((TextView)findViewById(R.id.player3)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L225">            ((TextView)findViewById(R.id.player4)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L226">            ((TextView)findViewById(R.id.player5)).setText(&quot;Not Enough Data&quot;);</span>
+<span class="fc" id="L227">            ((TextView)findViewById(R.id.player1)).setText(leaderboardContents.get(0));</span>
+<span class="fc" id="L228">            ((TextView)findViewById(R.id.player2)).setText(leaderboardContents.get(1));</span>
+<span class="fc" id="L229">            ((TextView)findViewById(R.id.player3)).setText(leaderboardContents.get(2));</span>
+<span class="fc" id="L230">            ((TextView)findViewById(R.id.player4)).setText(leaderboardContents.get(3));</span>
+<span class="fc" id="L231">            ((TextView)findViewById(R.id.player5)).setText(leaderboardContents.get(4));</span>
+        }
+<span class="fc" id="L233">    }</span>
+
+    /**
+     * The Get request to get a JSON Array of the top scoring 5 players and set them to topPlayers
+     */
+    private void getTopPlayers(){
+<span class="fc" id="L239">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top&quot;,
+                null,
+<span class="fc" id="L243">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="fc" id="L250">                        topPlayers = response;</span>
+<span class="fc" id="L251">                        errorBox.setText(&quot;Leaderboard Updated: All Players&quot;);</span>
+<span class="fc" id="L252">                        placeInData(true);</span>
+<span class="fc" id="L253">                    }</span>
+                },
+<span class="fc" id="L255">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L263">                        errorBox.setText(&quot;Could not load leaderboard, null values&quot;);</span>
+<span class="nc" id="L264">                        topPlayers = null;</span>
+<span class="nc" id="L265">                    }</span>
+                }
+
+
+        );
+<span class="fc" id="L270">        requestQueue.add(jsonArrayRequest);</span>
+<span class="fc" id="L271">    }</span>
+
+    /**
+     * Gets the top organizations to display onto the leaderboard
+     */
+    private void getTopOrgs(){
+<span class="fc" id="L277">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/orgs&quot;,
+                null,
+<span class="fc" id="L281">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="fc" id="L288">                        topPlayers = response;</span>
+                        try {
+<span class="fc" id="L290">                            errorBox.setText(&quot;Leaderboard Updated: Top Clans&quot;);</span>
+<span class="fc" id="L291">                            placeInData(false);</span>
+                        }
+<span class="nc" id="L293">                        catch(Exception e){</span>
+<span class="nc" id="L294">                            errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="fc" id="L295">                        }</span>
+<span class="fc" id="L296">                    }</span>
+                },
+<span class="fc" id="L298">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L306">                        errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="nc" id="L307">                        topPlayers = null;</span>
+<span class="nc" id="L308">                    }</span>
+                }
+
+
+        );
+<span class="fc" id="L313">        requestQueue.add(jsonArrayRequest);</span>
+<span class="fc" id="L314">    }</span>
+
+    /**
+     * Gets the top 5 players within an organization
+     */
+    private void getTopInOrg(String username){
+<span class="fc" id="L320">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/org/&quot; + username,
+                null,
+<span class="fc" id="L324">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="fc" id="L331">                        topPlayers = response;</span>
+<span class="fc" id="L332">                        errorBox.setText(&quot;Leaderboard Updated: My Clan&quot;);</span>
+<span class="fc" id="L333">                        placeInData(true);</span>
+<span class="fc" id="L334">                    }</span>
+                },
+<span class="fc" id="L336">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L344">                        errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="nc" id="L345">                        topPlayers = null;</span>
+<span class="nc" id="L346">                    }</span>
+                }
+
+
+        );
+<span class="fc" id="L351">        requestQueue.add(jsonArrayRequest);</span>
+<span class="fc" id="L352">    }</span>
+
+    /**
+     * The Get request to get a JSON Array of the top scoring 5 players of a user's friends and themself
+     */
+    private void getTopFriends(String username) throws JSONException {
+<span class="fc" id="L358">        JsonArrayRequest jsonArrayRequest = new JsonArrayRequest(</span>
+                Request.Method.GET,
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/leaderboard/top/friends/&quot; + username,
+                null,
+<span class="fc" id="L362">                new Response.Listener&lt;JSONArray&gt;() {</span>
+                    /**
+                     * On a successful GET request, the topPlayers instance variable is set to the response
+                     * @param response The JSONArray object from the Volley GET request
+                     */
+                    @Override
+                    public void onResponse(JSONArray response) {
+<span class="fc" id="L369">                        topPlayers = response;</span>
+<span class="fc" id="L370">                        errorBox.setText(&quot;Leaderboard Updated: My Friends&quot;);</span>
+<span class="fc" id="L371">                        placeInData(true);</span>
+<span class="fc" id="L372">                    }</span>
+                },
+<span class="fc" id="L374">                new Response.ErrorListener() {</span>
+                    /**
+                     * On an unsuccessful GET request, the error message is displayed
+                     * @param error THe Volley error causing the request to fail
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L382">                        errorBox.setText(&quot;Could not load leaderboard&quot;);</span>
+<span class="nc" id="L383">                        topPlayers = null;</span>
+<span class="nc" id="L384">                    }</span>
+                }
+
+
+        );
+<span class="fc" id="L389">        requestQueue.add(jsonArrayRequest);</span>
+<span class="fc" id="L390">    }</span>
+
+
+    /**
+     * Stops the music from playing
+     */
+    @Override
+    public void onDestroy() {
+<span class="fc bfc" id="L398" title="All 2 branches covered.">        if (mediaPlayer != null){</span>
+<span class="fc" id="L399">            mediaPlayer.stop();</span>
+<span class="fc" id="L400">            mediaPlayer.release();</span>
+<span class="fc" id="L401">            mediaPlayer = null;</span>
+
+        }
+<span class="fc" id="L404">        super.onDestroy();</span>
+<span class="fc" id="L405">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

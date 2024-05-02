@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProfileActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">ProfileActivity.java</span></div><h1>ProfileActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;//Types of widgets
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.TextView;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.ImageRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Arrays;
+
+/**
+ * The class linking xlm elements to display a user's profile using
+ * the user's profile object
+ */
+<span class="nc" id="L34">public class ProfileActivity extends AppCompatActivity{</span>
+
+    /**
+     * The JSON object of a user, containing its stats information.
+     */
+    private JSONObject playerObject;
+
+    /**
+     * The JSON object of the user to display its stats information.
+     */
+    private JSONObject profileObject;
+
+    /**
+     * The request queue for volley get request
+     */
+    private RequestQueue requestQueue;
+    /**
+     * Where to route to when pressing the back button. 0 = GameMenu, 1 = Clan Page
+     */
+    private int backRouter;
+    /**
+     * Holds the error or success messages during volley requests
+     */
+    private TextView errorBox;
+
+    /**
+     * The string name of the clan of the profile's user.
+     */
+    private String clanName;
+
+    /**
+     * Holds the string array of all the user's friends
+     */
+    private String[] friends;
+
+    /**
+     * The image element from the xml file to hold the profile image
+     */
+    private ImageView imageView;
+
+    /**
+     * Stores the username of the profile
+     */
+    private String profileUsername;
+
+
+    /**
+     * The overidden function to create the android screen
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L89">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L90">        setContentView(R.layout.activity_profile);</span>
+
+<span class="nc" id="L92">        uiDesign.applyRandomBackgroundColor(this);</span>
+
+        // Retrieve the JSONObject from the Intent
+<span class="nc" id="L95">        Intent intent = getIntent();</span>
+<span class="nc" id="L96">        String picture_url = null;</span>
+<span class="nc" id="L97">        String bio = null;</span>
+<span class="nc" id="L98">        String name = null;</span>
+<span class="nc" id="L99">        String username = null;</span>
+<span class="nc" id="L100">        clanName = null;</span>
+<span class="nc" id="L101">        imageView = findViewById(R.id.profile_image);</span>
+<span class="nc" id="L102">        Button backButton = (Button) findViewById(R.id.backButton);</span>
+<span class="nc" id="L103">        Button editProfile = (Button) findViewById(R.id.editProfile);</span>
+<span class="nc" id="L104">        requestQueue = Volley.newRequestQueue(this);</span>
+<span class="nc" id="L105">        errorBox = (TextView) findViewById(R.id.errorText);</span>
+
+<span class="nc bnc" id="L107" title="All 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="nc" id="L108">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+<span class="nc" id="L109">            profileUsername = intent.getStringExtra(&quot;profileUsername&quot;);</span>
+<span class="nc" id="L110">            backRouter = intent.getIntExtra(&quot;routeTo&quot;, 0);</span>
+
+            // Convert the String back to JSONObject
+            try {
+<span class="nc bnc" id="L114" title="All 2 branches missed.">                assert jsonString != null;</span>
+<span class="nc" id="L115">                playerObject = new JSONObject(jsonString);</span>
+<span class="nc" id="L116">                username = playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">                assert profileUsername != null;</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">                if (!profileUsername.equals(username)) {</span>
+<span class="nc" id="L119">                    editProfile.setVisibility(View.INVISIBLE);</span>
+<span class="nc" id="L120">                    editProfile.setClickable(false);</span>
+                }
+
+                // Make a GET request using Volley to fetch the list of friends
+<span class="nc" id="L124">                StringRequest stringRequest = new StringRequest(</span>
+                        Request.Method.GET,
+                        &quot;http://coms-309-041.class.las.iastate.edu:8080/friends/&quot; + profileUsername,
+<span class="nc" id="L127">                        new Response.Listener&lt;String&gt;() {</span>
+                            /**
+                             * Handle the response containing the string of friends.
+                             *
+                             * @param response The string response containing the list of friends.
+                             */
+                            @Override
+                            public void onResponse(String response) {
+                                // Split the string response into an array of friend usernames
+<span class="nc" id="L136">                                friends = response.split(&quot; &quot;);</span>
+<span class="nc" id="L137">                                String friendsString = Arrays.toString(friends);</span>
+<span class="nc bnc" id="L138" title="All 2 branches missed.">                                if(friendsString.length() &gt; 2){</span>
+<span class="nc" id="L139">                                    friendsString = friendsString.substring(1, friendsString.length()-1);</span>
+                                }
+<span class="nc" id="L141">                                ((TextView)findViewById(R.id.friendsText)).setText(friendsString);</span>
+<span class="nc" id="L142">                            }</span>
+                        },
+<span class="nc" id="L144">                        new Response.ErrorListener() {</span>
+                            /**
+                             * Handle errors that occur during the GET request.
+                             *
+                             * @param error The error object containing details about the error.
+                             */
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L152">                                errorBox.setText(&quot;Could not load user's friends&quot;);</span>
+<span class="nc" id="L153">                            }</span>
+                        }
+                );
+<span class="nc" id="L156">                requestQueue.add(stringRequest);</span>
+
+                //Get the profile object
+<span class="nc" id="L159">                JsonObjectRequest profileRequest = new JsonObjectRequest(</span>
+                        &quot;http://coms-309-041.class.las.iastate.edu:8080/profile/&quot; + profileUsername,
+<span class="nc" id="L161">                        new Response.Listener&lt;JSONObject&gt;() {</span>
+                            /**
+                             * Sets the instance variable of the profile Object on a valid Volley response
+                             *
+                             * @param response the profile object of the given player
+                             */
+                            @Override
+                            public void onResponse(JSONObject response) {
+                                try {
+<span class="nc" id="L170">                                    profileObject = new JSONObject(response.toString());</span>
+<span class="nc" id="L171">                                    String picture_url = response.getString(&quot;profileImageUrl&quot;);</span>
+<span class="nc" id="L172">                                    setProfileImage(picture_url);</span>
+
+<span class="nc" id="L174">                                    String bio = response.getString(&quot;userBio&quot;);</span>
+<span class="nc" id="L175">                                    ((TextView) findViewById(R.id.bioText)).setText(bio);</span>
+
+<span class="nc" id="L177">                                    String name = response.getString(&quot;fullName&quot;);</span>
+<span class="nc" id="L178">                                    ((TextView) findViewById(R.id.main_msg_txt)).setText(name);</span>
+                                }
+<span class="nc" id="L180">                                catch(JSONException e){</span>
+<span class="nc" id="L181">                                    errorBox.setText(&quot;Unable to retrieve user's profile&quot;);</span>
+<span class="nc" id="L182">                                }</span>
+<span class="nc" id="L183">                            }</span>
+                        },
+                        /**
+                         * Displays an error that the player could not be updated
+                         */
+<span class="nc" id="L188">                        new Response.ErrorListener() {</span>
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L191">                                errorBox.setText(&quot;Unable to retrieve user's profile&quot;);</span>
+<span class="nc" id="L192">                            }</span>
+                        }
+                );
+<span class="nc" id="L195">                requestQueue.add(profileRequest);</span>
+
+                //Get the clan name
+<span class="nc" id="L198">                StringRequest clanRequest = new StringRequest(</span>
+                        Request.Method.GET,
+                        &quot;http://coms-309-041.class.las.iastate.edu:8080/userorg/&quot; + profileUsername,
+<span class="nc" id="L201">                        new Response.Listener&lt;String&gt;() {</span>
+                            /**
+                             * On a successful GET request, the organization text display is updated to show the user's clan
+                             * @param response The String of the user's clan from the GET request
+                             */
+                            @Override
+                            public void onResponse(String response) {
+<span class="nc" id="L208">                                ((TextView)findViewById(R.id.clanText)).setText(response);</span>
+<span class="nc" id="L209">                            }</span>
+                        },
+<span class="nc" id="L211">                        new Response.ErrorListener() {</span>
+                            /**
+                             * On an unsuccessful GET request, the error is displayed to the text box
+                             * @param error The Volley error that caused an unsuccessful GET request
+                             */
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                // Handle errors
+<span class="nc" id="L219">                                errorBox.setText(&quot;Error getting user's clan&quot;);</span>
+<span class="nc" id="L220">                            }</span>
+                        }
+                );
+
+                // Add the request to the provided Volley queue
+<span class="nc" id="L225">                requestQueue.add(clanRequest);</span>
+
+<span class="nc" id="L227">            } catch (JSONException e) {</span>
+<span class="nc" id="L228">                errorBox.setText(&quot;Unable to retrieve profile&quot;);</span>
+<span class="nc" id="L229">            }</span>
+        }
+
+
+<span class="nc" id="L233">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu or Clan page with the with the player object
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L241">                Intent intent = null;</span>
+<span class="nc bnc" id="L242" title="All 2 branches missed.">                if (backRouter == 0) {</span>
+<span class="nc" id="L243">                    intent = new Intent(ProfileActivity.this, GameMenuActivity.class);</span>
+                } else {
+<span class="nc" id="L245">                    intent = new Intent(ProfileActivity.this, ClansActivity.class);</span>
+                }
+<span class="nc" id="L247">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L248">                startActivity(intent);</span>
+<span class="nc" id="L249">            }</span>
+        });
+<span class="nc" id="L251">        editProfile.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user to the edit profile page
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L259">                Intent intent = new Intent(ProfileActivity.this, EditProfileActivity.class);</span>
+<span class="nc" id="L260">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L261">                startActivity(intent);</span>
+<span class="nc" id="L262">            }</span>
+        });
+<span class="nc" id="L264">    }</span>
+    /**
+     * Retrieve an image from Volley using a image address link
+     */
+    public void setProfileImage(String url){
+<span class="nc" id="L269">        ImageRequest imageRequest = new ImageRequest(</span>
+                url,
+<span class="nc" id="L271">                new Response.Listener&lt;Bitmap&gt;() {</span>
+                    /**
+                     * The method running after a successful volley response to set the image into the app page
+                     * @param response The bitmap for the profile image
+                     */
+            @Override
+            public void onResponse(Bitmap response) {
+                // Set the Bitmap to the ImageView
+<span class="nc" id="L279">                imageView.setImageBitmap(response);</span>
+<span class="nc" id="L280">            }</span>
+        }, 350, 400, ImageView.ScaleType.CENTER_INSIDE, Bitmap.Config.RGB_565,
+<span class="nc" id="L282">                new Response.ErrorListener() {</span>
+                    /**
+                     * The method to run on failure to show an error message
+                     * @param error The volley error for the request
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        // Handle errors
+<span class="nc" id="L290">                        errorBox.setText(&quot;Could not load profile picture&quot;);</span>
+<span class="nc" id="L291">                    }</span>
+                }
+        );
+<span class="nc" id="L294">        requestQueue.add(imageRequest);</span>
+<span class="nc" id="L295">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

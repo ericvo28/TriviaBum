@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>QuestionCreatorActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">QuestionCreatorActivity.java</span></div><h1>QuestionCreatorActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * Class that implements an activity that is used to control the creation/deletion/editing of questions through the app.
+ */
+<span class="fc" id="L29">public class QuestionCreatorActivity extends AppCompatActivity {</span>
+
+    /**
+     * backs out of the activity.
+     */
+    private Button backButton;
+
+    /**
+     * player info object
+     */
+    JSONObject playerObject;
+
+    // Spinner object
+    private Spinner genreSpinner;
+
+    /**
+     * creates the activity and loads the xml view.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *                           previously being shut down then this Bundle contains the data it most
+     *                           recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="fc" id="L53">        super.onCreate(savedInstanceState);</span>
+<span class="fc" id="L54">        setContentView(R.layout.activity_question_creator);</span>
+
+<span class="fc" id="L56">        Intent intent = getIntent();</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="fc" id="L58">            String jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+
+            // Convert the String back to JSONObject
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">            assert jsonString != null;</span>
+            try {
+<span class="fc" id="L63">                playerObject = new JSONObject(jsonString);</span>
+<span class="nc" id="L64">            } catch (JSONException e) {</span>
+<span class="nc" id="L65">                throw new RuntimeException(e);</span>
+<span class="fc" id="L66">            }</span>
+        }
+
+        // Initialize UI elements
+<span class="fc" id="L70">        backButton = findViewById(R.id.backButton);</span>
+
+<span class="fc" id="L72">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * loads the previous activity
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="fc" id="L79">                Intent intent = new Intent(QuestionCreatorActivity.this, GameMenuActivity.class);</span>
+<span class="fc" id="L80">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="fc" id="L81">                startActivity(intent);</span>
+<span class="fc" id="L82">            }</span>
+        });
+
+        // Initialize spinner
+<span class="fc" id="L86">        genreSpinner = findViewById(R.id.typeSpinner);</span>
+<span class="fc" id="L87">        ArrayAdapter&lt;CharSequence&gt; genreAdapter = ArrayAdapter.createFromResource(</span>
+                this, R.array.genre_array, android.R.layout.simple_spinner_item
+        );
+<span class="fc" id="L90">        genreAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);</span>
+<span class="fc" id="L91">        genreSpinner.setAdapter(genreAdapter);</span>
+
+<span class="fc" id="L93">        genreSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener()</span>
+
+<span class="fc" id="L95">        {</span>
+            /**
+             * dropdown for selecting question type.
+             *
+             * @param parentView       The AdapterView where the selection happened
+             * @param selectedItemView The view within the AdapterView that was clicked
+             * @param position         The position of the view in the adapter
+             * @param id               The row id of the item that is selected
+             */
+            @Override
+            public void onItemSelected(AdapterView&lt;?&gt; parentView, View selectedItemView,
+                                       int position, long id) {
+
+<span class="fc" id="L108">                String selectedGenre = parentView.getItemAtPosition(position).toString();</span>
+
+<span class="fc" id="L110">                Intent intent = null;</span>
+
+<span class="pc bpc" id="L112" title="5 of 6 branches missed.">                switch (selectedGenre) {</span>
+                    case &quot;Choose Option&quot;:
+<span class="nc" id="L114">                        intent = null;</span>
+<span class="nc" id="L115">                        break;</span>
+                    case &quot;Multiple Choice&quot;:
+<span class="nc" id="L117">                        intent = new Intent(QuestionCreatorActivity.this, MultipleChoiceActivity.class);</span>
+<span class="nc" id="L118">                        break;</span>
+                    case &quot;True or False&quot;:
+<span class="nc" id="L120">                        intent = new Intent(QuestionCreatorActivity.this, TrueFalseActivity.class);</span>
+<span class="nc" id="L121">                        break;</span>
+                    case &quot;Fill in the Blank&quot;:
+<span class="nc" id="L123">                        intent = new Intent(QuestionCreatorActivity.this, FillBlankActivity.class);</span>
+<span class="nc" id="L124">                        break;</span>
+                    case &quot;Check Box&quot;:
+<span class="nc" id="L126">                        intent = new Intent(QuestionCreatorActivity.this, SelectQuestionsActivity.class);</span>
+<span class="nc" id="L127">                        break;</span>
+                    default:
+<span class="fc" id="L129">                        intent = null;</span>
+                        break;
+                }
+
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">                if (intent != null) {</span>
+<span class="nc" id="L134">                    intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L135">                    startActivity(intent);</span>
+                }
+<span class="fc" id="L137">            }</span>
+
+            /**
+             * does nothing when nothing is selected from the dropdown.
+             * @param parentView The AdapterView that now contains no selected item.
+             */
+            @Override
+            public void onNothingSelected(AdapterView&lt;?&gt; parentView) {
+                // Do nothing here if nothing is selected
+<span class="nc" id="L146">            }</span>
+        });
+<span class="fc" id="L148">    }</span>
+
+    @Override
+    protected void onResume() {
+<span class="fc" id="L152">        super.onResume();</span>
+        // Clear spinner selection
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">        if (genreSpinner != null) {</span>
+<span class="fc" id="L155">            genreSpinner.setSelection(0);</span>
+        }
+<span class="fc" id="L157">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

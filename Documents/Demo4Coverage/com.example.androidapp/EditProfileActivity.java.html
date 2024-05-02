@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EditProfileActivity.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">EditProfileActivity.java</span></div><h1>EditProfileActivity.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.ImageRequest;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.Arrays;
+
+/**
+ * The class handling the screen operations for the edit profile page
+ */
+<span class="nc" id="L30">public class EditProfileActivity extends AppCompatActivity {</span>
+    /**
+     * The object of the user
+     */
+    private JSONObject playerObject;
+
+    /**
+     * The object of the profile
+     */
+    private JSONObject profileObject;
+
+    /**
+     * Where you display errors by text on the screen
+     */
+    private TextView errorBox;
+    /**
+     * The username of the player
+     */
+    private String username;
+
+    /**
+     * The request queue for volley operations
+     */
+    private RequestQueue requestQueue;
+    /**
+     * The creation and initialization of buttons and displays
+     * @param savedInstanceState If the activity is being re-initialized after
+     *     previously being shut down then this Bundle contains the data it most
+     *     recently supplied in {@link #onSaveInstanceState}.  &lt;b&gt;&lt;i&gt;Note: Otherwise it is null.&lt;/i&gt;&lt;/b&gt;
+     *
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+<span class="nc" id="L63">        super.onCreate(savedInstanceState);</span>
+<span class="nc" id="L64">        setContentView(R.layout.activity_edit_profile);</span>
+<span class="nc" id="L65">        String jsonString = &quot;&quot;;</span>
+<span class="nc" id="L66">        String jsonString1 = &quot;&quot;;</span>
+
+
+<span class="nc" id="L69">        Intent intent = getIntent();</span>
+<span class="nc" id="L70">        uiDesign.applyRandomBackgroundColor(this);</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">        if (intent.hasExtra(&quot;playerObject&quot;)) {</span>
+<span class="nc" id="L72">            jsonString = intent.getStringExtra(&quot;playerObject&quot;);</span>
+        }
+        try {
+<span class="nc" id="L75">            playerObject = new JSONObject(jsonString);</span>
+<span class="nc" id="L76">            username = playerObject.getString(&quot;playerUsername&quot;);</span>
+<span class="nc" id="L77">        } catch (JSONException e) {</span>
+<span class="nc" id="L78">            throw new RuntimeException(e);</span>
+<span class="nc" id="L79">        }</span>
+<span class="nc" id="L80">        Button myProfileButton = findViewById(R.id.myProfile);</span>
+<span class="nc" id="L81">        Button backButton = findViewById(R.id.backButton);</span>
+<span class="nc" id="L82">        Button setBio = findViewById(R.id.addBio);</span>
+<span class="nc" id="L83">        Button setName = findViewById(R.id.addName);</span>
+<span class="nc" id="L84">        Button setImage = findViewById(R.id.addImage);</span>
+<span class="nc" id="L85">        Button viewImage = findViewById(R.id.viewImage);</span>
+<span class="nc" id="L86">        errorBox = findViewById(R.id.errorText);</span>
+<span class="nc" id="L87">        requestQueue = Volley.newRequestQueue(this);</span>
+
+        //Get the profile object
+<span class="nc" id="L90">        JsonObjectRequest profileRequest = new JsonObjectRequest(</span>
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/profile/&quot; + username,
+<span class="nc" id="L92">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * Sets the instance variable of the profile Object on a valid Volley response
+                     *
+                     * @param response the profile object of the given player
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+<span class="nc" id="L100">                        profileObject = response;</span>
+<span class="nc" id="L101">                    }</span>
+                },
+                /**
+                 * Displays an error that the player could not be updated
+                 */
+<span class="nc" id="L106">                new Response.ErrorListener() {</span>
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L109">                        errorBox.setText(&quot;Unable to retrieve user's profile&quot;);</span>
+<span class="nc" id="L110">                    }</span>
+                }
+        );
+<span class="nc" id="L113">        requestQueue.add(profileRequest);</span>
+
+<span class="nc" id="L115">        backButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L123">                Intent intent = new Intent(EditProfileActivity.this, GameMenuActivity.class);</span>
+<span class="nc" id="L124">                intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L125">                startActivity(intent);</span>
+<span class="nc" id="L126">            }</span>
+        });
+<span class="nc" id="L128">        setBio.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Edits the profile and sets it
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L137">                    profileObject.put(&quot;userBio&quot;, ((EditText)findViewById(R.id.bioText)).getText().toString());</span>
+<span class="nc" id="L138">                } catch (JSONException e) {</span>
+<span class="nc" id="L139">                    errorBox.setText(&quot;Could not change bio&quot;);</span>
+<span class="nc" id="L140">                }</span>
+<span class="nc" id="L141">                editProfile(profileObject, username);</span>
+<span class="nc" id="L142">            }</span>
+        });
+<span class="nc" id="L144">        setName.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Edits the profile and sets it
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L153">                    profileObject.put(&quot;fullName&quot;, ((EditText)findViewById(R.id.nameText)).getText().toString());</span>
+<span class="nc" id="L154">                } catch (JSONException e) {</span>
+<span class="nc" id="L155">                    errorBox.setText(&quot;Could not change name&quot;);</span>
+<span class="nc" id="L156">                }</span>
+<span class="nc" id="L157">                editProfile(profileObject, username);</span>
+<span class="nc" id="L158">            }</span>
+        });
+
+<span class="nc" id="L161">        setImage.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Edits the profile and sets it
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L170">                    profileObject.put(&quot;profileImageUrl&quot;, ((EditText)findViewById(R.id.imageText)).getText().toString());</span>
+<span class="nc" id="L171">                } catch (JSONException e) {</span>
+<span class="nc" id="L172">                    errorBox.setText(&quot;Could not change profile image&quot;);</span>
+<span class="nc" id="L173">                }</span>
+<span class="nc" id="L174">                editProfile(profileObject, username);</span>
+<span class="nc" id="L175">            }</span>
+        });
+
+<span class="nc" id="L178">        viewImage.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * View an image by an image address
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+<span class="nc" id="L186">                ImageRequest imageRequest = new ImageRequest(</span>
+<span class="nc" id="L187">                        ((EditText)findViewById(R.id.imageText)).getText().toString(),</span>
+<span class="nc" id="L188">                        new Response.Listener&lt;Bitmap&gt;() {</span>
+                            /**
+                             * The method running after a successful volley response to set the image into the app page
+                             * @param response The bitmap for the profile image
+                             */
+                            @Override
+                            public void onResponse(Bitmap response) {
+                                // Set the Bitmap to the ImageView
+<span class="nc" id="L196">                                ((ImageView)findViewById(R.id.profile_image)).setImageBitmap(response);</span>
+<span class="nc" id="L197">                            }</span>
+                        }, 350, 400, ImageView.ScaleType.CENTER_INSIDE, Bitmap.Config.RGB_565,
+<span class="nc" id="L199">                        new Response.ErrorListener() {</span>
+                            /**
+                             * The method to run on failure to show an error message
+                             * @param error The volley error for the request
+                             */
+                            @Override
+                            public void onErrorResponse(VolleyError error) {
+                                // Handle errors
+<span class="nc" id="L207">                                errorBox.setText(&quot;Could not load profile picture&quot;);</span>
+<span class="nc" id="L208">                            }</span>
+                        }
+                );
+<span class="nc" id="L211">                requestQueue.add(imageRequest);</span>
+<span class="nc" id="L212">            }</span>
+        });
+
+
+<span class="nc" id="L216">        myProfileButton.setOnClickListener(new View.OnClickListener() {</span>
+            /**
+             * Sends the user back to the Game Menu
+             *
+             * @param v The view that was clicked.
+             */
+            @Override
+            public void onClick(View v) {
+                try {
+<span class="nc" id="L225">                    Intent intent = new Intent(EditProfileActivity.this, ProfileActivity.class);</span>
+<span class="nc" id="L226">                    intent.putExtra(&quot;playerObject&quot;, playerObject.toString());</span>
+<span class="nc" id="L227">                    intent.putExtra(&quot;profileUsername&quot;, playerObject.getString(&quot;playerUsername&quot;));</span>
+<span class="nc" id="L228">                    intent.putExtra(&quot;routeTo&quot;, 0);</span>
+<span class="nc" id="L229">                    startActivity(intent);</span>
+<span class="nc" id="L230">                } catch (JSONException e) {</span>
+<span class="nc" id="L231">                    throw new RuntimeException(e);</span>
+<span class="nc" id="L232">                }</span>
+
+<span class="nc" id="L234">            }</span>
+        });
+<span class="nc" id="L236">    }</span>
+    public void editProfile(JSONObject profile, String username){
+<span class="nc" id="L238">        JsonObjectRequest profileUpdate = new JsonObjectRequest(</span>
+                Request.Method.PUT,
+                &quot;http://coms-309-041.class.las.iastate.edu:8080/profile/&quot; + username,
+                profile,
+<span class="nc" id="L242">                new Response.Listener&lt;JSONObject&gt;() {</span>
+                    /**
+                     * Handle the response containing the string of friends.
+                     *
+                     * @param response The string response containing the list of friends.
+                     */
+                    @Override
+                    public void onResponse(JSONObject response) {
+                        // Split the string response into an array of friend usernames
+<span class="nc" id="L251">                        profileObject = response;</span>
+<span class="nc" id="L252">                        errorBox.setText(&quot;Profile editted&quot;);</span>
+
+<span class="nc" id="L254">                    }</span>
+                },
+<span class="nc" id="L256">                new Response.ErrorListener() {</span>
+                    /**
+                     * Handle errors that occur during the GET request.
+                     *
+                     * @param error The error object containing details about the error.
+                     */
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+<span class="nc" id="L264">                        errorBox.setText(&quot;Could not edit profile&quot;);</span>
+<span class="nc" id="L265">                    }</span>
+                }
+        );
+<span class="nc" id="L268">        requestQueue.add(profileUpdate);</span>
+<span class="nc" id="L269">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>

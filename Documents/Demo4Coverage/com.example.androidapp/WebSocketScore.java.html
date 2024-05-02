@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WebSocketScore.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=0;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">debug</a> &gt; <a href="index.source.html" class="el_package">com.example.androidapp</a> &gt; <span class="el_source">WebSocketScore.java</span></div><h1>WebSocketScore.java</h1><pre class="source lang-java linenums">package com.example.androidapp;
+
+import android.util.Log;
+import org.java_websocket.client.WebSocketClient;
+import org.java_websocket.handshake.ServerHandshake;
+import java.net.URI;
+
+public class WebSocketScore {
+
+    private static WebSocketScore instance;
+    private MyWebSocketScoreClient webSocketScoreClient;
+    private WebSocketScoreListener webSocketScoreListener;
+
+    private WebSocketScore() {}
+
+    public static synchronized WebSocketScore getInstance() {
+<span class="fc bfc" id="L17" title="All 2 branches covered.">        if (instance == null) {</span>
+<span class="fc" id="L18">            instance = new WebSocketScore();</span>
+        }
+<span class="fc" id="L20">        return instance;</span>
+    }
+
+    public void setWebSocketScoreListener(WebSocketScoreListener listener) {
+<span class="fc" id="L24">        this.webSocketScoreListener = listener;</span>
+<span class="fc" id="L25">    }</span>
+
+    public void connectWebSocket(String serverUrl) {
+        URI uri;
+        try {
+<span class="fc" id="L30">            uri = new URI(serverUrl);</span>
+<span class="nc" id="L31">        } catch (Exception e) {</span>
+<span class="nc" id="L32">            e.printStackTrace();</span>
+<span class="nc" id="L33">            return;</span>
+<span class="fc" id="L34">        }</span>
+<span class="fc" id="L35">        webSocketScoreClient = new MyWebSocketScoreClient(uri);</span>
+<span class="fc" id="L36">        webSocketScoreClient.connect();</span>
+<span class="fc" id="L37">    }</span>
+
+    public void disconnectScoreWebSocket() {
+<span class="pc bpc" id="L40" title="1 of 2 branches missed.">        if (webSocketScoreClient != null) {</span>
+<span class="fc" id="L41">            webSocketScoreClient.close();</span>
+        }
+<span class="fc" id="L43">    }</span>
+
+    public void sendScore(String score){
+<span class="pc bpc" id="L46" title="2 of 4 branches missed.">        if (webSocketScoreClient != null &amp;&amp; webSocketScoreClient.isOpen()) {</span>
+<span class="nc" id="L47">            webSocketScoreClient.send(score);</span>
+        }
+<span class="fc" id="L49">    }</span>
+
+    private class MyWebSocketScoreClient extends WebSocketClient {
+
+<span class="fc" id="L53">        private MyWebSocketScoreClient(URI serverUri) {</span>
+<span class="fc" id="L54">            super(serverUri);</span>
+<span class="fc" id="L55">        }</span>
+
+        @Override
+        public void onOpen(ServerHandshake handshakedata) {
+<span class="fc" id="L59">            Log.d(&quot;WebSocket&quot;, &quot;Connected&quot;);</span>
+<span class="pc bpc" id="L60" title="1 of 2 branches missed.">            if (webSocketScoreListener != null) {</span>
+<span class="fc" id="L61">                webSocketScoreListener.onWebSocketScoreOpen(handshakedata);</span>
+            }
+<span class="fc" id="L63">        }</span>
+
+        @Override
+        public void onMessage(String score) {
+<span class="fc" id="L67">            Log.d(&quot;WebSocket&quot;, &quot;Received score: &quot; + score);</span>
+<span class="pc bpc" id="L68" title="1 of 2 branches missed.">            if (webSocketScoreListener != null) {</span>
+                try {
+<span class="nc" id="L70">                    int scoreValue = Integer.parseInt(score);</span>
+<span class="nc" id="L71">                    webSocketScoreListener.onWebSocketScore(scoreValue);</span>
+<span class="fc" id="L72">                } catch (NumberFormatException e) {</span>
+<span class="fc" id="L73">                    Log.e(&quot;WebSocket&quot;, &quot;Invalid score format: &quot; + score);</span>
+<span class="nc" id="L74">                }</span>
+            }
+<span class="fc" id="L76">        }</span>
+
+        @Override
+        public void onClose(int code, String reason, boolean remote) {
+<span class="fc" id="L80">            Log.d(&quot;WebSocket&quot;, &quot;Closed&quot;);</span>
+<span class="pc bpc" id="L81" title="1 of 2 branches missed.">            if (webSocketScoreListener != null) {</span>
+<span class="fc" id="L82">                webSocketScoreListener.onWebSocketScoreClose(code, reason, remote);</span>
+            }
+<span class="fc" id="L84">        }</span>
+
+        @Override
+        public void onError(Exception ex) {
+<span class="nc" id="L88">            Log.e(&quot;WebSocket&quot;, &quot;Error&quot;, ex);</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">            if (webSocketScoreListener != null) {</span>
+<span class="nc" id="L90">                webSocketScoreListener.onWebSocketScoreError(ex);</span>
+            }
+<span class="nc" id="L92">        }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>Generated by the Android Gradle plugin 8.2.0</div></body></html>
