@@ -68,7 +68,7 @@
                 android:id="@+id/credits_member3_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Insert Yonas information here."
+                android:text="I handled a lot of backend work for this app. I handled a ton of the table relatationships and updated database values. I make sure the frontend display can get the data they need to make the app work. In specific I did a ton with the questions, user friendslists and powerups. As a side note, I like Football (Soccer), Basketball and Counter Strike."
                 android:textSize="20sp" />
 
             <TextView

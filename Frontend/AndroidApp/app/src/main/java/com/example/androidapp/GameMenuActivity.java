@@ -476,8 +476,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-                mediaPlayer.stop();
-                mediaPlayer.release();
+                //mediaPlayer.stop();
+                //mediaPlayer.release();
 
                 String playerUsername = null;
                 try {
