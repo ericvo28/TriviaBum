@@ -1009,7 +1009,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
-                        Toast.makeText(PlayActivity.this, response.toString(), Toast.LENGTH_SHORT).show();
                         playerObject = response;
                         if (countDownTimer != null) {
                             countDownTimer.cancel();
@@ -1028,7 +1027,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                     @Override
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
-                        Toast.makeText(PlayActivity.this, "Did not update: " + error.toString(), Toast.LENGTH_SHORT).show();
+                        Toast.makeText(PlayActivity.this, "Did not update score", Toast.LENGTH_SHORT).show();
                         if (countDownTimer != null) {
                             countDownTimer.cancel();
                             countDownTimer = null;
