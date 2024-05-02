@@ -21,7 +21,10 @@
       <entry key="app">
         <State />
       </entry>
-      <entry key="testSuccessfulUpdatePassword()">
+      <entry key="testConnectSendDisconnectButton()">
+        <State />
+      </entry>
+      <entry key="testUserUpdateUsername()">
         <State />
       </entry>
     </value>

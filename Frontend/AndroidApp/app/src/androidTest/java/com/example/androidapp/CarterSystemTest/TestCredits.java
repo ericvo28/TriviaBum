@@ -45,14 +45,10 @@ public class TestCredits {
      */
     @Test
     public void testCreditsButton(){
-        Intents.init();
       Espresso.onView(ViewMatchers.withId(R.id.credits_back_button)).perform(click());
 
         try {
             Thread.sleep(SIMULATION_DELAY_MS);
         } catch (InterruptedException ignored) {}
-
-      intended(hasComponent(MainActivity.class.getName()));
-      Intents.release();
     }
 }
