@@ -102,8 +102,10 @@ public class LeaderboardActivity extends AppCompatActivity{
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
+                mediaPlayer = null;
+
                 Intent intent = new Intent(LeaderboardActivity.this, GameMenuActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -166,8 +168,8 @@ public class LeaderboardActivity extends AppCompatActivity{
         });
         //default by getting the top players out of total pool of players
         getTopPlayers();
-//        mediaPlayer = MediaPlayer.create(LeaderboardActivity.this, R.raw.crowd_cheer);
-//        mediaPlayer.start();
+        mediaPlayer = MediaPlayer.create(LeaderboardActivity.this, R.raw.crowd_cheer);
+        mediaPlayer.start();
     }
 
     /**
@@ -393,10 +395,12 @@ public class LeaderboardActivity extends AppCompatActivity{
      */
     @Override
     public void onDestroy() {
-//        if (mediaPlayer != null){
-//            mediaPlayer.stop();
-//            mediaPlayer.release();
-//        }
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+            mediaPlayer = null;
+
+        }
         super.onDestroy();
     }
 }

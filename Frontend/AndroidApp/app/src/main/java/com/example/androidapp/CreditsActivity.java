@@ -46,24 +46,28 @@ public class CreditsActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-                //mediaPlayer.stop();
-                //mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
+                mediaPlayer = null;
+
                 Intent intent = new Intent(CreditsActivity.this, MainActivity.class);
                 startActivity(intent);
             }
         });
-        //mediaPlayer = MediaPlayer.create(CreditsActivity.this, R.raw.champions);
-        //mediaPlayer.start();
+        mediaPlayer = MediaPlayer.create(CreditsActivity.this, R.raw.champions);
+        mediaPlayer.start();
     }
     /**
      * Stops the music from playing
      */
     @Override
     public void onDestroy() {
-//        if (mediaPlayer != null){
-//            mediaPlayer.stop();
-//            mediaPlayer.release();
-//        }
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+            mediaPlayer = null;
+
+        }
         super.onDestroy();
     }
 }

@@ -477,9 +477,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
-//        mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
-//        mediaPlayer.setLooping(true);
-//        mediaPlayer.start();
+        mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
+        mediaPlayer.setLooping(true);
+        mediaPlayer.start();
         fetchQuestion();
 
         if (BuildConfig.DEBUG) {
@@ -987,8 +987,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         questionsAnswered = 0;
         webSocketScoreManager.disconnectScoreWebSocket();
 //
-//        mediaPlayer.stop();
-//        mediaPlayer.release();
+        mediaPlayer.stop();
+        mediaPlayer.release();
+        mediaPlayer = null;
 
 
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
@@ -1008,7 +1009,15 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
+                        Toast.makeText(PlayActivity.this, response.toString(), Toast.LENGTH_SHORT).show();
                         playerObject = response;
+                        if (countDownTimer != null) {
+                            countDownTimer.cancel();
+                            countDownTimer = null;
+                        }
+                        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
+                        intent.putExtra("playerObject", response.toString());
+                        startActivity(intent);
                     }
                 },
                 new Response.ErrorListener() {
@@ -1020,15 +1029,18 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                     public void onErrorResponse(VolleyError error) {
                         // Handle errors
                         Toast.makeText(PlayActivity.this, "Did not update: " + error.toString(), Toast.LENGTH_SHORT).show();
+                        if (countDownTimer != null) {
+                            countDownTimer.cancel();
+                            countDownTimer = null;
+                        }
+                        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
+                        intent.putExtra("playerObject", playerObject.toString());
+                        startActivity(intent);
                     }
                 }
         );
         // Add the request to the provided Volley queue
         requestQueue.add(jsonObjectRequest);
-
-        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
-        intent.putExtra("playerObject", playerObject.toString());
-        startActivity(intent);
     }
 
     /**
@@ -1147,11 +1159,13 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
         if (countDownTimer != null) {
             countDownTimer.cancel();
+            countDownTimer=null;
         }
-//        if (mediaPlayer != null){
-//            mediaPlayer.stop();
-//            mediaPlayer.release();
-//        }
+        if (mediaPlayer != null){
+            mediaPlayer.stop();
+            mediaPlayer.release();
+            mediaPlayer = null;
+        }
         super.onDestroy();
     }
 
