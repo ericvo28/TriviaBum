@@ -84,7 +84,7 @@
                 android:id="@+id/credits_member4_info"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Insert Eric information here."
+                android:text="As a backend developer, my main focus was getting the database set up with the user, profile, leaderboard, and organization tables along with the help chat and the clan chat. The user table was set up to hold users and their stats along with relationships to their clans, friends, and profile. The profile table was used for additional information for each user including profile pictures, bios, and names. The organization table was our clan table where users were able to join a clan and communicate with each other through their clan's chat and were also able to compare stats amongst one another. The leaderboard table was to hold the leaderboards between all users, friends, and clans. Along with these tables, I also created a help chat where users could join a queue and an admin would take the top user from the queue and put them into a private chat."
                 android:textSize="20sp" />
         </LinearLayout>
     </ScrollView>
