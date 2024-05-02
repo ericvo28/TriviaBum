@@ -193,14 +193,16 @@ public class GameMenuActivity extends AppCompatActivity {
             statsButton.setClickable(false);
 
         } else if (isQuestionCreator) {
-            startButton.setVisibility(View.INVISIBLE);
-            startButton.setClickable(false);
-
-            statsButton.setVisibility(View.INVISIBLE);
-            statsButton.setClickable(false);
 
             adminButton.setVisibility(View.INVISIBLE);
             adminButton.setClickable(false);
+
+            startButton.setVisibility(View.INVISIBLE);
+            startButton.setClickable(false);
+
+            creatorButton.setVisibility(View.VISIBLE);
+            creatorButton.setClickable(true);
+
         } else {
             creatorButton.setVisibility(View.INVISIBLE);
             creatorButton.setClickable(false);
