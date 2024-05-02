@@ -147,9 +147,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
     /** powerup related items */
     private int questionsAnswered;
-    private int freezeAmount;
-    private int doublePointsAmount;
-    private int trollAmount;
 
     /**
      * adds 10 secs to timer
@@ -200,7 +197,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         //get the player object
         Intent intent = getIntent();
 
-        isGuest = intent.getBooleanExtra("isGuest", false);
+       // isGuest = intent.getBooleanExtra("isGuest", false);
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
@@ -221,6 +218,16 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         freeze = findViewById(R.id.freeze);
         doublePoints = findViewById(R.id.doublePoints);
         troll = findViewById(R.id.troll);
+
+        if(isGuest){
+            freezeText.setVisibility(View.INVISIBLE);
+            doublePointsText.setVisibility(View.INVISIBLE);
+            trollText.setVisibility(View.INVISIBLE);
+
+            freeze.setVisibility(View.INVISIBLE);
+            doublePoints.setVisibility(View.INVISIBLE);
+            troll.setVisibility(View.INVISIBLE);
+        }
 
         webSocketScoreManager = WebSocketScore.getInstance();
         webSocketScoreManager.setWebSocketScoreListener(this);
@@ -426,7 +433,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                         usefreezePowerup(PlayActivity.this, playerObject.getString("playerUsername"));
                         pauseTimer();
 
-                       // fcount --;
+                        getUserPowerups(PlayActivity.this, playerObject.getString("playerUsername"));
+                        freezeText.setText(freezeCount);
 
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -446,7 +454,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                         usetwoTimesPowerup(PlayActivity.this, playerObject.getString("playerUsername"));
                         isDouble = true;
 
-                        //dcount --;
+                        getUserPowerups(PlayActivity.this, playerObject.getString("playerUsername"));
+                        doublePointsText.setText(timesTwoCount);
 
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -464,9 +473,22 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 if (tcount > 0) {
                     try {
                         usetrollPowerup(PlayActivity.this, playerObject.getString("playerUsername"));
-                        istroll = true;
 
-                       // tcount --;
+                        Random random = new Random();
+                        int gamble = random.nextInt(2);
+
+                        if(gamble == 0){
+                            Toast.makeText(PlayActivity.this, "OOOH you Lost!", Toast.LENGTH_SHORT).show();
+                            currentScore = 0;
+                            scoreBox.setText("Score:" + currentScore);
+                        }else{
+                            Toast.makeText(PlayActivity.this, "Winner!", Toast.LENGTH_SHORT).show();
+                            currentScore *= 2;
+                            scoreBox.setText("Score:" + currentScore);
+                        }
+
+                        getUserPowerups(PlayActivity.this, playerObject.getString("playerUsername"));
+                        trollText.setText(trollCount);
 
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -477,19 +499,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 }
             }
         });
+
         mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
         mediaPlayer.setLooping(true);
         mediaPlayer.start();
         fetchQuestion();
-
-        if (BuildConfig.DEBUG) {
-            StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
-                    .detectLeakedSqlLiteObjects()
-                    .detectLeakedClosableObjects()
-                    .penaltyLog()
-                    .penaltyDeath()
-                    .build());
-        }
     }
 
     /**
@@ -497,7 +511,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     public void fetchQuestion() {
         fillBlank.setText("");
-        updatePowerUpsUI();
 
         // Get the selected question type from the intent
         int questionType = getIntent().getIntExtra("selectedQuestionType", 0); // Default to 0 which is Random
@@ -647,6 +660,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         requestQueue.add(request);
     }
 
+    public int lastIndex;
     /**
      * updates the ui with the loaded questions from the JSON Array.
      * @param questions - Array object of questions fetched from the database.
@@ -657,19 +671,39 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         runOnUiThread(() -> {
 
             if (questions.length() > 0) {
-                // Set the question index to a random value within the questions array length
-                questionIndex = new Random().nextInt(questions.length());
 
+                Random random = new Random();
+                int questionIndex = random.nextInt(questions.length());
                 JSONObject questionObject = questions.optJSONObject(questionIndex);
 
+                // Keep the last index to compare against.
+                lastIndex = questionIndex; // This needs to be stored between calls to this method.
+
+                // Attempt to find a different question if possible
+                int attempts = 0;
+                while (attempts < questions.length() * 2) { // was * 2
+                    int nextIndex = random.nextInt(questions.length());
+
+                    if (nextIndex != lastIndex) { // Check to avoid immediate repetition
+                        JSONObject nextObject = questions.optJSONObject(nextIndex);
+
+                        if (!nextObject.equals(questionObject)) {
+                            questionObject = nextObject;
+                            lastIndex = nextIndex; // Update lastIndex to the new index
+                            break;
+                        }
+                    }
+                    attempts++;
+                }
+
                 if (isMultipleChoice) {
-                    updateUIWithMultipleChoiceQuestion(questionObject);
-                } else if(isTrueFalseQuestion){
-                    updateUIWithTrueFalseQuestion(questionObject);
-                } else if(isFillBlankQuestion){
-                    updateUIWithfillBlankQuestion(questionObject);
-                } else if(isSelectQuestion){
-                    updateUIWithSelectQuestion(questionObject);
+                        updateUIWithMultipleChoiceQuestion(questionObject);
+                } else if (isTrueFalseQuestion) {
+                        updateUIWithTrueFalseQuestion(questionObject);
+                } else if (isFillBlankQuestion) {
+                        updateUIWithfillBlankQuestion(questionObject);
+                } else if (isSelectQuestion) {
+                        updateUIWithSelectQuestion(questionObject);
                 }
 
             } else {
@@ -974,6 +1008,23 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                 throw new RuntimeException(e);
             }
         }
+
+        //add logic for guest player
+//        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && isGuest) {
+//
+//            timeTook();
+//
+//            if(paused){
+//                resetTimer();
+//                paused = false;
+//            }
+//
+//            fetchQuestion();
+//
+//        } else{
+//            endActivity();
+//        }
+
         fillBlank.setText("");
     }
 
@@ -986,11 +1037,15 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         currentScore = 0;
         questionsAnswered = 0;
         webSocketScoreManager.disconnectScoreWebSocket();
-//
+
         mediaPlayer.stop();
         mediaPlayer.release();
         mediaPlayer = null;
 
+//        if(isGuest){
+//            Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
+//            startActivity(intent);
+//        }
 
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
         int id = playerObject.getInt("playerId");
@@ -1010,10 +1065,12 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
                         playerObject = response;
+
                         if (countDownTimer != null) {
                             countDownTimer.cancel();
                             countDownTimer = null;
                         }
+
                         Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
                         intent.putExtra("playerObject", response.toString());
                         startActivity(intent);
@@ -1165,6 +1222,9 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             mediaPlayer.release();
             mediaPlayer = null;
         }
+        if(webSocketScoreManager != null){
+            webSocketScoreManager.disconnectScoreWebSocket();
+        }
         super.onDestroy();
     }
 
@@ -1208,8 +1268,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * updates powerup views
      */
     public void updatePowerUpsUI(){
-        runOnUiThread(() -> {
-
             try {
                 getUserPowerups(PlayActivity.this, playerObject.getString("playerUsername"));
 
@@ -1220,7 +1278,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             } catch (JSONException e) {
                 throw new RuntimeException(e);
             }
-        });
     }
 
     /**
@@ -1285,7 +1342,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         // Make a POST request using Volley to send the question data to the server
         RequestQueue queue = Volley.newRequestQueue(context);
         StringRequest stringRequest = new StringRequest(
-                Request.Method.POST, listen,
+                Request.Method.PUT, listen,
                 new Response.Listener<String>() {
                     /**
                      * sends a message saying the question saved correctly over volley.
@@ -1321,7 +1378,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         // Make a POST request using Volley to send the question data to the server
         RequestQueue queue = Volley.newRequestQueue(context);
         StringRequest stringRequest = new StringRequest(
-                Request.Method.DELETE, listen,
+                Request.Method.PUT, listen,
                 new Response.Listener<String>() {
                     /**
                      * sends a message saying the question saved correctly over volley.
@@ -1359,7 +1416,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         // Make a POST request using Volley to send the question data to the server
         RequestQueue queue = Volley.newRequestQueue(context);
         StringRequest stringRequest = new StringRequest(
-                Request.Method.DELETE, listen,
+                Request.Method.PUT, listen,
                 new Response.Listener<String>() {
                     /**
                      * sends a message saying the question saved correctly over volley.
@@ -1397,7 +1454,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         // Make a POST request using Volley to send the question data to the server
         RequestQueue queue = Volley.newRequestQueue(context);
         StringRequest stringRequest = new StringRequest(
-                Request.Method.DELETE, listen,
+                Request.Method.PUT, listen,
                 new Response.Listener<String>() {
                     /**
                      * sends a message saying the question saved correctly over volley.

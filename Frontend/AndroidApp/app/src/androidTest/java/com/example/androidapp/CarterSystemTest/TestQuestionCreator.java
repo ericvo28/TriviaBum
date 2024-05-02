@@ -114,7 +114,7 @@ public class TestQuestionCreator {
 
         // Input some data into the EditTexts
         Espresso.onView(withId(R.id.editTextQuestion))
-                .perform(ViewActions.typeText("What is the capital of France?"), ViewActions.closeSoftKeyboard());
+                .perform(ViewActions.typeText("What is the capital of France"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextCorrect))
                 .perform(ViewActions.typeText("Paris"), ViewActions.closeSoftKeyboard());
 
@@ -173,7 +173,7 @@ public class TestQuestionCreator {
 
         // Input data into the EditTexts
         Espresso.onView(withId(R.id.editTextQuestion))
-                .perform(ViewActions.typeText("What is the largest planet?"), ViewActions.closeSoftKeyboard());
+                .perform(ViewActions.typeText("What is the largest planet"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextCorrect))
                 .perform(ViewActions.typeText("Jupiter"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextIncorrect1))
@@ -185,7 +185,6 @@ public class TestQuestionCreator {
 
         // Interact with checkboxes
         Espresso.onView(withId(R.id.checkboxOption1)).perform(click());
-        Espresso.onView(withId(R.id.checkboxOption3)).perform(click());
 
         // Click the save button
         Espresso.onView(withId(R.id.buttonSave)).perform(click());
@@ -211,7 +210,7 @@ public class TestQuestionCreator {
 
         // Input data into the EditTexts
         Espresso.onView(withId(R.id.editTextQuestion))
-                .perform(ViewActions.typeText("Is the Earth flat?"), ViewActions.closeSoftKeyboard());
+                .perform(ViewActions.typeText("Is the Earth flat"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextCorrect))
                 .perform(ViewActions.typeText("false"), ViewActions.closeSoftKeyboard());
         Espresso.onView(withId(R.id.editTextIncorrect1))
