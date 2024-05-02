@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.StrictMode;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -16,6 +17,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.BuildConfig;
 import com.android.volley.Request;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
@@ -33,8 +35,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Collections;
 import java.util.List;
-
-import android.os.Handler;
 
 import org.java_websocket.handshake.ServerHandshake;
 
@@ -426,7 +426,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                         usefreezePowerup(PlayActivity.this, playerObject.getString("playerUsername"));
                         pauseTimer();
 
-                        updatePowerUpsUI();
+                       // fcount --;
 
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -446,7 +446,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                         usetwoTimesPowerup(PlayActivity.this, playerObject.getString("playerUsername"));
                         isDouble = true;
 
-                        updatePowerUpsUI();
+                        //dcount --;
 
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -466,7 +466,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                         usetrollPowerup(PlayActivity.this, playerObject.getString("playerUsername"));
                         istroll = true;
 
-                        updatePowerUpsUI();
+                       // tcount --;
 
                     } catch (JSONException e) {
                         throw new RuntimeException(e);
@@ -481,6 +481,15 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 //        mediaPlayer.setLooping(true);
 //        mediaPlayer.start();
         fetchQuestion();
+
+        if (BuildConfig.DEBUG) {
+            StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
+                    .detectLeakedSqlLiteObjects()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    .penaltyDeath()
+                    .build());
+        }
     }
 
     /**
@@ -696,14 +705,28 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             choice3Button.setVisibility(View.VISIBLE);
             choice4Button.setVisibility(View.VISIBLE);
 
+            choice1Button.setClickable(true);
+            choice2Button.setClickable(true);
+            choice3Button.setClickable(true);
+            choice4Button.setClickable(true);
+
             fillBlank.setVisibility(View.INVISIBLE);
             enterButton.setVisibility(View.INVISIBLE);
+
+            fillBlank.setClickable(false);
+            enterButton.setClickable(false);
 
             checkboxOption1.setVisibility(View.INVISIBLE);
             checkboxOption2.setVisibility(View.INVISIBLE);
             checkboxOption3.setVisibility(View.INVISIBLE);
             checkboxOption4.setVisibility(View.INVISIBLE);
             submitButton.setVisibility(View.INVISIBLE);
+
+            checkboxOption1.setClickable(false);
+            checkboxOption2.setClickable(false);
+            checkboxOption3.setClickable(false);
+            checkboxOption4.setClickable(false);
+            submitButton.setClickable(false);
 
             questionTextbox.setText(questionText);
             choice1Button.setText(choices.get(0));
@@ -734,17 +757,33 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             // Make sure to make the buttons visible
             choice1Button.setVisibility(View.VISIBLE);
             choice2Button.setVisibility(View.VISIBLE);
+
+            choice1Button.setClickable(true);
+            choice2Button.setClickable(true);
+
             choice3Button.setVisibility(View.INVISIBLE);
             choice4Button.setVisibility(View.INVISIBLE);
 
+            choice3Button.setClickable(false);
+            choice4Button.setClickable(false);
+
             fillBlank.setVisibility(View.INVISIBLE);
             enterButton.setVisibility(View.INVISIBLE);
+
+            fillBlank.setClickable(false);
+            enterButton.setClickable(false);
 
             checkboxOption1.setVisibility(View.INVISIBLE);
             checkboxOption2.setVisibility(View.INVISIBLE);
             checkboxOption3.setVisibility(View.INVISIBLE);
             checkboxOption4.setVisibility(View.INVISIBLE);
             submitButton.setVisibility(View.INVISIBLE);
+
+            checkboxOption1.setClickable(false);
+            checkboxOption2.setClickable(false);
+            checkboxOption3.setClickable(false);
+            checkboxOption4.setClickable(false);
+            submitButton.setClickable(false);
 
             // Store the correct answer
             correctAnswer = question.getBoolean("correctAnswer") ? "True" : "False";
@@ -769,14 +808,28 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             choice3Button.setVisibility(View.INVISIBLE);
             choice4Button.setVisibility(View.INVISIBLE);
 
+            choice1Button.setClickable(false);
+            choice2Button.setClickable(false);
+            choice3Button.setClickable(false);
+            choice4Button.setClickable(false);
+
             checkboxOption1.setVisibility(View.INVISIBLE);
             checkboxOption2.setVisibility(View.INVISIBLE);
             checkboxOption3.setVisibility(View.INVISIBLE);
             checkboxOption4.setVisibility(View.INVISIBLE);
             submitButton.setVisibility(View.INVISIBLE);
 
+            checkboxOption1.setClickable(false);
+            checkboxOption2.setClickable(false);
+            checkboxOption3.setClickable(false);
+            checkboxOption4.setClickable(false);
+            submitButton.setClickable(false);
+
             fillBlank.setVisibility(View.VISIBLE);
             enterButton.setVisibility(View.VISIBLE);
+
+            fillBlank.setClickable(true);
+            enterButton.setClickable(true);
 
             // Store the correct answer
             correctAnswer = getCorrectAnswer(question);
@@ -798,8 +851,16 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         choice3Button.setVisibility(View.INVISIBLE);
         choice4Button.setVisibility(View.INVISIBLE);
 
+        choice1Button.setClickable(false);
+        choice2Button.setClickable(false);
+        choice3Button.setClickable(false);
+        choice4Button.setClickable(false);
+
         fillBlank.setVisibility(View.INVISIBLE);
         enterButton.setVisibility(View.INVISIBLE);
+
+        fillBlank.setClickable(false);
+        enterButton.setClickable(false);
 
         try {
             String questionText = question.getString("question");
@@ -819,12 +880,18 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             checkboxOption3.setVisibility(View.VISIBLE);
             checkboxOption4.setVisibility(View.VISIBLE);
 
+            checkboxOption1.setClickable(true);
+            checkboxOption2.setClickable(true);
+            checkboxOption3.setClickable(true);
+            checkboxOption4.setClickable(true);
+
             checkboxOption1.setText(answer1);
             checkboxOption2.setText(answer2);
             checkboxOption3.setText(answer3);
             checkboxOption4.setText(answer4);
 
             submitButton.setVisibility(View.VISIBLE);
+            submitButton.setClickable(true);
 
             correctAnswer = answer1correct + answer2correct + answer3correct + answer4correct;
 
@@ -854,8 +921,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     public void handleAnswer(String selectedAnswer) throws JSONException {
 
-        updatePowerUpsUI();
-
         // Convert both selectedAnswer and correctAnswer to lowercase for case-insensitive comparison
         String lowercaseSelectedAnswer = selectedAnswer.toLowerCase();
         String lowercaseCorrectAnswer = correctAnswer.toLowerCase();
@@ -873,6 +938,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             givePowerup(this, playerObject.getString("playerUsername"));
 
             questionsAnswered = 0;
+            updatePowerUpsUI();
         }
 
         if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && !isGuest) {
@@ -970,22 +1036,16 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      */
     public void startTimer() {
 
-        //changed interval from 1000 to 60000
         countDownTimer = new CountDownTimer(COUNTDOWN_TIME, 1000) {
-            /**
-             * updates the timer based on ticks, and measures with remaining time.
-             * @param millisUntilFinished The amount of time until finished.
-             */
             @Override
             public void onTick(long millisUntilFinished) {
-                int progress;
-                progress = (int) (millisUntilFinished / 1000);
+
+                timeLeftInMillis = millisUntilFinished;
+
+                int progress = (int) ((millisUntilFinished / (float) COUNTDOWN_TIME) * 100);
                 timerProgressBar.setProgress(progress);
             }
 
-            /**
-             * when the timer bar runs out ends the activity
-             */
             @Override
             public void onFinish() {
                 try {
@@ -1001,7 +1061,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * gets the time it took for the player to answer
      */
     public void timeTook(){
-        webSocketScoreManager.sendScore(String.valueOf(timerProgressBar.getProgress()));
+        webSocketScoreManager.sendScore(String.valueOf(timeLeftInMillis));
     }
 
     /**
@@ -1077,11 +1137,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             countDownTimer = null;
             paused = true;
         }
-    }
-
-    public void updateTimerUI(long millisUntilFinished) {
-        int progress = (int) (millisUntilFinished / 1000);
-        timerProgressBar.setProgress(progress);
     }
 
     /**
@@ -1237,77 +1292,6 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
                     public void onErrorResponse(VolleyError error) {}
                 }
         ) {};
-
-        // Add the request to the RequestQueue
-        queue.add(stringRequest);
-    }
-
-    /**
-     * manually sets the amount of powerups a user has.
-     * @param username
-     */
-    public void editPowerups(Context context, String username, int freezeCount, int timesTwoCount, int trollCount){
-
-        String listen = url + username + "/" + freezeCount + "/" + timesTwoCount + "/" + trollCount;
-
-        String requestBody = timesTwoCount + "%3A" +  freezeCount + "%3A" +  trollCount;
-
-        // Make a POST request using Volley to send the question data to the server
-        RequestQueue queue = Volley.newRequestQueue(context);
-        StringRequest stringRequest = new StringRequest(
-                Request.Method.PUT, listen,
-                new Response.Listener<String>() {
-                    /**
-                     * sends a message saying the question saved correctly over volley.
-                     * @param response - text displayed on screen.
-                     */
-                    @Override
-                    public void onResponse(String response) {}
-                },
-                new Response.ErrorListener() {
-                    /**
-                     * sends an error message if the question doesn't save or send over volley.
-                     * @param error - error message text
-                     */
-                    @Override
-                    public void onErrorResponse(VolleyError error) {}
-                }
-        ) {};
-
-        // Add the request to the RequestQueue
-        queue.add(stringRequest);
-    }
-
-    /**
-     * when a user plays this powerup it removes 1 from its count
-     * @param username
-     */
-    public void deleteUserPowerups(Context context, String username){
-
-        String listen = url + username;
-
-        // Make a POST request using Volley to send the question data to the server
-        RequestQueue queue = Volley.newRequestQueue(context);
-        StringRequest stringRequest = new StringRequest(
-                Request.Method.DELETE, listen,
-                new Response.Listener<String>() {
-                    /**
-                     * sends a message saying the question saved correctly over volley.
-                     * @param response - text displayed on screen.
-                     */
-                    @Override
-                    public void onResponse(String response) {}
-                },
-                new Response.ErrorListener() {
-                    /**
-                     * sends an error message if the question doesn't save or send over volley.
-                     * @param error - error message text
-                     */
-                    @Override
-                    public void onErrorResponse(VolleyError error) {}
-                }
-        ) {
-        };
 
         // Add the request to the RequestQueue
         queue.add(stringRequest);

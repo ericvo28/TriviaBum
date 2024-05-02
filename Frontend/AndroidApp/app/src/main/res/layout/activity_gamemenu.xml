@@ -5,17 +5,18 @@
 
     <Button
         android:id="@+id/backButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginStart="5dp"
+        android:layout_marginStart="6dp"
         android:layout_marginTop="16dp"
+        android:textSize="12sp"
         android:text="Back" />
 
     <Button
         android:id="@+id/creatorButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_below="@id/divider1"
         android:layout_centerHorizontal="true"
@@ -24,28 +25,31 @@
     <Button
         android:id="@+id/accountButton"
         android:layout_toRightOf="@id/backButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
-        android:layout_marginStart="6dp"
+        android:layout_marginStart="1dp"
         android:layout_marginTop="16dp"
-        android:text="Account" />
+        android:text="Account"
+        android:textSize="12sp"/>
+
     <Button
         android:id="@+id/myProfileButton"
         android:layout_toRightOf="@id/accountButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
-        android:layout_marginStart="6dp"
+        android:layout_marginStart="1dp"
         android:layout_marginTop="16dp"
+        android:textSize="12sp"
         android:text="Profile" />
 
     <Button
         android:id="@+id/statsButton"
-        android:layout_width="wrap_content"
+        android:layout_toRightOf="@id/myProfileButton"
+        android:layout_width="100dp"
         android:layout_height="48dp"
-        android:layout_alignParentStart="true"
-        android:layout_alignParentTop="true"
-        android:layout_marginStart="312dp"
         android:layout_marginTop="16dp"
+        android:layout_marginStart="1dp"
+        android:textSize="12sp"
         android:text="Stats" />
 
     <TextView
@@ -96,7 +100,7 @@
 
     <Button
         android:id="@+id/startButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_below="@id/divider1"
         android:layout_centerHorizontal="true"
@@ -113,7 +117,7 @@
 
     <Button
         android:id="@+id/chatButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_below="@id/helpButton"
         android:layout_alignStart="@id/backButton"
@@ -122,7 +126,7 @@
 
     <Button
         android:id="@+id/helpButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_below="@id/divider1"
         android:layout_alignStart="@id/backButton"
@@ -130,7 +134,7 @@
 
     <Button
         android:id="@+id/adminButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_below="@id/startButton"
         android:layout_alignStart="@id/statsButton"
@@ -139,7 +143,7 @@
         android:text="Admin" />
     <Button
         android:id="@+id/clansButton"
-        android:layout_width="wrap_content"
+        android:layout_width="100dp"
         android:layout_height="48dp"
         android:layout_below="@id/startButton"
         android:layout_alignStart="@id/startButton"
