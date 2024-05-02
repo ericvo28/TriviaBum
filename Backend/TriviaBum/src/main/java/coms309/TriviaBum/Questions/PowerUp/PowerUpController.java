@@ -65,7 +65,6 @@ public class PowerUpController {
             }
     }
 
-
     @Operation(summary = "Method to edit all powerups from a user")
     @PutMapping(path = "powerups/{user}/{freeze}/{x2}/{troll}")
     String EdittUserPowerups(@PathVariable String user, @PathVariable int freeze,
