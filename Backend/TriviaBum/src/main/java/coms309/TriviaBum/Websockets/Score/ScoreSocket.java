@@ -128,6 +128,10 @@ public class ScoreSocket {
 
         // do error handling here
         logger.info("[onError]" + username + ": " + throwable.getMessage());
+
+        // remove user from memory mappings
+        sessionUsernameMap.remove(session);
+        usernameSessionMap.remove(username);
     }
 
 

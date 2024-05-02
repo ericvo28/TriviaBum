@@ -42,7 +42,7 @@ public class PowerUpController {
     }
 
     @Operation(summary = "Method to give a user a new powerup")
-    @PostMapping(path = "powerup/new/{user}")
+    @PutMapping(path = "powerup/new/{user}")
     String GivePowerup(@PathVariable String user){
 
         Powerup temp = userRepository.findByPlayerUsername(user).getPowerup();

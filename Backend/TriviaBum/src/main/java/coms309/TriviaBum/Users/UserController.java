@@ -119,7 +119,7 @@ public class UserController {
         Optional<User> optionalUser = userRepository.findById(id);
         User user = optionalUser.get();
 
-        BeanUtils.copyProperties(request, user, "id", "organization","profile");
+        BeanUtils.copyProperties(request, user, "id", "organization","profile", "powerup");
 
         userRepository.save(user);
         return userRepository.findById(id);
