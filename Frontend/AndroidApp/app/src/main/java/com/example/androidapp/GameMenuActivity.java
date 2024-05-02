@@ -289,8 +289,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, LoginSignupActivity.class);
                 startActivity(intent);
             }
@@ -302,8 +302,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, PlayActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("isGuest", isGuest);
@@ -318,8 +318,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, AccountSettingsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -332,8 +332,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, StatsActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("statsObject", playerObject.toString());
@@ -348,8 +348,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, QuestionCreatorActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -362,8 +362,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, LeaderboardActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -377,8 +377,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, GlobalChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -392,8 +392,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, HelpChatActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -406,8 +406,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, AdminActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 intent.putExtra("loadUsers", true);
@@ -421,8 +421,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
                 Intent intent = new Intent(GameMenuActivity.this, ClansActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
                 startActivity(intent);
@@ -458,8 +458,8 @@ public class GameMenuActivity extends AppCompatActivity {
              */
             @Override
             public void onClick(View v) {
-//                mediaPlayer.stop();
-//                mediaPlayer.release();
+                mediaPlayer.stop();
+                mediaPlayer.release();
 
                 Intent intent = new Intent(GameMenuActivity.this, ProfileActivity.class);
                 intent.putExtra("playerObject", playerObject.toString());
@@ -512,9 +512,9 @@ public class GameMenuActivity extends AppCompatActivity {
         });
 
         updateFriendsList(username);
-//        mediaPlayer = MediaPlayer.create(GameMenuActivity.this, R.raw.main_theme);
-//        mediaPlayer.setLooping(true);
-//        mediaPlayer.start();
+        mediaPlayer = MediaPlayer.create(GameMenuActivity.this, R.raw.main_theme);
+        mediaPlayer.setLooping(true);
+        mediaPlayer.start();
     }
 
     /**

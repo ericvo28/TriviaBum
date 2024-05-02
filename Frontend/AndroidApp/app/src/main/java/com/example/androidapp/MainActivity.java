@@ -74,8 +74,8 @@ public class MainActivity extends AppCompatActivity {
          * loads login signup activity
          */
         playButton.setOnClickListener(v -> {
-//            mediaPlayer.stop();
-//            mediaPlayer.release();
+            mediaPlayer.stop();
+            mediaPlayer.release();
             Intent intent = new Intent(MainActivity.this, LoginSignupActivity.class);
             startActivity(intent);
         });
@@ -84,14 +84,14 @@ public class MainActivity extends AppCompatActivity {
          * loads credits activity
          */
         creditsButton.setOnClickListener(v -> {
-//            mediaPlayer.stop();
-//            mediaPlayer.release();
+            mediaPlayer.stop();
+            mediaPlayer.release();
             Intent intent = new Intent(MainActivity.this, CreditsActivity.class);
             startActivity(intent);
         });
 
-//        mediaPlayer = MediaPlayer.create(MainActivity.this, R.raw.intro);
-//        mediaPlayer.start();
+        mediaPlayer = MediaPlayer.create(MainActivity.this, R.raw.intro);
+        mediaPlayer.start();
     }
 
     private static String colorToHexString(int color) {
