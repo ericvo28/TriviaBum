@@ -43,6 +43,8 @@ import org.java_websocket.handshake.ServerHandshake;
  */
 public class PlayActivity extends AppCompatActivity implements WebSocketScoreListener{
 
+    //this is a cicd change lol
+
     private WebSocketScore webSocketScoreManager;
 
     /**
@@ -196,6 +198,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
+
+        uiDesign.applyRandomBackgroundColor(this);
 
         currentScore = 0;
 

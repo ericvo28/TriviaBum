@@ -14,7 +14,7 @@ public class TriviaBumApplication {
 		SpringApplication.run(TriviaBumApplication.class, args);
 	}
 
-	// Create 3 dummy questions
+	// Create 4 dummy questions
 	/**
 	 *
 	 * @param MCquestionRepository repository for the Question entity
