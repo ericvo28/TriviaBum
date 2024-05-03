@@ -278,7 +278,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     @Override
                     public void onResponse(JSONObject response) {
                         // Handle the JSON response
-                        errorText.setText("Success: New user "+ usernameText + "added");
+                        errorText.setText("Success: New user added");
                         Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                         intent.putExtra("playerObject", response.toString());
                         intent.putExtra("isGuest", false);
