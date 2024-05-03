@@ -30,7 +30,7 @@ public class User {
     private Organization organization;
 
 
-
+//test
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private int playerId;
