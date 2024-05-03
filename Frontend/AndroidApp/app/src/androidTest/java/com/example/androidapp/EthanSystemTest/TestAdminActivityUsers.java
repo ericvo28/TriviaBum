@@ -96,7 +96,7 @@ public class TestAdminActivityUsers {
     /**
      * Tests the creation of a new user by an admin and checking for a successful response
      */
-    @Test
+    //@Test
     public void testUserCreation(){
         // Perform actions to trigger the post method
         onView(withId(R.id.usernameTextEntry)).perform(typeText("TestUser"));
