@@ -1061,57 +1061,61 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             intent.putExtra("isGuest", isGuest);
             startActivity(intent);
         }
+        else {
 
-        String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
-        int id = playerObject.getInt("playerId");
-        url += id;
+            String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
+            int id = playerObject.getInt("playerId");
+            url += id;
 
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
-                Request.Method.PUT,
-                url,
-                playerObject,
+            JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(
+                    Request.Method.PUT,
+                    url,
+                    playerObject,
 
-                new Response.Listener<JSONObject>() {
-                    /**
-                     * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
-                     * @param response The Volley JSON object response from the PUT request
-                     */
-                    @Override
-                    public void onResponse(JSONObject response) {
-                        // Handle the JSON response
-                        playerObject = response;
+                    new Response.Listener<JSONObject>() {
+                        /**
+                         * Calls the function with the JSON Object as a parameter to respond for the appropriate edit
+                         *
+                         * @param response The Volley JSON object response from the PUT request
+                         */
+                        @Override
+                        public void onResponse(JSONObject response) {
+                            // Handle the JSON response
+                            playerObject = response;
 
-                        if (countDownTimer != null) {
-                            countDownTimer.cancel();
-                            countDownTimer = null;
+                            if (countDownTimer != null) {
+                                countDownTimer.cancel();
+                                countDownTimer = null;
+                            }
+
+                            Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
+                            intent.putExtra("playerObject", response.toString());
+                            startActivity(intent);
                         }
-
-                        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
-                        intent.putExtra("playerObject", response.toString());
-                        startActivity(intent);
-                    }
-                },
-                new Response.ErrorListener() {
-                    /**
-                     * Calls the error function to display the error message for the appropriate change
-                     * @param error The Volley error that caused the PUT request to fail
-                     */
-                    @Override
-                    public void onErrorResponse(VolleyError error) {
-                        // Handle errors
-                        Toast.makeText(PlayActivity.this, "Did not update score", Toast.LENGTH_SHORT).show();
-                        if (countDownTimer != null) {
-                            countDownTimer.cancel();
-                            countDownTimer = null;
+                    },
+                    new Response.ErrorListener() {
+                        /**
+                         * Calls the error function to display the error message for the appropriate change
+                         *
+                         * @param error The Volley error that caused the PUT request to fail
+                         */
+                        @Override
+                        public void onErrorResponse(VolleyError error) {
+                            // Handle errors
+                            Toast.makeText(PlayActivity.this, "Did not update score", Toast.LENGTH_SHORT).show();
+                            if (countDownTimer != null) {
+                                countDownTimer.cancel();
+                                countDownTimer = null;
+                            }
+                            Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
+                            intent.putExtra("playerObject", playerObject.toString());
+                            startActivity(intent);
                         }
-                        Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
-                        intent.putExtra("playerObject", playerObject.toString());
-                        startActivity(intent);
                     }
-                }
-        );
-        // Add the request to the provided Volley queue
-        requestQueue.add(jsonObjectRequest);
+            );
+            // Add the request to the provided Volley queue
+            requestQueue.add(jsonObjectRequest);
+        }
     }
 
     /**
