@@ -134,7 +134,7 @@ public class LoginSignupActivity extends AppCompatActivity {
             public void onClick(View v){
                 Intent intent = new Intent(LoginSignupActivity.this, GameMenuActivity.class);
                 String guestObject = "{\n" +
-                        "    \"powerup\": null," +
+                        "    \"powerup\": 0," +
                         "    \"playerId\": 0,\n" +
                         "    \"playerUsername\": \"Guest\",\n" +
                         "    \"playerHashedPassword\": \"null\",\n" +
@@ -143,9 +143,9 @@ public class LoginSignupActivity extends AppCompatActivity {
                         "    \"currentStreak\": 0,\n" +
                         "    \"longestStreak\": 0,\n" +
                         "    \"correctRatio\": 0.0,\n" +
-                        "    \"friendlist\": null,\n" +
-                        "    \"admin\": 0,\n" +
-                        "    \"questionMaster\": 0\n" +
+                        "    \"friendlist\": 0,\n" +
+                        "    \"admin\": false,\n" +
+                        "    \"questionMaster\": false\n" +
                         "}";
                 JSONObject guestJSON;
                 try {

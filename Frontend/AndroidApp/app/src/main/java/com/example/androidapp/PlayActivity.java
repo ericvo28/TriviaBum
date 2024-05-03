@@ -169,6 +169,11 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
     private TextView trollText;
 
     /**
+     * text for powerups
+     */
+    private TextView powerUpText;
+
+    /**
      * The media player for during the game
      */
     private MediaPlayer mediaPlayer;
@@ -197,7 +202,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         //get the player object
         Intent intent = getIntent();
 
-       // isGuest = intent.getBooleanExtra("isGuest", false);
+        isGuest = intent.getBooleanExtra("isGuest", false);
 
         if (intent.hasExtra("playerObject")) {
             String jsonString = intent.getStringExtra("playerObject");
@@ -218,6 +223,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         freeze = findViewById(R.id.freeze);
         doublePoints = findViewById(R.id.doublePoints);
         troll = findViewById(R.id.troll);
+        powerUpText = findViewById(R.id.powerupsLabel);
 
         if(isGuest){
             freezeText.setVisibility(View.INVISIBLE);
@@ -227,6 +233,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             freeze.setVisibility(View.INVISIBLE);
             doublePoints.setVisibility(View.INVISIBLE);
             troll.setVisibility(View.INVISIBLE);
+
+            powerUpText.setVisibility(View.INVISIBLE);
         }
 
         webSocketScoreManager = WebSocketScore.getInstance();
@@ -503,6 +511,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         mediaPlayer = MediaPlayer.create(PlayActivity.this, R.raw.play);
         mediaPlayer.setLooping(true);
         mediaPlayer.start();
+
         fetchQuestion();
     }
 
@@ -666,7 +675,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
      * @param questions - Array object of questions fetched from the database.
      */
     public void handleQuestionsResponse(JSONArray questions, boolean isMultipleChoice, boolean isFillBlankQuestion, boolean isSelectQuestion, boolean isPutInOrderQuestion, boolean isTrueFalseQuestion) {
-        updatePowerUpsUI();
+       if(!isGuest) {updatePowerUpsUI();}
 
         runOnUiThread(() -> {
 
@@ -964,10 +973,10 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         newTotalQuestions += 1;
 
         //testing for powerUps
-        if(questionsAnswered < 5) {
+        if(questionsAnswered < 5 && !isGuest) {
             questionsAnswered += 1;
 
-        }else if (questionsAnswered == 5){
+        }else if (questionsAnswered == 5 && !isGuest){
 
             givePowerup(this, playerObject.getString("playerUsername"));
 
@@ -999,7 +1008,7 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
 
             fetchQuestion();
 
-        }  else{
+        }  else if (!isGuest){
             playerObject.put("currentStreak", 0);
             playerObject.put("totalQuestions", newTotalQuestions);
             try {
@@ -1009,21 +1018,20 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
             }
         }
 
-        //add logic for guest player
-//        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && isGuest) {
-//
-//            timeTook();
-//
-//            if(paused){
-//                resetTimer();
-//                paused = false;
-//            }
-//
-//            fetchQuestion();
-//
-//        } else{
-//            endActivity();
-//        }
+        if (lowercaseSelectedAnswer.equals(lowercaseCorrectAnswer) && isGuest) {
+
+            timeTook();
+
+            if(paused){
+                resetTimer();
+                paused = false;
+            }
+
+            fetchQuestion();
+
+        } else if(isGuest){
+            endActivity();
+        }
 
         fillBlank.setText("");
     }
@@ -1042,10 +1050,17 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         mediaPlayer.release();
         mediaPlayer = null;
 
-//        if(isGuest){
-//            Intent intent = new Intent(PlayActivity.this, LeaderboardActivity.class);
-//            startActivity(intent);
-//        }
+        if(isGuest){
+
+            if (countDownTimer != null) {
+                countDownTimer.cancel();
+                countDownTimer = null;
+            }
+
+            Intent intent = new Intent(PlayActivity.this, GameMenuActivity.class);
+            intent.putExtra("isGuest", isGuest);
+            startActivity(intent);
+        }
 
         String url = "http://coms-309-041.class.las.iastate.edu:8080/users/";
         int id = playerObject.getInt("playerId");

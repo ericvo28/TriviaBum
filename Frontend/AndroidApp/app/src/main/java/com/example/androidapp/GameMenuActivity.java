@@ -19,6 +19,7 @@ import org.json.JSONObject;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -136,6 +137,12 @@ public class GameMenuActivity extends AppCompatActivity {
     private boolean isGuest;
 
     /**
+     * Text for Guests to see
+     */
+
+    private TextView guestTitle;
+
+    /**
      * loads the activity and view from the xml file and manifest.
      *
      * @param savedInstanceState If the activity is being re-initialized after
@@ -184,6 +191,9 @@ public class GameMenuActivity extends AppCompatActivity {
         clansButton = (Button) findViewById(R.id.clansButton);
         Button friendsProfileButton = (Button) findViewById(R.id.profilebutton);
         Button myProfileButton = (Button) findViewById(R.id.myProfileButton);
+        guestTitle = findViewById(R.id.guestTitle);
+
+        guestTitle.setVisibility(View.INVISIBLE);
 
         if (isAdmin) {
             startButton.setVisibility(View.INVISIBLE);
@@ -259,6 +269,8 @@ public class GameMenuActivity extends AppCompatActivity {
 
             myProfileButton.setVisibility(View.INVISIBLE);
             myProfileButton.setClickable(false);
+
+            guestTitle.setVisibility(View.VISIBLE);
         }
 
         friendsDropdown.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
@@ -534,7 +546,10 @@ public class GameMenuActivity extends AppCompatActivity {
             public void onNothingSelected(AdapterView<?> parentView) {}
         });
 
-        updateFriendsList(username);
+        if(!isGuest) {
+            updateFriendsList(username);
+        }
+
         mediaPlayer = MediaPlayer.create(GameMenuActivity.this, R.raw.main_theme);
         mediaPlayer.setLooping(true);
         mediaPlayer.start();

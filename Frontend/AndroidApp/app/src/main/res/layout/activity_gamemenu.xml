@@ -232,4 +232,16 @@
         android:contentDescription="Logo"
         android:src="@drawable/triviabum"
         />
+
+    <TextView
+        android:id="@+id/guestTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/clansButton"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="20dp"
+        android:text="Create an Account to see more!"
+        android:textSize="18sp" />
+
 </RelativeLayout>
