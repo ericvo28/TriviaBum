@@ -197,6 +197,8 @@ public class PlayActivity extends AppCompatActivity implements WebSocketScoreLis
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gamescreen);
 
+        uiDesign.applyRandomBackgroundColor(this);
+
         currentScore = 0;
 
         //get the player object
